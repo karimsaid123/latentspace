@@ -1,5 +1,34 @@
 [
   {
+    "id": "4facb31c4c73d806",
+    "canonicalUrl": "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/",
+    "title": "LlamaIndex Releases OCRia-nano-1: 8.1M-Parameter OCR Model for CPUs",
+    "publishedAt": "2026-11-29T05:22:39.000Z",
+    "fetchedAt": "2026-11-29T08:14:30.900Z",
+    "contentHash": "2e0126e43f100ed7",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "LlamaIndex has released OCRia-nano-1 , the smallest model in its OCRia family. The OCRia-nano-1 OCR model has 8.1M parameters and open weights on Hugging Face . It reads text, rebuilds tables and recovers page layout on a CPU. No GPU is needed. It runs inside LiteParse , the company’s open-source local parser. The target is the cheap first pass over large document backlogs. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension . TL;DR Size: 8.1M parameters across 7 small models (3.9M OCR stack, 4.27M LayoutNet). No context length; it works page by page. Runs on: Any CPU on Linux, macOS or Windows, plus browsers via WebAssembly. About 60 to 75 MB download. No GPU. Performance: Top ParseBench-2 score (59.2) in its 4-system table, at 426 ms per page on 1 core. Best: Formatting, 82.2 on ParseBench-2. What is OCRia-nano-1? OCRia-nano-1 is a CPU document parsing pipeline from LlamaIndex, distilled from its 4B OCRia-1 VLM. It has about 1/500th of the teacher’s parameters. It is not a single network. It is 7 specialist models chained inside LiteParse. OCRia-1 generated the training labels: text transcriptions, table annotations and layout labels. How does the OCRia-nano-1 pipeline work? Each page passes through 6 stages, per the model card : Text layer check: PDFium reads native text from digital PDFs. Pages without usable text go to OCR. Line detector (0.08M): Finds text lines on the rendered page (250 DPI by default). Script router (0.04M): Picks the page’s majority script. Confident lines can override it. It also flags upside-down pages. 4 recognizers: Latin (0.80M), world-script (0.98M), right-to-left (0.71M) and CJK (1.27M). Merge: OCR lines are combined with any native PDF text. LayoutNet (4.27M): A 6-layer transformer over text units with a CNN image branch. It predicts table, row, column, cell and block relations across 13 layout classes. Output is Markdown, JSON with bounding boxes, or plain text. Tables come out as Markdown, or HTML when cells span. <iframe id=\"mtp-ocria-nano-frame\" title=\"OCRia-nano-1 interactive explainer\" srcdoc=\"<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{margin:0;padding:0;background:transparent}</style><style> #ocn-root{all:initial;display:block;box-sizing:border-box;max-width:880px;margin:0 auto;font-family:Inter,-apple-system,\"Seg",
+    "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/25b6.png",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "LlamaIndex has released OCRia-nano-1, an 8.1M-parameter CPU-focused OCR and document parsing model with open weights available on Hugging Face. Designed as the smallest model in the OCRia family and distilled from a 4B parameter teacher model (OCRia-1) using synthetic labels, OCRia-nano-1 is built for cheap, first-pass processing over large document backlogs entirely on standard CPUs without requiring a GPU.\n\nThe system runs locally inside LiteParse and comprises seven specialist sub-models distributed across 3.9M parameters for the OCR stack and 4.27M parameters for LayoutNet. The six-stage processing pipeline includes a text layer check via PDFium, an 0.08M parameter line detector, an 0.04M parameter script router that flags orientation, four specialized recognizers (Latin at 0.80M, world-script at 0.98M, right-to-left at 0.71M, and CJK at 1.27M), text merging, and a 4.27M parameter LayoutNet combining a 6-layer transformer with a CNN image branch to predict 13 layout classes.\n\nThe model achieves a top ParseBench-2 score of 59.2 across its four-system table, hitting an 82.2 score specifically on formatting and processing pages at 426 ms per page on a single CPU core. Operating page-by-page with no context length limit, the 60 to 75 MB download runs on Linux, macOS, Windows, and browsers via WebAssembly, outputting Markdown, plain text, or JSON with bounding boxes.",
+      "takeaways": [
+        "**Model Architecture and Scale:** OCRia-nano-1 contains 8.1M parameters divided into 7 specialist models (3.9M OCR stack and 4.27M LayoutNet), distilled from a 4B parameter OCRia-1 teacher VLM.",
+        "**Performance and Benchmarks:** Achieves a ParseBench-2 score of 59.2 overall (the top score in its 4-system table) and 82.2 on formatting, running at 426 ms per page on a single CPU core.",
+        "**Pipeline Stages:** Features a 6-stage pipeline including PDFium native text checking, a 0.08M line detector, a 0.04M script router, four regional recognizers (Latin, world-script, RTL, CJK), and a 6-layer transformer LayoutNet.",
+        "**Deployment Footprint:** Requires a 60 to 75 MB download, runs locally without a GPU on Linux, macOS, Windows, and in web browsers via WebAssembly inside the LiteParse open-source parser."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "61ee60a9181a882f",
     "canonicalUrl": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
     "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
@@ -10924,28 +10953,6 @@
       "tldr": "The president cited the U.S. Attorney general in defending Huang's return, while urging Nvidia to continue its export-control investigation.",
       "takeaways": [],
       "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "10ed8c9647ecbbfb",
-    "canonicalUrl": "https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/",
-    "title": "Sierra doubles valuation to $30B within six months as demand for AI in CX takes off",
-    "publishedAt": "2026-11-23T14:43:03.000Z",
-    "fetchedAt": "2026-11-23T20:32:57.946Z",
-    "contentHash": "e8e0756c1ed6cdaf",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Ivan Mehta",
-    "contentSnippet": "Enterprise customer experience company Sierra, co-founded by former Salesforce co-CEO Bret Taylor, said on Monday that it has raised $1.75 billion in a Series F round.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Enterprise customer experience company Sierra, co-founded by former Salesforce co-CEO Bret Taylor, said on Monday that it has raised $1.75 billion in a Series F round.",
-      "takeaways": [],
-      "impact": "Breakthrough",
       "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
