@@ -1,5 +1,61 @@
 [
   {
+    "id": "e3da7edc78ad1d02",
+    "canonicalUrl": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+    "title": "Fantastic ML Discoveries and Where to Find Them",
+    "publishedAt": "2026-12-05T09:00:00.000Z",
+    "fetchedAt": "2026-12-05T12:12:52.499Z",
+    "contentHash": "4c95edcc162f0395",
+    "sourceId": "bair-blog",
+    "sourceName": "Berkeley AI Research (BAIR)",
+    "author": "Berkeley AI Research (BAIR)",
+    "contentSnippet": "Large language models now make superhuman progress in fields where progress can be verified reliably, settling open problems in mathematics and theoretical computer science. In empirical machine learning, they have made no comparable breakthrough. The gap does not come from a lack of interest, since frontier labs track whether their models can automate AI research. Nor does it come mainly from a lack of capability. It comes from the lack of trustworthy verification of progress in ML. We built FantasticML to supply that verification: an expert-verified benchmark of 48 tasks at the active frontier of ML research, whose questions are among the most significant and active across its subfields in 2026. Each task re-establishes the frontier of its field by reproducing the competing methods up to the current state of the art, and at least two experts from the field are deeply involved in every aspect of it. Under this verification, frontier agents surpass the human state of the art on nearly every task. Expert review finds some non-trivial improvements and a few new mechanisms. Most methods, however, exploit existing techniques without diagnosing why existing methods fall short, different agents often converge on the same designs, and every task leaves ample headroom. --> A task is a research question, not reproducing a paper Most benchmarks for AI-driven ML research build each task from a single paper and test an agent under that paper’s own settings, which are narrow and often favor its method. They measure reproduction rather than research, and an agent that beats the paper need not beat the field. A research question is studied by a line of papers that propose competing methods, and a new method is judged against these baselines across many settings and metrics. Each FantasticML task therefore targets the question itself. Experts choose the questions that matter in their field, since a crowded problem is not necessarily an important one, together with the methods that compete on each, and choose settings that vary the model and the data and span several scales. Optimizer design for mixture-of-experts pretraining is one example. The task reproduces 27 optimizers from a long line of papers, each with its own learning-rate sweep, and trains every one at three model sizes on Marin’s scaling ladder. Measuring compute efficiency at each size predicts how an optimizer",
+    "imageUrl": "https://bair.berkeley.edu/static/blog/fantasticml/overview.png",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "Researchers have introduced FantasticML, an expert-verified benchmark designed to evaluate AI agents on 48 active research tasks at the 2026 frontier of machine learning. Unlike existing benchmarks that rely on reproducing single papers, FantasticML defines tasks as broad research questions, requiring agents to compete against multiple established baselines across varied settings and scales. The project aims to address the lack of reliable verification in empirical ML, where progress has lagged behind the superhuman performance seen in mathematics and theoretical computer science.\n\nFantasticML tasks are curated by at least two field experts who select significant research questions and define comprehensive evaluation criteria. For instance, an optimizer design task for mixture-of-experts pretraining involves reproducing 27 distinct optimizers, each subjected to learning-rate sweeps and training across three model sizes on the 'Marin' scaling ladder. While frontier agents currently surpass human state-of-the-art performance on nearly every task, expert review indicates that most agents primarily exploit existing techniques rather than diagnosing fundamental limitations, with significant headroom remaining for genuine innovation.",
+      "takeaways": [
+        "**Benchmark Scope:** FantasticML consists of 48 expert-verified tasks representing the active research frontier as of 2026.",
+        "**Methodology:** Each task evaluates agents against a line of competing methods rather than a single paper, ensuring results are tested across multiple settings, data variations, and scales.",
+        "**Expert Oversight:** Every task is developed with the deep involvement of at least two subject matter experts to ensure the research questions are significant and the evaluation metrics are rigorous.",
+        "**Performance Findings:** While AI agents currently outperform human state-of-the-art benchmarks, expert review reveals that agents often converge on identical designs and fail to diagnose why existing methods fall short."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a3f9a00ccdccfb7d",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+    "title": "Quoting Lawrence Lessig",
+    "publishedAt": "2026-12-05T06:14:18.000Z",
+    "fetchedAt": "2026-12-05T12:12:51.855Z",
+    "contentHash": "438943814ef75f5a",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "5th December 2026 The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact that the writing is not done exclusively by the person said to have written the work. All of us understand these important people have other people working for them.\n\nSo why don’t ordinary people get the same privilege? [...]\n\nOr at least if we are, as a culture, going to start shaming ordinary people for using AI, then let’s at least be consistent. If the relatively powerless are going to be shamed for using AI, let’s shame the relatively powerful for using staff.\n\n— Lawrence Lessig , Against AI-shaming\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a quotation collected by Simon Willison, posted on 5th December 2026 .",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "In a post dated December 5, 2026, Lawrence Lessig argues against the social stigmatization of AI usage by ordinary individuals, framing it as a double standard compared to the accepted practice of elite figures utilizing human staff for writing and speech preparation. Lessig contends that society has normalized the delegation of intellectual labor by the powerful, and that shaming non-elite users for employing AI tools is inconsistent with this established cultural reality.\n\nThe commentary, curated by Simon Willison, posits that if the use of AI by the relatively powerless is to be condemned, then the use of human ghostwriters and staff by the powerful should be subjected to equivalent public scrutiny. The argument centers on the democratization of assistance, suggesting that AI serves as a technological equalizer that provides ordinary people with the same leverage that has historically been the exclusive domain of the influential.",
+      "takeaways": [
+        "**Core Argument:** Lawrence Lessig advocates for consistency in how society views delegated labor, comparing AI usage by ordinary people to the use of human staff by powerful figures.",
+        "**Publication Context:** The quotation was collected and published by Simon Willison on December 5, 2026.",
+        "**Cultural Critique:** The text challenges the current trend of 'AI-shaming' as a hypocritical stance that ignores the long-standing tradition of intellectual delegation among the elite."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "39c310c23ba3fb01",
     "canonicalUrl": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
     "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
@@ -151,7 +207,7 @@
     "author": "Kirsten Korosec",
     "contentSnippet": "Posted: 2:07 PM PST · December 4, 2026 Image Credits: Alex Wong / Getty Images Kirsten Korosec TSMC adds $100B to Arizona factory because everyone is thirsty for chips Taiwan Semiconductor Manufacturing Company (TSMC) CEO C.C. Wei knows everyone wants — desires, covets, wishes for — more chips. The Taiwanese chip giant, the world’s leading maker of advanced chips, is here to provide.\n\nThe company said Friday it will invest another $100 billion into its massive chip-making campus in Arizona, which is already home to five factories. The announcement was made Friday during a groundbreaking ceremony for the fifth wafer factory.\n\n“Well, thank you for…the signal to me,” Wei said during a livestream , in response to cheers at the groundbreaking ceremony following his announcement. “I mean that every time if you meet with supporters, you need to add $100 billion. That’s quite a deal. Anyway, I’m committed to build a most advanced ecosystem in the U.S.”\n\nThe buyers of those chips were also on stage, although as CNBC noted in its report, Nvidia CEO Jensen Huang was notably absent. Apple’s Tim Cook, AMD CEO Lisa Su, Broadcom CEO Hock Tan, and Qualcomm CEO Cristiano Amon were all in attendance and made remarks.\n\nIn 2020, TSMC selected Phoenix for its first advanced U.S. chip manufacturing site, a decision that began with a $12 billion investment and has since grown to $265 billion , according to the company.\n\nNewsletters See More Subscribe for the industry’s biggest tech news Related AI Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate\n\n<img width=\"616\" height=\"375\" src=\"https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png?w=616\" class=\"attachment-card-block-16x9 size-card-block-16x9 wp-post-image\" alt=\"\" decoding=\"async\" loading=\"lazy\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png 2085w, https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png?resize=150,91 150w, https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png?resize=300,183 300w, https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png?resize=768,468 768w, https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-Warren-Nvidia-hearings.png?resize=680,414 680w, https://techcrunch.com/wp-content/uploads/2026/12/Elizabeth-",
     "category": "Business & Big Tech",
-    "lab": "Independent",
+    "lab": "NVIDIA",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Taiwan Semiconductor Manufacturing Company (TSMC) has announced an additional $100 billion investment into its Arizona manufacturing campus. This capital injection follows the groundbreaking ceremony for the site's fifth wafer factory, further expanding the company's U.S.-based production footprint. CEO C.C. Wei confirmed the commitment during the event, emphasizing the company's goal to establish a comprehensive, advanced semiconductor ecosystem within the United States.\n\nSince its initial entry into the Phoenix market in 2020 with a $12 billion commitment, TSMC’s total planned investment in the Arizona site has grown to $265 billion. The ceremony featured high-profile attendance from major industry partners, including Apple CEO Tim Cook, AMD CEO Lisa Su, Broadcom CEO Hock Tan, and Qualcomm CEO Cristiano Amon. Notably, Nvidia CEO Jensen Huang was absent from the event, amid ongoing scrutiny regarding the company's supply chain and regulatory interactions.",
@@ -610,7 +666,7 @@
     "author": "Mark Albertson",
     "contentSnippet": "UPDATED 08:59 EST / DECEMBER 04 2026\n\nFrom chatbots to AI agents: Banco Guayaquil’s next chapter in banking\n\nAs Ecuador’s second-largest private lender by assets, Banco Guayaquil S.A. has a mission to strengthen customer relationships and drive growth across the various financial segments in which it operates. AI deployment will be a key element in that strategy, according to Franz Zambrano (pictured), product engineering leader at Banco Guayaquil.\n\n“At Banco Guayaquil, we believe AI is much more than just a tool or an assistant,” Zambrano said. “We see AI as a new way to build solutions, improve our process and create value to our customers. Our goal is to make banking easier, faster and more personal.”\n\nZambrano spoke with theCUBE’s Gemma Allen for theCUBE + NYSE Wired: AI Factories – Data Centers of the Future interview series, during an exclusive interview on theCUBE, SiliconANGLE Media’s livestreaming studio. They discussed how the bank intends to leverage AI to support its hybrid IT infrastructure and drive customer personalization.\n\nAI deployment fosters new tools\n\nThe bank already has a conversational agent to handle customer support, and it is gradually integrating new capabilities into its platform. Zambrano told theCUBE that the deployment of AI agents will ultimately play a role in building new IT tools and processes.\n\n“We want to build our AI developer platform with different agents working together across the software development process,” he explained. “We want to combine AI with the bank technical know-how, engineering standards, and best practices. We also want to move towards spec-driven development or SDD, using AI from requirement and design, coding and testing.”\n\nSecurity and data sovereignty are two essential elements in Banco Guayaquil’s AI strategy. Everyone within the organization uses AI, and the organization is committed to working with the technology securely, according to Zambrano.\n\n“It’s governance focusing on security, data protection and responsible AI,” Zambrano said. “Looking ahead, we want to explore private and hybrid AI solutions to give us more control over our data and our process. In other words, it’s sovereignty. We need to have sovereignty about our process, our data.”\n\nHere’s the complete video interview, part of SiliconANGLE’s and theCUBE’s coverage of theCUBE + NYSE Wired: AI Factories – Data Centers of the Future",
     "category": "Business & Big Tech",
-    "lab": "Independent",
+    "lab": "Google DeepMind",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Banco Guayaquil S.A., Ecuador’s second-largest private lender by assets, is transitioning its AI strategy from basic conversational chatbots to a multi-agent architecture designed to automate the software development lifecycle. Franz Zambrano, the bank's product engineering leader, outlined a roadmap that integrates AI agents directly into the bank's internal IT infrastructure to enhance customer personalization and operational efficiency.\n\nThe bank is moving toward a \"spec-driven development\" (SDD) model, where AI agents are tasked with handling requirements, design, coding, and testing phases. This approach aims to synthesize the bank’s internal technical standards and engineering best practices with AI-driven automation. To maintain control over sensitive financial information, the bank is prioritizing a hybrid and private AI infrastructure, emphasizing data sovereignty and strict governance frameworks for security and data protection.",
@@ -768,6 +824,34 @@
       ],
       "impact": "High",
       "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "449d84f70bd001f1",
+    "canonicalUrl": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+    "title": "BAIR at NeurIPS 2026",
+    "publishedAt": "2026-12-04T09:00:00.000Z",
+    "fetchedAt": "2026-12-05T12:12:52.499Z",
+    "contentHash": "1e5be1514ac43ced",
+    "sourceId": "bair-blog",
+    "sourceName": "Berkeley AI Research (BAIR)",
+    "author": "Berkeley AI Research (BAIR)",
+    "contentSnippet": "--> The Conference on Neural Information Processing Systems (NeurIPS) takes place December 6–12, 2026, in Sydney, Australia, with satellite sites in Atlanta and Paris running December 9–13. BAIR faculty, postdocs and students will be presenting research at various sessions, including five oral presentations and 12 spotlight papers. See below for the full schedule of sessions with BAIR members, including papers co-authored with collaborators at other universities and companies. .neurips { font-size: 0.95rem; text-align: left; } .neurips [hidden] { display: none !important; } .neurips p, .neurips ul, .neurips li { text-align: left; } .neurips a { word-break: break-word; } .neurips-sans, .neurips-meta, .neurips-stat, .neurips-nav, .neurips-jump, .neurips-tools, .neurips-time, .neurips-tag, .neurips-line, .neurips-day-sub, .neurips-venue, .neurips-also, .neurips-sources, .neurips-more summary { font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; } .neurips-meta { color: #555; margin: 0 0 1.2em; } .neurips-meta span + span::before { content: \"·\"; margin: 0 0.5em; color: #aaa; } .neurips-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 0 0 1.4em; } .neurips-stat { border: 1px solid #e3e3e3; border-radius: 6px; padding: 0.7rem 0.8rem; line-height: 1.25; } .neurips-stat strong { display: block; font-size: 1.7rem; font-weight: 900; color: #003262; } .neurips-stat span { display: block; font-size: 0.8rem; color: #333; } .neurips-stat small { display: block; font-size: 0.75rem; color: #777; } .neurips-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1.2em; } .neurips-nav a { border: 1px solid #cfd8e3; border-radius: 4px; padding: 0.3rem 0.7rem; text-decoration: none; font-weight: 700; font-size: 0.85rem; } .neurips-nav a small { font-weight: 400; color: #777; margin-left: 0.3em; } .neurips-nav a:hover, .neurips-jump a:hover { background: #f2f6fb; } .neurips-nav-note { font-size: 0.8rem; color: #777; flex-basis: 100%; } .neurips-notes { background: #f7f7f7; border-left: 3px solid #FDB515; padding: 0.8rem 1rem; margin: 0 0 1.4em; font-size: 0.85rem; } .neurips-notes p { margin: 0 0 0.5em; } .neurips-notes p:last-child { margin-bottom: 0; } .neurips-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin: 0 0 0.4em; font-size: 0.85rem; } .neurips-tools label { display",
+    "imageUrl": "https://bair.berkeley.edu/static/blog/bair-at-neurips-2026/cover.jpg",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "The Berkeley Artificial Intelligence Research (BAIR) lab is participating in the 2026 Conference on Neural Information Processing Systems (NeurIPS), scheduled for December 6–12, 2026. The primary event will be held in Sydney, Australia, with additional satellite locations operating in Atlanta and Paris from December 9–13, 2026.\n\nBAIR researchers, including faculty, postdocs, and students, are slated to present a total of 17 papers at the conference. This contribution includes five oral presentations and 12 spotlight papers. The research output represents collaborative efforts involving BAIR members alongside partners from various academic institutions and industry organizations.",
+      "takeaways": [
+        "**Event Dates:** The main NeurIPS 2026 conference runs from December 6–12, 2026, in Sydney, Australia.",
+        "**Satellite Locations:** Secondary conference sites are located in Atlanta and Paris, operating from December 9–13, 2026.",
+        "**BAIR Presentation Volume:** BAIR members will present 17 total papers, consisting of 5 oral presentations and 12 spotlight papers."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
@@ -4150,6 +4234,36 @@
       ],
       "impact": "High",
       "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "519edb7577475dd8",
+    "canonicalUrl": "https://bair.berkeley.edu/blog/2026/12/03/fcs2/",
+    "title": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2",
+    "publishedAt": "2026-12-03T09:00:00.000Z",
+    "fetchedAt": "2026-12-05T12:12:52.499Z",
+    "contentHash": "cd89c2cd3a713738",
+    "sourceId": "bair-blog",
+    "sourceName": "Berkeley AI Research (BAIR)",
+    "author": "Berkeley AI Research (BAIR)",
+    "contentSnippet": "FrontierCS 2 is a benchmark of 48 open-ended research and development tasks in 13 areas of computer science, among them ML systems, HPC, databases, cryptography and robotics. Each task is built from a published paper: we delete the paper’s key contribution from its repository and ask an agent to write it back. The agent passes only if its version is better than the authors’ own code. … The 48 public tasks, grouped by domain: from databases, MLSys and HPC to cryptography, security and robotics. An agent has five hours on each task. While it works, a judge scores its patches on development workloads, and at the end it makes a single submission to a hidden suite. That submission must beat the authors’ code on every metric and every held-out workload. We evaluated 20 models. Claude Opus 5.5 passes the most tasks, 28 of 48 (58%), followed by Gemini 4 Carbon and Gemini 4 Argon with 26 each and Claude Sonnet 5.5 with 24. The lead is narrow: less than one point separates the top three models on our capability index (FCI). The question we actually care about Think about what a second-year PhD student does most weeks. They pick up a published system, inherit its codebase, swap out one component, rerun the paper’s workloads, and check whether they beat the original numbers. A huge share of computer science R&D looks exactly like this. So the question we wanted to answer is not “can an agent solve a puzzle?” but “can an agent do that week of work?” Existing benchmarks don’t quite get there. Open-ended contest benchmarks, including our own FrontierCS 1, hand the agent a problem statement and grade one program after the run ends. Benchmarks that do drop the agent into a real environment tend to grade against unit tests or a leaderboard, stay inside machine learning, or compare against a rubric or a re-implementation instead of the authors’ actual code. FrontierCS 2 closes that gap: the bar is the code the paper’s authors released, measured on the paper’s own workloads, inside the paper’s own repository. FrontierCS 1 FrontierCS 2 Task A problem statement A real repo with the paper’s contribution deleted Agent output One program Patches, submitted any time The bar No known optimum The authors’ code, on held-out workloads Feedback during the run None A development-suite score for every patch Coverage Algorithms + six research areas 13 CS domains Headline metrics Mean score P",
+    "imageUrl": "https://bair.berkeley.edu/static/blog/fcs2/task-square.png",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "arXiv:2610.29932",
+    "pdfUrl": "https://arxiv.org/pdf/2610.29932.pdf",
+    "summary": {
+      "tldr": "FrontierCS 2 is a benchmark of 48 open-ended research and development tasks in 13 areas of computer science, among them ML systems, HPC, databases, cryptography and robotics. Each task is built from a published paper: we delete the paper’s key contribution from its repository and ask an agent to write it back. The agent passes only if its version is better than the authors’ own code.\n\n… The 48 public tasks, grouped by domain: from databases, MLSys and HPC to cryptography, security and robotics. An agent has five hours on each task. While it works, a judge scores its patches on development workloads, and at the end it makes a single submission to a hidden suite.",
+      "takeaways": [
+        "That submission must beat the authors’ code on every metric and every held-out workload.",
+        "Claude Opus 5.5 passes the most tasks, 28 of 48 (58%), followed by Gemini 4 Carbon and Gemini 4 Argon with 26 each and Claude Sonnet 5.5 with 24.",
+        "The lead is narrow: less than one point separates the top three models on our capability index (FCI).",
+        "The question we actually care about Think about what a second-year PhD student does most weeks."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 8,
       "generatedWith": "heuristic"
     }
   },
@@ -8034,6 +8148,36 @@
     }
   },
   {
+    "id": "34f75bef3386272f",
+    "canonicalUrl": "https://bair.berkeley.edu/blog/2026/12/02/peel/",
+    "title": "How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human Preference",
+    "publishedAt": "2026-12-02T09:00:00.000Z",
+    "fetchedAt": "2026-12-05T12:12:52.499Z",
+    "contentHash": "00b7604aa5a990bf",
+    "sourceId": "bair-blog",
+    "sourceName": "Berkeley AI Research (BAIR)",
+    "author": "Berkeley AI Research (BAIR)",
+    "contentSnippet": "Many essential robotic manipulation tasks – ranging from food preparation to surgery and craftsmanship – remain stubbornly out of reach for autonomous systems. What makes these tasks so difficult? Unlike standard operations (e.g. pick-and-place) where success is binary, tasks like peeling a potato are characterized by contact-rich, force-sensitive dynamics and defined by implicit success criteria. In these domains, the notion of “success” is continuous and highly subjective (e.g. smoothness of motion, aesthetics of peel). The difficulty of collecting high-quality demonstration data and explicitly engineering a reward function for these fine-grained tasks thus presents a massive challenge for robot learning. In our recent paper – “How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human Preference” – we tackle this challenge using peeling with a real kitchen knife as a representative example. We introduce a two-stage learning framework that combines force-aware imitation learning with preference-based finetuning, enabling a robot to peel various produce with over 90% success rates and remarkable zero-shot generalization capabilities. A Simple Idea: Learn Physics First, Then Learn Taste Our key idea is straightforward: first learn how to do the task, then learn what good looks like. We implement this as a two-stage learning framework that cleanly decomposes the problem: learn complex contact dynamics from demonstrations, and subjective task quality from human preferences. Stage 1: Learn the Physics (Imitation Learning) For this task, we use a 7-DoF Kinova Gen3 arm equipped with impedance control to safely handle the complex contact dynamics. A custom-designed mount holds a standard kitchen knife at the end-effector. To provide the policy with rich contextual information, we attach a 6-axis force-torque sensor to the wrist, as well as two wrist cameras pointing directly towards the knife and the produce. First, we want the robot to acquire a robust, general baseline behavior. We collect a small number (50~200) of human demonstrations of peeling using the robot arm. By integrating visual, proprioceptive, and force-torque sensor streams, we train a base diffusion policy via imitation learning. Using a relative end-effector trajectory for proprioception and featuring the raw visual inputs enable the base policy to better generalize across produce va",
+    "imageUrl": "https://bair.berkeley.edu/static/blog/peel/pipeline.png",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "arXiv:2603.03280",
+    "pdfUrl": "https://arxiv.org/pdf/2603.03280.pdf",
+    "summary": {
+      "tldr": "Many essential robotic manipulation tasks – ranging from food preparation to surgery and craftsmanship – remain stubbornly out of reach for autonomous systems. What makes these tasks so difficult? Unlike standard operations (e.g.\n\nPick-and-place) where success is binary, tasks like peeling a potato are characterized by contact-rich, force-sensitive dynamics and defined by implicit success criteria. In these domains, the notion of “success” is continuous and highly subjective (e.g. Smoothness of motion, aesthetics of peel).",
+      "takeaways": [
+        "The difficulty of collecting high-quality demonstration data and explicitly engineering a reward function for these fine-grained tasks thus presents a massive challenge for robot learning.",
+        "In our recent paper – “How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human Preference” – we tackle this challenge using peeling with a real kitchen knife as a representative example.",
+        "We introduce a two-stage learning framework that combines force-aware imitation learning with preference-based finetuning, enabling a robot to peel various produce with over 90% success rates and remarkable zero-shot generalization capabilities.",
+        "A Simple Idea: Learn Physics First, Then Learn Taste Our key idea is straightforward: first learn how to do the task, then learn what good looks like."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 6,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "e461200fb8dc366f",
     "canonicalUrl": "https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/",
     "title": "Prior Labs Releases TabPFN-4: A Tabular Foundation Model That Uses 10M Rows as Context in One Forward Pass",
@@ -10581,150 +10725,6 @@
       ],
       "impact": "Medium",
       "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "019b4423fc9b0bdf",
-    "canonicalUrl": "https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
-    "title": "The unfolding Jensen Huang scandal: a timeline",
-    "publishedAt": "2026-12-01T23:45:58.000Z",
-    "fetchedAt": "2026-12-02T03:28:51.667Z",
-    "contentHash": "2483c23dc3277705",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Amanda Silberling",
-    "contentSnippet": "Nvidia co-founder and CEO Jensen Huang has never been as prone to controversy as AI leaders like OpenAI’s Sam Altman or SpaceXAI’s Elon Musk. But the 63-year-old industry kingpin recently admitted that he cheated on his wife of 40 years in affairs that could have ramifications beyond Huang’s personal life and U.S. national security.\n\nU.S. officials believe that one of Huang’s likely romantic interests, Megaspeed executive Alice Huang, is a Chinese spy who has been feeding information back to Beijing. (Alice Huang, a Chinese citizen, is of no relation to Jensen Huang.)\n\nMegaspeed is a Singapore-based AI infrastructure company that reportedly purchased $4.8 billion worth of Nvidia chips over the last two years. The U.S. and Singapore have both previously investigated Megaspeed over suspicions that the firm was illegally sharing chips with China. The Justice Department has since taken over the federal investigation into the company, The New York Times has reported.\n\nThe story took a sudden turn when the Times reported — citing five people who worked at Nvidia — that Huang also had an extramarital relationship with Kimberly Powell, the company’s vice president of healthcare, who reports directly to him. Nvidia, Huang and Powell have not confirmed the report. Reached by a Times reporter, Huang reportedly said, “I don’t think you should be talking to me directly,” before hanging up.\n\nBy the next morning, Huang was no longer CEO of the company he co-founded 33 years ago. Later that afternoon, Reuters dropped another bombshell, publishing a report alleging that Huang had yet another extramarital affair with another unnamed Nvidia employee.\n\nLess than two weeks later, Huang was reinstated as Nvidia’s CEO after President Donald Trump personally intervened to advocate for him.\n\nThe U.S. and China are embroiled in a fierce technological arms race to build the most advanced AI infrastructure, which could shape each country’s economic future, military prowess, and capacity for innovation. Nvidia is valuable in this competition as one of the world’s largest makers of AI chips, which are essential for accelerating AI development. But as an American company, Nvidia faces government restrictions on the sale of its most powerful chips to Chinese entities.\n\nAs the controversy unfolds, we are organizing the most relevant events into a reverse-chronological timeline to keep you u",
-    "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Nvidia co-founder Jensen Huang was reinstated as CEO on November 23, 2026, following a brief departure triggered by reports of multiple extramarital affairs and potential national security risks. The controversy centers on allegations that Huang had a relationship with Alice Huang, an executive at Singapore-based Megaspeed—a firm under U.S. Justice Department investigation for allegedly funneling Nvidia chips to China. Reports also linked Huang to an internal affair with Kimberly Powell, Nvidia’s VP of Healthcare. President Donald Trump personally intervened in the board’s decision-making process to facilitate Huang's return, despite initial assurances from the board that he would not be reinstated.\n\nTechnically, the scandal has forced a major shift in Nvidia’s compliance infrastructure. The company is establishing new C-suite roles for compliance and security and mandating the use of 'Fleet Intelligence'—an open-source monitoring tool launched in May 2026—for all non-U.S. neocloud customers to track GPU activity post-deployment. This follows a Bloomberg report identifying a GB300 NVL72 rack, weighing over 3,300 pounds, in a Shanghai data center linked to Alice Huang. While Nvidia previously claimed such hardware was too large to smuggle, shipping records traced by Gigabyte suggest the units were initially routed through Malaysia in 2025. Despite the turmoil, Nvidia reported $115.8 billion in quarterly revenue on November 17, 2026, representing a 103% year-over-year increase.",
-      "takeaways": [
-        "**Congressional Testimony:** On December 1, 2026, Huang testified before the House Foreign Affairs and China Select Committees, denying knowledge of Alice Huang’s alleged espionage and arguing that restricting U.S. chip exports to China inadvertently strengthens competitors like Huawei.",
-        "**Compliance Overhaul:** Nvidia is creating new Chief Compliance Officer and Chief Security Officer positions and requiring non-U.S. neocloud customers to utilize 'Fleet Intelligence' software for GPU monitoring.",
-        "**Hardware Smuggling:** A GB300 NVL72 rack was identified in a Shanghai data center; shipping records indicate the hardware was originally delivered to Malaysia in 2025 before reaching China.",
-        "**Financial Performance:** Nvidia reported $115.8 billion in quarterly revenue on November 17, 2026, with interim CEO Colette Kress announcing the cessation of H200 chip sales to China.",
-        "**Political Intervention:** President Donald Trump publicly advocated for Huang’s reinstatement via Truth Social, claiming the U.S. government holds no evidence that Huang’s leadership poses a national security risk."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 4,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "bff83ddb62ac1e25",
-    "canonicalUrl": "https://arxiv.org/abs/2612.02898v1",
-    "title": "$μ$Smith: An Agentic Factory for the Fastest Specialized LLM Serving Engines",
-    "publishedAt": "2026-12-01T23:37:33.000Z",
-    "fetchedAt": "2026-12-03T03:03:23.032Z",
-    "contentHash": "8f97a5d68adf0794",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Yaoyao Ding",
-    "contentSnippet": "Software engineering has long been organized around the scarcity of human expert effort, which leads to generality and modularity that split systems into abstraction layers. As a prime example, general-purpose LLM serving engines such as vLLM and SGLang are split into reusable components to support many models, hardware and use cases from the same codebase. Yet peak performance requires specialization across the boundaries, and general-purpose engines leave much performance on the table. We show that coding agents resolve this tension by circumventing the underlying scarcity of human expert effort. Provided the right guidance, agents can build a specialized serving engine from scratch for a given model, hardware and use case, applying optimizations exhausting to humans, such as sophisticated kernel fusion and overlap. We propose $μ$Smith, a serving engine factory that contains the engine building blocks and optimization methodology for the agents. In $μ$Smith, each serving step is an explicit graph of kernels compiled from source, such that the agents control how each kernel is implemented, which kernels are fused and how they overlap. In our experiments with six models on NVIDIA GB300, the agent-built specialized engines outperform the best published vLLM, SGLang and TensorRT-LLM results along the whole Pareto frontier. They deliver up to 16.0x as much throughput per GPU at equal per-user speed and serve a single user up to 1.70x faster. $μ$Smith also covers deployments that general-purpose engines do not support. For DeepSeek-V4.1-Flash on the older NVIDIA A100, within 3 days, the agents built an engine that delivers up to 1.72x the throughput per GPU of the best published vLLM results on the newer NVIDIA H100. These results herald an agentic future where specialized serving engines are \"made-to-order\" with astonishing performance compared to today's general-purpose engines.",
-    "category": "Robotics & Hardware",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.02898",
-    "pdfUrl": "https://arxiv.org/pdf/2612.02898.pdf",
-    "summary": {
-      "tldr": "Software engineering has long been organized around the scarcity of human expert effort, which leads to generality and modularity that split systems into abstraction layers. As a prime example, general-purpose LLM serving engines such as vLLM and SGLang are split into reusable components to support many models, hardware and use cases from the same codebase. Yet peak performance requires specialization across the boundaries, and general-purpose engines leave much performance on the table.\n\nWe show that coding agents resolve this tension by circumventing the underlying scarcity of human expert effort. Provided the right guidance, agents can build a specialized serving engine from scratch for a given model, hardware and use case, applying optimizations exhausting to humans, such as sophisticated kernel fusion and overlap. We propose $μ$Smith, a serving engine factory that contains the engine building blocks and optimization methodology for the agents.",
-      "takeaways": [
-        "In $μ$Smith, each serving step is an explicit graph of kernels compiled from source, such that the agents control how each kernel is implemented, which kernels are fused and how they overlap.",
-        "In our experiments with six models on NVIDIA GB300, the agent-built specialized engines outperform the best published vLLM, SGLang and TensorRT-LLM results along the whole Pareto frontier.",
-        "They deliver up to 16.0x as much throughput per GPU at equal per-user speed and serve a single user up to 1.70x faster.",
-        "$μ$Smith also covers deployments that general-purpose engines do not support."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "0f0a03a9cc046df3",
-    "canonicalUrl": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
-    "title": "You can now use Claude by talking to your Apple Watch",
-    "publishedAt": "2026-12-01T23:25:16.000Z",
-    "fetchedAt": "2026-12-02T03:28:51.667Z",
-    "contentHash": "a4e56529e2b5b82e",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Lucas Ropek",
-    "contentSnippet": "Posted: 3:25 PM PST · December 1, 2026 <img width=\"1024\" height=\"683\" src=\"https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?w=1024\" class=\"attachment-post-thumbnail size-post-thumbnail wp-post-image\" alt=\"In this photo illustration, the icon for the AI app \"Claude\" by Anthropic is seen through running water as it is displayed on a digital screen.\" style=\"object-fit:cover;\" decoding=\"async\" fetchpriority=\"high\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg 1920w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=150,100 150w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=300,200 300w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=768,512 768w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=680,453 680w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=1200,800 1200w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=1280,853 1280w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=430,287 430w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=720,480 720w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=900,600 900w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=800,533 800w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=1536,1024 1536w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=668,445 668w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=563,375 563w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=926,617 926w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=708,472 708w, https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=50,33 50w\" sizes=\"(max-width: 1024px) 100vw, 1024px\" /> Image Credits: Leon Neal / Getty Images Lucas Ropek You can now use Claude by talking to your Apple Watch Anthropic has launched a new dedicated Claude app for Apple Watch, allowing users to communicate with the chatbot by simply talking to their de",
-    "category": "Business & Big Tech",
-    "lab": "Anthropic",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Anthropic has released a dedicated Claude application for the Apple Watch, enabling voice-based interaction with the chatbot. The app is available to all users, including those on the free tier, and supports customizable settings for model speed, voice, and language. The watch interface provides real-time status indicators, displaying whether the model is currently listening, thinking, or responding.\n\nTo function, the app requires a device running watchOS 26 and a paired iPhone with the latest version of the Claude app installed. The integration allows the chatbot to access user data including location, calendar, and reminders, with granular permission controls available within the watch's settings menu. This release marks a shift from previous informal, third-party workarounds used to bridge Claude with wearable hardware.",
-      "takeaways": [
-        "**System Requirements:** Users must have an Apple Watch running watchOS 26 and a paired iPhone with the latest Claude app version.",
-        "**Data Access:** The app can integrate with user location, calendar, and reminders, with permissions manageable via watch settings.",
-        "**Customization:** Users can adjust model-specific parameters, including voice, language, and response speed directly from the watch.",
-        "**Interface Indicators:** The watch display provides visual feedback on the model's state, specifically 'listening,' 'thinking,' or 'talking.'"
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "a58b563236f7ed13",
-    "canonicalUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
-    "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
-    "publishedAt": "2026-12-01T23:13:57.000Z",
-    "fetchedAt": "2026-12-03T03:03:22.575Z",
-    "contentHash": "fba3f4eaafbcf354",
-    "sourceId": "nvidia-blog",
-    "sourceName": "NVIDIA AI News",
-    "author": "Angie Lee",
-    "contentSnippet": "“We’re going through a fundamental shift in developing and building software,” said Kari Briski, vice president of open models and software at NVIDIA, opening her spotlight session today at GTC Washington, D.C. For almost 30 years now, “developers were programming logic and instructions into computers,” she said, “and now we have software that reasons and thinks and acts towards a goal. It’s just incredible.” That raises a question for every organization, Briski said: “Who owns that intelligence behind the software?” The publishers of the 2,000 most-downloaded open models on Hugging Face are “all over the place, coming from everywhere. They’re everybody,” she said, calling out researchers, startups, model optimizers, enterprises and individuals running local intelligence. NVIDIA partners across industries are using open models for: protein design for drug discovery, optimizing logistics for national security, saving languages from extinction, designing silicon faster, forecasting weather and more.   Read All NVIDIA GTC Washington, D.C., News   NVIDIA Provides Open Models Across Domains NVIDIA treats open models like its CUDA-X libraries, Briski said, releasing datasets, training recipes and frameworks along with weights. The company’s open families span Earth-2 for physics, Alpamayo for autonomous vehicles, GR00T for robotics, BioNeMo for biology and Cosmos for world simulation. In particular, Briski highlighted the new BioNeMo RFD4-Proteina protein design model and announced NVIDIA Nemotron 4 for long-running coding and enterprise agents, starting with Nemotron 4 Super in early 2027. Open Models Enable Custom Super Intelligence “The power of open models is that the intelligence isn’t fixed,” Briski said. Post-training is where the model can learn a user’s specific domain, she explained, whether understanding their contracts, chip designs or clinical data. She then shared nearly a dozen examples of post-trained models beating frontier accuracy, including Microsoft helping EY analyze procurement spending and CodeRabbit fine-tuning a Nemotron model for just $100. Beyond the Model: Agent Capabilities and Knowledge “Agents need more than a smart model,” Briski said. “They need capabilities … and a knowledge foundation.” Open models can help make these more robust, too. “An agent is only as good as the knowledge that it can find,” she added, citing that this is t",
-    "imageUrl": "https://blogs.nvidia.com/wp-content/uploads/2026/12/kari-briski-spotlight-1920x1080-1.jpg",
-    "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Kari Briski, NVIDIA’s VP of open models and software, announced at GTC Washington, D.C. that the company is treating open models as core infrastructure, analogous to its CUDA-X libraries, by releasing full training recipes, datasets, and frameworks alongside model weights. NVIDIA’s open model portfolio now spans specialized domains including Earth-2 for physics, Alpamayo for autonomous vehicles, GR00T for robotics, BioNeMo for biology, and Cosmos for world simulation. Briski specifically highlighted the new BioNeMo RFD4-Proteina model for protein design and previewed the upcoming NVIDIA Nemotron 4 Super, an enterprise-focused model for long-running coding and agentic tasks, scheduled for release in early 2027.\n\nNVIDIA is positioning open models as the primary vehicle for custom super-intelligence, emphasizing that post-training allows enterprises to adapt models to proprietary data such as clinical records, chip designs, or legal contracts. Briski cited examples of this efficacy, noting that CodeRabbit successfully fine-tuned a Nemotron model for $100 and Microsoft utilized models to assist EY in procurement spending analysis. The company argues that the shift toward open models allows organizations to retain ownership of their intelligence, moving away from rigid, fixed-intelligence systems toward modular, domain-specific agentic architectures.",
-      "takeaways": [
-        "**New Model Roadmap:** NVIDIA announced the Nemotron 4 Super, a model optimized for enterprise agents and coding, with a launch window set for early 2027.",
-        "**Domain-Specific Portfolio:** NVIDIA’s open model families include Earth-2 (physics), Alpamayo (autonomous vehicles), GR00T (robotics), BioNeMo (biology), and Cosmos (world simulation).",
-        "**Open Source Strategy:** NVIDIA is releasing training recipes, datasets, and frameworks alongside model weights, mirroring the distribution model of its CUDA-X libraries.",
-        "**Cost-Efficiency:** Briski highlighted that CodeRabbit achieved effective fine-tuning of a Nemotron model for a total cost of $100.",
-        "**Market Context:** NVIDIA reports that the 2,000 most-downloaded models on Hugging Face originate from a diverse ecosystem of researchers, startups, and enterprises rather than a single source."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "5d7d569a229a19e5",
-    "canonicalUrl": "https://simonwillison.net/2026/Dec/1/datasette-2/",
-    "title": "datasette 1.0a46",
-    "publishedAt": "2026-12-01T23:08:10.000Z",
-    "fetchedAt": "2026-12-02T03:28:52.471Z",
-    "contentHash": "66f637b0d8196ec6",
-    "sourceId": "simon-willison",
-    "sourceName": "Simon Willison AI",
-    "author": "Simon Willison AI",
-    "contentSnippet": "1st December 2026 Release datasette 1.0a46 — An open source multi-tool for exploring and publishing data The big new feature in this alpha is large CSV imports, which I demonstrate in the first video in a new advent calendar series that I'm planning on running up to Christmas.\n\nAlso in this release: row pages now list incoming many-to-one foreign key rows, in a similar format to the new many-to-many feature , e.g. at the bottom of this legislators database page for Alexandria Ocasio-Cortez :\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a beat by Simon Willison, posted on 1st December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
-    "category": "LLMs & GenAI",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Simon Willison has released Datasette 1.0a46, the latest alpha iteration of the open-source tool designed for data exploration and publishing. The primary technical addition in this release is support for large CSV imports, a feature highlighted as part of a new advent calendar video series leading up to Christmas 2026.\n\nBeyond the CSV import functionality, the update introduces improvements to row pages, which now display incoming many-to-one foreign key rows. This implementation mirrors the existing many-to-many feature, providing a structured view of related data at the bottom of individual database records, such as the legislator profile example provided in the release notes.",
-      "takeaways": [
-        "**Version:** Datasette 1.0a46 released on December 1, 2026.",
-        "**Core Feature:** Added support for large CSV file imports.",
-        "**UI Update:** Row pages now display incoming many-to-one foreign key rows.",
-        "**Content Series:** The release coincides with the launch of an advent calendar video series demonstrating new capabilities."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
