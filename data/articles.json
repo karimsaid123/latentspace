@@ -1,5 +1,265 @@
 [
   {
+    "id": "30dcb36e482c6904",
+    "canonicalUrl": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+    "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+    "publishedAt": "2026-12-05T20:22:40.000Z",
+    "fetchedAt": "2026-12-05T20:36:09.845Z",
+    "contentHash": "b3c06dd0e7540efc",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Anthony Ha",
+    "contentSnippet": "OpenAI and Anthropic just released a joint statement discussing recent cryptography research that apparently set off alarms at federal security agencies.\n\nEarlier this week, the National Security Agency released a statement with other security agencies referencing “recent advancements in Super Intelligence” (the Trump administration’s preferred term for artificial intelligence) that “do not present an immediate and widespread threat” to existing cryptography.\n\nBut despite the lack of immediate threat, it seemed that there were concerns about the long-term effectiveness of encryption, with the agencies saying it’s become “incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure and cybersecurity capabilities.”\n\nAmazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle then released a brief statement of their own, declaring that they “strongly support” the Trump administration’s guidance and saying they are working to “accelerate the transition” to post-quantum cryptography.\n\nWhat, exactly, is vulnerable? Cloudflare CEO Matthew Prince fueled speculation when he posted on X that people should assume “anything that uses RSA or Elliptic Curve cryptography” could be affected. In a since-deleted post , Prince also responded to a question about whether RSA 2048 had been cracked by saying, “There are things worse than that.”\n\nThis, in turn, prompted a widespread sell off of Bitcoin and other cryptocurrencies as traders worried that they might be newly vulnerable to AI cyberattacks.\n\nThe fallout has reignited debate about the dangers posed by the latest AI models. Although sociologist Zeynep Tufecki described this as a “fake” freakout based on “a maybe of a maybe of a maybe squared,” she still said the industry needs “accountability, standards, monitoring and liability.”\n\nAnthropic and OpenAI apparently sought to address these concerns in their new statement. They said researchers at both companies had “separately found weaknesses in some of the cryptography that protects the internet.” However, they said these weaknesses “are in the underlying mathematics and have always existed,” and that their discoveries “aren’t an immediate threat to the public.”\n\nThe companies also said they’ve been “working closely with the US government,” which was apparently alluding to their research in this week’",
+    "category": "Business & Big Tech",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI and Anthropic have confirmed that researchers at both companies independently identified mathematical weaknesses in existing cryptographic standards, including RSA and Elliptic Curve cryptography. While these findings triggered concerns among federal security agencies—prompting a joint statement from the NSA and other agencies regarding the security of digital infrastructure—both AI firms maintain that the vulnerabilities are inherent to the underlying mathematics rather than new exploits. The companies emphasized that these flaws do not pose an immediate threat to public security and have opted to restrict access to their specific findings, methods, and discovery timelines to prevent potential misuse.\n\nIn response to the situation, a coalition of major technology firms—including Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle—issued a statement supporting the Trump administration’s directive to accelerate the transition to post-quantum cryptography. This transition aims to replace current standards with systems based on different mathematical principles. The industry debate has been further fueled by Cloudflare CEO Matthew Prince, who suggested that systems relying on RSA or Elliptic Curve cryptography could be at risk, contributing to market volatility in the cryptocurrency sector. Despite the alarm, the companies and experts like Shafi Goldwasser argue that the focus should remain on upgrading infrastructure rather than suppressing legitimate cryptographic research.",
+      "takeaways": [
+        "**Cryptographic Vulnerabilities:** OpenAI and Anthropic confirmed the discovery of mathematical weaknesses in current internet security protocols, specifically affecting RSA and Elliptic Curve cryptography.",
+        "**Industry Coalition:** A group of nine major tech companies, including Apple, Google, Meta, and Microsoft, formally committed to accelerating the industry-wide transition to post-quantum cryptography.",
+        "**Security Measures:** OpenAI and Anthropic have restricted access to their research findings and tightened security protocols around their most capable models to prevent the dissemination of their discovery methods.",
+        "**Government Stance:** The NSA and other federal agencies issued guidance acknowledging that while recent AI advancements do not present an immediate threat, there is an urgent need to upgrade digital infrastructure.",
+        "**Market Impact:** Speculation regarding the potential compromise of RSA 2048 and other standards led to a temporary sell-off in Bitcoin and broader cryptocurrency markets."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "5eba77a44ffc04eb",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+    "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+    "publishedAt": "2026-12-05T19:49:32.000Z",
+    "fetchedAt": "2026-12-05T20:36:09.846Z",
+    "contentHash": "c9572cbe7b5b7cf4",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Terrence O’Brien",
+    "contentSnippet": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed these weaknesses to the US government and acknowledged that they were the “frontier SI companies” referred to in the December 2nd NSA announcement recommending accelerating the transition to post-quantum cryptography standards. Their joint statement begins: > In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. OpenAI and Anthropic note that the US is not the only country with AI research labs, and are taking the threat seriously enough that they’re speeding their own migration to post-quantum cryptography, “from several years out to the first half of 2027.” The companies also said they are further tightening security around their bleeding-edge models, will not share their discovery methods, and are tightening guardrails on their commercial models. While both OpenAI and Anthropic insist that these fundamental flaws in our current cryptography systems do not pose an “immediate threat to the public,” the NSA pointed out that it is likely some bad actors are likely already collecting encrypted information that could be decrypted at a later date, exposing sensitive data. [Media: https://twitter.com/OpenAI/status/2129265016436334731?s=19]",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK453_PRIVACY_E_CVirginia.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI and Anthropic have issued a joint statement confirming they are the \"frontier SI companies\" referenced in a December 2nd NSA announcement regarding vulnerabilities in current internet cryptographic standards. Researchers at both firms independently identified mathematical weaknesses in existing encryption protocols while testing unreleased AI models. The companies emphasized that these flaws are inherent to the underlying mathematics of current systems rather than specific implementation errors, and they confirmed that their findings do not impact the National Institute of Standards and Technology (NIST) post-quantum cryptography standards.\n\nIn response to these findings, both organizations are accelerating their internal migration to post-quantum cryptographic standards, moving their target completion date from several years out to the first half of 2027. While the companies maintain there is no immediate threat to the public, the NSA has cautioned that malicious actors may be engaging in \"harvest now, decrypt later\" tactics, where encrypted data is intercepted today for future decryption. Consequently, OpenAI and Anthropic are implementing stricter security protocols around their frontier models, withholding their specific discovery methodologies, and increasing guardrails on commercial offerings.",
+      "takeaways": [
+        "**Identity Confirmation:** OpenAI and Anthropic confirmed they are the \"frontier SI companies\" cited in the December 2nd NSA advisory regarding cryptographic vulnerabilities.",
+        "**Migration Timeline:** Both companies have pulled forward their internal transition to post-quantum cryptography, aiming for completion by the first half of 2027.",
+        "**Nature of Flaws:** The identified weaknesses are described as fundamental mathematical flaws in existing internet security systems, not implementation-specific bugs.",
+        "**NIST Compatibility:** The discovered vulnerabilities do not affect the current post-quantum standards established by NIST.",
+        "**Security Measures:** The companies are restricting the disclosure of their discovery methods and tightening security guardrails on both frontier and commercial AI models."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "5b5935909a686805",
+    "canonicalUrl": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+    "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+    "publishedAt": "2026-12-05T18:51:03.000Z",
+    "fetchedAt": "2026-12-05T20:36:09.845Z",
+    "contentHash": "9d0c936cd760b0a2",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Anthony Ha",
+    "contentSnippet": "Posted: 10:51 AM PST · December 5, 2026 <img width=\"1024\" height=\"683\" src=\"https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?w=1024\" class=\"attachment-post-thumbnail size-post-thumbnail wp-post-image\" alt=\"The YouTube Music app seen displayed on a smartphone screen and a YouTube Music logo in the background.\" style=\"object-fit:cover;\" decoding=\"async\" fetchpriority=\"high\" srcset=\"https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg 5000w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=150,100 150w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=300,200 300w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=768,512 768w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=680,453 680w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=1200,800 1200w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=1280,853 1280w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=430,287 430w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=720,480 720w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=900,600 900w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=800,533 800w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=1536,1024 1536w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=2048,1365 2048w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=668,445 668w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=563,375 563w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=926,617 926w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=708,472 708w, https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=50,33 50w\" sizes=\"(max-width: 1024px) 100vw, 1024px\" /> Image Credits: Thiago Prudêncio/SOPA Images/LightRocket / Getty Images Anthony Ha YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts YouTube said Friday that it’s taking several steps to protect human musicians from the impact of AI — thoug",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "YouTube has announced a policy shift to exclude \"fully AI\" music tracks from subscription revenue payouts. The company stated that subscription funds should prioritize human creators, marking a strategic effort to protect human musicians from the economic impact of generative AI. This policy specifically targets content generated entirely by AI, distinguishing it from tracks that may only incorporate AI-assisted elements.\n\nIn addition to the payout exclusion, YouTube is deploying a new tool designed to allow artists to scan the platform for unauthorized AI-generated voice simulations and request their removal. While the platform is not banning AI-generated music entirely, it intends to prioritize \"high quality music made by humans\" within its recommendation algorithms. The current policy update does not address ad-supported revenue, and existing monetization guidelines for ad-supported channels remain focused on \"original and authentic\" content without an explicit ban on AI-generated material.",
+      "takeaways": [
+        "**Subscription Payout Exclusion:** YouTube will no longer distribute subscription revenue to tracks identified as \"fully AI.\"",
+        "**Voice Protection Tool:** A new feature is being introduced to enable artists to detect and request the removal of AI-generated voice simulations.",
+        "**Recommendation Strategy:** YouTube plans to adjust its recommendation algorithms to prioritize human-created, high-quality music.",
+        "**Ad Revenue Status:** The current policy update does not explicitly prohibit AI-generated content from earning ad-based revenue."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "eabf53011189aa8c",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+    "title": "Quoting Joint statement from OpenAI and Anthropic",
+    "publishedAt": "2026-12-05T18:13:53.000Z",
+    "fetchedAt": "2026-12-05T20:36:10.599Z",
+    "contentHash": "dfa56340097bcde3",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "5th December 2026 In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...]\n\nWe strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠ .\n\n— Joint statement from OpenAI and Anthropic , on recent advances in cryptography\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a quotation collected by Simon Willison, posted on 5th December 2026 .",
+    "category": "Open Source & Research",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "On December 5, 2026, OpenAI and Anthropic issued a joint statement disclosing that researchers at both organizations independently identified inherent mathematical weaknesses in existing internet cryptography while testing unreleased AI models. The companies clarified that these vulnerabilities are foundational to current mathematical frameworks rather than specific to AI implementation, and they do not pose an immediate threat to public security.\n\nThe statement explicitly confirms that these findings do not impact NIST’s established post-quantum cryptographic standards, which utilize different mathematical principles. Furthermore, the organizations noted that these discoveries are distinct from Anthropic’s recent research publications concerning lattice-based cryptography. Both companies are advocating for an accelerated transition to post-quantum standards to mitigate long-term risks associated with these underlying mathematical flaws.",
+      "takeaways": [
+        "**Discovery Date:** The joint statement was released on December 5, 2026.",
+        "**Scope of Vulnerability:** The identified weaknesses reside in the underlying mathematics of current internet cryptography and are not specific to AI models.",
+        "**NIST Compliance:** The findings do not affect the validity or security of NIST’s post-quantum cryptographic standards.",
+        "**Research Distinction:** The identified mathematical weaknesses are unrelated to Anthropic’s recent academic work on lattice cryptography."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "2eabaf6a93fe9510",
+    "canonicalUrl": "https://siliconangle.com/2026/12/05/aws-and-the-economics-of-expertise/",
+    "title": "AWS and the economics of expertise",
+    "publishedAt": "2026-12-05T17:49:27.000Z",
+    "fetchedAt": "2026-12-05T20:36:10.598Z",
+    "contentHash": "d1c35b5c03b76279",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Dave Vellante and George Gilbert",
+    "contentSnippet": "UPDATED 12:49 EST / DECEMBER 05 2026\n\nAWS and the economics of expertise\n\nBREAKING ANALYSIS by Dave Vellante and George Gilbert\n\nArtificial intelligence agents are a new kind of computing element – adaptive where traditional applications are deterministic. They already deliver value for self-contained tasks. But deploying them across the complex, cross-functional work that defines a firm’s management activities requires shared infrastructure that doesn’t yet exist. – George Gilbert\n\nComing out of re:Invent 2026, we believe Amazon Web Services Inc. is making a bid to change the economics of enterprise management by making expert judgment easier to capture, reuse, govern and deploy across an enterprise. Building on George Gilbert’s Service-as-Software framework, the key question is whether business work in the future will require significantly less human intervention while improving quality and reducing the total cost of running an enterprise.\n\nThe challenges to achieve this ambition are nontrivial and involve integrating traditional deterministic and nondeterministic software, getting agents to plan, coordinate and execute across deeply-entrenched corporate boundaries, governing a new agentic operating model and recovering the state of a business when something goes awry. Nonetheless, we see AWS positioning itself to provide the machinery to turn operating expertise into reusable knowledge and grab its piece of the gigantic opportunity that lies ahead.\n\nIn this episode of Breaking Analysis, we test what we heard at re:Invent through the prism of George Gilbert’s framework ; and we posit that enterprise value goes beyond helping individuals get work done more efficiently. Importantly, it also includes capturing how an organization makes decisions, applies knowledge across operations and continuously improves through experience. The framework explains why this operating model change could reshape the structure of industries broadly. What we’re testing today is AWS’ role in enabling enterprises to do critical work at significantly lower total cost, while retaining control and IP ownership over the resulting process and knowledge.\n\nThe new economics of business\n\nOur first test today concerns the manufacturing of intelligence. Note the line shown below as input economics. What’s relevant is the cost to make inference available at the required performance and capac",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Following AWS re:Invent 2026, analysts Dave Vellante and George Gilbert have outlined a shift in enterprise computing economics driven by AI agents. The framework, termed 'Service-as-Software,' posits that the next phase of enterprise value lies in capturing organizational expertise—moving beyond individual task efficiency to create self-improving systems that retain corporate IP and decision-making logic. AWS is positioning its infrastructure to support this by integrating deterministic software (rules and processes) with cognitive twins (tacit knowledge and judgment), aiming to reduce the total cost of enterprise operations through autonomous execution and reusable knowledge repositories.\n\nAWS is operationalizing this model through several key product announcements. 'AWS Context,' now generally available, provides a shared foundation for business data and metrics, while 'Context extensions' (in preview) enables the integration of ontologies and feedback loops from external platforms like Snowflake and Databricks. 'Greenlight' (in preview) introduces stateless automated reasoning for policy enforcement, allowing for delegated authority outside of agent logic. Additionally, the introduction of the 'Ergo' model aims to lower the costs associated with developing and operating company-specific applications by combining reasoning and coding capabilities.",
+      "takeaways": [
+        "**AWS Context:** Now generally available, this service provides a shared foundation for business definitions, metrics, and data relationships to reduce integration effort for AI agents.",
+        "**Greenlight:** A new preview service providing stateless automated reasoning to enforce policies and define authority, intended to allow for greater agent delegation with reduced supervision.",
+        "**Ergo Model:** A new AWS-developed model designed to handle both reasoning and coding tasks, aimed at reducing the cost of building and maintaining enterprise-specific applications.",
+        "**System of Intelligence Framework:** A conceptual model combining a 'deterministic twin' (rules and process structure) with a 'cognitive twin' (tacit knowledge and judgment) to enable autonomous enterprise operations.",
+        "**Context Extensions:** A preview feature that facilitates the creation of a 'knowledge repository' by connecting to external platforms like Snowflake and Databricks to incorporate business structure and experiential learning."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "d713d88d2fef15b8",
+    "canonicalUrl": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+    "title": "Jensen Huang does not recall",
+    "publishedAt": "2026-12-05T16:45:11.000Z",
+    "fetchedAt": "2026-12-05T20:36:09.845Z",
+    "contentHash": "985fd7e3c4e2e9d0",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Anthony Ha",
+    "contentSnippet": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door testimony with the House Foreign Affairs Committee, according to a new statement from the committee.\n\nAfter Huang’s testimony on Tuesday , Committee Chairman Brian Mast (a Republican) criticized the embattled executive for “willful blindness” and said Huang repeatedly claimed ignorance when asked basic questions. Now the full transcript is available for the public to read for themselves.\n\nIn one exchange, John Moolenaar (the Republican chairman of the House Select Committee on the Chinese Communist Party) asked Huang if he holds a national security clearance, to which he replied, “From time to time, sir.”\n\nWhen Mast asked about the specific clearance that Huang holds, the executive said, “I’m not certain, sir.” Mast then brought up specific clearance levels, with Huang replying each time, “I don’t know,” “I’m not familiar with those,” or “I don’t recall.”\n\nSimilarly, when Huang was asked about Megaspeed — where Alice Huang was an executive — he said Nvidia had done a standard “customer screening” before approving the Singaporean chip company as a cloud access partner. But when pressed on whether he’d actually seen any diligence materials, he repeatedly replied, “Not that I recall.”\n\nThere were also questions about Jensen Huang’s relationship with Alice Huang. (When Mast remarked, “You did more than meet Alice Huang,” Huang’s lawyer Joshua Levy interjected, “I just would like the tone to be appropriate,” to which Mast said, “It is appropriate.”)\n\nThe CEO acknowledged that he’d had an affair with Alice Huang, and that he’d likely had a government security clearance during that time. But when asked for the dates of his interactions with Alice Huang, he repeatedly said, “I don’t recall.”\n\nHuang did give a more specific answer when pressed about “reports that Alice Huang was in communication with Chinese intelligence,” claiming, “I never thought she was a Chinese intelligence asset or a spy. No one in the U.S. government gave me a defensive briefing.”\n\nEven in this lightly redacted, print-only format, the transcript suggests that the committee members became exasperated with Huang’s answers. At one point, when Levy said Huang was “trying to be responsive to the questions,” Mast replied, “He clearly is not, but it’s a nice try.”\n\nThen one of the interviewe",
+    "category": "Robotics & Hardware",
+    "lab": "NVIDIA",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Nvidia CEO Jensen Huang faced intense scrutiny during a closed-door testimony before the House Foreign Affairs Committee, where he reportedly stated \"I do not recall\" 138 times and \"I don’t know\" 122 times. Committee Chairman Brian Mast and House Select Committee on the Chinese Communist Party Chairman John Moolenaar characterized Huang’s responses as \"willful blindness,\" citing his inability to provide specific details regarding his national security clearance status, his due diligence process for Singaporean chip partner Megaspeed, and the timeline of his personal relationship with former Megaspeed executive Alice Huang.\n\nDuring the hearing, Huang acknowledged having an affair with Alice Huang and admitted he likely held a government security clearance during that period, though he denied receiving defensive briefings regarding her alleged ties to Chinese intelligence. The transcript reveals significant friction between the committee and Huang’s legal counsel, Joshua Levy, particularly regarding the scope of White House guidance provided to the CEO. Following the House testimony, Huang appeared before the Senate Banking, Housing, and Urban Affairs Committee, where lawmakers questioned his credibility. Nvidia has subsequently delayed a regulatory filing to conduct an internal investigation into the affair and the actions of other executives, as Congress pushes for new export control legislation.",
+      "takeaways": [
+        "**Testimony Metrics:** Jensen Huang stated \"I do not recall\" 138 times and \"I don’t know\" 122 times during his House Foreign Affairs Committee appearance.",
+        "**Security Clearance:** When questioned by Chairman Brian Mast regarding his specific national security clearance level, Huang repeatedly claimed ignorance, stating he was \"not familiar\" with the levels mentioned.",
+        "**Megaspeed Due Diligence:** Huang testified that Nvidia performed standard customer screening on Megaspeed but could not recall reviewing specific diligence materials or business records related to the firm prior to his testimony.",
+        "**Regulatory Impact:** Nvidia has delayed a regulatory filing to investigate the CEO's affair and the conduct of other executives, while House leadership is calling for new export control legislation by year-end.",
+        "**White House Guidance:** While Huang denied receiving instructions from the White House regarding his testimony, his lawyer, Joshua Levy, confirmed the receipt of \"guidance\" from the White House Counsel’s Office."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "7fe211187827144f",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/",
+    "title": "Sakana AI Introduces HilbNets, a Unified Geometric Deep Learning Framework",
+    "publishedAt": "2026-12-05T15:18:20.000Z",
+    "fetchedAt": "2026-12-05T20:36:10.599Z",
+    "contentHash": "4ff111afab100277",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Sakana AI has released HilbNets , a NeurIPS 2026 Spotlight paper . It is joint research work with the University of Pennsylvania, Northeastern, Harvard and Brown. HilbNets is a geometric deep learning framework in which every point in space can carry an entire function. Graph convolutional, sheaf, gauge-equivariant and spatio-temporal graph networks all become special cases. Code is open source under the MIT license. TL;DR Size: A framework, not 1 model. Tested HilbNets range from 5,756 to 190,268 parameters, with 12 input time steps. Runs on: Python 3.11 and PyTorch 2.2.2. Performance: Learned alignment beats the no-alignment HilbNet at every horizon on METR-LA and PEMS-BAY. Best: 3.938 MAE at 60 minutes on METR-LA, 14.5% below the frozen identity variant (4.608). Worst: Trails STAEformer (3.34 MAE at 60 minutes on METR-LA), a far larger transformer. What is a HilbNet? A HilbNet has 3 parts: a domain, a fibre of data at each point, and a transport rule. Classical CNNs assume a pixel grid looks the same everywhere. Geometric deep learning carried that idea to graphs, manifolds and meshes. Each domain, though, needed its own theory of convolution. HilbNets replace those bespoke theories with Hilbert bundles. The data at each point can be infinite-dimensional, like a time series or a probability distribution. The convolution operator is the bundle’s connection Laplacian. It generalizes the Laplace-Beltrami operator used on manifolds. How does ‘align, then compare’ work? Functions at neighboring points often cannot be compared directly. A HilbNet first moves one signal into its neighbor’s frame, then compares them. Differential geometers call this parallel transport. The Sakana team drags a wind vector between Padang and Esmeraldas along 2 paths. The 2 paths give different results, so the transport rule matters. A HilbNet learns that rule. Construction takes 3 steps: Define a continuous filter on the connection Laplacian over the whole domain. Sample n points to build an approximating Hilbert sheaf Laplacian. Truncate each signal to d coordinates, giving an implementable (n, d)-HilbNet. Which architectures are special cases? The research team maps existing families onto the framework: GCNs: discretizations of manifold networks, via the Belkin and Niyogi result. CNNs are GNNs on a uniform grid. Sheaf neural networks: recovered when the base bundle is the tangent",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "Sakana AI, in collaboration with researchers from the University of Pennsylvania, Northeastern, Harvard, and Brown, has introduced HilbNets, a geometric deep learning framework detailed in a NeurIPS 2026 Spotlight paper. Unlike traditional models, HilbNets treat every point in space as a carrier for an entire function, utilizing Hilbert bundles to unify disparate geometric architectures. The framework is open-sourced under an MIT license and is designed to replace bespoke convolution theories for graphs, manifolds, and meshes with a generalized connection Laplacian operator.\n\nThe architecture operates through three primary components: a domain, a fibre of data at each point, and a learned transport rule. By employing parallel transport, the model aligns signals from neighboring points before comparison, addressing the difficulty of directly comparing functions across different frames. Implementation involves defining a continuous filter on the connection Laplacian, sampling points to build an approximating Hilbert sheaf Laplacian, and truncating signals to d coordinates. Tested models range from 5,756 to 190,268 parameters and utilize 12 input time steps, running on Python 3.11 and PyTorch 2.2.2.\n\nPerformance benchmarks on METR-LA and PEMS-BAY datasets demonstrate that learned alignment consistently outperforms non-aligned variants. On METR-LA at a 60-minute horizon, HilbNets achieved a 3.938 MAE, representing a 14.5% improvement over the 4.608 MAE of the frozen identity variant. While the framework remains competitive, it trails the larger STAEformer, which recorded a 3.34 MAE on the same metric. The framework successfully subsumes existing architectures, including Graph Convolutional Networks (GCNs), CNNs, and sheaf neural networks, as special cases.",
+      "takeaways": [
+        "**Model Scope:** HilbNets are a unified geometric deep learning framework rather than a single model, with tested implementations ranging from 5,756 to 190,268 parameters.",
+        "**Performance Metric:** On the METR-LA dataset at a 60-minute horizon, the learned alignment HilbNet achieved a 3.938 MAE, outperforming the frozen identity variant's 4.608 MAE.",
+        "**Technical Foundation:** The framework utilizes the connection Laplacian as a generalized convolution operator, allowing data at each point to be infinite-dimensional, such as time series or probability distributions.",
+        "**Architecture Unification:** HilbNets mathematically recover GCNs, CNNs, and sheaf neural networks as special cases by mapping them onto the Hilbert bundle framework.",
+        "**Software Requirements:** The implementation requires Python 3.11 and PyTorch 2.2.2, with the source code released under an MIT license."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "9f4c5b3a363371b3",
+    "canonicalUrl": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+    "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
+    "publishedAt": "2026-12-05T15:00:00.000Z",
+    "fetchedAt": "2026-12-05T20:36:09.846Z",
+    "contentHash": "54d3c2747fe17e59",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Nilay Patel",
+    "contentSnippet": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots and other mechanical devices in the real world. Oliver spent years working on self-driving cars, and you’ll hear him say he thinks the industry went about them all wrong — that the systems used for self-driving are pretty narrow. And world models trained on vast amounts of video would be much more robust, the same way large language models trained on vast amounts of text are much more flexible than traditional software. As Oliver sees it, this could be the secret to unlocking a robotic explosion, and the market for the video data to train these world models is enormous and growing. After our talk, a data vendor literally snuck backstage to pitch Oliver on sourcing whatever video data he wanted at a rate of $100 per hour of video, which apparently is quite high. It was a remarkable scene. Of course, I also had a lot of questions about what it might mean to build robots like this. There’s the obvious Terminator scenario, but also more prosaic safety and alignment concerns, especially for robots in the home. I also wanted to know where the compute for these robots would live, what other kinds of technologies we’d need to invent to make this work, and whether any of this is possible in our current political climate given that most of the world’s robots are currently made in China. Oliver was game to go deep on all of it. We ended by talking about what a computer might even look like in five years. It was some real Decoder stuff. Before we get going, do me a favor and subscribe to Decoder on YouTube, where we put out new episodes every Monday and Thursday. Okay: Odyssey CEO Oliver Cameron. Here we go. This interview has been lightly edited by length and clarity. Hey, everybody. I am very excited to welcome to the stage Oliver Cameron, the CEO of Odyssey. It’s great to see you. All right. I have so many questions for you. Let’s begin. When are the robots going to take all of our jobs, Oliver? When are the robots going to take all of our jobs? Hard to put a timeline. I come from driverless cars. We got into a lot of trouble putting dates on things. But I guess one way to look at it would be to look at the data sets that these models are training on an",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DCD-Odyssey_Oliver-Cameron.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Robotics & Hardware",
+    "lab": "SpaceX & xAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Odyssey CEO Oliver Cameron, a veteran of the autonomous vehicle industry, is developing 'world models' designed to control robots and mechanical devices in real-world environments. Cameron argues that traditional self-driving software architectures are too narrow and that the future of robotics lies in training models on massive video datasets, mirroring the flexibility that large language models achieved through text-based training. This approach aims to move beyond rigid, rule-based systems toward more robust, generalized robotic intelligence.\n\nThe commercial landscape for this technology is rapidly evolving, with a high demand for high-quality video training data. During the interview, Cameron noted that data vendors are actively pitching video sourcing services, with one vendor offering data at a rate of $100 per hour of video—a price point Cameron characterized as notably high. The development of these models raises significant questions regarding safety, alignment for home-based robotics, the physical location of compute resources, and the geopolitical implications of a supply chain currently dominated by Chinese manufacturing.",
+      "takeaways": [
+        "**Core Technology:** Odyssey is building 'world models' to control physical robots, moving away from the narrow, rule-based software architectures used in traditional self-driving car development.",
+        "**Data Economics:** The market for training data is active, with at least one vendor quoting a price of $100 per hour for video data used to train robotic world models.",
+        "**Strategic Shift:** Cameron posits that training on vast amounts of video data will provide the same flexibility to robotics that large language models gained from massive text corpora.",
+        "**Industry Challenges:** Key hurdles for the company include safety and alignment concerns for domestic robots, the physical distribution of compute, and navigating the geopolitical landscape of global robot manufacturing."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "75fa398bcff75496",
+    "canonicalUrl": "https://siliconangle.com/2026/12/05/cloud-2-builds-ai-primitives-agents-become-developers-awsreinvent/",
+    "title": "Cloud 2.0 builds AI primitives as agents become developers",
+    "publishedAt": "2026-12-05T14:28:41.000Z",
+    "fetchedAt": "2026-12-05T20:36:10.598Z",
+    "contentHash": "11ae2ec8b840006d",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Ryan Stevens",
+    "contentSnippet": "UPDATED 09:28 EST / DECEMBER 05 2026\n\nCloud 2.0 builds AI primitives as agents become developers\n\nThe arrival of cloud 2.0 is following the script of the first public cloud era, with developers driving adoption, security acting as the gating issue and a new class of startups building on top of Amazon Web Services Inc.\n\nBut this time, the timeline is compressed, and many of the developers aren’t human — they’re AI agents. AWS has framed its strategy around that shift, treating agents as a novel class of customer with infrastructure needs that differ sharply from those of human users. The industry is now building the foundational services for an AI stack the way AWS once built them for cloud computing, according to Sarbjeet Johal (pictured), founder and chief executive officer of Stackpane, a research firm covering enterprise technology.\n\n“[They] built AWS and others later built the primitives for the cloud. Now we are building primitives for [the] AI stack,” he said. “What changes is the convergence of factors, but at the core of it is the speed and scale — those two things.”\n\nJohal spoke with theCUBE’s John Furrier at AWS re:Invent as part of an Analyst Notebook segment, during an exclusive broadcast on theCUBE, SiliconANGLE Media’s livestreaming studio. They discussed how agents are reshaping cloud infrastructure, developer tooling, security and enterprise modernization. (* Disclosure below.)\n\nCloud 2.0 runs on speed, scale and stripped-down compute\n\nWhen it comes to cloud 2.0, speed and scale cut both ways. Adversaries are weaponizing open-source frameworks built for autonomous agents, and AWS’s MadPot decoy system has recorded 800% growth in activity, Furrier noted, citing figures shared by Amazon’s Steve Schmidt during the event. Countering those threats requires defenses that can match the speed and scale of autonomous attacks, Johal added.\n\n“Speed and scale not only works for the good guys. It works for bad guys as well,” Johal said. “They have speed and scale as well. We have to fight the agentic-scale attacks with the agentic-scale security.”\n\nThe changes reach beyond infrastructure into how software gets made. Operating systems and integrated development environments are being abstracted away as users issue commands through chatbots and agents take over choices developers once made, according to Johal. That shift favors lightweight tools such as Duc",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The transition to 'Cloud 2.0' is defined by the emergence of AI agents as primary cloud consumers, necessitating a shift in infrastructure primitives. According to Sarbjeet Johal, CEO of Stackpane, AWS is re-architecting its services to accommodate agentic workloads that differ fundamentally from human-driven patterns. This shift is characterized by extreme speed and scale, requiring security defenses that can operate at the same autonomous velocity as the threats they counter. AWS’s MadPot decoy system has reported an 800% increase in malicious activity, highlighting the urgency of deploying agentic-scale security measures.\n\nTechnically, Cloud 2.0 is moving away from traditional virtual machines toward lightweight microVMs and serverless architectures that exist only for the duration of a specific task. This abstraction layer allows agents to autonomously select runtimes, databases, and languages, favoring lightweight tools like DuckDB. Furthermore, the integration of AI agents into legacy enterprise environments requires significant modernization efforts, such as implementing Model Context Protocol (MCP) servers, to bridge the gap between aging applications and modern AI-driven infrastructure.",
+      "takeaways": [
+        "**Security Threat Growth:** AWS’s MadPot decoy system recorded an 800% increase in autonomous agent-based attack activity.",
+        "**Compute Paradigm Shift:** Traditional virtual machines are being replaced by microVMs that provide full operating system environments for millisecond-to-second durations to minimize waste.",
+        "**Agentic Tooling:** AI agents are increasingly abstracting away developer choices, autonomously selecting runtimes, languages, and databases like DuckDB.",
+        "**Modernization Requirement:** Legacy applications (15-16 years old) require modernization to support Model Context Protocol (MCP) servers, which are essential for connecting agents to enterprise data.",
+        "**Strategic Acquisition:** AWS confirmed the acquisition of the developer behind the open-source analytical database DuckDB in August."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "e3da7edc78ad1d02",
     "canonicalUrl": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
     "title": "Fantastic ML Discoveries and Where to Find Them",
@@ -12,7 +272,7 @@
     "contentSnippet": "Large language models now make superhuman progress in fields where progress can be verified reliably, settling open problems in mathematics and theoretical computer science. In empirical machine learning, they have made no comparable breakthrough. The gap does not come from a lack of interest, since frontier labs track whether their models can automate AI research. Nor does it come mainly from a lack of capability. It comes from the lack of trustworthy verification of progress in ML. We built FantasticML to supply that verification: an expert-verified benchmark of 48 tasks at the active frontier of ML research, whose questions are among the most significant and active across its subfields in 2026. Each task re-establishes the frontier of its field by reproducing the competing methods up to the current state of the art, and at least two experts from the field are deeply involved in every aspect of it. Under this verification, frontier agents surpass the human state of the art on nearly every task. Expert review finds some non-trivial improvements and a few new mechanisms. Most methods, however, exploit existing techniques without diagnosing why existing methods fall short, different agents often converge on the same designs, and every task leaves ample headroom. --> A task is a research question, not reproducing a paper Most benchmarks for AI-driven ML research build each task from a single paper and test an agent under that paper’s own settings, which are narrow and often favor its method. They measure reproduction rather than research, and an agent that beats the paper need not beat the field. A research question is studied by a line of papers that propose competing methods, and a new method is judged against these baselines across many settings and metrics. Each FantasticML task therefore targets the question itself. Experts choose the questions that matter in their field, since a crowded problem is not necessarily an important one, together with the methods that compete on each, and choose settings that vary the model and the data and span several scales. Optimizer design for mixture-of-experts pretraining is one example. The task reproduces 27 optimizers from a long line of papers, each with its own learning-rate sweep, and trains every one at three model sizes on Marin’s scaling ladder. Measuring compute efficiency at each size predicts how an optimizer",
     "imageUrl": "https://bair.berkeley.edu/static/blog/fantasticml/overview.png",
     "category": "Robotics & Hardware",
-    "lab": "Anthropic",
+    "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "summary": {
       "tldr": "Researchers have introduced FantasticML, an expert-verified benchmark designed to evaluate AI agents on 48 active research tasks at the 2026 frontier of machine learning. Unlike existing benchmarks that rely on reproducing single papers, FantasticML defines tasks as broad research questions, requiring agents to compete against multiple established baselines across varied settings and scales. The project aims to address the lack of reliable verification in empirical ML, where progress has lagged behind the superhuman performance seen in mathematics and theoretical computer science.\n\nFantasticML tasks are curated by at least two field experts who select significant research questions and define comprehensive evaluation criteria. For instance, an optimizer design task for mixture-of-experts pretraining involves reproducing 27 distinct optimizers, each subjected to learning-rate sweeps and training across three model sizes on the 'Marin' scaling ladder. While frontier agents currently surpass human state-of-the-art performance on nearly every task, expert review indicates that most agents primarily exploit existing techniques rather than diagnosing fundamental limitations, with significant headroom remaining for genuine innovation.",
@@ -24,6 +284,34 @@
       ],
       "impact": "High",
       "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "4f74d0be62886077",
+    "canonicalUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+    "publishedAt": "2026-12-05T09:00:00.000Z",
+    "fetchedAt": "2026-12-05T20:36:11.298Z",
+    "contentHash": "ba6a979b165b9c16",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "December 5, 2026 Security Joint statement from OpenAI and Anthropic on recent advances in cryptography Share In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public.\n\nWe promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly. The government referred to these discoveries in its December 2 announcement ⁠ (opens in a new window) .\n\nWe strongly support the government’s call ⁠ (opens in a new window) to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography ⁠ (opens in a new window) .\n\nAI is advancing quickly, and American labs are not the only research labs. We and everyone else can address these challenges by taking the steps the NSA has laid out. OpenAI and Anthropic are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027 with critical systems finishing migration earlier.\n\nWe test our models’ cryptographic capabilities to learn what they can do before we release them, and because finding weaknesses early gives defenders time to act. This is best practice in cryptography: systems earn trust by surviving repeated attempts to break them. As the Turing Award-winning cryptographer Shafi Goldwasser wrote this week ⁠ (opens in a new window) , slowing legitimate research will not prevent adversaries from making similar discoveries. We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines. Both companies are also increasing safeguards around our commercial and internal models to prevent them from helping to develop new attacks on widely used cryptography.\n\nAuthor OpenAI Keep reading",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI and Anthropic have issued a joint statement disclosing that researchers at both organizations independently identified pre-existing mathematical weaknesses in current internet cryptography while testing unreleased AI models. The companies confirmed that these vulnerabilities do not impact NIST’s post-quantum standards and do not pose an immediate threat to the public. Both firms have reported these findings to the U.S. government and are coordinating disclosure strategies to ensure responsible handling of the information.\n\nIn response to these discoveries, both OpenAI and Anthropic are accelerating the migration of their internal systems to post-quantum cryptography, moving their target completion date from several years out to the first half of 2027, with critical infrastructure prioritized for earlier transition. The companies have restricted access to their specific findings and methodologies, tightened security protocols around their most capable models, and implemented additional safeguards to prevent their commercial and internal AI systems from being utilized to develop new cryptographic attacks.",
+      "takeaways": [
+        "**Migration Timeline:** OpenAI and Anthropic are accelerating their internal transition to post-quantum cryptography, targeting completion by the first half of 2027.",
+        "**Security Measures:** Both companies have restricted access to the specific research findings and tightened security around their most capable models to prevent misuse.",
+        "**Scope of Vulnerability:** The identified weaknesses are rooted in underlying mathematical principles rather than specific software implementations and are distinct from Anthropic’s recent research on lattice cryptography.",
+        "**Government Coordination:** The findings were reported to the U.S. government, which acknowledged the discoveries in an announcement on December 2, 2026."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
@@ -145,12 +433,12 @@
     "canonicalUrl": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
     "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
     "publishedAt": "2026-12-04T23:34:10.000Z",
-    "fetchedAt": "2026-12-05T03:16:53.139Z",
-    "contentHash": "059e037a7f2ca606",
+    "fetchedAt": "2026-12-05T20:36:10.599Z",
+    "contentHash": "9b37581de08c8551",
     "sourceId": "simon-willison",
     "sourceName": "Simon Willison AI",
     "author": "Simon Willison AI",
-    "contentSnippet": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) . Datasette Lite at at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful.\n\nAlso features data from the 2019 Squirrel Census ! Here are those squirrels on a map in Datasette Lite .\n\nSee the Datasette Lite documentation for full coverage of the different options supported by the tool.\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a link post by Simon Willison, posted on 4th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "contentSnippet": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful. Also features data from the 2019 Squirrel Census ! Here are those squirrels on a map in Datasette Lite . See the Datasette Lite documentation for full coverage of the different options supported by the tool. Tags: youtube , datasette , webassembly , pyodide , datasette-lite",
     "category": "LLMs & GenAI",
     "lab": "Independent",
     "entryType": "DISPATCH",
@@ -4250,7 +4538,7 @@
     "contentSnippet": "FrontierCS 2 is a benchmark of 48 open-ended research and development tasks in 13 areas of computer science, among them ML systems, HPC, databases, cryptography and robotics. Each task is built from a published paper: we delete the paper’s key contribution from its repository and ask an agent to write it back. The agent passes only if its version is better than the authors’ own code. … The 48 public tasks, grouped by domain: from databases, MLSys and HPC to cryptography, security and robotics. An agent has five hours on each task. While it works, a judge scores its patches on development workloads, and at the end it makes a single submission to a hidden suite. That submission must beat the authors’ code on every metric and every held-out workload. We evaluated 20 models. Claude Opus 5.5 passes the most tasks, 28 of 48 (58%), followed by Gemini 4 Carbon and Gemini 4 Argon with 26 each and Claude Sonnet 5.5 with 24. The lead is narrow: less than one point separates the top three models on our capability index (FCI). The question we actually care about Think about what a second-year PhD student does most weeks. They pick up a published system, inherit its codebase, swap out one component, rerun the paper’s workloads, and check whether they beat the original numbers. A huge share of computer science R&D looks exactly like this. So the question we wanted to answer is not “can an agent solve a puzzle?” but “can an agent do that week of work?” Existing benchmarks don’t quite get there. Open-ended contest benchmarks, including our own FrontierCS 1, hand the agent a problem statement and grade one program after the run ends. Benchmarks that do drop the agent into a real environment tend to grade against unit tests or a leaderboard, stay inside machine learning, or compare against a rubric or a re-implementation instead of the authors’ actual code. FrontierCS 2 closes that gap: the bar is the code the paper’s authors released, measured on the paper’s own workloads, inside the paper’s own repository. FrontierCS 1 FrontierCS 2 Task A problem statement A real repo with the paper’s contribution deleted Agent output One program Patches, submitted any time The bar No known optimum The authors’ code, on held-out workloads Feedback during the run None A development-suite score for every patch Coverage Algorithms + six research areas 13 CS domains Headline metrics Mean score P",
     "imageUrl": "https://bair.berkeley.edu/static/blog/fcs2/task-square.png",
     "category": "Robotics & Hardware",
-    "lab": "DeepSeek",
+    "lab": "Anthropic",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2610.29932",
     "pdfUrl": "https://arxiv.org/pdf/2610.29932.pdf",
@@ -4263,7 +4551,7 @@
         "The question we actually care about Think about what a second-year PhD student does most weeks."
       ],
       "impact": "High",
-      "readTimeMinutes": 8,
+      "readTimeMinutes": 3,
       "generatedWith": "heuristic"
     }
   },
@@ -8173,7 +8461,7 @@
         "A Simple Idea: Learn Physics First, Then Learn Taste Our key idea is straightforward: first learn how to do the task, then learn what good looks like."
       ],
       "impact": "Notable",
-      "readTimeMinutes": 6,
+      "readTimeMinutes": 3,
       "generatedWith": "heuristic"
     }
   },
@@ -8209,17 +8497,17 @@
     "canonicalUrl": "https://openai.com/index/joint-statement-post-quantum-cryptography",
     "title": "Joint statement on transition to post-quantum cryptography",
     "publishedAt": "2026-12-02T08:00:00.000Z",
-    "fetchedAt": "2026-12-04T04:26:27.374Z",
-    "contentHash": "5cd2c7c43b7527b2",
+    "fetchedAt": "2026-12-05T20:36:11.298Z",
+    "contentHash": "cfcb70935a56ea20",
     "sourceId": "openai",
     "sourceName": "OpenAI News",
     "author": "OpenAI News",
-    "contentSnippet": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
+    "contentSnippet": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
     "category": "LLMs & GenAI",
     "lab": "OpenAI",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. Call for faster adoption of NIST’s post-quantum cryptography standards.",
+      "tldr": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. Call for faster adoption of NIST’s post-quantum cryptography standards.",
       "takeaways": [],
       "impact": "Breakthrough",
       "readTimeMinutes": 1,
@@ -10446,287 +10734,6 @@
       "impact": "Notable",
       "readTimeMinutes": 1,
       "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "03bbd10512f7e372",
-    "canonicalUrl": "https://arxiv.org/abs/2612.03034",
-    "title": "Seen, Forgotten, Regained: Label-Free Temporal Structure Recovery in MLLMs",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T04:26:25.526Z",
-    "contentHash": "4eb5e131a9896830",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Xavier Thomas, Shraman Pramanick, Hoang Nguyen, Subhashini Venugopalan",
-    "contentSnippet": "Shown two videos with the same content but different temporal structure, Multimodal LLMs (MLLMs) struggle to tell them apart. Motivated by the Platonic Representation Hypothesis, we ask: is the temporal information captured by the vision encoder preserved throughout all layers of the language decoder? To this end, we measure the alignment between the visual representations from the MLLM's vision encoder and its language decoder and find that alignment is weak, especially in the LLM decoder's middle layers. Building on this, we test if increasing this alignment improves temporal reasoning, and propose ReGAIN, a self-supervised fine-tuning method that requires no architectural changes. Across six MLLMs, our method yields gains of up to +7.2% on the TimeBlind benchmark and an average gain of +4.4% across five benchmarks on Molmo2-4B. Notably, without using any labels, our method nearly doubles the gains of supervised fine-tuning on the same videos, and further improves on post-trained models for temporal understanding. These results suggest that the Platonic Representation Hypothesis could be used as a practical lever for improving reasoning in MLLMs.",
-    "category": "Ethics & Policy",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.03034",
-    "pdfUrl": "https://arxiv.org/pdf/2612.03034",
-    "summary": {
-      "tldr": "Shown two videos with the same content but different temporal structure, Multimodal LLMs (MLLMs) struggle to tell them apart. Motivated by the Platonic Representation Hypothesis, we ask: is the temporal information captured by the vision encoder preserved throughout all layers of the language decoder? To this end, we measure the alignment between the visual representations from the MLLM's vision encoder and its language decoder and find that alignment is weak, especially in the LLM decoder's middle layers.\n\nBuilding on this, we test if increasing this alignment improves temporal reasoning, and propose ReGAIN, a self-supervised fine-tuning method that requires no architectural changes. Across six MLLMs, our method yields gains of up to +7.2% on the TimeBlind benchmark and an average gain of +4.4% across five benchmarks on Molmo2-4B. Notably, without using any labels, our method nearly doubles the gains of supervised fine-tuning on the same videos, and further improves on post-trained models for temporal understanding.",
-      "takeaways": [
-        "These results suggest that the Platonic Representation Hypothesis could be used as a practical lever for improving reasoning in MLLMs."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "3ed3dff777010a25",
-    "canonicalUrl": "https://arxiv.org/abs/2612.03183",
-    "title": "Critical Sequence Length: A Note on How Document Structure Bounds Gradient-Noise Reduction",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T04:26:25.526Z",
-    "contentHash": "5ef3d00ab6a8a59e",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Sunny Guha",
-    "contentSnippet": "LLM pre-training commonly treats every token in a training sequence as an independent sample of the gradient. Under this assumption, gradient noise scales as 1/(BS) for batch size B and sequence length S, so B is halved whenever S is doubled. We show that this rule breaks down beyond a certain length, and that the point where it breaks down can be measured. Guided by a simple model of how gradient noise arises in next-token training, we split the noise into two parts: a per-token term that averages away as 1/S, and a floor, caused by correlations between tokens of the same document, that does not. The two meet at a critical sequence length S*. Below it, longer sequences reduce gradient noise; above it, they add context but barely reduce the noise. We test this picture on GPT models from 125M to 1B parameters, trained on short web documents (FineWeb-Edu) and on whole books (Project Gutenberg), and find that it fits well, with informative exceptions on books and on artificially chopped data. Three findings stand out. First, S* is set by the data: it depends on the documents and on how they are packed into sequences, and chopping documents into short pieces halves the floor. Second, the critical length measured on the updates that AdamW actually applies is largely stable across model sizes and training time (and, at 1B, across corpora) and grows only with the training length, whereas the raw-gradient version varies widely. Third, validation loss is lowest when training near this length and changes little beyond it, but downstream performance is more fragile: it drops modestly as more documents are packed into each sequence and collapses when documents are chopped into short pieces. Intra-document attention masking keeps the critical length stable under heavy packing and lowers the loss. These results lead to a simple, regime-aware rule for trading batch size against sequence length.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.03183",
-    "pdfUrl": "https://arxiv.org/pdf/2612.03183",
-    "summary": {
-      "tldr": "LLM pre-training commonly treats every token in a training sequence as an independent sample of the gradient. Under this assumption, gradient noise scales as 1/(BS) for batch size B and sequence length S, so B is halved whenever S is doubled. We show that this rule breaks down beyond a certain length, and that the point where it breaks down can be measured.\n\nGuided by a simple model of how gradient noise arises in next-token training, we split the noise into two parts: a per-token term that averages away as 1/S, and a floor, caused by correlations between tokens of the same document, that does not. The two meet at a critical sequence length S*. Below it, longer sequences reduce gradient noise; above it, they add context but barely reduce the noise.",
-      "takeaways": [
-        "We test this picture on GPT models from 125M to 1B parameters, trained on short web documents (FineWeb-Edu) and on whole books (Project Gutenberg), and find that it fits well, with informative exceptions on books and on artificially chopped data.",
-        "Three findings stand out.",
-        "First, S* is set by the data: it depends on the documents and on how they are packed into sequences, and chopping documents into short pieces halves the floor.",
-        "Second, the critical length measured on the updates that AdamW actually applies is largely stable across model sizes and training time (and, at 1B, across corpora) and grows only with the training length, whereas the raw-gradient version varies widely."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2032ac0d56f0abd1",
-    "canonicalUrl": "https://arxiv.org/abs/2612.03329",
-    "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T04:26:25.526Z",
-    "contentHash": "8c4c8694613bdf6e",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Bohan Lyu, Hengyu Fu, Zhifei Li, Siqiao Huang",
-    "contentSnippet": "Large language models (LLMs) now make superhuman progress in fields with reliable verification, like mathematics and theoretical computer science. In empirical machine learning (ML), LLMs have not yet made such a breakthrough, because the field lacks trustworthy verification of progress. Benchmarks for AI-driven ML research have proliferated, but many are built automatically or by crowdsourcing, with limited involvement and validation by domain experts, and recent audits report issues in many of them. We introduce FantasticML, an expert-verified benchmark at the active frontier of ML research, with 48 tasks whose questions are among the most significant and active across its subfields in 2026. Each task re-establishes the frontier of its field by reproducing the competing methods up to the current state of the art. Its environment tests generalization and transfer, lets an agent change anything the question concerns and withstands reward hacking. At least two experts from the relevant field are deeply involved in every aspect of each task, holding it to the field's own standards. We also propose the first scoring rule that models how a research field actually progresses without heuristic anchors. Our results show that frontier LLMs develop methods that outperform the human state of the art on nearly every task. Expert review finds some non-trivial improvements and a few new mechanisms. Most methods, however, show breadth more than depth, exploiting existing techniques without diagnosing why existing methods fall short. All tasks still leave ample headroom above these methods, and we will maintain FantasticML as an open, living benchmark that tracks progress on each research question. To facilitate more efficient model development, we also develop FanML-Alchemy, a lightweight question-answering dataset that predicts a model's performance without agent runs.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.03329",
-    "pdfUrl": "https://arxiv.org/pdf/2612.03329",
-    "summary": {
-      "tldr": "Large language models (LLMs) now make superhuman progress in fields with reliable verification, like mathematics and theoretical computer science. In empirical machine learning (ML), LLMs have not yet made such a breakthrough, because the field lacks trustworthy verification of progress. Benchmarks for AI-driven ML research have proliferated, but many are built automatically or by crowdsourcing, with limited involvement and validation by domain experts, and recent audits report issues in many of them.\n\nWe introduce FantasticML, an expert-verified benchmark at the active frontier of ML research, with 48 tasks whose questions are among the most significant and active across its subfields in 2026. Each task re-establishes the frontier of its field by reproducing the competing methods up to the current state of the art. Its environment tests generalization and transfer, lets an agent change anything the question concerns and withstands reward hacking.",
-      "takeaways": [
-        "At least two experts from the relevant field are deeply involved in every aspect of each task, holding it to the field's own standards.",
-        "We also propose the first scoring rule that models how a research field actually progresses without heuristic anchors.",
-        "Our results show that frontier LLMs develop methods that outperform the human state of the art on nearly every task.",
-        "Expert review finds some non-trivial improvements and a few new mechanisms."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a6692456ebfd920c",
-    "canonicalUrl": "https://arxiv.org/abs/2612.04567",
-    "title": "SPRINT: Scalable Private Retrieval with Indexed Neighbor Trees",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T13:56:51.938Z",
-    "contentHash": "cf1912aa32338143",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Xuefeng Xu, Graham Cormode, Hakan Ferhatosmanoglu",
-    "contentSnippet": "Authors: Xuefeng Xu , Graham Cormode , Hakan Ferhatosmanoglu\n\nAbstract: Vector search is a core operation in systems for recommendation and retrieval-augmented generation, but query embeddings can reveal sensitive information. Private vector search must hide not only the query itself but also the data-dependent search path, while keeping retrieval accurate and affordable at scale. Existing private vector search methods either incur high server-side computation, require many rounds of client-server interaction, or suffer from poor retrieval quality. We present SPRINT, a private-search framework that treats search as a sequence of fixed-size retrieval steps: the server privately returns candidates, while the client scores them and chooses what to explore next. This separation lets the client make query-dependent search decisions without exposing them to the server. SPRINT realizes this design with a balanced hierarchy whose levels can be retrieved independently using private information retrieval (PIR), with sibling vectors packed to reduce PIR work. The hierarchy supports progressive results and a tunable logarithmic number of rounds, while total server-side computation is sublinear in the database size, without an additional multiplicative dependence on the number of rounds. SPRINT also shares retrieved candidates across a batch of queries, reducing amortized server computation. Experiments on real-world datasets show significantly improved accuracy-efficiency trade-offs over existing methods and substantial benefits from batched query processing.\n\nNotes: 24 pages",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.04567",
-    "pdfUrl": "https://arxiv.org/pdf/2612.04567",
-    "summary": {
-      "tldr": "Researchers Xuefeng Xu, Graham Cormode, and Hakan Ferhatosmanoglu have introduced SPRINT (Scalable Private Retrieval with Indexed Neighbor Trees), a framework designed to perform private vector search for recommendation and retrieval-augmented generation (RAG) systems. The core objective is to protect sensitive query embeddings and data-dependent search paths while maintaining high retrieval accuracy and computational efficiency. Unlike existing methods that often suffer from excessive server-side computation or high latency due to multiple client-server interaction rounds, SPRINT decouples the search process into fixed-size retrieval steps where the client retains control over exploration decisions.\n\nTechnically, SPRINT utilizes a balanced hierarchical index structure where individual levels are retrieved independently via Private Information Retrieval (PIR). To optimize performance, the system employs a packing strategy for sibling vectors, which reduces the overall PIR workload. The architecture supports progressive result retrieval and a tunable logarithmic number of interaction rounds. Crucially, the server-side computational complexity is sublinear relative to the database size, avoiding the common pitfall of multiplicative overhead based on the number of rounds. Furthermore, SPRINT implements a batching mechanism that shares retrieved candidates across multiple queries, significantly lowering amortized server costs and improving the accuracy-efficiency trade-off compared to current state-of-the-art private search implementations.",
-      "takeaways": [
-        "**Architecture:** SPRINT uses a balanced hierarchical index where levels are retrieved independently using PIR with sibling vector packing.",
-        "**Complexity:** Server-side computation is sublinear in database size, independent of the number of interaction rounds.",
-        "**Optimization:** The framework supports batched query processing to share retrieved candidates, reducing amortized server-side computational load.",
-        "**Control:** The client makes query-dependent search decisions, preventing the server from observing the search path or the query itself.",
-        "**Scope:** The research is documented in a 24-page paper focusing on improving accuracy-efficiency trade-offs in private vector search."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "b56cec7975dcc6e9",
-    "canonicalUrl": "https://arxiv.org/abs/2612.03276",
-    "title": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T13:56:51.938Z",
-    "contentHash": "faf08da63cb0a032",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Zhifeng Gu, Ying Chen, Zhe Hu, Rui Jiang",
-    "contentSnippet": "As environments and task demands change, previously useful experience may become less effective, requiring embodied agents to continually evolve their stored experience. Experiences are inherently interdependent: revising one can alter when and how others apply, calling for experiences and their relations to evolve together. We present EmbodiEvo, a self-improvement framework that uses execution feedback to drive continual experience evolution. At its core is a Compositional Experience Graph that explicitly represents experiences and their relations. State-Grounded Experience Composition retrieves paths connecting current and target states, composing experiences from different tasks to guide execution in new tasks. Joint Experience Evolution uses execution trajectories and usage feedback to jointly plan updates to experiences and their relations while accounting for their dependencies. Extensive experiments demonstrate that EmbodiEvo continually improves held-out task success, outperforming the strongest baselines by 9.0%, 5.7%, and 10.0% on EB-Habitat, EB-ALFRED, and EmbodiedCLBench benchmarks, respectively.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.03276",
-    "pdfUrl": "https://arxiv.org/pdf/2612.03276",
-    "summary": {
-      "tldr": "As environments and task demands change, previously useful experience may become less effective, requiring embodied agents to continually evolve their stored experience. Experiences are inherently interdependent: revising one can alter when and how others apply, calling for experiences and their relations to evolve together. We present EmbodiEvo, a self-improvement framework that uses execution feedback to drive continual experience evolution.\n\nAt its core is a Compositional Experience Graph that explicitly represents experiences and their relations. State-Grounded Experience Composition retrieves paths connecting current and target states, composing experiences from different tasks to guide execution in new tasks. Joint Experience Evolution uses execution trajectories and usage feedback to jointly plan updates to experiences and their relations while accounting for their dependencies.",
-      "takeaways": [
-        "Extensive experiments demonstrate that EmbodiEvo continually improves held-out task success, outperforming the strongest baselines by 9.0%, 5.7%, and 10.0% on EB-Habitat, EB-ALFRED, and EmbodiedCLBench benchmarks, respectively."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "0a6809a81b233d86",
-    "canonicalUrl": "https://arxiv.org/abs/2603.26738",
-    "title": "SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T21:49:22.669Z",
-    "contentHash": "da633f68e113c17f",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Guifeng Deng, Pan Wang, Mengfan Niu, Jiquan Wang",
-    "contentSnippet": "Sleep staging is essential for sleep assessment and disorder diagnosis. In recent years, automatic sleep staging systems have achieved accuracy approaching that of human experts, but the black-box nature of their predictions hinders clinical trust and adoption. Existing interpretability methods offer partial insight into model behavior, but their outputs still require expert reinterpretation and do not provide a direct basis for auditing individual predictions. We present SleepVLM, a vision-language model that casts sleep staging as visual reasoning over rendered polysomnography waveform images. For each epoch, SleepVLM outputs a stage together with the applicable American Academy of Sleep Medicine rules and an auditable rationale. The model is trained using a two-stage framework: waveform-perceptual pre-training followed by rule-grounded supervised fine-tuning over a mixture of fine-grained and coarse annotations. Experiments on four test sets show that SleepVLM achieves classification performance comparable to state-of-the-art methods. An automated rule audit shows that the rationales affirm the stage-defining criteria, and two trained sleep technologists gave them mostly good or excellent ratings. Attention and occlusion analyses show that the model relies mainly on the channels and epochs that the rules indicate. By coupling comparable performance with transparent, rule-grounded rationales, SleepVLM may improve the auditability of automated sleep staging in clinical workflows. To facilitate further research, we construct and release MASS-EX, an expert-annotated dataset for rule-grounded sleep staging with rule annotations and, for a subset of epochs, rationales. The code, model weights, and dataset are publicly available at https://github.com/Deng-GuiFeng/SleepVLM.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2603.26738",
-    "pdfUrl": "https://arxiv.org/pdf/2603.26738",
-    "summary": {
-      "tldr": "Sleep staging is essential for sleep assessment and disorder diagnosis. In recent years, automatic sleep staging systems have achieved accuracy approaching that of human experts, but the black-box nature of their predictions hinders clinical trust and adoption. Existing interpretability methods offer partial insight into model behavior, but their outputs still require expert reinterpretation and do not provide a direct basis for auditing individual predictions.\n\nWe present SleepVLM, a vision-language model that casts sleep staging as visual reasoning over rendered polysomnography waveform images. For each epoch, SleepVLM outputs a stage together with the applicable American Academy of Sleep Medicine rules and an auditable rationale. The model is trained using a two-stage framework: waveform-perceptual pre-training followed by rule-grounded supervised fine-tuning over a mixture of fine-grained and coarse annotations.",
-      "takeaways": [
-        "Experiments on four test sets show that SleepVLM achieves classification performance comparable to state-of-the-art methods.",
-        "An automated rule audit shows that the rationales affirm the stage-defining criteria, and two trained sleep technologists gave them mostly good or excellent ratings.",
-        "Attention and occlusion analyses show that the model relies mainly on the channels and epochs that the rules indicate.",
-        "By coupling comparable performance with transparent, rule-grounded rationales, SleepVLM may improve the auditability of automated sleep staging in clinical workflows."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "24afdf24747d2e5c",
-    "canonicalUrl": "https://arxiv.org/abs/2612.04123",
-    "title": "Variable-size Discovery and Representation of Atomic Propositions",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T21:49:22.669Z",
-    "contentHash": "010112bfe8c0700d",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Francesco Ortame, Roberto Navigli",
-    "contentSnippet": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.04123",
-    "pdfUrl": "https://arxiv.org/pdf/2612.04123",
-    "summary": {
-      "tldr": "Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors.\n\nWe use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions.",
-      "takeaways": [
-        "APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity.",
-        "Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal.",
-        "We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "718cad529f85557b",
-    "canonicalUrl": "https://arxiv.org/abs/2612.03699",
-    "title": "Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-Ω",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T21:49:22.669Z",
-    "contentHash": "a2bba79626d1ba2a",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Tsun-Yi Yang, Ishan Khatri, Michael Arthur Leopold Pearce, Jarrod Lewis Williams",
-    "contentSnippet": "In robotic manipulation, task success often hinges on fine-grained geometric detail, which motivates a consistency measure that is invariant to viewpoint and imaging conditions yet sensitive to changes in scene configuration, object pose, and contact state. A straightforward strategy is to compute consistency from learned depth or dense correspondence maps. However, because these are aggregated over the whole image without isolating an object of interest, fine foreground detail is diluted and static backgrounds inflate the score. We observe that pretrained VGGT-Ω features contain strong evidence of geometric consistency or the lack thereof, particularly for dynamic objects such as robots, allowing us to learn geometric-state similarity with only lightweight supervision. Thus we propose learned perceptual geometric-state similarity (LPEGS), a compact comparator that extracts salient information from frozen VGGT-Ω features. Controlled experiments on synthetic data characterize the sensitivity of LPEGS to physical changes with controlled viewpoint and lighting variation. LPEGS transfers zero-shot across robot recordings, camera viewpoints, and scene appearances, and generalizes beyond rigid object manipulation. These results show that pretrained geometric transformers encode features suited to geometric consistency, and that our lightweight, learned feature selector can successfully isolate them.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.03699",
-    "pdfUrl": "https://arxiv.org/pdf/2612.03699",
-    "summary": {
-      "tldr": "In robotic manipulation, task success often hinges on fine-grained geometric detail, which motivates a consistency measure that is invariant to viewpoint and imaging conditions yet sensitive to changes in scene configuration, object pose, and contact state. A straightforward strategy is to compute consistency from learned depth or dense correspondence maps. However, because these are aggregated over the whole image without isolating an object of interest, fine foreground detail is diluted and static backgrounds inflate the score.\n\nWe observe that pretrained VGGT-Ω features contain strong evidence of geometric consistency or the lack thereof, particularly for dynamic objects such as robots, allowing us to learn geometric-state similarity with only lightweight supervision. Thus we propose learned perceptual geometric-state similarity (LPEGS), a compact comparator that extracts salient information from frozen VGGT-Ω features. Controlled experiments on synthetic data characterize the sensitivity of LPEGS to physical changes with controlled viewpoint and lighting variation.",
-      "takeaways": [
-        "LPEGS transfers zero-shot across robot recordings, camera viewpoints, and scene appearances, and generalizes beyond rigid object manipulation.",
-        "These results show that pretrained geometric transformers encode features suited to geometric consistency, and that our lightweight, learned feature selector can successfully isolate them."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "8fdf28f61edc302e",
-    "canonicalUrl": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
-    "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
-    "publishedAt": "2026-12-01T23:59:01.000Z",
-    "fetchedAt": "2026-12-02T03:28:52.471Z",
-    "contentHash": "497119b0e445025d",
-    "sourceId": "simon-willison",
-    "sourceName": "Simon Willison AI",
-    "author": "Simon Willison AI",
-    "contentSnippet": "Large CSV imports in Datasette (Datasette Advent Day 1) . My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be publishing a short video demonstrating a new feature of Datasette or the wider Datasette plugin ecosystem.\n\nToday's covers a feature that I just landed in Datasette 1.0a46 a few hours ago: large CSV imports. You can now import CSV or TSV files of any size into a Datasette table using the browser upload tool - the files are streamed and parsed in your browser and sent to the Datasette insert API in batches.\n\nIn the video I import 26,000 rows of iNaturalist observation data in just a few seconds. I then go on to show faceting to analyze data, plus a new UI for selecting and reordering the columns in a table.\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a link post by Simon Willison, posted on 1st December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Simon Willison has introduced a new large CSV and TSV import feature in Datasette version 1.0a46. This update enables users to upload files of any size directly through the browser-based interface. The implementation utilizes a streaming and parsing mechanism that processes data locally in the browser before transmitting it to the Datasette insert API in optimized batches.\n\nIn a demonstration, Willison successfully imported 26,000 rows of iNaturalist observation data in several seconds. Beyond the import functionality, the update includes a new user interface for selecting and reordering table columns, alongside existing capabilities for data analysis via faceting.",
-      "takeaways": [
-        "**Version Specification:** The large CSV/TSV import feature was released in Datasette 1.0a46.",
-        "**Technical Mechanism:** Files are streamed and parsed client-side in the browser before being sent to the Datasette insert API in batches.",
-        "**Performance Benchmark:** The tool demonstrated importing 26,000 rows of iNaturalist data in a few seconds.",
-        "**UI Enhancements:** The update includes a new interface for reordering and selecting columns within a table."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 1,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "86a645a3431efbb5",
-    "canonicalUrl": "https://siliconangle.com/2026/12/01/ai-fragmentation-tax-disconnected-infrastructure-awsreinvent/",
-    "title": "The AI fragmentation tax: why disconnected infrastructure is costing enterprises",
-    "publishedAt": "2026-12-01T23:54:25.000Z",
-    "fetchedAt": "2026-12-02T03:28:52.470Z",
-    "contentHash": "1bb6d63763e450b9",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Victoria Gayton",
-    "contentSnippet": "UPDATED 18:54 EST / DECEMBER 01 2026\n\nThe AI fragmentation tax: why disconnected infrastructure is costing enterprises\n\nThe AI fragmentation tax is emerging as an obstacle to moving AI applications into production, as enterprises grapple with the complexity of connecting models, hardware and agents across disparate tools.\n\nThe shift from cloud-native to AI-native operations is creating new infrastructure demands. For enterprises moving beyond early experimentation, the challenge increasingly involves managing the economics and reliability of the underlying technology, according to Rob Rollinger (pictured), chief marketing officer of Bud Ecosystem Inc.\n\n“The average AI stack for an enterprise has 23 to 40 different tools stitched together,” he said. “Each one of those could be the best-in-breed tool, but every boundary there is generating latency, and it’s adding cost, and it’s hurting the accuracy, and it creates so much noise that you can’t use a small model.”\n\nRollinger spoke with theCUBE Research’s John Furrier at AWS re:Invent , during an exclusive broadcast on theCUBE, SiliconANGLE Media’s livestreaming studio. They discussed infrastructure fragmentation, inference economics and integrated approaches to AI deployment. (* Disclosure below.)\n\nThe AI fragmentation tax extends beyond deployment\n\nAssigning individual models to specific use cases can leave enterprises maintaining a growing inventory of models even as more efficient alternatives become available. Bud calls this buildup of hard-coded, aging models “intelligence debt.” The company is addressing it through dynamic model routing , Rollinger explained.\n\nA pilot that works today can cost 10 times more a year later, Rollinger noted. “So it’s how do we manage the models?” he said. “How do we manage the governance and the guardrails? And how do we manage all of the connectivity to your data?”\n\nReducing the AI fragmentation tax also involves managing inference consumption. Bud has seen production cost savings of up to 80% through a combination of intelligent caching, smaller language models and workload-specific silicon selection, he said.\n\n“Then we go into the hybrid space, where we’re using small models mixed with frontier and that’s 20 to 30x savings,” he said. “Then we look at using the right silicon at the right time, and that adds extra savings.”\n\nConnecting the AI stack from silicon to agents\n\nBu",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Bud Ecosystem Inc. is addressing the \"AI fragmentation tax,\" a phenomenon where enterprises struggle with the operational overhead and cost inefficiencies of managing 23 to 40 disparate tools in their AI stacks. According to CMO Rob Rollinger, this fragmentation creates \"intelligence debt\"—a buildup of hard-coded, aging models that become increasingly expensive to maintain. Bud Ecosystem aims to mitigate these issues through its Novaria AI OS, which utilizes a hardware abstraction layer to manage model routing, governance, and data connectivity across heterogeneous computing environments, including Nvidia GPUs, AMD GPUs, and Intel CPUs.\n\nTechnically, the platform employs a \"GPU Foundry\" to virtualize hardware, enabling higher utilization rates of expensive compute resources. By combining intelligent caching, workload-specific silicon selection, and a hybrid approach that mixes small language models with frontier models, Bud claims production cost savings of 20x to 30x. The company is currently expanding its focus from regulated industries and government sectors to broader enterprise adoption, with plans to launch \"Bud Gaia,\" a Personal AI OS designed to run a full AI stack on workstations priced between $5,000 and $10,000, supporting both air-gapped edge deployments and cloud-based frontier models.",
-      "takeaways": [
-        "**Tool Proliferation:** Enterprise AI stacks currently consist of 23 to 40 distinct tools, leading to increased latency, higher costs, and reduced model accuracy.",
-        "**Cost Efficiency:** Bud Ecosystem reports up to 80% production cost savings through intelligent caching and small model usage, with 20x to 30x savings achievable via hybrid model routing.",
-        "**Hardware Abstraction:** The Novaria AI OS features a hardware abstraction layer and \"GPU Foundry\" to virtualize and route workloads across Nvidia, AMD, and Intel hardware.",
-        "**Edge Roadmap:** The forthcoming Bud Gaia Personal AI OS is designed to run complete AI stacks on $5,000–$10,000 workstations, enabling air-gapped or edge-based operations."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
     }
   }
 ]
