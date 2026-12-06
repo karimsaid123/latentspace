@@ -1,5 +1,34 @@
 [
   {
+    "id": "ea4a2ae9babfaf9e",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/",
+    "title": "Amazon Releases Chronos-3, a 1.5B Time Series Model Steered by Text",
+    "publishedAt": "2026-12-06T04:15:25.000Z",
+    "fetchedAt": "2026-12-06T09:46:37.729Z",
+    "contentHash": "75a4384cbf38472d",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Amazon has released Chronos-3 , the third generation of its open time series foundation model family. Chronos-3 is a zero-shot forecasting model from Amazon that reads plain-text notes about future events. A written note about an Easter holiday can now shift an electricity demand forecast. Developers no longer need to hand-build a covariate for every event their history never saw. The weights ship under Apache 2.0 in 5 sizes, from 25M to 1.5B parameters. TL;DR Size: 5 models: Tiny 25M, Mini 46M, Small 156M, Base 473M, Large 1.5B. Up to 32,768 steps of context. Runs on: Tiny and Mini target CPUs and edge devices. Small fits many-core CPUs or GPUs. Base and Large require a GPU. Text steering adds a 0.6B embedding model plus Claude on Amazon Bedrock. Performance: Large ranks first on fev-bench, GIFT-Eval and TIME in Amazon’s evaluation. Even Tiny beats Chronos-2. Best: Large scores 56.9 probabilistic skill on GIFT-Eval (WQL vs Seasonal Naive). Worst: TIME is the weakest benchmark at 48.5 for Large. With text, the Chronos-3 pipeline scores 59.1 skill vs 62.1 for Opus 5.5 revising forecasts. What is Chronos-3? Chronos-3 is an encoder-only transformer . It splits a series into patches. It then predicts quantiles for many future steps at once, with no autoregressive sampling. Each layer combines attention over time with group attention across related series and covariates. The model handles univariate, multivariate and covariate-informed forecasting zero-shot. It outputs 103 quantile levels from 0.001 to 0.999, up from 21 in Chronos-2. Quantiles cannot cross by construction. The Chronos family has passed 1.3 billion downloads on Hugging Face. How does text steering work in Chronos-3? Real time series rarely come with matching text. So Amazon trained on synthetic series with injected spikes, level shifts and trends. Each change is paired with a templated sentence that describes it. At inference, 3 parts work together: Translator: an LLM converts messy domain context into a restricted vocabulary of templated statements. Encoder: a frozen Qwen3-Embedding-0.6B model turns those statements into prefix tokens. Event markers: binary markers flag the time steps each statement refers to. The forecaster then reads text tokens and series tokens together. On fev-text , Amazon’s new benchmark, text context cut forecast error by about 30% on average. The benchmark covers 515 for",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Amazon has released Chronos-3, the third generation of its open-source time series foundation model family, available under the Apache 2.0 license. The model is an encoder-only transformer that supports zero-shot forecasting across five parameter sizes: Tiny (25M), Mini (46M), Small (156M), Base (473M), and Large (1.5B). Chronos-3 introduces text-steering capabilities, allowing the model to incorporate plain-text notes about future events—such as holidays or demand shifts—directly into its forecasting pipeline, eliminating the need for manual covariate engineering.\n\nTechnically, Chronos-3 utilizes a patch-based architecture that predicts 103 quantile levels (ranging from 0.001 to 0.999) simultaneously, avoiding autoregressive sampling. The text-steering mechanism employs a frozen Qwen3-Embedding-0.6B model to convert domain context into prefix tokens, which are then processed alongside series tokens. The model supports up to 32,768 steps of context. Performance metrics show the Large model achieving a 56.9 probabilistic skill score on GIFT-Eval and a 48.5 score on the TIME benchmark. On the new fev-text benchmark, the integration of text context reduced forecast error by approximately 30%.",
+      "takeaways": [
+        "**Model Architecture:** Encoder-only transformer using patch-based processing and group attention to handle univariate, multivariate, and covariate-informed forecasting.",
+        "**Hardware Requirements:** Tiny and Mini models are optimized for CPUs and edge devices, while Base and Large models require GPU acceleration.",
+        "**Quantile Output:** The model outputs 103 distinct quantile levels, a significant increase from the 21 levels provided by the previous Chronos-2 iteration.",
+        "**Text Steering Pipeline:** Uses a three-part system consisting of an LLM translator, a frozen Qwen3-Embedding-0.6B encoder, and binary event markers to integrate textual context into time series data.",
+        "**Benchmark Performance:** The Large model ranks first on fev-bench, GIFT-Eval, and TIME, with the text-steered pipeline achieving a 59.1 skill score on specific forecasting tasks."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "457c231f24523e06",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
     "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
@@ -40,7 +69,7 @@
     "author": "Simon Willison AI",
     "contentSnippet": "5th December 2026 Release datasette-llm 0.2a0 — LLM integration plugin for other plugins to depend on Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM .\n\ndatasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this:\n\nPreviously you needed to use LLM directly, but if you had installed Datasette using Homebrew or uv tool install datasette followed by the plugin then LLM would not be on your $PATH .\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a beat by Simon Willison, posted on 5th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
     "category": "LLMs & GenAI",
-    "lab": "OpenAI",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Simon Willison has released version 0.2a0 of datasette-llm, a plugin designed to serve as a foundational dependency for other Datasette plugins. The release addresses path-related installation issues for users who deploy Datasette via Homebrew or 'uv tool install', ensuring that LLM functionality is accessible even when the standalone LLM CLI is not present in the user's $PATH.\n\nThe update introduces a new 'datasette llm' sub-command, which exposes standard LLM command-line interface capabilities directly within the Datasette environment. This integration allows for centralized API key configuration and management, streamlining the workflow for developers building LLM-powered tools on top of the Datasette ecosystem.",
@@ -10709,35 +10738,6 @@
         "This elicitation helps when the model reasons over it, raising Qwen's accuracy over the benchmark's original setup by 5.9 points with reasoning but only 0.5 points without it.",
         "Most remaining errors come from answering incorrectly despite sufficient evidence or stopping before acquiring it, not from running out of actions.",
         "On a physical mobile manipulator, Qwen answers 66.9% of 160 questions across eight tasks, against 24.4% from the initial view and 71.9% from oracle views captured by a human operator."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "aba0311925deaa28",
-    "canonicalUrl": "https://arxiv.org/abs/2612.03411",
-    "title": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T04:26:25.526Z",
-    "contentHash": "4fc4c17f8649e9a3",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Chuanrui Zhang, Duomin Wang, Zaijia Yang, Lu Shi",
-    "contentSnippet": "Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts. Existing generators cannot give every part of an object its own physical model. Even with the right physical models, an asset often fails to simulate stably, and prior methods repair it by simulating each object separately, so a fix found for one object does not help the next. To address these limitations, we introduce USDCraft v2, which formulates everyday-object generation as self-improving physics-typed programmatic modeling with a coding agent. We build a self-improving loop that keeps every fix for a simulation failure in the harness system, where it improves the generation of all later objects. The loop improves three modules of this system, namely stability rules that set the solver parameters of each part from its material and geometry, simulation-free validation that statically checks the physical validity of each edit, and in-simulation validation, which the loop runs on development assets under a library of everyday actions. To represent everyday objects, the agent writes an executable part program in which every part is typed as a rigid body, rod, shell or volume, and the parts are joined by couplings. We further build DailyAct, a benchmark that tests the stability and function of generated assets under everyday actions. Experiments show that USDCraft v2 generates more stable and functional objects than prior generators, and that policies trained in simulation on our generated deformable objects transfer successfully to a real robot. We also test the self-improving loop on deformable objects and liquids, and show that the improvements the agent makes by itself carry over to objects it has not seen.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.03411",
-    "pdfUrl": "https://arxiv.org/pdf/2612.03411",
-    "summary": {
-      "tldr": "Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts. Existing generators cannot give every part of an object its own physical model. Even with the right physical models, an asset often fails to simulate stably, and prior methods repair it by simulating each object separately, so a fix found for one object does not help the next.\n\nTo address these limitations, we introduce USDCraft v2, which formulates everyday-object generation as self-improving physics-typed programmatic modeling with a coding agent. We build a self-improving loop that keeps every fix for a simulation failure in the harness system, where it improves the generation of all later objects. The loop improves three modules of this system, namely stability rules that set the solver parameters of each part from its material and geometry, simulation-free validation that statically checks the physical validity of each edit, and in-simulation validation, which the loop runs on development assets under a library of everyday actions.",
-      "takeaways": [
-        "To represent everyday objects, the agent writes an executable part program in which every part is typed as a rigid body, rod, shell or volume, and the parts are joined by couplings.",
-        "We further build DailyAct, a benchmark that tests the stability and function of generated assets under everyday actions.",
-        "Experiments show that USDCraft v2 generates more stable and functional objects than prior generators, and that policies trained in simulation on our generated deformable objects transfer successfully to a real robot.",
-        "We also test the self-improving loop on deformable objects and liquids, and show that the improvements the agent makes by itself carry over to objects it has not seen."
       ],
       "impact": "High",
       "readTimeMinutes": 2,
