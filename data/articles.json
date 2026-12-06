@@ -1,5 +1,91 @@
 [
   {
+    "id": "457c231f24523e06",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+    "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+    "publishedAt": "2026-12-05T23:57:34.000Z",
+    "fetchedAt": "2026-12-06T01:53:30.261Z",
+    "contentHash": "a198c03488c60a40",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) . A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database.\n\nThis demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data.\n\nI recorded the video using the agent.datasette.io preview instance, which you can sign in to with GitHub (authentication is there purely to discourage abuse) to try out Datasette Agent yourself.\n\nI've also updated the datasette.io homepage to show the advent calendar:\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a link post by Simon Willison, posted on 5th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "imageUrl": "https://static.simonwillison.net/static/2026/datasette-advent.webp",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison has introduced Datasette Agent, an AI-powered assistant designed to facilitate data exploration and analysis within SQLite databases via the Datasette platform. The tool enables users to interact with database contents through natural language queries, streamlining the process of extracting insights from structured data stored in SQLite files.\n\nA key feature of the Datasette Agent is its integration with Datasette Charts, allowing users to request visual data representations and perform complex tasks such as adding annotations to charts to explain specific data gaps or trends. The tool is currently available for public testing via a preview instance at agent.datasette.io, which requires GitHub authentication to mitigate potential abuse.",
+      "takeaways": [
+        "**Platform Integration:** Datasette Agent functions as an AI assistant specifically built for the Datasette ecosystem to query and analyze SQLite databases.",
+        "**Visualization Capability:** The agent supports Datasette Charts, enabling users to generate visualizations and request contextual annotations directly through natural language prompts.",
+        "**Access Model:** A public preview instance is hosted at agent.datasette.io, utilizing GitHub OAuth for user authentication to prevent service abuse.",
+        "**Developer Context:** The release is part of the 'Datasette Advent' series, documented by Simon Willison on December 5, 2026."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "28dabc43588392fb",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+    "title": "datasette-llm 0.2a0",
+    "publishedAt": "2026-12-05T23:12:52.000Z",
+    "fetchedAt": "2026-12-06T01:53:30.261Z",
+    "contentHash": "f06ce7ff54522166",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "5th December 2026 Release datasette-llm 0.2a0 — LLM integration plugin for other plugins to depend on Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM .\n\ndatasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this:\n\nPreviously you needed to use LLM directly, but if you had installed Datasette using Homebrew or uv tool install datasette followed by the plugin then LLM would not be on your $PATH .\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a beat by Simon Willison, posted on 5th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison has released version 0.2a0 of datasette-llm, a plugin designed to serve as a foundational dependency for other Datasette plugins. The release addresses path-related installation issues for users who deploy Datasette via Homebrew or 'uv tool install', ensuring that LLM functionality is accessible even when the standalone LLM CLI is not present in the user's $PATH.\n\nThe update introduces a new 'datasette llm' sub-command, which exposes standard LLM command-line interface capabilities directly within the Datasette environment. This integration allows for centralized API key configuration and management, streamlining the workflow for developers building LLM-powered tools on top of the Datasette ecosystem.",
+      "takeaways": [
+        "**Version:** datasette-llm 0.2a0 released on December 5, 2026.",
+        "**Core Functionality:** Adds a 'datasette llm' sub-command to enable standard LLM CLI operations within Datasette.",
+        "**Dependency Management:** Designed as a base dependency for other plugins, specifically ensuring that the 'LLM' tool is available regardless of how Datasette was installed.",
+        "**Installation Fix:** Resolves path conflicts for users installing via Homebrew or 'uv tool install' where the standalone LLM binary was previously inaccessible."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "ea1ea82aff364a7e",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+    "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+    "publishedAt": "2026-12-05T22:46:47.000Z",
+    "fetchedAt": "2026-12-06T01:53:29.503Z",
+    "contentHash": "af0a65129509dff0",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Terrence O’Brien",
+    "contentSnippet": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir’s holiday party. Dozens of artists, including residents like DJ Haram, have spoken out against Pioneer Works. And it was forced to cancel its Press Play literary arts festival, and a security guard was arrested for assaulting a Hell Gate reporter covering protests outside the event. According to reports, most staff only found out who was renting the space as Palantir began loadout for its party, prompting the resignation of at least one employee. Artists began canceling appearances almost immediately, and Finnegan Shannon and LaJuné McMillian ended their interactive installations two weeks early. [Media: https://twitter.com/hellgateny/status/2129284970925424967?s=46] Palatir, a government and military contractor that has reportedly worked with ICE for many years, is seen as standing in direct contrast to the mission of Pioneer Works and the artists in its community. The venue acknowledged this in a statement saying: > Last night, we had a private rental in our space for a company whose mission is misaligned with ours. We should not have accepted this booking. Rental income supports our programs, but it does not justify every client … We got this wrong, and we’re sorry. Pioneer Works remains committed to arts, science and free expression, and our commitments to these values and to our community haven’t changed. We will work tirelessly to earn back your trust. Pioneer Works also said it will develop a “formal policy for evaluating and approving corporate rentals,” which it plans to share by January 15, 2027.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/image.webp?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing significant backlash following its decision to host a private holiday party for Palantir, a government and military contractor frequently criticized for its long-standing work with ICE. The event triggered immediate protests, resulting in the arrest of a security guard for assaulting a reporter from Hell Gate. The controversy led to the cancellation of the venue's Press Play literary arts festival and the early termination of interactive installations by artists Finnegan Shannon and LaJuné McMillian. At least one staff member resigned, citing the lack of transparency regarding the booking, which most employees reportedly discovered only as loadout began.\n\nIn response to the fallout, Pioneer Works issued a formal apology, acknowledging that the rental was misaligned with the organization's mission of supporting arts, science, and free expression. The venue stated that while rental income is necessary to support its programming, it does not justify accepting all clients. To address the community's concerns, Pioneer Works has committed to developing a formal policy for evaluating and approving future corporate rentals, with a target release date of January 15, 2027.",
+      "takeaways": [
+        "**Operational Fallout:** The controversy forced the cancellation of the Press Play literary arts festival and the early closure of artist installations by Finnegan Shannon and LaJuné McMillian.",
+        "**Security Incident:** A security guard at the venue was arrested for assaulting a reporter from the outlet Hell Gate during protests outside the event.",
+        "**Internal Transparency:** Most Pioneer Works staff were unaware of the identity of the corporate client until the loadout process for the party had already commenced.",
+        "**Policy Reform:** Pioneer Works has pledged to publish a formal, transparent policy for vetting future corporate rental clients by January 15, 2027."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "30dcb36e482c6904",
     "canonicalUrl": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
     "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
@@ -214,7 +300,7 @@
     "contentSnippet": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots and other mechanical devices in the real world. Oliver spent years working on self-driving cars, and you’ll hear him say he thinks the industry went about them all wrong — that the systems used for self-driving are pretty narrow. And world models trained on vast amounts of video would be much more robust, the same way large language models trained on vast amounts of text are much more flexible than traditional software. As Oliver sees it, this could be the secret to unlocking a robotic explosion, and the market for the video data to train these world models is enormous and growing. After our talk, a data vendor literally snuck backstage to pitch Oliver on sourcing whatever video data he wanted at a rate of $100 per hour of video, which apparently is quite high. It was a remarkable scene. Of course, I also had a lot of questions about what it might mean to build robots like this. There’s the obvious Terminator scenario, but also more prosaic safety and alignment concerns, especially for robots in the home. I also wanted to know where the compute for these robots would live, what other kinds of technologies we’d need to invent to make this work, and whether any of this is possible in our current political climate given that most of the world’s robots are currently made in China. Oliver was game to go deep on all of it. We ended by talking about what a computer might even look like in five years. It was some real Decoder stuff. Before we get going, do me a favor and subscribe to Decoder on YouTube, where we put out new episodes every Monday and Thursday. Okay: Odyssey CEO Oliver Cameron. Here we go. This interview has been lightly edited by length and clarity. Hey, everybody. I am very excited to welcome to the stage Oliver Cameron, the CEO of Odyssey. It’s great to see you. All right. I have so many questions for you. Let’s begin. When are the robots going to take all of our jobs, Oliver? When are the robots going to take all of our jobs? Hard to put a timeline. I come from driverless cars. We got into a lot of trouble putting dates on things. But I guess one way to look at it would be to look at the data sets that these models are training on an",
     "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DCD-Odyssey_Oliver-Cameron.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
     "category": "Robotics & Hardware",
-    "lab": "SpaceX & xAI",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Odyssey CEO Oliver Cameron, a veteran of the autonomous vehicle industry, is developing 'world models' designed to control robots and mechanical devices in real-world environments. Cameron argues that traditional self-driving software architectures are too narrow and that the future of robotics lies in training models on massive video datasets, mirroring the flexibility that large language models achieved through text-based training. This approach aims to move beyond rigid, rule-based systems toward more robust, generalized robotic intelligence.\n\nThe commercial landscape for this technology is rapidly evolving, with a high demand for high-quality video training data. During the interview, Cameron noted that data vendors are actively pitching video sourcing services, with one vendor offering data at a rate of $100 per hour of video—a price point Cameron characterized as notably high. The development of these models raises significant questions regarding safety, alignment for home-based robotics, the physical location of compute resources, and the geopolitical implications of a supply chain currently dominated by Chinese manufacturing.",
@@ -10655,84 +10741,6 @@
       ],
       "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "1fef03c544d61448",
-    "canonicalUrl": "https://arxiv.org/abs/2612.03907",
-    "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T04:26:25.526Z",
-    "contentHash": "c23f032e3b1d18ef",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Wenjun Feng, Yifei Shen, Hao Liu, Jinbo Sun",
-    "contentSnippet": "Scaling large language models has relied on growing parameters, data, and compute together, leaving open how far efficiency can be pushed at fixed parameter count, in both finite-data and fresh-data regimes. A natural route is superposition, reusing shared weights for multiple computation steps along the two orthogonal dimensions of autoregressive modeling. Vertical depth loops iterate shared layers within each token, while horizontal cross-token loops pass each position's final state to the next token. Unifying both promises compounding gains, yet naive single-stream composition creates a representational conflict between token identity and carried history, trailing a plain Looped baseline at matched compute. Guided by ablations and mechanistic analysis, we introduce the Recurloop Transformer, combining gated RMS-rescaled feedback, asymmetric two-stream multiplexing, and a periodic multi-pass schedule, where preserving an unperturbed token pathway enables cleaner information fusion between current tokens and carried history. Across 113M-1.3B parameters, Recurloop outperforms standard and looped baselines at every scale under matched tokens and FLOPs, delivering up to 2.39x FLOP efficiency (2.0x without data repetition), higher effective dense capacity, and 1.64x-1.85x H100 wall-clock training speedups. At 1.3B, Recurloop also achieves substantially stronger entity tracking and scratchpad-free code execution while surpassing Qwen3.5-2B-Base on the ten-task mean and all four math and coding benchmarks. Full-prefix decoding with Parallel KV caching aligns inference with training, adding +7.6 points at 1.3B while retaining 87%-93% of single-pass decode speed. We release all models, data, and code.",
-    "category": "Open Source & Research",
-    "lab": "NVIDIA",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.03907",
-    "pdfUrl": "https://arxiv.org/pdf/2612.03907",
-    "summary": {
-      "tldr": "Scaling large language models has relied on growing parameters, data, and compute together, leaving open how far efficiency can be pushed at fixed parameter count, in both finite-data and fresh-data regimes. A natural route is superposition, reusing shared weights for multiple computation steps along the two orthogonal dimensions of autoregressive modeling. Vertical depth loops iterate shared layers within each token, while horizontal cross-token loops pass each position's final state to the next token.\n\nUnifying both promises compounding gains, yet naive single-stream composition creates a representational conflict between token identity and carried history, trailing a plain Looped baseline at matched compute. Guided by ablations and mechanistic analysis, we introduce the Recurloop Transformer, combining gated RMS-rescaled feedback, asymmetric two-stream multiplexing, and a periodic multi-pass schedule, where preserving an unperturbed token pathway enables cleaner information fusion between current tokens and carried history. Across 113M-1.3B parameters, Recurloop outperforms standard and looped baselines at every scale under matched tokens and FLOPs, delivering up to 2.39x FLOP efficiency (2.0x without data repetition), higher effective dense capacity, and 1.64x-1.85x H100 wall-clock training speedups.",
-      "takeaways": [
-        "At 1.3B, Recurloop also achieves substantially stronger entity tracking and scratchpad-free code execution while surpassing Qwen3.5-2B-Base on the ten-task mean and all four math and coding benchmarks.",
-        "Full-prefix decoding with Parallel KV caching aligns inference with training, adding +7.6 points at 1.3B while retaining 87%-93% of single-pass decode speed.",
-        "We release all models, data, and code."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "fd355c8c0eb7f917",
-    "canonicalUrl": "https://arxiv.org/abs/2612.04334",
-    "title": "Native Autoregressive Few-step Video Diffusion Model",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T04:26:25.526Z",
-    "contentHash": "a08546673c0b7aa0",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Haoyu Wu, Weiyang Jin, Sijin Chen, Jun-hao Zhuang",
-    "contentSnippet": "We study whether we can train a native autoregressive video generation model without bidirectional pretraining. Video is a causal visual representation for temporal evolution, yet the common practice of training autoregressive video generators starts from a bidirectional pretrained model, requiring an additional ODE-init stage to bridge the gap between bidirectional and AR models, yielding suboptimal performance. Our method introduces (1) multi-step autoregressive video pretraining with an independent KV writer and Decoupled Muon optimizer for faster convergence and better performance; and (2) Causal Score Distillation (CSD) that removes the need for a bidirectional score model in few-step distillation. For image-to-video generation on UCF-101, our NAR consistently outperforms the bidirectional model by 21.5% and bidirectional-teacher-forcing training by 24.2% in FVD. Evaluated on VBench text-to-video generation, our NAR outperforms Wan2.1-1.3B and MAGI-1-4.5B, and is comparable to Causal Forcing. To the best of our knowledge, we present the first complete native autoregressive video pipeline from pretraining to few-step distillation, achieving high-quality, few-step video generators.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.04334",
-    "pdfUrl": "https://arxiv.org/pdf/2612.04334",
-    "summary": {
-      "tldr": "We study whether we can train a native autoregressive video generation model without bidirectional pretraining. Video is a causal visual representation for temporal evolution, yet the common practice of training autoregressive video generators starts from a bidirectional pretrained model, requiring an additional ODE-init stage to bridge the gap between bidirectional and AR models, yielding suboptimal performance. Our method introduces (1) multi-step autoregressive video pretraining with an independent KV writer and Decoupled Muon optimizer for faster convergence and better performance; and (2) Causal Score Distillation (CSD) that removes the need for a bidirectional score model in few-step distillation.\n\nFor image-to-video generation on UCF-101, our NAR consistently outperforms the bidirectional model by 21.5% and bidirectional-teacher-forcing training by 24.2% in FVD. Evaluated on VBench text-to-video generation, our NAR outperforms Wan2.1-1.3B and MAGI-1-4.5B, and is comparable to Causal Forcing. To the best of our knowledge, we present the first complete native autoregressive video pipeline from pretraining to few-step distillation, achieving high-quality, few-step video generators.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2c49b9104d082a47",
-    "canonicalUrl": "https://arxiv.org/abs/2612.04347",
-    "title": "TTT-Drive: Test-Time Scene Memory for Feed-Forward Dynamic Urban Reconstruction",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-04T04:26:25.526Z",
-    "contentHash": "ea736f9df01063be",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Duochao Shi, Weijie Wang, Donny Y. Chen, Huanyi Zheng",
-    "contentSnippet": "Feed-forward reconstruction of urban driving scenes must aggregate synchronized multi-camera observations over long temporal horizons while preserving moving traffic participants. Existing methods often rely on global cross-view attention, whose quadratic cost becomes prohibitive for long driving clips. We present TTT-Drive, a local-to-global framework tailored to this structure: views synchronized at each timestep first exchange spatial evidence, and the resulting features are then aggregated into a TTT fast-weight memory. This hierarchy bounds explicit attention while enabling long-range temporal aggregation. To model motion, we separate static and dynamic Gaussians, propagate dynamic instances using object-motion cues, and apply dynamic-region and temporal-warp supervision. On long-horizon nuScenes and zero-shot Waymo and Argoverse 2 evaluations, TTT-Drive outperforms the evaluated baselines in full-image and dynamic-region quality while remaining feasible at horizons where several attention-based methods run out of memory. Our project page: https://aim-uofa.github.io/TTT-Drive/",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.04347",
-    "pdfUrl": "https://arxiv.org/pdf/2612.04347",
-    "summary": {
-      "tldr": "Feed-forward reconstruction of urban driving scenes must aggregate synchronized multi-camera observations over long temporal horizons while preserving moving traffic participants. Existing methods often rely on global cross-view attention, whose quadratic cost becomes prohibitive for long driving clips. We present TTT-Drive, a local-to-global framework tailored to this structure: views synchronized at each timestep first exchange spatial evidence, and the resulting features are then aggregated into a TTT fast-weight memory.\n\nThis hierarchy bounds explicit attention while enabling long-range temporal aggregation. To model motion, we separate static and dynamic Gaussians, propagate dynamic instances using object-motion cues, and apply dynamic-region and temporal-warp supervision. On long-horizon nuScenes and zero-shot Waymo and Argoverse 2 evaluations, TTT-Drive outperforms the evaluated baselines in full-image and dynamic-region quality while remaining feasible at horizons where several attention-based methods run out of memory.",
-      "takeaways": [
-        "Our project page: https://aim-uofa.github.io/TTT-Drive/."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
   }
