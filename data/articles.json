@@ -1,5 +1,174 @@
 [
   {
+    "id": "2a85c7e34ed3dd7f",
+    "canonicalUrl": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+    "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+    "publishedAt": "2026-12-06T21:42:49.000Z",
+    "fetchedAt": "2026-12-07T00:36:16.322Z",
+    "contentHash": "09721da5bb5085d5",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Jagmeet Singh",
+    "contentSnippet": "Anything , a San Francisco-based vibe-coding startup, is shutting down its AI-powered app builder just over a year after raising funding at a $100 million valuation .\n\nThe startup notified users of the shutdown in an email over the weekend. In a notice on its website, it also said it will disable its app editor on December 11 and discontinue hosting services on January 4, 2027, taking apps running on the platform offline.\n\nUsers will have until March 4 to export or migrate their projects before their code, databases, and other assets are permanently deleted, the startup said.\n\nOn its website, Anything is recommending that users migrate their apps to rival vibe-coding platform Replit. Users can alternatively export their code, databases, assets, and secrets in a single ZIP file and transfer their domains to another registrar.\n\nAnything competes with the likes of Lovable and Replit in the crowded vibe-coding market, where users can build apps by describing what they want in plain English. Founded by Dhruv Amin and Marcus Lowe, the startup raised $11 million at a $100 million valuation last year from investors including Footwork, Uncork Capital, Bessemer Venture Partners, and M13. At the time, it said it had hit a $2 million revenue run rate within two weeks of launching its vibe-coding platform.\n\nThe startup also spent $2 million in December last year just to acquire the Anything.com domain as part of its push to help users build apps and make money online.\n\nEarlier this year, Anything clashed with Apple, as the iPhone maker twice removed the startup’s app from the App Store. Anything publicly criticized Apple in April after months of unsuccessful attempts to resolve the dispute. The startup also began exploring alternative ways for users to build iPhone apps, including through iMessage.\n\nAnything expanded beyond vibe coding in August with the launch of Skydive, a platform that lets users build and deploy AI agents. However, in a separate announcement late last week, Skydive said it had decided to take the product in a new direction and would wind down its existing platform on January 4.\n\nSkydive said it would refund users any unused prepaid credits by January 4 and give them until March 5 to export their agents before permanently deleting all remaining data by April 4.\n\n“We’ve made the hard decision to take Anything in a new direction. It will no longer be an",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "San Francisco-based 'vibe-coding' startup Anything is shutting down its AI-powered app builder just over a year after achieving a $100 million valuation. The company, founded by Dhruv Amin and Marcus Lowe, raised $11 million from investors including Footwork, Uncork Capital, Bessemer Venture Partners, and M13. The platform, which allowed users to build applications via natural language prompts, will disable its editor on December 11, 2026, and discontinue hosting services on January 4, 2027. Users have until March 4, 2027, to export their code, databases, and assets before permanent deletion.\n\nIn addition to the core app builder, the company is winding down 'Skydive,' an AI agent platform launched in August. Skydive will cease operations on January 4, with a data deletion deadline of April 4. Anything is officially recommending that users migrate their projects to competitor Replit. The startup previously claimed a $2 million revenue run rate within two weeks of its initial launch and spent $2 million to acquire the Anything.com domain. The company faced significant friction earlier this year, including two removals from the Apple App Store, which led to public disputes with the iPhone maker.",
+      "takeaways": [
+        "**Shutdown Timeline:** App editor access ends December 11, 2026; hosting services terminate January 4, 2027; final data export deadline is March 4, 2027.",
+        "**Financial History:** The startup raised $11 million at a $100 million valuation and reported a $2 million revenue run rate shortly after its initial launch.",
+        "**Domain Investment:** The company spent $2 million in December 2025 to acquire the Anything.com domain name.",
+        "**Skydive Wind-down:** The AI agent platform Skydive will cease operations on January 4, 2027, with unused prepaid credits to be refunded by that date.",
+        "**Competitive Landscape:** Anything is directing its user base of 1.5 million builders to migrate to Replit, a direct competitor in the vibe-coding market."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "3159b97282b2cc36",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+    "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+    "publishedAt": "2026-12-06T21:40:29.000Z",
+    "fetchedAt": "2026-12-07T00:36:16.939Z",
+    "contentHash": "e6687b35e9d5bfe3",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6) . Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases.\n\nIn this video demo I use Datasette Apps to build a custom dashboard app against iNaturalist pelican sightings data.\n\nRead more about the plugin in the datasette-apps README .\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a link post by Simon Willison, posted on 6th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison has introduced 'Datasette Apps,' a new plugin functionality for the Datasette ecosystem that enables users to build custom HTML and JavaScript applications directly within the Datasette interface. These applications operate within a sandboxed environment, providing controlled, secure access to execute SQL queries against attached databases.\n\nThe feature is designed to facilitate the creation of custom dashboards and data-driven interfaces, as demonstrated by a use case involving iNaturalist pelican sightings data. The plugin allows developers to leverage standard web technologies to visualize and interact with structured data stored in Datasette instances without requiring external hosting or complex backend infrastructure.",
+      "takeaways": [
+        "**Core Functionality:** Datasette Apps allow for the creation of custom HTML/JS applications that run inside the Datasette environment.",
+        "**Security Model:** Applications are executed within a sandbox that restricts and controls access to attached databases.",
+        "**Use Case:** The plugin is intended for building custom dashboards and data-driven interfaces directly against existing datasets.",
+        "**Documentation:** Technical details and implementation guides are available via the datasette-apps README."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "b6ed7718b1b90990",
+    "canonicalUrl": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
+    "title": "SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing",
+    "publishedAt": "2026-12-06T21:03:40.000Z",
+    "fetchedAt": "2026-12-07T00:36:16.322Z",
+    "contentHash": "1528f63651bae381",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Anthony Ha",
+    "contentSnippet": "Posted: 1:03 PM PST · December 6, 2026 Image Credits: NBC/Saturday Night Live Anthony Ha SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing It was probably inevitable that this weekend’s episode of Saturday Night Live would open with a sketch about Nvidia CEO Jensen Huang’s hearing with the U.S. Senate.\n\nSNL has been paying closer attention to tech executives this season, featuring impressions of Dario Amodei , Elon Musk , and even squeezing all the biggest names into a single sketch.\n\nThe show’s version of the Huang hearing is a little less biting — in fact, it’s kind of a mess, maybe because the real hearing was already so over-the-top. But if nothing else, it’s an excuse for SNL to welcome some popular former cast members back into the fold.\n\nFirst, we have Bowen Yang returning as Huang, who in his opening statement declares, “Throughout my entire testimony today I will be making two points very clear: One, I am the only person who can run my company. And two, I have no idea how that company works .”\n\nYang soon cedes the spotlight to Senator Elizabeth Warren — who’s dramatically revealed to be played by Kate McKinnon.\n\n“Yeah, I’m back, kiddos,” she says. “I’ve been waiting a long time for this one. This [is] my GTA VI.”\n\nNewsletters See More Subscribe for the industry’s biggest tech news Related AI Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’\n\n<img width=\"655\" height=\"375\" src=\"https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?w=655\" class=\"attachment-card-block-16x9 size-card-block-16x9 wp-post-image\" alt=\"\" decoding=\"async\" loading=\"lazy\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png 2176w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=150,86 150w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=300,172 300w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=768,439 768w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=680,389 680w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=1200,687 1200w, https://techcrunch.com/wp-content/uploads/2026/12/Nv",
+    "category": "Business & Big Tech",
+    "lab": "NVIDIA",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Saturday Night Live featured a sketch parodying the recent U.S. Senate hearing involving Nvidia CEO Jensen Huang. The sketch, which aired on the December 6, 2026 episode, utilized former cast members to portray the key figures, with Bowen Yang playing Jensen Huang and Kate McKinnon returning to the show to play Senator Elizabeth Warren.\n\nIn the sketch, the character of Huang opens his testimony by claiming he is the only person capable of running Nvidia while simultaneously admitting he does not understand how the company functions. The segment serves as a satirical take on the actual Senate proceedings, which have recently drawn significant public and political attention regarding Nvidia's leadership and operations.",
+      "takeaways": [
+        "**Cast Portrayals:** Bowen Yang returned to play Nvidia CEO Jensen Huang, while former cast member Kate McKinnon portrayed Senator Elizabeth Warren.",
+        "**Sketch Content:** The parody focused on the premise that Huang is the sole individual capable of managing Nvidia despite lacking operational knowledge of the company.",
+        "**SNL Tech Coverage:** The show has increased its focus on tech executives this season, having previously featured impressions of Dario Amodei and Elon Musk."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "5a04c1dedaceb89b",
+    "canonicalUrl": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+    "title": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes",
+    "publishedAt": "2026-12-06T20:29:22.000Z",
+    "fetchedAt": "2026-12-07T00:36:16.322Z",
+    "contentHash": "b288f0841d3d2a03",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Anthony Ha",
+    "contentSnippet": "Posted: 12:29 PM PST · December 6, 2026 Image Credits: Win McNamee / Getty Images Anthony Ha Attorney General Todd Blanche doesn’t think Nvidia committed any crimes U.S. Attorney General Todd Blanche appeared on multiple Sunday news shows to declare he’s seen no evidence that Nvidia has committed any crimes.\n\n“I’ve said it repeatedly, and I’ll say it again this morning: We don’t have evidence that Nvidia is violating our criminal laws, and we do view them as a good corporate citizen,” Blanche said on Meet the Press .\n\nHis comments come after Nvidia CEO Jensen Huang appeared before the House and the Senate this week, with committee chairmen in the House criticizing him for “willful blindness to his role in our national security,” while Senator Elizabeth Warren suggested that Huang lied to Congress and should be prosecuted.\n\nBlanche, who was previously a defense lawyer for Huang’s ally Donald Trump , said that “based on watching the hearing,” he did not believe either Nvidia or Huang had broken any laws. He also said the Justice Department is conducting multiple investigations seeking to answer, “How are these companies getting these servers to China?” In his view, “To do that, they have to lie to Nvidia.”\n\nAs for Alice Huang, the Megaspeed executive with whom Jensen Huang confessed to having an affair, Blanche said on Face the Nation , “I don’t even know that she is a spy, right?”\n\nNewsletters See More Subscribe for the industry’s biggest tech news Related AI Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’\n\n<img width=\"655\" height=\"375\" src=\"https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?w=655\" class=\"attachment-card-block-16x9 size-card-block-16x9 wp-post-image\" alt=\"\" decoding=\"async\" loading=\"lazy\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png 2176w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=150,86 150w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=300,172 300w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=768,439 768w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=680,389 680w, https://techcrunch.com/wp-cont",
+    "category": "Robotics & Hardware",
+    "lab": "NVIDIA",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "U.S. Attorney General Todd Blanche has publicly stated that the Department of Justice currently lacks evidence that Nvidia has violated criminal laws. Speaking on multiple Sunday news programs, including 'Meet the Press,' Blanche characterized Nvidia as a 'good corporate citizen.' These comments follow recent congressional testimony by Nvidia CEO Jensen Huang, during which House committee chairmen accused him of 'willful blindness' regarding national security, and Senator Elizabeth Warren suggested that Huang provided false testimony to Congress and should face prosecution.\n\nBlanche, who previously served as a defense attorney for Donald Trump, clarified that his assessment is based on his review of the recent hearings. He noted that the Justice Department is actively investigating how Nvidia servers are reaching China, positing that third parties must be deceiving Nvidia to circumvent export controls. Additionally, Blanche addressed public scrutiny regarding Jensen Huang’s admitted affair with Megaspeed executive Alice Huang, stating there is no confirmed evidence that she is a spy.",
+      "takeaways": [
+        "**DOJ Stance:** Attorney General Todd Blanche stated there is no evidence of criminal wrongdoing by Nvidia.",
+        "**Congressional Criticism:** House committee chairmen accused Jensen Huang of 'willful blindness' to national security, while Senator Elizabeth Warren called for his prosecution for allegedly lying to Congress.",
+        "**Ongoing Investigations:** The Justice Department is conducting multiple probes into the unauthorized diversion of Nvidia servers to China.",
+        "**Executive Conduct:** Blanche addressed the affair between Jensen Huang and Megaspeed executive Alice Huang, noting a lack of evidence regarding espionage allegations."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "dadeb4efdae313a1",
+    "canonicalUrl": "https://siliconangle.com/2026/12/06/ai-journey-banco-santa-cruz-thecube-aifactoriesdatacenters/",
+    "title": "Beyond AI experimentation: Banco Santa Cruz maps its agentic future",
+    "publishedAt": "2026-12-06T20:11:06.000Z",
+    "fetchedAt": "2026-12-07T00:36:16.937Z",
+    "contentHash": "159145d54ad42e34",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Mark Albertson",
+    "contentSnippet": "UPDATED 15:11 EST / DECEMBER 06 2026\n\nBeyond AI experimentation: Banco Santa Cruz maps its agentic future\n\nOne of the Dominican Republic’s largest and fastest-growing private banks is preparing to expand its use of AI. Banco Santa Cruz is taking an incremental approach to adoption, ensuring the necessary controls for data security and privacy are in place.\n\n“We are planning actually to be more aggressive regarding AI, but we’re taking all the steps by being careful,” said Luis Motta (pictured), chief innovation officer of Banco Santa Cruz. “It’s a little bit scary at the beginning, mainly regarding the information security and the compliance and legal. We are taking care, and we are trying to move forward [with] understanding the technology.”\n\nMotta spoke with theCUBE’s Gemma Allen for theCUBE + NYSE Wired: AI Factories – Data Centers of the Future interview series, during an exclusive broadcast on theCUBE, SiliconANGLE Media’s livestreaming studio. They discussed the bank’s hybrid infrastructure and plans to adopt AI agents.\n\nInfrastructure for the AI journey\n\nBanco Santa Cruz has a multiyear relationship with Dell Technologies Inc., using the tech giant’s servers to run AI models in on-premises computing environments while also planning for its future data center needs. The bank is building its AI infrastructure based on a hybrid model, according to Motta.\n\n“We’re doing a few things on cloud, and we’re planning to do other things on-premises,” Motta told theCUBE. “Dell is helping us not only with the infrastructure; they’re helping us as well in understanding the use cases, what we actually can do that generates value for our customers.”\n\nThe bank also plans to introduce AI agents into its workforce while addressing employees’ concerns about potential job displacement. The bank has been conducting pilots and testing voice AI models, with broader deployment planned for 2027.\n\n“We are understanding the processes that we need to get better and improve, not only the processes facing our customers, but the processes we’ve got in the back office as well,” Motta said. “People are afraid as well of losing their jobs, and that’s not what we’re planning to do. What we’re planning to do is to give people that new tool to improve their job by 10x. We need the human in the loop, we need control.”\n\nHere’s the complete video interview, part of SiliconANGLE’s and theCUBE’",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Banco Santa Cruz, a major private bank in the Dominican Republic, is transitioning from AI experimentation to a structured, agentic deployment strategy. Chief Innovation Officer Luis Motta confirmed the bank is prioritizing a hybrid infrastructure model, utilizing Dell Technologies servers for on-premises AI workloads while maintaining select cloud-based operations. The bank is currently conducting pilot programs focused on voice AI models, with a roadmap for broader enterprise-wide deployment scheduled for 2027.\n\nThe bank’s strategy emphasizes a 'human-in-the-loop' framework to address internal concerns regarding job displacement and regulatory compliance. Motta stated that the primary objective for AI agents is to augment employee productivity by a factor of 10x rather than replacing staff. The implementation covers both customer-facing applications and back-office process optimization, with Dell Technologies providing both the underlying hardware infrastructure and strategic consulting on high-value AI use cases.",
+      "takeaways": [
+        "**Infrastructure Strategy:** Banco Santa Cruz utilizes a hybrid model, combining on-premises Dell Technologies servers with cloud services to manage AI workloads.",
+        "**Deployment Timeline:** The bank is currently in the pilot and testing phase for voice AI models, with plans for broader deployment across the organization in 2027.",
+        "**Operational Focus:** AI initiatives are split between customer-facing applications and back-office process improvements, with a strict requirement for human-in-the-loop oversight.",
+        "**Strategic Goal:** The bank aims to use AI agents as productivity tools to increase employee output by 10x, explicitly positioning the technology as a supplement to the existing workforce."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "2d5f451276cd678e",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+    "title": "Apple could build an App Store for AI agents",
+    "publishedAt": "2026-12-06T19:11:59.000Z",
+    "fetchedAt": "2026-12-07T00:36:16.323Z",
+    "contentHash": "cb79b8e39c689cf3",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Terrence O’Brien",
+    "contentSnippet": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg’s Mark Gurman suggests the company might go further, essentially bundling an app with its own AI agent that Siri could hook into. This would let Apple update its model for the AI age without fully abandoning the App Store model that has been so successful for it. But Gurman suggests that might not be enough to help the company catch up, calling it a “legacy approach to software.” He says the HomeView is a perfect example of how the company is failing to be forward-thinking enough: > The HomeView would be considerably more interesting if it were built around AI agents, serving as an autonomous household manager capable of proactively providing users with relevant information throughout the day and getting things done on their behalf, in part by sensing what’s happening around it. Instead, the HomeView’s operating system is a mashup of iOS, tvOS and CarPlay, complete with a home screen grid of apps, widgets and iPhone-like touch app interfaces.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Siri-AI-Being-invoked-3.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Apple is reportedly exploring a strategy to integrate third-party AI agents into its ecosystem by potentially creating a dedicated App Store section or bundling AI-enabled apps that Siri can interface with directly. This approach aims to modernize Siri into a fully agentic chatbot while maintaining the company's established App Store revenue and distribution model. By allowing Siri to hook into third-party services, Apple seeks to bridge the gap between its legacy software infrastructure and the emerging demand for autonomous AI capabilities.\n\nHowever, industry analysis from Bloomberg’s Mark Gurman suggests this strategy may be insufficient to compete with more forward-thinking AI-native platforms. Gurman cites the upcoming 'HomeView' device as a primary example of this limitation; rather than functioning as an autonomous household manager capable of proactive, agentic task execution, the device reportedly utilizes a hybrid operating system derived from iOS, tvOS, and CarPlay. This design relies on a traditional grid of apps and widgets, which Gurman characterizes as a 'legacy approach' that fails to leverage the full potential of agentic AI to sense and act on user needs.",
+      "takeaways": [
+        "**Siri Evolution:** Apple is actively developing Siri into a fully agentic AI chatbot capable of integrating with third-party services.",
+        "**Distribution Strategy:** The company is considering a dedicated App Store section or app bundling to facilitate third-party AI agent integration.",
+        "**HomeView Architecture:** The upcoming HomeView device will run on a mashup of iOS, tvOS, and CarPlay rather than an AI-native operating system.",
+        "**Strategic Critique:** Mark Gurman argues that Apple's reliance on traditional app-grid interfaces for new hardware represents a failure to adopt a truly proactive, agentic AI paradigm."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "91ae6dc2d53c57a8",
     "canonicalUrl": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
     "title": "Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’",
@@ -89,25 +258,25 @@
   {
     "id": "457c231f24523e06",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
-    "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+    "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
     "publishedAt": "2026-12-05T23:57:34.000Z",
-    "fetchedAt": "2026-12-06T01:53:30.261Z",
-    "contentHash": "a198c03488c60a40",
+    "fetchedAt": "2026-12-07T00:36:16.939Z",
+    "contentHash": "015aa266595bdee9",
     "sourceId": "simon-willison",
     "sourceName": "Simon Willison AI",
     "author": "Simon Willison AI",
-    "contentSnippet": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) . A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database.\n\nThis demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data.\n\nI recorded the video using the agent.datasette.io preview instance, which you can sign in to with GitHub (authentication is there purely to discourage abuse) to try out Datasette Agent yourself.\n\nI've also updated the datasette.io homepage to show the advent calendar:\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a link post by Simon Willison, posted on 5th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "contentSnippet": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5) . A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database.\n\nThis demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data.\n\nI recorded the video using the agent.datasette.io preview instance, which you can sign in to with GitHub (authentication is there purely to discourage abuse) to try out Datasette Agent yourself.\n\nI've also updated the datasette.io homepage to show the advent calendar:\n\nRecent articles Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 Ladybird's first alpha release - 23rd November 2026 This is a link post by Simon Willison, posted on 5th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
     "imageUrl": "https://static.simonwillison.net/static/2026/datasette-advent.webp",
     "category": "LLMs & GenAI",
     "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "Simon Willison has introduced Datasette Agent, an AI-powered assistant designed to facilitate data exploration and analysis within SQLite databases via the Datasette platform. The tool enables users to interact with database contents through natural language queries, streamlining the process of extracting insights from structured data stored in SQLite files.\n\nA key feature of the Datasette Agent is its integration with Datasette Charts, allowing users to request visual data representations and perform complex tasks such as adding annotations to charts to explain specific data gaps or trends. The tool is currently available for public testing via a preview instance at agent.datasette.io, which requires GitHub authentication to mitigate potential abuse.",
+      "tldr": "Simon Willison has introduced Datasette Agent, an AI-powered assistant designed to facilitate the analysis and exploration of data stored within SQLite databases via the Datasette platform. The tool is currently available as a preview instance at agent.datasette.io, which requires GitHub authentication to mitigate potential abuse.\n\nThe agent integrates directly with Datasette Charts, enabling users to issue natural language commands to generate visualizations and perform data analysis. A key feature demonstrated is the ability to request the agent to add specific annotations to charts, providing contextual explanations for anomalies or gaps in the visualized datasets.",
       "takeaways": [
-        "**Platform Integration:** Datasette Agent functions as an AI assistant specifically built for the Datasette ecosystem to query and analyze SQLite databases.",
-        "**Visualization Capability:** The agent supports Datasette Charts, enabling users to generate visualizations and request contextual annotations directly through natural language prompts.",
-        "**Access Model:** A public preview instance is hosted at agent.datasette.io, utilizing GitHub OAuth for user authentication to prevent service abuse.",
-        "**Developer Context:** The release is part of the 'Datasette Advent' series, documented by Simon Willison on December 5, 2026."
+        "**Platform Integration:** Datasette Agent functions as an AI assistant specifically for SQLite databases managed through the Datasette ecosystem.",
+        "**Visualization Capability:** The tool supports Datasette Charts, allowing users to manipulate and annotate data visualizations through conversational prompts.",
+        "**Access Method:** A live preview is hosted at agent.datasette.io, requiring GitHub login for user authentication.",
+        "**Release Context:** The announcement was published on December 5, 2026, as part of the 'Datasette Advent' series."
       ],
       "impact": "Medium",
       "readTimeMinutes": 1,
@@ -10598,155 +10767,6 @@
       "tldr": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
       "takeaways": [],
       "impact": "Medium",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "8dcd8a4a45beed79",
-    "canonicalUrl": "https://arxiv.org/abs/2612.02954v1",
-    "title": "Beyond Routing Flips: Asymmetric Silencing, Phase Bifurcation, and Bitwise-Exact Diagnosis of MoE Reinforcement Learning",
-    "publishedAt": "2026-12-02T01:04:18.000Z",
-    "fetchedAt": "2026-12-03T03:03:23.032Z",
-    "contentHash": "90ae97cb757b43a8",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Zhiyuan Zhang",
-    "contentSnippet": "Prior work links train-inference mismatch to RL instability and MoE routing flips, yet leaves open how much mismatch survives routing replay, how upstream BF16 divergence interacts with PPO clipping at fixed weights, and why larger mismatch acts non-monotonically online. Using a bitwise-exact reference across three MoE families (16-48 layers) and 15 GRPO runs, we quantitatively resolve all three questions. Our row-scaled Ozaki integer reference reduces BF16 routing flips from 40.4% on OLMoE-1B-7B (16L), 59.7% on DeepSeek-V2-Lite (26L), and 95.8% on Qwen3-30B-A3B-Base (48L) to 0.000% ($|Δ\\mathrm{ppl}| \\le 0.04\\%$), with zero divergence across RTX 4090, A100, H100, and 4.87M online RL tokens; full-layer integer KV caching speeds its A100 decoder $14.16\\times$ (223.5 to 15.6 s, 0/788.6M BF16 diffs). When mismatch enters clipped GRPO ratios, PPO clipping--not ratio reweighting alone--induces asymmetric silencing that suppresses high-entropy positive-advantage signal ~2:1 over negative signal (-3.17% vs. -1.66%, driven by 3,427 unclipped $A 1.2$ tokens; 100/100 batches). Routing flips cascade $14.7\\times$ across depth yet explain ~70% of silencing, leaving a ~30% zero-flip floor beyond single-step routing replay; paradoxically, low-entropy tokens flip routes more (48.3% vs. 42.1%) with 0.00% silencing, and silencing peaks at prefill position 0 (1.09%) rather than sequence tails. Finally, warm AdamW curvature damps step-50 parameter shifts $4.6$--$14.5\\times$ below cold-start probes, and online rollouts decouple local clipping from endpoints: native logged runs over-sharpen in 3/3 seeds (exploratory -2.58 pp, 74.5% of the net drop on solidly solvable items), while $10\\times$ heavier noisy clipping blocks sharpening in 3/3 seeds, producing an orthogonal phase bifurcation and a null preregistered interaction (+0.20 pp, 90% CI [-5.60, +6.00]).",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.02954",
-    "pdfUrl": "https://arxiv.org/pdf/2612.02954.pdf",
-    "summary": {
-      "tldr": "Prior work links train-inference mismatch to RL instability and MoE routing flips, yet leaves open how much mismatch survives routing replay, how upstream BF16 divergence interacts with PPO clipping at fixed weights, and why larger mismatch acts non-monotonically online. Using a bitwise-exact reference across three MoE families (16-48 layers) and 15 GRPO runs, we quantitatively resolve all three questions. Our row-scaled Ozaki integer reference reduces BF16 routing flips from 40.4% on OLMoE-1B-7B (16L), 59.7% on DeepSeek-V2-Lite (26L), and 95.8% on Qwen3-30B-A3B-Base (48L) to 0.000% ($|Δ\\mathrm{ppl}| \\le 0.04\\%$), with zero divergence across RTX 4090, A100, H100, and 4.87M online RL tokens; full-layer integer KV caching speeds its A100 decoder $14.16\\times$ (223.5 to 15.6 s, 0/788.6M BF16 diffs).\n\nWhen mismatch enters clipped GRPO ratios, PPO clipping--not ratio reweighting alone--induces asymmetric silencing that suppresses high-entropy positive-advantage signal ~2:1 over negative signal (-3.17% vs. -1.66%, driven by 3,427 unclipped $A 1.2$ tokens; 100/100 batches). Routing flips cascade $14.7\\times$ across depth yet explain ~70% of silencing, leaving a ~30% zero-flip floor beyond single-step routing replay; paradoxically, low-entropy tokens flip routes more (48.3% vs.",
-      "takeaways": [
-        "42.1%) with 0.00% silencing, and silencing peaks at prefill position 0 (1.09%) rather than sequence tails.",
-        "Finally, warm AdamW curvature damps step-50 parameter shifts $4.6$--$14.5\\times$ below cold-start probes, and online rollouts decouple local clipping from endpoints: native logged runs over-sharpen in 3/3 seeds (exploratory -2.58 pp, 74.5% of the net drop on solidly solvable items), while $10\\times$ heavier noisy clipping blocks sharpening in 3/3 seeds, producing an orthogonal phase bifurcation and a null preregistered interaction (+0.20 pp, 90% CI [-5.60, +6.00])."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "6f37f60c45aefef4",
-    "canonicalUrl": "https://arxiv.org/abs/2612.02927v1",
-    "title": "CUAnything: Turning Programmatic Workflows into Computer-Use Environments",
-    "publishedAt": "2026-12-02T00:26:04.000Z",
-    "fetchedAt": "2026-12-03T03:03:23.032Z",
-    "contentHash": "73dc63efb6e561e8",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Yuchen Wang",
-    "contentSnippet": "Programmatic benchmarks provide executable tasks for agents that use APIs or structured tools. Evaluating screenshot-based agents on these tasks requires graphical interfaces that preserve their original success criteria. We introduce CUAnything, a pipeline that builds reusable graphical workbenches from source state and operation metadata for computer-use evaluation and data collection. A semantic contract specifies which operations, state transitions, and visible evidence each interface must preserve. Agents observe screenshots and act through mouse and keyboard inputs. Source graders score the resulting state or submitted answer. We instantiate the pipeline on 600 AutomationBench workflows and 246 OfficeQA questions and check alignment through replay and source grading. In a paired comparison on the 600 AutomationBench workflows, DeepSeek V4.1 Flash completes 56.17% of tasks through the API and 9.17% through the GUI under the evaluated configurations. Increasing the GUI step budget improves partial progress, while many workflows remain incomplete.",
-    "category": "Business & Big Tech",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.02927",
-    "pdfUrl": "https://arxiv.org/pdf/2612.02927.pdf",
-    "summary": {
-      "tldr": "Programmatic benchmarks provide executable tasks for agents that use APIs or structured tools. Evaluating screenshot-based agents on these tasks requires graphical interfaces that preserve their original success criteria. We introduce CUAnything, a pipeline that builds reusable graphical workbenches from source state and operation metadata for computer-use evaluation and data collection.\n\nA semantic contract specifies which operations, state transitions, and visible evidence each interface must preserve. Agents observe screenshots and act through mouse and keyboard inputs. Source graders score the resulting state or submitted answer.",
-      "takeaways": [
-        "We instantiate the pipeline on 600 AutomationBench workflows and 246 OfficeQA questions and check alignment through replay and source grading.",
-        "In a paired comparison on the 600 AutomationBench workflows, DeepSeek V4.1 Flash completes 56.17% of tasks through the API and 9.17% through the GUI under the evaluated configurations.",
-        "Increasing the GUI step budget improves partial progress, while many workflows remain incomplete."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "27049e1738fbdf30",
-    "canonicalUrl": "https://siliconangle.com/2026/12/01/forget-tokens-aws-shifts-enterprise-ai-business-metrics-awsreinvent/",
-    "title": "Forget tokens: how AWS and enterprises are shifting AI ROI to real business metrics",
-    "publishedAt": "2026-12-02T00:09:21.000Z",
-    "fetchedAt": "2026-12-02T03:28:52.470Z",
-    "contentHash": "22decdaa70bef685",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Kelly Knight",
-    "contentSnippet": "UPDATED 19:09 EST / DECEMBER 01 2026\n\nForget tokens: how AWS and enterprises are shifting AI ROI to real business metrics\n\nThe enterprise AI conversation is shifting from token counts to business metrics. Organizations that spent two years experimenting now want agents that move customer satisfaction, resolution rates and inventory turns.\n\nAmazon Web Services Inc. is pushing that shift into products built for business users rather than technologists. The company expanded Amazon Connect Customer this week with agentic capabilities designed to fix customer problems from start to finish. Token counts matter to technology chiefs, but business leaders care about the numbers they have always tracked, according to Colleen Aubrey (pictured), senior vice president of applied AI solutions at AWS.\n\n“For the business, it’s about the metrics they’ve always focused on,” Aubrey said. “What is my customer satisfaction? What is my resolution rate? What are my inventory turns?”\n\nAubrey spoke with theCUBE Research’s John Furrier and theCUBE’s Rebecca Knight at AWS re:Invent , during an exclusive broadcast on theCUBE, SiliconANGLE Media’s livestreaming studio. They discussed business metrics over token counts, Amazon Connect Customer’s shift from contact center to customer journey, and keeping agents within agreed bounds. (* Disclosure below.)\n\nFrom contact center to customer journey\n\nAmazon Connect Customer shows how far that thinking has traveled. The service began as a contact center tool, drawing on Amazon’s experience running its large customer service operation. Australian loyalty program Flybuys, which has more than 10 million members, cut customer service costs 24% even as it added 500,000 members, according to Aubrey.\n\n“Over the last 12 months, we’ve really pivoted to, this is not about the contact center,” Aubrey said. “This is about a customer journey. This is about the lifetime value of your relationship with a customer.”\n\nThat journey runs through departments that have long operated in isolation. New capabilities such as Predictive Insights and Resolutions are meant to carry a customer’s issue across those boundaries. Chief digital, marketing, customer experience and operations leaders are meeting in the same room to plan that work, Aubrey noted.\n\n“You need expertise, you need people rallying around a mission and laser-focused on moving some important metrics,” Aub",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "AWS is shifting its enterprise AI strategy from token-based consumption metrics to business-outcome KPIs, as detailed by Colleen Aubrey, SVP of applied AI solutions, at AWS re:Invent. The company is evolving its Amazon Connect platform from a contact center tool into a broader 'customer journey' management system. This shift emphasizes cross-departmental data integration, allowing organizations to track metrics like customer satisfaction, resolution rates, and inventory turns rather than technical model performance.\n\nKey product updates include the expansion of Amazon Connect Customer with new 'Predictive Insights' and 'Resolutions' capabilities designed to maintain context across organizational silos. Additionally, AWS is deploying 'Connect Decisions' for supply chain operations, currently utilized by TE Connectivity to manage inventory and capital spending for 1,500 planners. To manage the risks of autonomous agent scaling, AWS is introducing 'AWS Context' and 'AWS Greenlight,' the latter of which utilizes automated reasoning to enforce operational guardrails and keep agents within predefined business bounds.",
-      "takeaways": [
-        "**Customer Success Metric:** Australian loyalty program Flybuys reported a 24% reduction in customer service costs while simultaneously onboarding 500,000 new members using Amazon Connect.",
-        "**Operational Deployment:** TE Connectivity has integrated Connect Decisions into its supply chain workflow, enabling 1,500 planners to forecast inventory turns and capital spending weeks in advance.",
-        "**Agent Governance:** AWS Greenlight is a new service designed to use automated reasoning to ensure AI agents operate within established business constraints.",
-        "**Strategic Pivot:** AWS is moving away from contact-center-specific tooling toward horizontal 'customer journey' platforms that bridge marketing, operations, and customer experience departments."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "29451cfad35c65c6",
-    "canonicalUrl": "https://openai.com/business/customer-stories/godaddy",
-    "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-03T03:03:22.571Z",
-    "contentHash": "00dfaf303256062d",
-    "sourceId": "openai",
-    "sourceName": "OpenAI News",
-    "author": "OpenAI News",
-    "contentSnippet": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
-    "category": "LLMs & GenAI",
-    "lab": "OpenAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "b0b0d8a03e09294c",
-    "canonicalUrl": "https://openai.com/business/customer-stories/momentic",
-    "title": "Momentic builds software tests that adapt as products change",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-03T03:03:22.571Z",
-    "contentHash": "b4f23869f7425a8e",
-    "sourceId": "openai",
-    "sourceName": "OpenAI News",
-    "author": "OpenAI News",
-    "contentSnippet": "Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.",
-    "category": "LLMs & GenAI",
-    "lab": "OpenAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "02aec8b53abe4b23",
-    "canonicalUrl": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-    "title": "Bringing dots to more people in ChatGPT",
-    "publishedAt": "2026-12-02T00:00:00.000Z",
-    "fetchedAt": "2026-12-03T03:03:22.571Z",
-    "contentHash": "c82f03807c982528",
-    "sourceId": "openai",
-    "sourceName": "OpenAI News",
-    "author": "OpenAI News",
-    "contentSnippet": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
-    "category": "LLMs & GenAI",
-    "lab": "OpenAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
-      "takeaways": [],
-      "impact": "Notable",
       "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
