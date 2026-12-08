@@ -1,221 +1,803 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─────────────────────────────────────────────────────────────
+    VELD "LIVING MEADOW" v2.1 TAILWIND v4 THEME TOKENS
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-alabaster: #F3F8F2;
+  --color-ivory: #FAFDF9;
+  --color-ink: #14261B;
+  --color-muted: #647C6D;
+
+  --color-meadow-50: #F2F9F2;
+  --color-meadow-100: #E2F2E3;
+  --color-meadow-200: #C5E3C7;
+  --color-meadow-300: #B5D175;
+  --color-meadow-400: #6EA456;
+  --color-meadow-500: #4A824C;
+  --color-meadow-600: #2F6140;
+  --color-meadow-700: #1F5134;
+  --color-meadow-800: #14261B;
+  --color-meadow-900: #11271C;
+  --color-meadow-950: #0B1B13;
+
+  --color-sage-50: #F2F9F3;
+  --color-sage-100: #E1F0E5;
+  --color-sage-200: #C3DFCE;
+  --color-sage-500: #2F6140;
+  --color-sage-600: #245235;
+  --color-sage-700: #1B422A;
+  --color-sage-800: #14261B;
+
+  --color-mist-50: #F0F8FA;
+  --color-mist-100: #DEF2F4;
+  --color-mist-200: #B4DFE5;
+  --color-mist-500: #297B9F;
+  --color-mist-600: #2D83B0;
+
+  --color-terracotta-50: #FDF4F1;
+  --color-terracotta-100: #F9E3DC;
+  --color-terracotta-500: #C24B30;
+  --color-terracotta-600: #96341E;
+
+  --color-amberwarm-50: #FDF8EF;
+  --color-amberwarm-100: #F8EBD2;
+  --color-amberwarm-500: #C47A1E;
+  --color-amberwarm-600: #8E540E;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable", var(--font-geist-sans), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-soft: 0 10px 26px -16px rgba(18, 52, 32, 0.11), 0 1px 3px rgba(18, 52, 32, 0.04);
+  --shadow-dew: 0 12px 32px -18px rgba(18, 52, 32, 0.14), 0 1px 2px rgba(18, 52, 32, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --shadow-dew-lg: 0 24px 56px -24px rgba(16, 48, 28, 0.22), 0 2px 6px rgba(16, 48, 28, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shadow-canopy: 0 22px 48px -20px rgba(8, 26, 16, 0.56), inset 0 1px 0 rgba(180, 232, 188, 0.14);
+}
+
 /* KaTeX Dark Mode & Typography Support */
 html.dark .katex {
-  color: #f4f4f6 !important;
+  color: #EAF6EC !important;
 }
 .katex-rendered .katex-display {
   margin: 0.5em 0 !important;
 }
 
+/* ─────────────────────────────────────────────────────────────
+    SUNLIT MEADOW (LIGHT DEFAULT) & MOONLIT PINE (DARK) VARS
+   ───────────────────────────────────────────────────────────── */
 :root {
-  --background: #faf9f6;
-  --foreground: #000000;
-  --card-bg: #ffffff;
-  --border: rgba(0, 0, 0, 0.08);
+  /* Meadow Landscape & Botanical Greens */
+  --meadow-pine-950: #0B1B13;
+  --meadow-pine-900: #11271C;
+  --meadow-ink: #14261B;
+  --meadow-ink-secondary: #3D5546;
+  --meadow-ink-muted: #647C6D;
+  --meadow-forest-700: #1F5134;
+  --meadow-forest-600: #2F6140;
+  --meadow-leaf-500: #4A824C;
+  --meadow-clover-400: #6EA456;
+  --meadow-sunlit-300: #B5D175;
+  --meadow-pollen-200: #E7EA9E;
+
+  /* Alpine Sky & Valley Mist */
+  --alpine-sky-top: #74C1D4;
+  --alpine-sky-mid: #B4DFE5;
+  --alpine-horizon: #F5E3CE;
+  --alpine-ridge-deep: #2D83B0;
+  --alpine-ridge-mid: #4B9EC6;
+  --alpine-mist: #DEF2F4;
+
+  /* Atmosphere & Frosted Morning-Dew Glass Surfaces */
+  --atmo-bg-top: #E9F4F0;
+  --atmo-bg-mid: #F3F8F2;
+  --atmo-bg-bottom: #E4F1E2;
+
+  --dew-surface: rgba(252, 255, 251, 0.78);
+  --dew-surface-strong: rgba(253, 255, 252, 0.90);
+  --dew-surface-subtle: rgba(240, 248, 241, 0.68);
+  --dew-surface-dock: rgba(248, 253, 248, 0.78);
+  --dew-border-outer: rgba(22, 62, 38, 0.095);
+  --dew-border-strong: rgba(22, 62, 38, 0.16);
+  --dew-specular-top: rgba(255, 255, 255, 0.90);
+
+  /* Semantic Status (Harmonized Botanical — Never Neon) */
+  --status-protected: #2C734B;
+  --status-protected-bg: rgba(226, 245, 233, 0.82);
+  --status-protected-border: rgba(44, 115, 75, 0.22);
+
+  --status-alpine: #297B9F;
+  --status-alpine-bg: rgba(226, 244, 250, 0.82);
+  --status-alpine-border: rgba(41, 123, 159, 0.22);
+
+  --status-amber: #C47A1E;
+  --status-amber-ink: #8E540E;
+  --status-amber-bg: rgba(253, 245, 229, 0.88);
+  --status-amber-border: rgba(196, 122, 30, 0.25);
+
+  --status-clay: #C24B30;
+  --status-clay-ink: #96341E;
+  --status-clay-bg: rgba(253, 241, 236, 0.88);
+  --status-clay-border: rgba(194, 75, 48, 0.24);
+
+  /* Legacy compatibility vars */
+  --background: #EAF4EE;
+  --foreground: #14261B;
+  --card-bg: rgba(252, 255, 251, 0.84);
+  --border: rgba(22, 62, 38, 0.11);
   color-scheme: light;
 }
 
 html.dark {
-  --background: #070709;
-  --foreground: #f4f4f6;
-  --card-bg: #121215;
-  --border: rgba(255, 255, 255, 0.12);
+  --meadow-ink: #EAF6EC;
+  --meadow-ink-secondary: #B7D3BF;
+  --meadow-ink-muted: #8CB89C;
+
+  --atmo-bg-top: #081611;
+  --atmo-bg-mid: #0B1B13;
+  --atmo-bg-bottom: #122C1F;
+
+  --dew-surface: rgba(15, 35, 25, 0.78);
+  --dew-surface-strong: rgba(17, 39, 28, 0.90);
+  --dew-surface-subtle: rgba(19, 43, 31, 0.68);
+  --dew-surface-dock: rgba(15, 35, 25, 0.84);
+  --dew-border-outer: rgba(142, 210, 158, 0.16);
+  --dew-border-strong: rgba(142, 210, 158, 0.28);
+  --dew-specular-top: rgba(180, 232, 188, 0.12);
+
+  --background: #0B1B13;
+  --foreground: #EAF6EC;
+  --card-bg: rgba(17, 39, 28, 0.86);
+  --border: rgba(142, 210, 158, 0.16);
   color-scheme: dark;
 }
 
-html, body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), "Helvetica Neue", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-  overflow-x: hidden;
-  text-rendering: geometricPrecision;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+      "Segoe UI Variable", var(--font-geist-sans), "Inter", system-ui, sans-serif;
+    background-color: var(--background);
+    color: var(--meadow-ink);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    text-rendering: geometricPrecision;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--meadow-ink);
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+/* Canvas fallback gradient before first frame paints */
+.veld-backdrop-fallback {
+  background: linear-gradient(180deg, #E6F3EF 0%, #F2F8F1 38%, #DCEFD9 76%, #C8E5C3 100%);
+}
+html.dark .veld-backdrop-fallback {
+  background: linear-gradient(180deg, #081611 0%, #0B1B13 38%, #0F241A 76%, #122C1F 100%);
+}
+
+/* ============================================================================
+   TACTILE PHYSICAL BOTANICAL BUTTON SYSTEM (Veld v2.1)
+   Zero flat pitch-black #000 / #111 / #171D1A buttons anywhere!
+   ============================================================================ */
+
+/* 1. Tactile Ceramic Dew-Stone Button (Secondary / Utility) */
+.veld-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 36px;
+  border-radius: 11px;
+  padding: 0 0.95rem;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  color: #14261B;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 245, 239, 0.92) 100%);
+  border: 1px solid rgba(20, 56, 35, 0.13);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(24, 66, 40, 0.06),
+    0 1px 2px rgba(16, 44, 26, 0.06),
+    0 4px 10px -3px rgba(16, 44, 26, 0.09);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease,
+    opacity 140ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.veld-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2F8F2 100%);
+  border-color: rgba(24, 72, 43, 0.22);
+  transform: translateY(-0.5px);
+  box-shadow:
+    inset 0 1.5px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(24, 66, 40, 0.08),
+    0 2px 4px rgba(16, 44, 26, 0.08),
+    0 7px 16px -5px rgba(20, 56, 35, 0.14);
+}
+.veld-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  background: linear-gradient(180deg, #E8F1E9 0%, #E1ECE3 100%);
+  box-shadow:
+    inset 0 1.5px 3px rgba(16, 44, 26, 0.12),
+    0 1px 1px rgba(16, 44, 26, 0.04);
+}
+.veld-btn:disabled {
+  cursor: default;
+  opacity: 0.68;
+}
+
+html.dark .veld-btn {
+  color: #EAF6EC;
+  background: linear-gradient(180deg, rgba(31, 66, 46, 0.88) 0%, rgba(20, 46, 32, 0.92) 100%);
+  border-color: rgba(142, 210, 158, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(206, 244, 214, 0.16),
+    inset 0 -1px 0 rgba(4, 14, 9, 0.40),
+    0 2px 6px rgba(4, 14, 9, 0.34);
+}
+html.dark .veld-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(39, 82, 57, 0.94) 0%, rgba(25, 58, 40, 0.96) 100%);
+  border-color: rgba(162, 224, 174, 0.34);
+}
+html.dark .veld-btn:active:not(:disabled) {
+  background: linear-gradient(180deg, rgba(20, 46, 32, 0.95) 0%, rgba(16, 37, 26, 0.98) 100%);
+}
+
+/* 2. Sunlit Canopy Forest Primary CTA */
+.veld-btn-primary,
+.veld-btn-dark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 36px;
+  border-radius: 11px;
+  padding: 0 1.05rem;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  color: #F7FDF7;
+  background: linear-gradient(180deg, #34744B 0%, #235838 100%);
+  border: 1px solid rgba(18, 52, 31, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(206, 244, 192, 0.34),
+    inset 0 -1px 0 rgba(10, 32, 18, 0.35),
+    0 1px 2px rgba(12, 42, 24, 0.22),
+    0 6px 16px -5px rgba(24, 78, 45, 0.42);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease,
+    background 160ms ease,
+    opacity 140ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.veld-btn-primary:hover:not(:disabled),
+.veld-btn-dark:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3C8255 0%, #296641 100%);
+  transform: translateY(-0.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(218, 250, 202, 0.44),
+    0 2px 5px rgba(12, 42, 24, 0.24),
+    0 10px 22px -6px rgba(28, 92, 52, 0.48);
+}
+.veld-btn-primary:active:not(:disabled),
+.veld-btn-dark:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  background: linear-gradient(180deg, #245B3A 0%, #1C4A2E 100%);
+  box-shadow: inset 0 2px 4px rgba(8, 28, 16, 0.35);
+}
+.veld-btn-primary:disabled,
+.veld-btn-dark:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+html.dark .veld-btn-primary,
+html.dark .veld-btn-dark {
+  background: linear-gradient(180deg, #3B8355 0%, #29623F 100%);
+  border-color: rgba(142, 210, 158, 0.32);
+}
+
+/* 3. Sunlit Terracotta Clay Action */
+.veld-btn-alert {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 36px;
+  border-radius: 11px;
+  padding: 0 1rem;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  color: #FFF9F6;
+  background: linear-gradient(180deg, #C75337 0%, #A73E25 100%);
+  border: 1px solid rgba(118, 36, 18, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 210, 0.32),
+    0 2px 5px rgba(124, 40, 20, 0.20),
+    0 6px 16px -5px rgba(164, 56, 30, 0.38);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease,
+    background 160ms ease,
+    opacity 140ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.veld-btn-alert:hover:not(:disabled) {
+  background: linear-gradient(180deg, #D25B3E 0%, #B4452B 100%);
+  transform: translateY(-0.5px);
+}
+.veld-btn-alert:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+.veld-btn-alert:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+
+/* 4. Quiet Botanical Ghost Button */
+.veld-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 32px;
+  border-radius: 9px;
+  padding: 0 0.75rem;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #2B4736;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(20, 56, 35, 0.11);
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.veld-btn-ghost:hover:not(:disabled) {
+  background: rgba(232, 245, 235, 0.85);
+  border-color: rgba(24, 72, 43, 0.20);
+  color: #14261B;
+}
+.veld-btn-ghost:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+  background: rgba(218, 238, 223, 0.9);
+}
+.veld-btn-ghost:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+html.dark .veld-btn-ghost {
+  color: #CBEAD3;
+  background: rgba(20, 46, 32, 0.52);
+  border-color: rgba(142, 210, 158, 0.16);
+}
+html.dark .veld-btn-ghost:hover:not(:disabled) {
+  background: rgba(31, 66, 46, 0.78);
+  border-color: rgba(142, 210, 158, 0.28);
+  color: #EAF6EC;
+}
+
+/* 5. Deep Velvet Pine Keycap (For Dark Canopy / Instrument Panels) */
+.veld-btn-pine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 32px;
+  border-radius: 9px;
+  padding: 0 0.85rem;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #E7F5EA;
+  background: linear-gradient(180deg, rgba(44, 92, 63, 0.68) 0%, rgba(28, 62, 42, 0.82) 100%);
+  border: 1px solid rgba(162, 224, 174, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(208, 246, 216, 0.16),
+    0 2px 6px rgba(4, 16, 10, 0.36);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 150ms ease,
+    border-color 150ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.veld-btn-pine:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(54, 110, 76, 0.80) 0%, rgba(34, 76, 52, 0.90) 100%);
+  border-color: rgba(182, 236, 192, 0.32);
+}
+.veld-btn-pine:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+}
+.veld-btn-pine:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+
+.veld-btn-sm {
+  height: 32px;
+  padding: 0 0.78rem;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+
+/* ============================================================================
+   FROSTED MORNING-DEW GLASS SURFACES, CHIPS & DEEP VELVET PINE INSTRUMENTS
+   ============================================================================ */
+.veld-glass,
+.veld-card {
+  background: var(--dew-surface);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid var(--dew-border-outer);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 var(--dew-specular-top),
+    0 12px 32px -18px rgba(18, 52, 32, 0.13),
+    0 1px 3px rgba(18, 52, 32, 0.04);
+}
+html.dark .veld-glass,
+html.dark .veld-card {
+  box-shadow:
+    inset 0 1px 0 rgba(180, 232, 188, 0.10),
+    0 16px 36px -18px rgba(3, 12, 8, 0.56),
+    0 1px 3px rgba(3, 12, 8, 0.30);
+}
+
+.veld-glass-strong {
+  background: var(--dew-surface-strong);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--dew-border-outer);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 56px -24px rgba(16, 48, 28, 0.24),
+    0 2px 6px rgba(16, 48, 28, 0.05);
+}
+html.dark .veld-glass-strong {
+  box-shadow:
+    inset 0 1px 0 rgba(180, 232, 188, 0.14),
+    0 24px 56px -24px rgba(2, 10, 6, 0.72),
+    0 2px 6px rgba(2, 10, 6, 0.42);
+}
+
+.veld-cloud-glow {
+  background:
+    radial-gradient(ellipse 145px 76px at 14% 4%, rgba(186, 224, 232, 0.56) 0%, rgba(186, 224, 232, 0) 74%),
+    radial-gradient(ellipse 104px 54px at 30% 8%, rgba(215, 236, 232, 0.62) 0%, rgba(215, 236, 232, 0) 76%),
+    radial-gradient(ellipse 76px 44px at 8% 12%, rgba(235, 248, 241, 0.78) 0%, rgba(235, 248, 241, 0) 76%),
+    rgba(252, 255, 251, 0.80);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+}
+html.dark .veld-cloud-glow {
+  background:
+    radial-gradient(ellipse 145px 76px at 14% 4%, rgba(74, 165, 194, 0.16) 0%, rgba(74, 165, 194, 0) 74%),
+    radial-gradient(ellipse 104px 54px at 30% 8%, rgba(110, 164, 86, 0.14) 0%, rgba(110, 164, 86, 0) 76%),
+    rgba(15, 35, 25, 0.84);
+}
+
+/* Deep Velvet Pine instrument card (for interactive charts, decision trees & code) */
+.veld-instrument {
+  background: linear-gradient(135deg, #132B1F 0%, #0F2319 52%, #0B1912 100%);
+  border: 1px solid rgba(142, 210, 158, 0.16);
+  border-radius: 20px;
+  color: #EAF6EC;
+  box-shadow:
+    0 22px 48px -20px rgba(8, 26, 16, 0.56),
+    inset 0 1px 0 rgba(180, 232, 188, 0.14);
+}
+
+/* Inset frosted well inside glass cards */
+.veld-well {
+  border-radius: 12px;
+  border: 1px solid rgba(22, 62, 38, 0.085);
+  background: rgba(240, 248, 241, 0.68);
+}
+html.dark .veld-well {
+  border-color: rgba(142, 210, 158, 0.13);
+  background: rgba(11, 27, 19, 0.62);
+}
+
+/* Soft Botanical Filter Chips (Zero black pills!) */
+.veld-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 9px;
+  padding: 0.3rem 0.65rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: #3D5546;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(22, 62, 38, 0.10);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.veld-chip:hover {
+  background: rgba(232, 245, 235, 0.88);
+  border-color: rgba(47, 97, 64, 0.22);
+  color: #14261B;
+}
+.veld-chip-active {
+  color: #154027;
+  background: #DFF0E4;
+  border: 1px solid rgba(47, 97, 64, 0.24);
+  font-weight: 600;
+}
+html.dark .veld-chip {
+  color: #A7C8B2;
+  background: rgba(18, 42, 30, 0.65);
+  border-color: rgba(142, 210, 158, 0.14);
+}
+html.dark .veld-chip:hover {
+  background: rgba(27, 66, 42, 0.78);
+  color: #EAF6EC;
+}
+html.dark .veld-chip-active {
+  color: #CBEAD3;
+  background: rgba(27, 66, 42, 0.85);
+  border-color: rgba(110, 164, 86, 0.35);
+}
+
+/* Micro uppercase botanical eyebrow */
+.veld-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4D6B59;
+}
+html.dark .veld-eyebrow {
+  color: #8CB89C;
+}
+
+/* Buttery 190ms route/view entrance */
+@keyframes veldViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.veld-view-enter {
+  animation: veldViewEnter 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Custom botanical scrollbars */
+.veld-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.veld-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.veld-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 56, 35, 0.18);
+  border-radius: 999px;
+}
+.veld-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 56, 35, 0.30);
+}
+html.dark .veld-scroll::-webkit-scrollbar-thumb {
+  background: rgba(142, 210, 158, 0.22);
 }
 
 /* ─────────────────────────────────────────────────────────────
-    HIGH-CONTRAST SWISS DARK MODE PALETTE
+    GLOBAL LEGACY COMPATIBILITY BRIDGE (Sunlight + Midnight Pine)
+    Lets the Living Meadow canvas shine through existing page shells
+    while keeping legacy cards/modals serene & harmonious before Wave B.
    ───────────────────────────────────────────────────────────── */
+.min-h-screen.bg-\[\#faf9f6\] {
+  background-color: transparent !important;
+}
+
 html.dark,
 html.dark body {
-  background-color: #070709 !important;
-  color: #f4f4f6 !important;
+  background-color: #0B1B13 !important;
+  color: #EAF6EC !important;
 }
 
-/* Page containers & cards */
-html.dark .bg-\[\#faf9f6\] {
-  background-color: #070709 !important;
+/* Page containers & cards in Moonlit Pine */
+html.dark .bg-\[\#faf9f6\]:not(.min-h-screen) {
+  background-color: rgba(13, 31, 22, 0.88) !important;
 }
-
 html.dark .bg-white {
-  background-color: #121215 !important;
+  background-color: rgba(17, 39, 28, 0.82) !important;
 }
-
 html.dark .bg-\[\#f2efe9\] {
-  background-color: #0e0e12 !important;
+  background-color: rgba(15, 35, 25, 0.86) !important;
 }
-
 html.dark .bg-\[\#faf9f6\]\/60 {
-  background-color: rgba(12, 12, 15, 0.6) !important;
+  background-color: rgba(13, 31, 22, 0.62) !important;
 }
-
 html.dark .bg-\[\#faf9f6\]\/80 {
-  background-color: rgba(12, 12, 15, 0.8) !important;
+  background-color: rgba(13, 31, 22, 0.82) !important;
 }
 
-/* Typography contrast */
+/* Typography contrast in Moonlit Pine */
 html.dark .text-black {
-  color: #f4f4f6 !important;
+  color: #EAF6EC !important;
 }
 html.dark .text-black\/95,
 html.dark .text-black\/90 {
-  color: rgba(244, 244, 246, 0.92) !important;
+  color: rgba(234, 246, 236, 0.92) !important;
 }
 html.dark .text-black\/85,
 html.dark .text-black\/80 {
-  color: rgba(244, 244, 246, 0.82) !important;
+  color: rgba(234, 246, 236, 0.84) !important;
 }
 html.dark .text-black\/75,
 html.dark .text-black\/70 {
-  color: rgba(244, 244, 246, 0.72) !important;
+  color: rgba(212, 234, 218, 0.78) !important;
 }
 html.dark .text-black\/65,
 html.dark .text-black\/60 {
-  color: rgba(244, 244, 246, 0.72) !important;
+  color: rgba(183, 211, 191, 0.74) !important;
 }
 html.dark .text-black\/55 {
-  color: rgba(244, 244, 246, 0.68) !important;
+  color: rgba(172, 204, 182, 0.70) !important;
 }
 html.dark .text-black\/50 {
-  color: rgba(244, 244, 246, 0.62) !important;
+  color: rgba(158, 194, 170, 0.64) !important;
 }
 html.dark .text-black\/45 {
-  color: rgba(244, 244, 246, 0.56) !important;
+  color: rgba(148, 186, 162, 0.58) !important;
 }
 html.dark .text-black\/40 {
-  color: rgba(244, 244, 246, 0.52) !important;
+  color: rgba(140, 184, 156, 0.54) !important;
 }
 html.dark .text-black\/35 {
-  color: rgba(244, 244, 246, 0.46) !important;
+  color: rgba(140, 184, 156, 0.48) !important;
 }
 html.dark .text-black\/30 {
-  color: rgba(244, 244, 246, 0.40) !important;
+  color: rgba(140, 184, 156, 0.42) !important;
 }
 html.dark .text-black\/20 {
-  color: rgba(244, 244, 246, 0.20) !important;
+  color: rgba(140, 184, 156, 0.28) !important;
 }
 html.dark .text-black\/10 {
-  color: rgba(244, 244, 246, 0.12) !important;
+  color: rgba(140, 184, 156, 0.16) !important;
 }
 
-/* Architectural borders */
+/* Botanical hairlines in Moonlit Pine */
 html.dark .border-black {
-  border-color: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(142, 210, 158, 0.24) !important;
 }
 html.dark .border-black\/50,
 html.dark .border-black\/40,
 html.dark .border-black\/35,
-html.dark .border-black\/30 {
-  border-color: rgba(255, 255, 255, 0.18) !important;
+html.dark .border-black\/30,
+html.dark .border-black\/25 {
+  border-color: rgba(142, 210, 158, 0.18) !important;
 }
 html.dark .border-black\/20,
 html.dark .border-black\/15,
 html.dark .border-black\/10,
 html.dark .border-black\/5,
 html.dark .divide-black\/10 > :not([hidden]) ~ :not([hidden]) {
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(142, 210, 158, 0.11) !important;
 }
 
-/* Background tints and overlays */
+/* Background tints and overlays in Moonlit Pine */
 html.dark .bg-black\/\[0\.04\],
 html.dark .bg-black\/\[0\.03\],
 html.dark .bg-black\/\[0\.02\],
+html.dark .bg-black\/\[0\.015\],
 html.dark .bg-black\/\[0\.01\],
 html.dark .bg-black\/5 {
-  background-color: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(142, 210, 158, 0.06) !important;
 }
 html.dark .bg-black\/10 {
-  background-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(142, 210, 158, 0.12) !important;
 }
-html.dark .bg-black\/20 {
-  background-color: rgba(255, 255, 255, 0.20) !important;
+html.dark .bg-black\/20,
+html.dark .bg-black\/25 {
+  background-color: rgba(142, 210, 158, 0.20) !important;
 }
 
 /* Structural corner marks */
 html.dark .w-2.h-2.bg-black,
 html.dark .w-1\.5.h-1\.5.bg-black {
-  background-color: #f4f4f6 !important;
+  background-color: #6EA456 !important;
 }
 
-/* Inverted buttons & badges */
+/* Legacy inverted buttons & badges -> Sunlit Canopy Emerald in dark mode */
 html.dark button.bg-black,
 html.dark a.bg-black,
 html.dark .bg-black.text-\[\#faf9f6\],
 html.dark .bg-black.text-white {
-  background-color: #f4f4f6 !important;
-  color: #070709 !important;
-  border-color: #f4f4f6 !important;
+  background-color: #2F6140 !important;
+  color: #F2FAF4 !important;
+  border-color: rgba(142, 210, 158, 0.34) !important;
 }
 html.dark button.bg-black:hover,
 html.dark a.bg-black:hover,
 html.dark .bg-black.text-\[\#faf9f6\]:hover,
 html.dark .bg-black.text-white:hover {
-  background-color: #e2e2e5 !important;
-  color: #070709 !important;
-}
-html.dark .bg-black.hover\:bg-\[\#ff8000\]:hover {
-  background-color: #ff8000 !important;
-  color: #070709 !important;
+  background-color: #3C7A52 !important;
+  color: #FFFFFF !important;
 }
 
 /* Hover behaviors */
 html.dark .hover\:bg-black:hover {
-  background-color: #f4f4f6 !important;
-  color: #070709 !important;
+  background-color: #2F6140 !important;
+  color: #F2FAF4 !important;
 }
 html.dark .hover\:bg-black:hover .text-black {
-  color: #070709 !important;
+  color: #F2FAF4 !important;
 }
 html.dark .hover\:text-black:hover {
-  color: #ffffff !important;
+  color: #FFFFFF !important;
 }
 html.dark .hover\:border-black:hover {
-  border-color: rgba(255, 255, 255, 0.55) !important;
+  border-color: rgba(142, 210, 158, 0.45) !important;
 }
 html.dark .hover\:bg-black\/\[0\.04\]:hover,
+html.dark .hover\:bg-black\/\[0\.03\]:hover,
 html.dark .hover\:bg-black\/\[0\.02\]:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(142, 210, 158, 0.09) !important;
 }
 
 /* Form inputs & native selects */
 html.dark input::placeholder {
-  color: rgba(244, 244, 246, 0.35) !important;
+  color: rgba(168, 206, 180, 0.46) !important;
 }
 html.dark select,
 html.dark select option {
-  background-color: #121215 !important;
-  color: #f4f4f6 !important;
+  background-color: #11271C !important;
+  color: #EAF6EC !important;
 }
 html.dark .animate-scanline {
-  background-color: #ff8000 !important;
+  background-color: #5CC486 !important;
 }
 
 /* Reader sheet modal */
 html.dark .bg-\[\#faf9f6\].text-black.border.border-black {
-  background-color: #0c0c0f !important;
-  color: #f4f4f6 !important;
-  border-color: rgba(255, 255, 255, 0.22) !important;
+  background-color: #0F2319 !important;
+  color: #EAF6EC !important;
+  border-color: rgba(142, 210, 158, 0.22) !important;
 }
 
 /* Custom scrollbar & selection */
-html.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.25) !important;
+::selection {
+  background-color: #CBEAD3;
+  color: #14261B;
 }
 html.dark ::selection {
-  background-color: #f4f4f6 !important;
-  color: #070709 !important;
+  background-color: #2F6140 !important;
+  color: #F2FAF4 !important;
 }
 
 /* Vertical text layout */
@@ -224,27 +806,27 @@ html.dark ::selection {
   transform: rotate(180deg);
 }
 
-/* Minimalist scrollbar */
+/* Minimalist botanical scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-
-/* Hide Next.js dev overlay indicator ("N" icon) */
-nextjs-portal,
-[data-nextjs-dev-indicator],
-[data-nextjs-toast] {
-  display: none !important;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 2px;
+  background: rgba(20, 56, 35, 0.20);
+  border-radius: 999px;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(142, 210, 158, 0.24) !important;
+}
+
+/* Hide Next.js dev overlay indicator */
+nextjs-portal,
+[data-nextjs-dev-indicator],
+[data-nextjs-toast] {
+  display: none !important;
 }
 
 /* Utility to completely hide scrollbars while preserving scrollability */
@@ -282,18 +864,11 @@ html.dark ::-webkit-scrollbar-thumb {
   background: transparent !important;
 }
 
-/* Luxury Editorial Animations */
+/* Soft Botanical Animations (Refined — smooth 10px rise, no jarring bounce) */
 @keyframes editorialFadeUp {
   0% {
     opacity: 0;
-    transform: translateY(44px);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(-6px);
-  }
-  85% {
-    transform: translateY(2px);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
@@ -313,7 +888,7 @@ html.dark ::-webkit-scrollbar-thumb {
 @keyframes modalIn {
   0% {
     opacity: 0;
-    transform: scale(0.97) translateY(16px);
+    transform: scale(0.98) translateY(8px);
   }
   100% {
     opacity: 1;
@@ -343,35 +918,35 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 
 .animate-fade-up {
-  animation: editorialFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-fade-up-1 {
-  animation: editorialFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
   opacity: 0;
 }
 
 .animate-fade-up-2 {
-  animation: editorialFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
   opacity: 0;
 }
 
 .animate-fade-up-3 {
-  animation: editorialFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
   opacity: 0;
 }
 
 .animate-fade-up-4 {
-  animation: editorialFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
   opacity: 0;
 }
 
 .animate-fade-in {
-  animation: editorialFadeIn 0.5s ease-out forwards;
+  animation: editorialFadeIn 0.26s ease-out forwards;
 }
 
 .animate-modal-in {
-  animation: modalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-marquee {
@@ -385,6 +960,7 @@ html.dark ::-webkit-scrollbar-thumb {
 }
 
 .animate-scanline {
+  background-color: #2F6140;
   animation: scanline 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
@@ -395,7 +971,8 @@ html.dark ::-webkit-scrollbar-thumb {
   .animate-fade-up-3,
   .animate-fade-up-4,
   .animate-fade-in,
-  .animate-modal-in {
+  .animate-modal-in,
+  .veld-view-enter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

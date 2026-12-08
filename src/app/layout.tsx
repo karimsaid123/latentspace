@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import LivingMeadowBackdrop from "@/components/LivingMeadowBackdrop";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,22 +15,22 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://latentspace.science"),
-  title: "LATENT SPACE // AI INTELLIGENCE",
+  title: "Latent Space — Tech Markets & Frontier AI Intelligence",
   description:
-    "Autonomous real-time frontier AI intelligence journal, research dispatches, and model benchmarks.",
+    "Investing-first tech stock terminal, calibrated Glass-Box XGBoost forecasts, frontier AI news dispatches, and independent model benchmarks.",
   openGraph: {
-    title: "LATENT SPACE // AI INTELLIGENCE",
+    title: "Latent Space — Tech Markets & Frontier AI Intelligence",
     description:
-      "Autonomous real-time frontier AI intelligence journal, research dispatches, and model benchmarks.",
+      "Investing-first tech stock terminal, calibrated Glass-Box XGBoost forecasts, frontier AI news dispatches, and independent model benchmarks.",
     url: "https://latentspace.science",
     siteName: "Latent Space",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "LATENT SPACE // AI INTELLIGENCE",
+    title: "Latent Space — Tech Markets & Frontier AI Intelligence",
     description:
-      "Autonomous real-time frontier AI intelligence journal, research dispatches, and model benchmarks.",
+      "Investing-first tech stock terminal, calibrated Glass-Box XGBoost forecasts, frontier AI news dispatches, and independent model benchmarks.",
   },
   icons: {
     icon: [
@@ -59,8 +60,7 @@ export default function RootLayout({
               (function() {
                 try {
                   var saved = localStorage.getItem('latentspace-theme');
-                  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (saved === 'dark' || (!saved && prefersDark)) {
+                  if (saved === 'dark') {
                     document.documentElement.classList.add('dark');
                   } else {
                     document.documentElement.classList.remove('dark');
@@ -71,8 +71,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#faf9f6] text-black antialiased selection:bg-black selection:text-white">
-        {children}
+      <body className="relative min-h-screen bg-[#EAF4EE] dark:bg-[#0B1B13] text-[#14261B] dark:text-[#EAF6EC] antialiased selection:bg-[#CBEAD3] selection:text-[#14261B]">
+        <LivingMeadowBackdrop />
+        <div className="relative z-10 min-h-screen flex flex-col">
+          {children}
+        </div>
       </body>
     </html>
   );

@@ -37,7 +37,7 @@ function observeOnce(el: Element, threshold: number, onEnter: () => void): () =>
       },
       {
         threshold,
-        rootMargin: '0px 0px -40px 0px',
+        rootMargin: '0px 0px -30px 0px',
       }
     );
     pool = { observer, callbacks };
@@ -63,14 +63,17 @@ export default function ScrollReveal({
   children,
   className = '',
   delayMs = 0,
-  yOffset = 45,
-  threshold = 0.08,
+  yOffset = 12,
+  threshold = 0.06,
   parallaxSpeed = 0,
 }: ScrollRevealProps) {
   const outerRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [revealDone, setRevealDone] = useState(false);
+
+  // Soften legacy oversized yOffset props (e.g. 45px) for serene Veld cadence
+  const gentleOffset = Math.min(16, Math.max(0, yOffset));
 
   useEffect(() => {
     const el = outerRef.current;
@@ -91,7 +94,6 @@ export default function ScrollReveal({
     });
   }, [threshold]);
 
-  // Direct DOM parallax without React state re-renders or CSS transition thrashing
   useEffect(() => {
     if (parallaxSpeed === 0) return;
     if (
@@ -135,10 +137,10 @@ export default function ScrollReveal({
     <div
       ref={outerRef}
       onTransitionEnd={() => setRevealDone(true)}
-      className={`transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${className}`}
+      className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
       style={{
         opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translate3d(0, 0, 0)' : `translate3d(0, ${yOffset}px, 0)`,
+        transform: isVisible ? 'translate3d(0, 0, 0)' : `translate3d(0, ${gentleOffset}px, 0)`,
         transitionDelay: `${delayMs}ms`,
         willChange: revealDone ? 'auto' : 'transform, opacity',
       }}

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
+import { INVESTING_UI_COPY } from '@/lib/investing-copy';
 
 interface NFADisclaimerBannerProps {
   className?: string;
@@ -12,51 +13,49 @@ export default function NFADisclaimerBanner({ className = '' }: NFADisclaimerBan
 
   if (isDismissed) {
     return (
-      <div className={`mb-6 p-2 border border-[#ff8000]/40 bg-[#ff8000]/5 flex items-center justify-between text-[10px] font-mono tracking-wider ${className}`}>
-        <div className="flex items-center gap-2 text-black/80 font-bold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#ff8000]" />
-          <span>[SYSTEM NOTICE: STRICTLY NOT FINANCIAL ADVICE // NFA ACTIVE]</span>
+      <div
+        className={`mb-5 px-4 py-2.5 rounded-[14px] border border-[#C47A1E]/[0.24] dark:border-[#E5B24C]/[0.24] bg-[#FDF5E5]/[0.82] dark:bg-[#2A2012]/[0.72] backdrop-blur-md flex items-center justify-between gap-3 text-[12px] ${className}`}
+      >
+        <div className="flex items-center gap-2 text-[#8E540E] dark:text-[#F0CA7B] font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C47A1E] dark:bg-[#E5B24C] shrink-0" />
+          <span>{INVESTING_UI_COPY.nfaDisclaimer.short}</span>
         </div>
         <button
+          type="button"
           onClick={() => setIsDismissed(false)}
-          className="text-black/60 hover:text-black font-bold underline cursor-pointer"
+          className="text-[11.5px] font-semibold text-[#8E540E] dark:text-[#F0CA7B] hover:underline cursor-pointer shrink-0"
         >
-          [EXPAND NOTICE]
+          Details
         </button>
       </div>
     );
   }
 
   return (
-    <div className={`relative mb-8 p-4 sm:p-5 border-2 border-black bg-white shadow-xs font-mono select-none ${className}`}>
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-black/15">
-        <div className="flex items-center gap-2.5">
-          <div className="p-1 bg-[#ff8000] text-black">
-            <AlertTriangle className="w-4 h-4 stroke-[2.5]" />
-          </div>
-          <span className="font-black text-xs sm:text-sm tracking-widest uppercase text-black">
-            [⚠️ EXPERIMENTAL QUANT SYNTHESIS // STRICTLY NOT FINANCIAL ADVICE (NFA)]
+    <div
+      className={`relative mb-6 p-4 sm:p-5 rounded-[18px] border border-[#C47A1E]/[0.26] dark:border-[#E5B24C]/[0.24] bg-[#FDF5E5]/[0.84] dark:bg-[#271F12]/[0.76] backdrop-blur-xl shadow-soft ${className}`}
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[#C47A1E]/[0.16] dark:border-[#E5B24C]/[0.16]">
+        <div className="flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-[#C47A1E] dark:text-[#E5B24C] shrink-0" />
+          <span className="veld-eyebrow !text-[#8E540E] dark:!text-[#F0CA7B]">
+            {INVESTING_UI_COPY.nfaDisclaimer.badge}
           </span>
         </div>
 
         <button
+          type="button"
           onClick={() => setIsDismissed(true)}
-          className="self-end sm:self-auto text-[10px] font-bold tracking-wider px-2 py-0.5 border border-black/30 hover:border-black hover:bg-black hover:text-white transition-colors cursor-pointer"
+          className="veld-btn-ghost !h-7 !px-2.5 text-[11.5px] self-end sm:self-auto"
           title="Minimize disclaimer"
         >
-          [ACKNOWLEDGE / MINIMIZE]
+          Dismiss
         </button>
       </div>
 
-      <div className="pt-3 text-[11px] sm:text-xs font-sans text-black/80 leading-relaxed space-y-1.5">
-        <p>
-          <strong className="font-mono text-black font-bold uppercase">[DISCLAIMER NOTICE]:</strong> All trajectory predictions, upside odds, and 30-day price channels are outputs from a walk-forward trained multi-head Histogram-XGBoost ensemble correlating 1-year market OHLCV structure, VIX &amp; sector regimes, live financial headlines, and LatentSpace AI research dispatches, presented with transparent Glass-Box decision trees.
-        </p>
-        <p className="text-black/70">
-          This system possesses <strong className="text-black font-semibold">zero fiduciary duty</strong> and does not constitute investment, financial, tax, or legal advice. Equities and semiconductor markets involve substantial risk of principal loss. For educational, algorithmic research, and entertainment purposes only.
-        </p>
-      </div>
+      <p className="pt-2.5 text-[13px] text-[#5C3D18] dark:text-[#E8D5B0] leading-relaxed">
+        {INVESTING_UI_COPY.nfaDisclaimer.body}
+      </p>
     </div>
   );
 }
-
