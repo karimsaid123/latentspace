@@ -1,34 +1,80 @@
-export type TickerSymbol =
+export type CuratedTickerSymbol =
+  // 1. CHIPS & SILICON HARDWARE (18)
   | 'NVDA'
-  | 'MSFT'
-  | 'GOOGL'
-  | 'META'
   | 'TSM'
   | 'AMD'
-  | 'AMZN'
-  | 'AAPL'
-  | 'PLTR'
-  | 'AVGO'
   | 'ASML'
+  | 'AVGO'
   | 'ARM'
-  | 'TSLA'
   | 'QCOM'
   | 'INTC'
   | 'MU'
+  | 'SMCI'
+  | 'MRVL'
+  | 'KLAC'
+  | 'LRCX'
+  | 'AMAT'
+  | 'TXN'
+  | 'ADI'
+  | 'NXPI'
+  | 'ON'
+  // 2. HYPERSCALERS & AI INFRASTRUCTURE (9)
+  | 'MSFT'
+  | 'GOOGL'
+  | 'META'
+  | 'AMZN'
   | 'ORCL'
+  | 'ANET'
+  | 'DELL'
+  | 'CSCO'
+  | 'BABA'
+  // 3. AUTONOMOUS, ROBOTICS & FRONTIER TECH (4)
+  | 'TSLA'
+  | 'UBER'
+  | 'IONQ'
+  | 'RKLB'
+  // 4. CONSUMER TECH, FINTECH & PLATFORMS (13)
+  | 'AAPL'
+  | 'NFLX'
+  | 'COIN'
+  | 'SHOP'
+  | 'SPOT'
+  | 'PYPL'
+  | 'HOOD'
+  | 'SOFI'
+  | 'DUOL'
+  | 'RBLX'
+  | 'DASH'
+  | 'ABNB'
+  | 'MELI'
+  // 5. ENTERPRISE SOFTWARE & AI AGENTS (12)
+  | 'PLTR'
+  | 'SNOW'
   | 'CRM'
   | 'NOW'
   | 'ADBE'
   | 'IBM'
-  | 'SNOW'
+  | 'TEAM'
+  | 'WDAY'
+  | 'INTU'
+  | 'SAP'
+  | 'PATH'
+  | 'APP'
+  // 6. CLOUD & CYBERSECURITY (8)
   | 'CRWD'
   | 'PANW'
   | 'NET'
   | 'DDOG'
-  | 'NFLX'
-  | 'UBER'
-  | 'COIN'
-  | 'SHOP';
+  | 'ZS'
+  | 'FTNT'
+  | 'OKTA'
+  | 'MDB';
+
+/**
+ * Widened to string so on-demand XGBoost analysis supports any publicly traded ticker
+ * while CuratedTickerSymbol preserves type-checking for the 64-ticker tech universe.
+ */
+export type TickerSymbol = string;
 
 export type MarketCategory =
   | 'CHIPS_HARDWARE'
@@ -45,6 +91,66 @@ export type ModelTrajectory =
   | 'RANGE_BOUND_ACCUMULATION';
 
 export type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'EXTREME';
+
+export type ChartTimeframe = '1D' | '1W' | '1M' | '3M' | '6M' | '1Y' | '5Y';
+
+export interface ChartCandle {
+  time: number; // Unix timestamp in seconds
+  date: string; // ISO date or timestamp string
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+}
+
+export interface ForecastConePoint {
+  date: string; // YYYY-MM-DD
+  dayOffset: number; // 0, 5, 10, 15, 20, 25, 30
+  base: number;
+  low: number;
+  high: number;
+}
+
+export interface StockChartResponse {
+  symbol: TickerSymbol;
+  timeframe: ChartTimeframe;
+  currency: string;
+  currentPrice: number;
+  previousClose?: number;
+  changeAmount: number;
+  changePercent: number;
+  candles: ChartCandle[];
+  forecastCone?: ForecastConePoint[];
+  fetchedAt: string;
+}
+
+export interface StockSearchResult {
+  symbol: TickerSymbol;
+  name: string;
+  exchange?: string;
+  type?: string;
+  sector?: string;
+  category?: MarketCategory;
+  isCurated: boolean;
+}
+
+/**
+ * Structured news fusion hook allowing external multi-source NLP engines
+ * (e.g. StockNewsFusionSignal) to feed calibrated log-odds directly into XGBoost inference.
+ */
+export interface NewsFusionInput {
+  weightedSentiment: number; // -1.0 to +1.0
+  calibratedLogOddsDelta: number; // bounded e.g. [-0.45, +0.45]
+  estimatedImpactPctPts?: number;
+  bullishCount?: number;
+  bearishCount?: number;
+  neutralCount?: number;
+  directCount?: number;
+  newsVelocityScore?: number; // 0 to 100
+  dominantCatalyst?: string;
+  articleImpacts?: Record<string, number>;
+}
 
 export interface NewsCatalyst {
   articleId: string;
@@ -166,6 +272,12 @@ export interface ModelValidationMetrics {
   volRegressorOosR2: number;
   channel80CoveragePct: number;
   oldChannelCoveragePct: number;
+  calibrationMethod?: 'platt' | 'temperature' | 'none';
+  rawBrierScore?: number;
+  calibratedBrierScore?: number;
+  calibrationEce?: number;
+  alphaBrierScore?: number;
+  universeTickerCount?: number;
 }
 
 export interface MacroRegimeSnapshot {
@@ -217,7 +329,14 @@ export interface XGBoostPrediction {
   bbPctB?: number;
   return5dPct?: number;
   return21dPct?: number;
+  ret63d?: number;
+  distSma50?: number;
+  distSma200?: number;
+  sma20vs50?: number;
+  pos52w?: number;
+  trendStrength?: number;
   macdHistNorm?: number;
+  forecastCone?: ForecastConePoint[];
   decisionTree?: ExplainableDecisionTree;
 }
 
@@ -241,6 +360,29 @@ export interface StockAnalysis extends StockQuote {
   prediction: XGBoostPrediction;
   correlatedArticles: NewsCatalyst[];
   lastModelRun: string;
+}
+
+export interface StockDetailResponse {
+  stock: StockAnalysis;
+  isCurated: boolean;
+  exchange?: string;
+  marketState?: string;
+  peRatio?: number;
+  forwardPe?: number;
+  eps?: number;
+  dividendYieldPct?: number;
+  beta?: number;
+  dayHigh?: number;
+  dayLow?: number;
+  openPrice?: number;
+  previousClose?: number;
+  avgVolumeFormatted?: string;
+  candles: ChartCandle[];
+  timeframe: ChartTimeframe;
+  forecastCone: ForecastConePoint[];
+  macroRegime?: MacroRegimeSnapshot;
+  modelValidation?: ModelValidationMetrics;
+  fetchedAt: string;
 }
 
 export interface MarketOverviewResponse {
