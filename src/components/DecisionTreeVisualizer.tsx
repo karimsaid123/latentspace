@@ -8,6 +8,7 @@ import {
   NewsCatalyst,
 } from '@/types/market';
 import { FEATURE_META } from '@/lib/xgboost-gbdt';
+import { INVESTING_UI_COPY, TECHNICAL_INDICATOR_GLOSSARY } from '@/lib/investing-copy';
 import {
   GitBranch,
   CheckCircle2,
@@ -292,9 +293,11 @@ export default function DecisionTreeVisualizer({
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Decision tree view mode">
           <button
             type="button"
+            role="tab"
+            aria-selected={viewMode === 'plain'}
             onClick={() => setViewMode('plain')}
             className={`px-2.5 py-1.5 border text-[10px] font-bold tracking-wider cursor-pointer transition-colors ${
               viewMode === 'plain'
@@ -306,6 +309,8 @@ export default function DecisionTreeVisualizer({
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={viewMode === 'technical'}
             onClick={() => setViewMode('technical')}
             className={`px-2.5 py-1.5 border text-[10px] font-bold tracking-wider cursor-pointer transition-colors ${
               viewMode === 'technical'
@@ -530,9 +535,16 @@ export default function DecisionTreeVisualizer({
                       </div>
                     </div>
 
-                    <div className="mt-2 px-2.5 py-1.5 bg-black/[0.03] border border-black/10 text-[11px] font-sans text-black/80">
-                      <strong className="font-mono text-[10px] uppercase text-black">Measured:</strong>{' '}
-                      {step.measuredSummary}
+                    <div className="mt-2 px-2.5 py-1.5 bg-black/[0.03] border border-black/10 text-[11px] font-sans text-black/80 space-y-1">
+                      <div>
+                        <strong className="font-mono text-[10px] uppercase text-black">Measured:</strong>{' '}
+                        {step.measuredSummary}
+                      </div>
+                      {step.technicalDetail && (
+                        <div className="font-mono text-[10px] text-black/60">
+                          {step.technicalDetail}
+                        </div>
+                      )}
                     </div>
 
                     {/* Left vs Right Branch Fork */}
@@ -611,7 +623,10 @@ export default function DecisionTreeVisualizer({
                 ))}
                 <span className="text-black/40">=</span>
                 <span className="px-2.5 py-1 border border-black bg-black text-[#faf9f6] font-black text-xs">
-                  {tree.finalProbabilityPct.toFixed(1)}% UPSIDE ({stock.prediction.trajectory.replace(/_/g, ' ')})
+                  {tree.finalProbabilityPct.toFixed(1)}% UPSIDE (
+                  {INVESTING_UI_COPY.trajectoryLabels[stock.prediction.trajectory] ||
+                    stock.prediction.trajectory.replace(/_/g, ' ')}
+                  )
                 </span>
               </div>
             </div>
@@ -633,7 +648,7 @@ export default function DecisionTreeVisualizer({
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
                 <div className="p-2.5 border border-black/15 bg-black/[0.02]">
                   <span className="text-[9px] text-black/55 block">5D DIRECTION OOS</span>
                   <span className="text-base font-black text-black">
@@ -644,13 +659,31 @@ export default function DecisionTreeVisualizer({
                   </span>
                 </div>
 
+                <div
+                  className="p-2.5 border border-black/15 bg-black/[0.02]"
+                  title={TECHNICAL_INDICATOR_GLOSSARY['Brier Score']}
+                >
+                  <span className="text-[9px] text-black/55 block">CALIBRATED BRIER</span>
+                  <span className="text-base font-black text-black">
+                    {(modelValidation.calibratedBrierScore ?? modelValidation.brierScore).toFixed(4)}
+                  </span>
+                  <span className="text-[9px] text-black/55 block">
+                    base {modelValidation.baselineBrierScore.toFixed(4)}
+                    {modelValidation.calibrationEce !== undefined
+                      ? ` · ECE ${modelValidation.calibrationEce.toFixed(3)}`
+                      : ''}
+                  </span>
+                </div>
+
                 <div className="p-2.5 border border-black/15 bg-black/[0.02]">
                   <span className="text-[9px] text-black/55 block">PEER ALPHA OOS</span>
                   <span className="text-base font-black text-black">
                     {modelValidation.alphaOosAccuracyPct.toFixed(2)}%
                   </span>
                   <span className="text-[9px] text-black/55 block">
-                    vs tech peer median
+                    {modelValidation.universeTickerCount
+                      ? `${modelValidation.universeTickerCount}-ticker universe`
+                      : 'vs tech peer median'}
                   </span>
                 </div>
 
@@ -660,11 +693,14 @@ export default function DecisionTreeVisualizer({
                     {modelValidation.volRegimeOosAccuracyPct.toFixed(2)}%
                   </span>
                   <span className="text-[9px] text-black/55 block">
-                    Vol R² = {modelValidation.volRegressorOosR2.toFixed(2)}
+                    Vol R² = {modelValidation.volRegressorOosR2.toFixed(3)}
                   </span>
                 </div>
 
-                <div className="p-2.5 border border-black/15 bg-black/[0.02]">
+                <div
+                  className="p-2.5 border border-black/15 bg-black/[0.02]"
+                  title={TECHNICAL_INDICATOR_GLOSSARY['Forecast Cone (80%)']}
+                >
                   <span className="text-[9px] text-black/55 block">30D 80% CI COVERAGE</span>
                   <span className="text-base font-black text-black">
                     {modelValidation.channel80CoveragePct.toFixed(1)}%
@@ -679,12 +715,15 @@ export default function DecisionTreeVisualizer({
 
           {/* 2. Exact Tree-Path (Saabas) Feature Attribution Table */}
           <div className="p-4 border border-black/25 bg-white">
-            <div className="flex items-center justify-between pb-2 mb-3 border-b border-black/15">
+            <div
+              className="flex items-center justify-between pb-2 mb-3 border-b border-black/15 flex-wrap gap-2"
+              title={TECHNICAL_INDICATOR_GLOSSARY['Saabas Attribution']}
+            >
               <span className="flex items-center gap-1.5 text-xs font-black uppercase text-black">
                 <BarChart2 className="w-4 h-4 text-[#ff8000]" />
-                <span>Exact Tree-Path Feature Attributions (Log-Odds &amp; % pts)</span>
+                <span>Exact Calibrated Saabas Tree-Path Attributions</span>
               </span>
-              <span className="text-[10px] text-black/55">Sum matches final output</span>
+              <span className="text-[10px] text-black/55">Zero-drift sum matches final output</span>
             </div>
 
             <div className="overflow-x-auto">
@@ -725,7 +764,7 @@ export default function DecisionTreeVisualizer({
           </div>
 
           {/* 3. Interactive Trained Binary XGBoost Tree Diagrams (Top 6 Contributing Trees) */}
-          {tree.trainedTrees.length > 0 && (
+          {tree.trainedTrees.length > 0 ? (
             <div className="p-4 border border-black/25 bg-white">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-black/15">
                 <div className="flex items-center gap-1.5 text-xs font-black uppercase text-black">
@@ -733,11 +772,13 @@ export default function DecisionTreeVisualizer({
                   <span>Top Contributing Trained XGBoost Trees (Depth 2)</span>
                 </div>
 
-                <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Trained XGBoost trees">
                   {tree.trainedTrees.map((tr, idx) => (
                     <button
                       key={tr.treeIndex}
                       type="button"
+                      role="tab"
+                      aria-selected={selectedTreeIdx === idx}
                       onClick={() => setSelectedTreeIdx(idx)}
                       className={`px-2 py-1 border text-[10px] font-bold cursor-pointer transition-colors ${
                         selectedTreeIdx === idx
@@ -775,6 +816,10 @@ export default function DecisionTreeVisualizer({
                   </div>
                 </div>
               )}
+            </div>
+          ) : (
+            <div className="p-4 border border-dashed border-black/25 bg-white text-xs font-sans text-black/65">
+              Trained binary decision tree traces require full 1-year OHLCV trading history. This ticker currently has limited history, so the model ran in lightweight fallback mode.
             </div>
           )}
         </div>
