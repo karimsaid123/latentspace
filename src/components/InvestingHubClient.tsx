@@ -11,7 +11,6 @@ import {
   TrendingDown,
   Minus,
   ArrowUpRight,
-  Cpu,
   Radio,
   Table2,
   LayoutGrid,
@@ -29,7 +28,6 @@ import type {
 import { INVESTING_UI_COPY, TECHNICAL_INDICATOR_GLOSSARY } from '@/lib/investing-copy';
 import { TECH_UNIVERSE } from '@/lib/tech-universe';
 import GlobalHeader from '@/components/GlobalHeader';
-import TickerTape from '@/components/TickerTape';
 import StockCard from '@/components/StockCard';
 import Footer from '@/components/Footer';
 
@@ -445,41 +443,24 @@ export default function InvestingHubClient() {
     <div className="min-h-screen bg-[#faf9f6] text-black font-mono flex flex-col">
       <GlobalHeader active="investing" />
 
-      {stocks.length > 0 && <TickerTape stocks={stocks} />}
-
-      <main className="flex-1 max-w-[1700px] mx-auto w-full px-4 sm:px-8 lg:px-12 py-6 sm:py-8 space-y-8">
-        {/* 1. HERO + GLOBAL LIVE TICKER SEARCH (Yahoo Finance × Trading212 Pro) */}
-        <section className="border-b-2 border-black pb-6 space-y-5">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-[10px] sm:text-xs text-black/60 uppercase tracking-widest mb-1.5 font-bold">
-                <Cpu className="w-3.5 h-3.5 text-[#ff8000]" />
-                <span>INVESTING-FIRST TECH TERMINAL // HISTOGRAM-XGBOOST v3 // GLASS-BOX TREES</span>
-              </div>
-              <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-black leading-none">
-                {INVESTING_UI_COPY.heroTagline}
-              </h1>
-              <p className="mt-2.5 text-xs sm:text-sm font-sans text-black/75 max-w-3xl leading-relaxed">
-                {INVESTING_UI_COPY.heroSubtitle}
-              </p>
-            </div>
+      <main className="flex-1 max-w-[1700px] mx-auto w-full px-4 sm:px-8 lg:px-12 py-5 sm:py-6 space-y-6">
+        {/* 1. COMPACT HEADER + GLOBAL LIVE TICKER SEARCH */}
+        <section className="border-b-2 border-black pb-5 space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-black leading-none">
+              TECH MARKETS
+            </h1>
 
             <div className="flex items-center gap-2 shrink-0">
-              <Link
-                href="/news"
-                className="px-3 py-1.5 border border-black/35 hover:border-black bg-white text-[11px] font-bold tracking-wider hover:bg-black hover:text-[#faf9f6] transition-colors"
-              >
-                [AI DISPATCHES →]
-              </Link>
               <button
                 type="button"
                 onClick={() => fetchMarkets(true)}
                 disabled={isRefreshing}
                 className="px-3 py-1.5 border-2 border-black bg-white text-[11px] font-bold tracking-wider hover:bg-black hover:text-[#faf9f6] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                title="Force refresh live market telemetry"
+                title="Refresh market data"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
-                <span>{isRefreshing ? 'SYNCING...' : 'REFRESH TAPE'}</span>
+                <span>{isRefreshing ? 'SYNCING...' : 'REFRESH'}</span>
               </button>
             </div>
           </div>
@@ -756,26 +737,26 @@ export default function InvestingHubClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {[
                 {
-                  title: 'STRONGEST BULLISH XGBOOST',
+                  title: 'BULLISH SIGNALS',
                   accent: 'text-emerald-700 dark:text-emerald-400',
                   items: leaders.bullish,
                   metric: (s: StockAnalysis) => `${(s.prediction.upProbabilityPct ?? 50).toFixed(1)}% UP`,
                 },
                 {
-                  title: 'HIGHEST BEARISH RISK',
+                  title: 'BEARISH RISK',
                   accent: 'text-rose-700 dark:text-rose-400',
                   items: leaders.bearish,
                   metric: (s: StockAnalysis) => `${(100 - (s.prediction.upProbabilityPct ?? 50)).toFixed(1)}% DN`,
                 },
                 {
-                  title: 'BIGGEST 1D MOVERS',
+                  title: '1D MOVERS',
                   accent: 'text-[#d96c00] dark:text-[#ff9933]',
                   items: leaders.movers,
                   metric: (s: StockAnalysis) =>
                     `${s.changePercent >= 0 ? '+' : ''}${s.changePercent.toFixed(2)}%`,
                 },
                 {
-                  title: 'TOP NEWS VELOCITY',
+                  title: 'TOP NEWS',
                   accent: 'text-blue-700 dark:text-blue-400',
                   items: leaders.newsVelocity,
                   metric: (s: StockAnalysis) => `${s.correlatedArticles.length} NEWS`,
@@ -1157,13 +1138,13 @@ export default function InvestingHubClient() {
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-black uppercase tracking-wider">
                 <Radio className="w-4 h-4 text-[#ff8000]" />
-                <span>TECH MARKET WIRE // STOCK-CORRELATED CATALYSTS</span>
+                <span>MARKET NEWS</span>
               </div>
               <Link
                 href="/news"
                 className="text-[11px] font-bold underline hover:text-[#ff8000] transition-colors"
               >
-                VIEW ALL FRONTIER AI NEWS →
+                ALL AI NEWS →
               </Link>
             </div>
 
