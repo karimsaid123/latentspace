@@ -7,7 +7,16 @@ import LiveClock from './LiveClock';
 import { useSavedArticles } from '@/lib/saved-storage';
 import { LastSyncedIndicator } from './LastSyncedIndicator';
 
-export type ActiveSection = 'feed' | 'markets' | 'benchmarks' | 'codex' | 'saved';
+import { INVESTING_UI_COPY } from '@/lib/investing-copy';
+
+export type ActiveSection =
+  | 'investing'
+  | 'news'
+  | 'feed'
+  | 'markets'
+  | 'benchmarks'
+  | 'codex'
+  | 'saved';
 
 interface GlobalHeaderProps {
   active: ActiveSection;
@@ -22,11 +31,11 @@ interface GlobalHeaderProps {
   children?: React.ReactNode;
 }
 
-export const PRIMARY_TABS: { id: ActiveSection; href: string; label: string; mobileLabel: string; title: string }[] = [
-  { id: 'feed', href: '/', label: '[DISPATCHES]', mobileLabel: 'DISPATCH', title: 'Live Frontier AI Telemetry & Dispatches' },
-  { id: 'markets', href: '/markets', label: '[MARKETS]', mobileLabel: 'MARKETS', title: 'Global Tech & Silicon Quant Markets' },
-  { id: 'benchmarks', href: '/benchmarks', label: '[BENCHMARKS]', mobileLabel: 'BENCH', title: 'Independent Model Benchmarks & LMSYS Arena' },
-  { id: 'codex', href: '/codex', label: '[CODEX]', mobileLabel: 'CODEX', title: 'Deterministic AI & Systems Architecture Codex' },
+export const PRIMARY_TABS: { id: 'investing' | 'news' | 'benchmarks' | 'codex'; href: string; label: string; mobileLabel: string; title: string }[] = [
+  { id: 'investing', href: '/', label: '[INVESTING]', mobileLabel: 'INVEST', title: INVESTING_UI_COPY.tabs.INVESTING.description },
+  { id: 'news', href: '/news', label: '[NEWS]', mobileLabel: 'NEWS', title: INVESTING_UI_COPY.tabs.NEWS.description },
+  { id: 'benchmarks', href: '/benchmarks', label: '[BENCHMARKS]', mobileLabel: 'BENCH', title: INVESTING_UI_COPY.tabs.BENCHMARKS.description },
+  { id: 'codex', href: '/codex', label: '[CODEX]', mobileLabel: 'CODEX', title: INVESTING_UI_COPY.tabs.CODEX.description },
 ];
 
 /**
@@ -47,6 +56,8 @@ export default function GlobalHeader({
 }: GlobalHeaderProps) {
   const { count: savedCount } = useSavedArticles();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const normalizedActive =
+    active === 'feed' ? 'news' : active === 'markets' ? 'investing' : active;
 
   // Focus search input when toggled open
   useEffect(() => {
@@ -114,7 +125,7 @@ export default function GlobalHeader({
           {/* Primary Navigation Tabs */}
           <nav aria-label="Primary Destinations" className="flex items-center gap-1.5 lg:gap-2">
             {PRIMARY_TABS.map((tab) => {
-              const isActive = active === tab.id;
+              const isActive = normalizedActive === tab.id;
               return (
                 <Link
                   key={tab.id}
@@ -169,9 +180,9 @@ export default function GlobalHeader({
 
           <Link
             href="/saved"
-            aria-current={active === 'saved' ? 'page' : undefined}
+            aria-current={normalizedActive === 'saved' ? 'page' : undefined}
             className={`h-7.5 lg:h-8 px-2.5 lg:px-3 border font-bold tracking-wider flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer ${
-              active === 'saved'
+              normalizedActive === 'saved'
                 ? 'border-black bg-black text-[#faf9f6]'
                 : 'border-black/35 hover:border-black text-black hover:bg-black/5'
             }`}
@@ -230,9 +241,9 @@ export default function GlobalHeader({
 
             <Link
               href="/saved"
-              aria-current={active === 'saved' ? 'page' : undefined}
+              aria-current={normalizedActive === 'saved' ? 'page' : undefined}
               className={`h-7 min-w-[52px] px-2 border font-bold tracking-wider flex items-center justify-center cursor-pointer ${
-                active === 'saved'
+                normalizedActive === 'saved'
                   ? 'border-black bg-black text-[#faf9f6]'
                   : 'border-black/35 text-black'
               }`}
@@ -248,7 +259,7 @@ export default function GlobalHeader({
         {/* Row 2: Fixed 4-Column Tab Grid */}
         <nav aria-label="Mobile Navigation" className="grid grid-cols-4 gap-1.5 mt-2.5">
           {PRIMARY_TABS.map((tab) => {
-            const isActive = active === tab.id;
+            const isActive = normalizedActive === tab.id;
             return (
               <Link
                 key={tab.id}
