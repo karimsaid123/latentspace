@@ -1,14 +1,33 @@
 import {
-  TickerSymbol,
-  StockAnalysis,
-  MarketOverviewResponse,
+  ChartCandle,
+  ChartTimeframe,
+  ForecastConePoint,
   MacroRegimeSnapshot,
+  MarketOverviewResponse,
+  NewsCatalyst,
+  NewsFusionInput,
+  StockAnalysis,
+  StockChartResponse,
+  StockDetailResponse,
+  StockSearchResult,
+  TickerSymbol,
 } from '@/types/market';
+import type { FrontierLab } from '@/types';
 import {
-  TICKER_DEFINITIONS,
-  TRAINED_MODEL_ARTIFACT,
+  CURATED_FALLBACK_SNAPSHOTS,
+  CURATED_TICKER_SET,
+  FallbackStockSnapshot,
+  TECH_UNIVERSE,
   TickerMapping,
+  buildDynamicTickerMapping,
+  getFallbackSnapshot,
+  getTickerDefinition,
+  inferCategoryFromSector,
+} from './tech-universe';
+import {
+  TRAINED_MODEL_ARTIFACT,
   correlateArticlesForTicker,
+  generateForecastConePoints,
   runXGBoostQuantModel,
 } from './xgboost-engine';
 import {
@@ -16,331 +35,213 @@ import {
   OHLCVBar,
   calculateSMAValue,
 } from './xgboost-gbdt';
-import { VERIFIED_BENCHMARK_SNAPSHOT } from './benchmark-client';
+import {
+  LocalArticleLike,
+  RawFetchedStockNewsItem,
+  fetchMultiSourceStockNews,
+  getSourceAuthorityWeight,
+} from './stock-news-fetcher';
+import {
+  NewsArticleInput,
+  computeStockNewsFusionSignal,
+} from './stock-sentiment-nlp';
+import {
+  INVESTING_UI_COPY,
+  composeStockInvestmentThesis,
+} from './investing-copy';
+import { getTopBenchmarkForLab } from './benchmark-client';
+import { SingleFlight } from '@/core/services/single-flight';
 import { container } from '@/core/container';
 import { decodeHtmlEntities } from './sanitize';
 import rawArticles from '../../data/articles.json';
 import { logger } from './logger';
 
-interface CacheEntry {
-  timestamp: number;
-  data: MarketOverviewResponse;
+/**
+ * Backwards-compatible verified fallback snapshot map backed by the full 64-ticker
+ * CURATED_FALLBACK_SNAPSHOTS from `src/lib/tech-universe.ts`.
+ */
+export const VERIFIED_MARKET_SNAPSHOT: Record<TickerSymbol, FallbackStockSnapshot> =
+  CURATED_FALLBACK_SNAPSHOTS;
+
+export const VALID_CHART_TIMEFRAMES: readonly ChartTimeframe[] = [
+  '1D',
+  '1W',
+  '1M',
+  '3M',
+  '6M',
+  '1Y',
+  '5Y',
+] as const;
+
+export interface YahooChartTimeframeConfig {
+  range: string;
+  interval: string;
+  fallbackInterval?: string;
+  cacheTtlMs: number;
+  isIntraday: boolean;
 }
 
-let cachedMarketOverview: CacheEntry | null = null;
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
-
-export const VERIFIED_MARKET_SNAPSHOT: Record<TickerSymbol, {
-  price: number;
-  changeAmount: number;
-  changePercent: number;
-  marketCap: string;
-  volume: string;
-  sparkline: number[];
-  high52w: number;
-  low52w: number;
-}> = {
-  NVDA: {
-    price: 185.03,
-    changeAmount: -15.10,
-    changePercent: -7.54,
-    marketCap: '$3.52T',
-    volume: '48.2M',
-    sparkline: [210.96, 216.0, 217.94, 215.38, 213.66, 204.64, 202.06, 206.69, 200.13, 185.03],
-    high52w: 243.37,
-    low52w: 164.27
+export const TIMEFRAME_YAHOO_PARAMS: Record<ChartTimeframe, YahooChartTimeframeConfig> = {
+  '1D': { range: '1d', interval: '5m', cacheTtlMs: 60_000, isIntraday: true },
+  '1W': { range: '5d', interval: '15m', cacheTtlMs: 60_000, isIntraday: true },
+  '1M': {
+    range: '1mo',
+    interval: '1h',
+    fallbackInterval: '1d',
+    cacheTtlMs: 5 * 60_000,
+    isIntraday: true,
   },
-  TSLA: {
-    price: 343.47,
-    changeAmount: -41.72,
-    changePercent: -10.83,
-    marketCap: '$1.12T',
-    volume: '68.5M',
-    sparkline: [372.22, 391.62, 407.46, 404.22, 403.3, 399.81, 403.82, 398.5, 385.19, 343.47],
-    high52w: 498.83,
-    low52w: 297.38
-  },
-  MSFT: {
-    price: 541.80,
-    changeAmount: -13.99,
-    changePercent: -2.52,
-    marketCap: '$3.21T',
-    volume: '18.4M',
-    sparkline: [524.51, 532.6, 531.33, 531.01, 530.14, 521.91, 507.12, 520.99, 555.8, 541.80],
-    high52w: 559.15,
-    low52w: 349.20
-  },
-  GOOGL: {
-    price: 285.74,
-    changeAmount: -3.19,
-    changePercent: -1.11,
-    marketCap: '$2.33T',
-    volume: '22.1M',
-    sparkline: [320.21, 316.8, 320.58, 324.89, 283.82, 279.84, 278.99, 280.03, 288.93, 285.74],
-    high52w: 408.61,
-    low52w: 270.70
-  },
-  META: {
-    price: 606.97,
-    changeAmount: -23.03,
-    changePercent: -3.66,
-    marketCap: '$1.48T',
-    volume: '12.8M',
-    sparkline: [642.62, 630.56, 620.19, 612.49, 624.52, 614.99, 606.73, 621.03, 630.0, 606.97],
-    high52w: 779.82,
-    low52w: 520.26
-  },
-  AMZN: {
-    price: 261.77,
-    changeAmount: -4.26,
-    changePercent: -1.60,
-    marketCap: '$2.18T',
-    volume: '24.9M',
-    sparkline: [248.0, 249.09, 253.1, 254.6, 243.79, 240.35, 245.63, 250.69, 266.03, 261.77],
-    high52w: 287.20,
-    low52w: 196.00
-  },
-  AAPL: {
-    price: 345.14,
-    changeAmount: -4.37,
-    changePercent: -1.25,
-    marketCap: '$3.55T',
-    volume: '34.2M',
-    sparkline: [347.73, 343.91, 347.1, 343.83, 348.91, 344.63, 338.32, 331.9, 349.51, 345.14],
-    high52w: 355.38,
-    low52w: 243.42
-  },
-  TSM: {
-    price: 357.92,
-    changeAmount: -37.83,
-    changePercent: -9.56,
-    marketCap: '$1.03T',
-    volume: '15.6M',
-    sparkline: [418.51, 424.37, 436.87, 439.51, 431.81, 406.13, 398.63, 404.8, 395.75, 357.92],
-    high52w: 487.47,
-    low52w: 266.82
-  },
-  AMD: {
-    price: 414.61,
-    changeAmount: -74.17,
-    changePercent: -15.17,
-    marketCap: '$240.8B',
-    volume: '29.3M',
-    sparkline: [516.79, 531.28, 560.26, 578.44, 566.42, 504.8, 466.84, 483.9, 488.78, 414.61],
-    high52w: 658.52,
-    low52w: 188.22
-  },
-  AVGO: {
-    price: 300.53,
-    changeAmount: -24.95,
-    changePercent: -7.66,
-    marketCap: '$834.0B',
-    volume: '14.1M',
-    sparkline: [321.68, 329.17, 342.33, 351.81, 345.0, 326.08, 322.23, 332.13, 325.48, 300.53],
-    high52w: 495.00,
-    low52w: 289.96
-  },
-  ASML: {
-    price: 1385.18,
-    changeAmount: -111.12,
-    changePercent: -7.43,
-    marketCap: '$285.2B',
-    volume: '2.1M',
-    sparkline: [1571.8, 1590.9, 1635.57, 1662.85, 1675.7, 1565.9, 1526.14, 1552.14, 1496.3, 1385.18],
-    high52w: 1999.96,
-    low52w: 946.11
-  },
-  ARM: {
-    price: 167.68,
-    changeAmount: -24.12,
-    changePercent: -12.58,
-    marketCap: '$147.2B',
-    volume: '9.8M',
-    sparkline: [210.33, 223.35, 226.6, 235.9, 228.77, 205.97, 196.79, 202.49, 191.8, 167.68],
-    high52w: 452.70,
-    low52w: 100.02
-  },
-  QCOM: {
-    price: 152.36,
-    changeAmount: -20.83,
-    changePercent: -12.03,
-    marketCap: '$182.4B',
-    volume: '14.2M',
-    sparkline: [175.91, 179.6, 184.17, 182.97, 185.41, 164.79, 162.08, 164.43, 173.19, 152.36],
-    high52w: 259.92,
-    low52w: 121.99
-  },
-  INTC: {
-    price: 54.46,
-    changeAmount: -3.82,
-    changePercent: -6.55,
-    marketCap: '$105.6B',
-    volume: '45.1M',
-    sparkline: [86.96, 90.47, 93.74, 95.53, 92.07, 65.76, 59.97, 60.55, 58.27, 54.46],
-    high52w: 142.35,
-    low52w: 32.89
-  },
-  MU: {
-    price: 688.01,
-    changeAmount: -107.22,
-    changePercent: -13.48,
-    marketCap: '$124.5B',
-    volume: '22.7M',
-    sparkline: [877.55, 903.7, 928.76, 983.23, 934.27, 884.74, 833.59, 855.1, 795.23, 688.01],
-    high52w: 1255.00,
-    low52w: 192.59
-  },
-  ORCL: {
-    price: 114.39,
-    changeAmount: -9.35,
-    changePercent: -7.55,
-    marketCap: '$380.2B',
-    volume: '16.8M',
-    sparkline: [126.16, 126.06, 130.53, 144.54, 139.56, 130.67, 119.22, 126.19, 123.73, 114.39],
-    high52w: 250.25,
-    low52w: 111.66
-  },
-  PLTR: {
-    price: 155.30,
-    changeAmount: -16.40,
-    changePercent: -9.55,
-    marketCap: '$155.3B',
-    volume: '35.4M',
-    sparkline: [196.75, 198.84, 198.73, 196.81, 196.42, 184.11, 178.34, 175.4, 171.7, 155.30],
-    high52w: 212.94,
-    low52w: 106.37
-  },
-  SNOW: {
-    price: 275.58,
-    changeAmount: -15.02,
-    changePercent: -5.17,
-    marketCap: '$89.4B',
-    volume: '6.8M',
-    sparkline: [325.43, 334.95, 337.42, 339.91, 330.27, 306.08, 290.68, 295.04, 290.6, 275.58],
-    high52w: 384.56,
-    low52w: 118.30
-  },
-  CRM: {
-    price: 222.60,
-    changeAmount: -4.51,
-    changePercent: -1.99,
-    marketCap: '$248.5B',
-    volume: '8.9M',
-    sparkline: [248.57, 247.61, 240.89, 242.11, 230.9, 229.17, 226.18, 222.2, 227.11, 222.60],
-    high52w: 269.11,
-    low52w: 146.32
-  },
-  NOW: {
-    price: 104.34,
-    changeAmount: -4.47,
-    changePercent: -4.11,
-    marketCap: '$195.4B',
-    volume: '2.3M',
-    sparkline: [158.96, 158.18, 154.78, 150.13, 109.67, 105.12, 106.01, 109.16, 108.81, 104.34],
-    high52w: 175.80,
-    low52w: 81.24
-  },
-  ADBE: {
-    price: 246.80,
-    changeAmount: -1.68,
-    changePercent: -0.68,
-    marketCap: '$218.0B',
-    volume: '4.5M',
-    sparkline: [263.82, 258.62, 248.36, 249.76, 248.12, 250.23, 251.47, 246.14, 248.48, 246.80],
-    high52w: 362.71,
-    low52w: 190.12
-  },
-  IBM: {
-    price: 246.88,
-    changeAmount: -7.44,
-    changePercent: -2.92,
-    marketCap: '$228.6B',
-    volume: '5.1M',
-    sparkline: [253.56, 253.44, 250.25, 253.22, 258.28, 257.81, 252.51, 250.04, 254.32, 246.88],
-    high52w: 332.46,
-    low52w: 199.19
-  },
-  CRWD: {
-    price: 219.66,
-    changeAmount: -21.34,
-    changePercent: -8.85,
-    marketCap: '$86.2B',
-    volume: '5.7M',
-    sparkline: [257.57, 261.83, 268.02, 266.66, 261.15, 250.43, 241.81, 244.68, 241.0, 219.66],
-    high52w: 286.99,
-    low52w: 85.68
-  },
-  PANW: {
-    price: 320.50,
-    changeAmount: -27.54,
-    changePercent: -7.91,
-    marketCap: '$112.4B',
-    volume: '4.1M',
-    sparkline: [380.55, 390.46, 401.7, 394.49, 380.57, 365.87, 351.72, 350.2, 348.04, 320.50],
-    high52w: 432.33,
-    low52w: 139.57
-  },
-  NET: {
-    price: 239.32,
-    changeAmount: -27.26,
-    changePercent: -10.21,
-    marketCap: '$68.5B',
-    volume: '6.2M',
-    sparkline: [325.73, 331.86, 327.8, 318.72, 310.3, 280.7, 265.17, 273.62, 266.58, 239.32],
-    high52w: 370.35,
-    low52w: 158.83
-  },
-  DDOG: {
-    price: 176.68,
-    changeAmount: -12.04,
-    changePercent: -6.38,
-    marketCap: '$45.8B',
-    volume: '5.4M',
-    sparkline: [269.65, 280.24, 280.82, 278.41, 265.84, 235.27, 216.1, 220.52, 188.72, 176.68],
-    high52w: 300.68,
-    low52w: 98.01
-  },
-  NFLX: {
-    price: 65.55,
-    changeAmount: -0.84,
-    changePercent: -1.27,
-    marketCap: '$310.2B',
-    volume: '4.8M',
-    sparkline: [65.85, 63.9, 62.52, 61.99, 62.05, 62.08, 62.34, 63.42, 66.39, 65.55],
-    high52w: 116.73,
-    low52w: 61.39
-  },
-  UBER: {
-    price: 68.77,
-    changeAmount: -1.10,
-    changePercent: -1.57,
-    marketCap: '$152.0B',
-    volume: '18.2M',
-    sparkline: [66.7, 66.13, 65.78, 65.27, 65.74, 65.25, 66.71, 66.6, 69.87, 68.77],
-    high52w: 95.18,
-    low52w: 64.04
-  },
-  COIN: {
-    price: 134.77,
-    changeAmount: -16.73,
-    changePercent: -11.04,
-    marketCap: '$42.5B',
-    volume: '11.4M',
-    sparkline: [164.45, 159.6, 161.09, 162.32, 160.59, 143.54, 137.83, 145.45, 151.5, 134.77],
-    high52w: 324.80,
-    low52w: 133.51
-  },
-  SHOP: {
-    price: 144.39,
-    changeAmount: -8.64,
-    changePercent: -5.65,
-    marketCap: '$115.8B',
-    volume: '9.6M',
-    sparkline: [168.68, 168.18, 165.81, 168.22, 166.89, 157.49, 156.22, 142.57, 153.03, 144.39],
-    high52w: 180.88,
-    low52w: 94.00
-  }
+  '3M': { range: '3mo', interval: '1d', cacheTtlMs: 5 * 60_000, isIntraday: false },
+  '6M': { range: '6mo', interval: '1d', cacheTtlMs: 5 * 60_000, isIntraday: false },
+  '1Y': { range: '1y', interval: '1d', cacheTtlMs: 5 * 60_000, isIntraday: false },
+  '5Y': { range: '5y', interval: '1wk', cacheTtlMs: 5 * 60_000, isIntraday: false },
 };
+
+const STRICT_TICKER_REGEX = /^[A-Z0-9][A-Z0-9.\-]{0,9}$/;
+const YAHOO_USER_AGENT =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36';
+
+const OVERVIEW_CACHE_TTL_MS = 5 * 60_000;
+const DEGRADED_CACHE_TTL_MS = 30_000;
+const MACRO_CACHE_TTL_MS = 3 * 60_000;
+const DETAIL_CACHE_TTL_MS = 2 * 60_000;
+const SEARCH_CACHE_TTL_MS = 60_000;
+
+const OVERVIEW_QUOTE_CONCURRENCY = 10;
+const OVERVIEW_NEWS_CONCURRENCY = 6;
+
+const FLAGSHIP_LIVE_NEWS_SYMBOLS: ReadonlySet<string> = new Set([
+  'NVDA',
+  'MSFT',
+  'AAPL',
+  'GOOGL',
+  'META',
+  'AMZN',
+  'TSLA',
+  'TSM',
+  'AMD',
+  'AVGO',
+]);
+
+interface TtlEntry<T> {
+  expiresAt: number;
+  value: T;
+}
+
+class BoundedTtlCache<T> {
+  private map = new Map<string, TtlEntry<T>>();
+
+  constructor(private readonly maxEntries: number) {}
+
+  public get(key: string, now = Date.now()): T | undefined {
+    const entry = this.map.get(key);
+    if (!entry) return undefined;
+    if (now >= entry.expiresAt) {
+      this.map.delete(key);
+      return undefined;
+    }
+    return entry.value;
+  }
+
+  public set(key: string, value: T, ttlMs: number, now = Date.now()): void {
+    if (!this.map.has(key) && this.map.size >= this.maxEntries) {
+      for (const [k, v] of this.map.entries()) {
+        if (now >= v.expiresAt) {
+          this.map.delete(k);
+        }
+      }
+      if (this.map.size >= this.maxEntries) {
+        const oldest = this.map.keys().next().value;
+        if (oldest !== undefined) {
+          this.map.delete(oldest);
+        }
+      }
+    }
+    this.map.set(key, { value, expiresAt: now + ttlMs });
+  }
+
+  public clear(): void {
+    this.map.clear();
+  }
+
+  public size(): number {
+    return this.map.size;
+  }
+}
+
+const overviewCache = new BoundedTtlCache<MarketOverviewResponse>(2);
+const macroCache = new BoundedTtlCache<MacroContextInput>(2);
+const chartCache = new BoundedTtlCache<StockChartResponse>(128);
+const detailCache = new BoundedTtlCache<StockDetailResponse>(64);
+const searchCache = new BoundedTtlCache<StockSearchResult[]>(128);
+
+const overviewSingleFlight = new SingleFlight();
+const macroSingleFlight = new SingleFlight();
+const chartSingleFlight = new SingleFlight();
+const detailSingleFlight = new SingleFlight();
+
+/**
+ * Resets in-memory caches (intended for deterministic unit tests).
+ */
+export function clearStocksClientCaches(): void {
+  overviewCache.clear();
+  macroCache.clear();
+  chartCache.clear();
+  detailCache.clear();
+  searchCache.clear();
+}
+
+/**
+ * Strict ticker normalization and validation preventing path traversal, query injection,
+ * and SSRF payloads. Accepts uppercase symbols matching `^[A-Z0-9][A-Z0-9.\-]{0,9}$`.
+ */
+export function normalizeAndValidateSymbol(raw: string): string | null {
+  if (typeof raw !== 'string') return null;
+  const normalized = raw.trim().toUpperCase();
+  if (!normalized || normalized.includes('..')) return null;
+  if (!STRICT_TICKER_REGEX.test(normalized)) return null;
+  return normalized;
+}
+
+export function isValidChartTimeframe(raw: string): raw is ChartTimeframe {
+  return (VALID_CHART_TIMEFRAMES as readonly string[]).includes(raw);
+}
+
+export function getYahooChartParamsForTimeframe(
+  timeframe: ChartTimeframe
+): YahooChartTimeframeConfig {
+  return TIMEFRAME_YAHOO_PARAMS[timeframe];
+}
+
+/**
+ * Bounded concurrency worker pool helper safe for Cloudflare Workers subrequest bursts.
+ */
+export async function mapWithConcurrency<T, R>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T, index: number) => Promise<R>
+): Promise<R[]> {
+  if (items.length === 0) return [];
+  const limit = Math.max(1, Math.min(items.length, Math.floor(concurrency)));
+  const results = new Array<R>(items.length);
+  let nextIndex = 0;
+
+  const runners = Array.from({ length: limit }, async () => {
+    while (nextIndex < items.length) {
+      const idx = nextIndex++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  });
+
+  await Promise.all(runners);
+  return results;
+}
+
+function roundPrice(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  if (Math.abs(value) < 1) return Math.round(value * 10000) / 10000;
+  return Math.round(value * 100) / 100;
+}
 
 function sanitizeHttpUrl(raw: unknown): string | null {
   if (typeof raw !== 'string' || !raw.trim()) return null;
@@ -355,7 +256,7 @@ function sanitizeHttpUrl(raw: unknown): string | null {
   }
 }
 
-function formatCompactVolume(vol: number | undefined, fallback: string): string {
+function formatCompactVolume(vol: number | undefined, fallback = 'N/A'): string {
   if (typeof vol !== 'number' || !Number.isFinite(vol) || vol <= 0) return fallback;
   if (vol >= 1_000_000_000) return `${(vol / 1_000_000_000).toFixed(2)}B`;
   if (vol >= 1_000_000) return `${(vol / 1_000_000).toFixed(1)}M`;
@@ -363,25 +264,52 @@ function formatCompactVolume(vol: number | undefined, fallback: string): string 
   return String(Math.round(vol));
 }
 
-async function fetchYahooChartOHLCV(
-  symbol: string,
-  range: '3mo' | '1y' = '1y',
-  timeoutMs = 3000
-): Promise<{
+function formatRelativeAgeLabel(publishedAt: string, nowMs = Date.now()): string {
+  const ts = Date.parse(publishedAt);
+  if (Number.isNaN(ts)) return 'Recent';
+  const diffMin = Math.max(1, Math.round((nowMs - ts) / 60_000));
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHours = Math.round(diffMin / 60);
+  if (diffHours < 48) return `${diffHours}h ago`;
+  const diffDays = Math.round(diffHours / 24);
+  return `${diffDays}d ago`;
+}
+
+interface RawYahooChartPayload {
   price: number;
   changeAmount: number;
   changePercent: number;
+  previousClose?: number;
+  openPrice?: number;
+  dayHigh?: number;
+  dayLow?: number;
   bars: OHLCVBar[];
+  candles: ChartCandle[];
   sparkline: number[];
   volume?: number;
   high52w?: number;
   low52w?: number;
-} | null> {
+  currency: string;
+  exchange?: string;
+  marketState?: string;
+  companyName?: string;
+  chartPreviousClose?: number;
+}
+
+async function fetchYahooChartRaw(
+  yahooSymbol: string,
+  range: string,
+  interval: string,
+  isIntraday: boolean,
+  timeoutMs = 3000,
+  fetchImpl: typeof fetch = globalThis.fetch
+): Promise<RawYahooChartPayload | null> {
   try {
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`;
-    const res = await fetch(url, {
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?range=${encodeURIComponent(range)}&interval=${encodeURIComponent(interval)}`;
+    const res = await fetchImpl(url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
+        'User-Agent': YAHOO_USER_AGENT,
+        Accept: 'application/json',
       },
       signal: AbortSignal.timeout(timeoutMs),
     });
@@ -390,72 +318,184 @@ async function fetchYahooChartOHLCV(
     const data = await res.json();
     const result = data?.chart?.result?.[0];
     const meta = result?.meta;
-    const timestamps: number[] = result?.timestamp || [];
+    const timestamps: number[] = Array.isArray(result?.timestamp) ? result.timestamp : [];
     const quote = result?.indicators?.quote?.[0] || {};
 
-    if (!meta || typeof meta.regularMarketPrice !== 'number') return null;
+    if (!meta || typeof meta.regularMarketPrice !== 'number' || !Number.isFinite(meta.regularMarketPrice)) {
+      return null;
+    }
 
     const bars: OHLCVBar[] = [];
+    const candles: ChartCandle[] = [];
+    let lastTime = -1;
+
     for (let i = 0; i < timestamps.length; i++) {
+      const ts = timestamps[i];
+      if (typeof ts !== 'number' || !Number.isFinite(ts) || ts <= lastTime) continue;
+
       const o = quote.open?.[i];
       const h = quote.high?.[i];
       const l = quote.low?.[i];
       const c = quote.close?.[i];
       const v = quote.volume?.[i] ?? 0;
-      if (
-        typeof c === 'number' &&
-        Number.isFinite(c) &&
-        c > 0
-      ) {
+
+      if (typeof c === 'number' && Number.isFinite(c) && c > 0) {
+        const openVal = typeof o === 'number' && Number.isFinite(o) && o > 0 ? o : c;
+        const highVal = typeof h === 'number' && Number.isFinite(h) && h > 0 ? Math.max(h, openVal, c) : Math.max(openVal, c);
+        const lowVal = typeof l === 'number' && Number.isFinite(l) && l > 0 ? Math.min(l, openVal, c) : Math.min(openVal, c);
+        const volVal = typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.round(v) : 0;
+
         bars.push({
-          t: Math.floor(timestamps[i] / 86400),
-          o: typeof o === 'number' && Number.isFinite(o) ? o : c,
-          h: typeof h === 'number' && Number.isFinite(h) ? h : c,
-          l: typeof l === 'number' && Number.isFinite(l) ? l : c,
+          t: Math.floor(ts / 86400),
+          o: openVal,
+          h: highVal,
+          l: lowVal,
           c,
-          v: typeof v === 'number' && Number.isFinite(v) ? v : 0,
+          v: volVal,
         });
+
+        const iso = new Date(ts * 1000).toISOString();
+        candles.push({
+          time: ts,
+          date: isIntraday ? iso : iso.slice(0, 10),
+          open: roundPrice(openVal),
+          high: roundPrice(highVal),
+          low: roundPrice(lowVal),
+          close: roundPrice(c),
+          volume: volVal,
+        });
+        lastTime = ts;
       }
     }
 
     const price = meta.regularMarketPrice;
     const closes = bars.map((b) => b.c);
-    const yesterday =
-      closes.length >= 2
+    const prevDayClose =
+      !isIntraday && closes.length >= 2
         ? closes[closes.length - 2]
-        : typeof meta.previousClose === 'number'
+        : typeof meta.previousClose === 'number' && Number.isFinite(meta.previousClose)
           ? meta.previousClose
-          : price;
+          : typeof meta.chartPreviousClose === 'number' && Number.isFinite(meta.chartPreviousClose)
+            ? meta.chartPreviousClose
+            : price;
 
     const changePercent =
-      typeof meta.regularMarketChangePercent === 'number'
+      typeof meta.regularMarketChangePercent === 'number' && Number.isFinite(meta.regularMarketChangePercent)
         ? meta.regularMarketChangePercent
-        : yesterday > 0
-          ? ((price - yesterday) / yesterday) * 100
+        : prevDayClose > 0
+          ? ((price - prevDayClose) / prevDayClose) * 100
           : 0;
-    const changeAmount =
-      typeof meta.regularMarketChange === 'number'
-        ? meta.regularMarketChange
-        : price - yesterday;
 
-    const sparkline = closes.slice(-15).map((c) => Math.round(c * 100) / 100);
+    const changeAmount =
+      typeof meta.regularMarketChange === 'number' && Number.isFinite(meta.regularMarketChange)
+        ? meta.regularMarketChange
+        : price - prevDayClose;
+
+    const sparkline = closes.slice(-15).map((c) => roundPrice(c));
+    const latestBar = bars[bars.length - 1];
 
     return {
-      price: Math.round(price * 100) / 100,
-      changeAmount: Math.round(changeAmount * 100) / 100,
+      price: roundPrice(price),
+      changeAmount: roundPrice(changeAmount),
       changePercent: Math.round(changePercent * 100) / 100,
+      previousClose:
+        typeof meta.previousClose === 'number' && Number.isFinite(meta.previousClose)
+          ? roundPrice(meta.previousClose)
+          : typeof meta.chartPreviousClose === 'number' && Number.isFinite(meta.chartPreviousClose)
+            ? roundPrice(meta.chartPreviousClose)
+            : roundPrice(prevDayClose),
+      chartPreviousClose:
+        typeof meta.chartPreviousClose === 'number' && Number.isFinite(meta.chartPreviousClose)
+          ? roundPrice(meta.chartPreviousClose)
+          : undefined,
+      openPrice:
+        typeof meta.regularMarketOpen === 'number' && Number.isFinite(meta.regularMarketOpen)
+          ? roundPrice(meta.regularMarketOpen)
+          : latestBar
+            ? roundPrice(latestBar.o)
+            : undefined,
+      dayHigh:
+        typeof meta.regularMarketDayHigh === 'number' && Number.isFinite(meta.regularMarketDayHigh)
+          ? roundPrice(meta.regularMarketDayHigh)
+          : latestBar
+            ? roundPrice(latestBar.h)
+            : undefined,
+      dayLow:
+        typeof meta.regularMarketDayLow === 'number' && Number.isFinite(meta.regularMarketDayLow)
+          ? roundPrice(meta.regularMarketDayLow)
+          : latestBar
+            ? roundPrice(latestBar.l)
+            : undefined,
       bars,
+      candles,
       sparkline,
-      volume: typeof meta.regularMarketVolume === 'number' ? meta.regularMarketVolume : undefined,
-      high52w: meta.fiftyTwoWeekHigh,
-      low52w: meta.fiftyTwoWeekLow,
+      volume:
+        typeof meta.regularMarketVolume === 'number' && Number.isFinite(meta.regularMarketVolume)
+          ? meta.regularMarketVolume
+          : undefined,
+      high52w:
+        typeof meta.fiftyTwoWeekHigh === 'number' && Number.isFinite(meta.fiftyTwoWeekHigh)
+          ? roundPrice(meta.fiftyTwoWeekHigh)
+          : undefined,
+      low52w:
+        typeof meta.fiftyTwoWeekLow === 'number' && Number.isFinite(meta.fiftyTwoWeekLow)
+          ? roundPrice(meta.fiftyTwoWeekLow)
+          : undefined,
+      currency: typeof meta.currency === 'string' && meta.currency ? meta.currency : 'USD',
+      exchange:
+        typeof meta.fullExchangeName === 'string' && meta.fullExchangeName
+          ? meta.fullExchangeName
+          : typeof meta.exchangeName === 'string' && meta.exchangeName
+            ? meta.exchangeName
+            : undefined,
+      marketState: typeof meta.marketState === 'string' ? meta.marketState : undefined,
+      companyName:
+        typeof meta.longName === 'string' && meta.longName.trim()
+          ? decodeHtmlEntities(meta.longName.trim())
+          : typeof meta.shortName === 'string' && meta.shortName.trim()
+            ? decodeHtmlEntities(meta.shortName.trim())
+            : undefined,
     };
   } catch {
     return null;
   }
 }
 
-async function fetchTickerQuoteWithFallback(symbol: TickerSymbol): Promise<{
+function buildFallbackBarsFromSnapshot(fallback: FallbackStockSnapshot): OHLCVBar[] {
+  const todayDay = Math.floor(Date.now() / 86_400_000);
+  const len = fallback.sparkline.length;
+  return fallback.sparkline.map((c, idx) => ({
+    t: todayDay - (len - 1 - idx),
+    o: c,
+    h: roundPrice(c * 1.01),
+    l: roundPrice(c * 0.99),
+    c,
+    v: 1_000_000,
+  }));
+}
+
+function buildFallbackCandlesFromSnapshot(fallback: FallbackStockSnapshot): ChartCandle[] {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const len = fallback.sparkline.length;
+  return fallback.sparkline.map((c, idx) => {
+    const time = nowSec - (len - 1 - idx) * 86_400;
+    return {
+      time,
+      date: new Date(time * 1000).toISOString().slice(0, 10),
+      open: roundPrice(c),
+      high: roundPrice(c * 1.01),
+      low: roundPrice(c * 0.99),
+      close: roundPrice(c),
+      volume: 1_000_000,
+    };
+  });
+}
+
+async function fetchCuratedQuoteWithFallback(
+  symbol: TickerSymbol,
+  fetchImpl: typeof fetch = globalThis.fetch
+): Promise<{
+  isLive: boolean;
   price: number;
   changeAmount: number;
   changePercent: number;
@@ -465,42 +505,49 @@ async function fetchTickerQuoteWithFallback(symbol: TickerSymbol): Promise<{
   todayVolume?: number;
   high52w?: number;
   low52w?: number;
+  currency: string;
 }> {
-  const fallback = VERIFIED_MARKET_SNAPSHOT[symbol];
-  const live = await fetchYahooChartOHLCV(symbol, '1y', 3200);
+  const fallback = getFallbackSnapshot(symbol) ?? VERIFIED_MARKET_SNAPSHOT[symbol];
+  const live = await fetchYahooChartRaw(symbol, '1y', '1d', false, 2600, fetchImpl);
 
   if (live && live.bars.length >= 5) {
     return {
+      isLive: true,
       price: live.price,
       changeAmount: live.changeAmount,
       changePercent: live.changePercent,
-      sparkline: live.sparkline.length >= 5 ? live.sparkline : fallback.sparkline,
+      sparkline: live.sparkline.length >= 5 ? live.sparkline : fallback?.sparkline || [live.price],
       bars: live.bars,
-      volumeFormatted: formatCompactVolume(live.volume, fallback.volume),
+      volumeFormatted: formatCompactVolume(live.volume, fallback?.volume || 'N/A'),
       todayVolume: live.volume,
-      high52w: live.high52w || fallback.high52w,
-      low52w: live.low52w || fallback.low52w,
+      high52w: live.high52w || fallback?.high52w,
+      low52w: live.low52w || fallback?.low52w,
+      currency: live.currency,
     };
   }
 
-  const fallbackBars: OHLCVBar[] = fallback.sparkline.map((c, idx) => ({
-    t: idx + 1,
-    o: c,
-    h: c * 1.01,
-    l: c * 0.99,
-    c,
-    v: 1_000_000,
-  }));
+  const safeFallback: FallbackStockSnapshot = fallback ?? {
+    price: 100,
+    changeAmount: 0,
+    changePercent: 0,
+    marketCap: 'N/A',
+    volume: 'N/A',
+    sparkline: [100, 100, 100, 100, 100, 100, 100, 100],
+    high52w: 110,
+    low52w: 90,
+  };
 
   return {
-    price: fallback.price,
-    changeAmount: fallback.changeAmount,
-    changePercent: fallback.changePercent,
-    sparkline: fallback.sparkline,
-    bars: fallbackBars,
-    volumeFormatted: fallback.volume,
-    high52w: fallback.high52w,
-    low52w: fallback.low52w,
+    isLive: false,
+    price: safeFallback.price,
+    changeAmount: safeFallback.changeAmount,
+    changePercent: safeFallback.changePercent,
+    sparkline: safeFallback.sparkline,
+    bars: buildFallbackBarsFromSnapshot(safeFallback),
+    volumeFormatted: safeFallback.volume,
+    high52w: safeFallback.high52w,
+    low52w: safeFallback.low52w,
+    currency: 'USD',
   };
 }
 
@@ -518,11 +565,23 @@ interface RawMarketArticle {
   contentSnippet?: string;
   description?: string;
   lab?: string;
+  imageUrl?: string;
   relatedTickers?: string[];
   __isMarketNews?: boolean;
   stream?: string;
   summary?: { tldr?: string; takeaways?: string[]; impact?: string };
   aiSummary?: { tldr?: string; takeaways?: string[]; impact?: string };
+}
+
+interface YahooSearchQuoteItem {
+  symbol?: string;
+  shortname?: string;
+  longname?: string;
+  exchDisp?: string;
+  exchange?: string;
+  quoteType?: string;
+  sector?: string;
+  industry?: string;
 }
 
 interface YahooSearchNewsItem {
@@ -534,14 +593,18 @@ interface YahooSearchNewsItem {
   relatedTickers?: string[];
 }
 
-async function fetchLiveTickerNews(ticker: TickerMapping): Promise<RawMarketArticle[]> {
+async function fetchLightweightYahooTickerNews(
+  ticker: TickerMapping,
+  fetchImpl: typeof fetch = globalThis.fetch
+): Promise<RawMarketArticle[]> {
   try {
     const url = `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(ticker.symbol)}&newsCount=6&quotesCount=0`;
-    const res = await fetch(url, {
+    const res = await fetchImpl(url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36',
+        'User-Agent': YAHOO_USER_AGENT,
+        Accept: 'application/json',
       },
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(2000),
     });
     if (!res.ok) return [];
     const json = (await res.json()) as { news?: YahooSearchNewsItem[] };
@@ -558,14 +621,15 @@ async function fetchLiveTickerNews(ticker: TickerMapping): Promise<RawMarketArti
       const relatedTickers: string[] = Array.isArray(item?.relatedTickers) ? item.relatedTickers : [];
       const titleMatchesEntity =
         ticker.strictPatterns.some((re) => re.test(title)) ||
-        (firstCompanyWord.length >= 4 && new RegExp(`\\b${firstCompanyWord}\\b`, 'i').test(title));
+        (firstCompanyWord.length >= 4 && new RegExp(`\\b${firstCompanyWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(title));
       const explicitlyTaggedAndRelevant =
         relatedTickers.includes(ticker.symbol) &&
         (titleMatchesEntity || ticker.ecosystemPatterns?.some((re) => re.test(title)));
 
       if (!titleMatchesEntity && !explicitlyTaggedAndRelevant) continue;
 
-      const pubEpoch = typeof item?.providerPublishTime === 'number' ? item.providerPublishTime * 1000 : Date.now();
+      const pubEpoch =
+        typeof item?.providerPublishTime === 'number' ? item.providerPublishTime * 1000 : Date.now();
       filtered.push({
         id: `yf-${ticker.symbol}-${item?.uuid || pubEpoch}`,
         title,
@@ -583,33 +647,104 @@ async function fetchLiveTickerNews(ticker: TickerMapping): Promise<RawMarketArti
   }
 }
 
-async function fetchMacroBenchmarks(): Promise<MacroContextInput> {
-  const [vix, qqq, smh] = await Promise.all([
-    fetchYahooChartOHLCV('^VIX', '3mo', 2500),
-    fetchYahooChartOHLCV('QQQ', '3mo', 2500),
-    fetchYahooChartOHLCV('SMH', '3mo', 2500),
-  ]);
+async function fetchYahooQuoteMetadata(
+  symbol: string,
+  fetchImpl: typeof fetch = globalThis.fetch
+): Promise<{ name?: string; exchange?: string; sector?: string; quoteType?: string } | null> {
+  try {
+    const url = `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(symbol)}&quotesCount=6&newsCount=0`;
+    const res = await fetchImpl(url, {
+      headers: {
+        'User-Agent': YAHOO_USER_AGENT,
+        Accept: 'application/json',
+      },
+      signal: AbortSignal.timeout(2000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { quotes?: YahooSearchQuoteItem[] };
+    const quotes = Array.isArray(json?.quotes) ? json.quotes : [];
+    const exact = quotes.find(
+      (q) => typeof q.symbol === 'string' && q.symbol.toUpperCase() === symbol.toUpperCase()
+    );
+    if (!exact) return null;
+    return {
+      name: exact.longname || exact.shortname,
+      exchange: exact.exchDisp || exact.exchange,
+      sector: exact.sector || exact.industry,
+      quoteType: exact.quoteType,
+    };
+  } catch {
+    return null;
+  }
+}
 
-  const computeRet5 = (bars: OHLCVBar[] | undefined, fallback: number) => {
-    if (!bars || bars.length < 6) return fallback;
-    const last = bars[bars.length - 1].c;
-    const prev5 = bars[bars.length - 6].c;
-    return prev5 > 0 ? Math.round(((last / prev5) - 1) * 10000) / 100 : fallback;
-  };
+async function fetchMacroBenchmarks(
+  forceFresh = false,
+  fetchImpl: typeof fetch = globalThis.fetch
+): Promise<MacroContextInput> {
+  if (!forceFresh) {
+    const cached = macroCache.get('macro');
+    if (cached) return cached;
+  }
 
-  const vixLevel = vix?.price ?? 20.0;
-  const vixCloses = vix?.bars.map((b) => b.c) ?? [vixLevel];
-  const vixSma20 = calculateSMAValue(vixCloses, 20) || vixLevel;
-  const vixChange5dPct = computeRet5(vix?.bars, 0);
+  return macroSingleFlight.execute(forceFresh ? 'macro:fresh' : 'macro:cached', async () => {
+    if (!forceFresh) {
+      const doubleCheck = macroCache.get('macro');
+      if (doubleCheck) return doubleCheck;
+    }
 
+    const [vix, qqq, smh] = await Promise.all([
+      fetchYahooChartRaw('^VIX', '3mo', '1d', false, 2400, fetchImpl),
+      fetchYahooChartRaw('QQQ', '3mo', '1d', false, 2400, fetchImpl),
+      fetchYahooChartRaw('SMH', '3mo', '1d', false, 2400, fetchImpl),
+    ]);
+
+    const computeRet5 = (bars: OHLCVBar[] | undefined, fallback: number) => {
+      if (!bars || bars.length < 6) return fallback;
+      const last = bars[bars.length - 1].c;
+      const prev5 = bars[bars.length - 6].c;
+      return prev5 > 0 ? Math.round(((last / prev5) - 1) * 10000) / 100 : fallback;
+    };
+
+    const vixLevel = vix?.price ?? 20.0;
+    const vixCloses = vix?.bars.map((b) => b.c) ?? [vixLevel];
+    const vixSma20 = calculateSMAValue(vixCloses, 20) || vixLevel;
+    const vixChange5dPct = computeRet5(vix?.bars, 0);
+
+    const macro: MacroContextInput = {
+      vixLevel,
+      vixSma20,
+      vixChange5dPct,
+      qqqChange5dPct: computeRet5(qqq?.bars, 0),
+      smhChange5dPct: computeRet5(smh?.bars, 0),
+      qqqChange1dPct: qqq?.changePercent ?? 0,
+      smhChange1dPct: smh?.changePercent ?? 0,
+    };
+
+    const isHealthy = Boolean(vix || qqq || smh);
+    macroCache.set('macro', macro, isHealthy ? MACRO_CACHE_TTL_MS : DEGRADED_CACHE_TTL_MS);
+    return macro;
+  });
+}
+
+function buildMacroRegimeSnapshot(
+  macro: MacroContextInput,
+  marketBreadthPct: number
+): MacroRegimeSnapshot {
   return {
-    vixLevel,
-    vixSma20,
-    vixChange5dPct,
-    qqqChange5dPct: computeRet5(qqq?.bars, 0),
-    smhChange5dPct: computeRet5(smh?.bars, 0),
-    qqqChange1dPct: qqq?.changePercent ?? 0,
-    smhChange1dPct: smh?.changePercent ?? 0,
+    vixLevel: Math.round(macro.vixLevel * 100) / 100,
+    vixChange5dPct: macro.vixChange5dPct,
+    qqqChange1dPct: Math.round((macro.qqqChange1dPct ?? 0) * 100) / 100,
+    qqqChange5dPct: macro.qqqChange5dPct,
+    smhChange1dPct: Math.round((macro.smhChange1dPct ?? 0) * 100) / 100,
+    smhChange5dPct: macro.smhChange5dPct,
+    marketBreadthPct,
+    regimeLabel:
+      macro.vixLevel >= 26
+        ? 'HIGH_FEAR_STRESS'
+        : macro.vixLevel >= 19
+          ? 'ELEVATED_CAUTION'
+          : 'CALM_RISK_ON',
   };
 }
 
@@ -628,151 +763,885 @@ async function getLiveResearchArticles(): Promise<RawMarketArticle[]> {
   return Array.isArray(rawArticles) ? (rawArticles as RawMarketArticle[]) : [];
 }
 
-/**
- * Builds the complete Market Overview, correlating live financial news + LatentSpace
- * research dispatches with 1y OHLCV telemetry and executing the trained XGBoost model.
- */
-export async function getMarketOverview(forceFresh = false): Promise<MarketOverviewResponse> {
-  const now = Date.now();
+function toLocalArticleLikeList(articles: readonly RawMarketArticle[]): LocalArticleLike[] {
+  const result: LocalArticleLike[] = [];
+  for (const a of articles) {
+    if (!a?.title) continue;
+    result.push({
+      id: a.id,
+      title: a.title,
+      canonicalUrl: a.canonicalUrl || a.link || a.url,
+      url: a.url || a.canonicalUrl || a.link,
+      sourceName: a.sourceName || a.source?.name || a.publisher,
+      publishedAt: a.publishedAt || a.pubDate,
+      contentSnippet: a.contentSnippet || a.description || a.summary?.tldr || a.aiSummary?.tldr,
+      summary: a.summary || a.aiSummary,
+      lab: a.lab,
+      imageUrl: a.imageUrl,
+    });
+  }
+  return result;
+}
 
-  if (!forceFresh && cachedMarketOverview && now - cachedMarketOverview.timestamp < CACHE_TTL_MS) {
-    return cachedMarketOverview.data;
+function buildNewsFusionFromCatalysts(
+  catalysts: readonly NewsCatalyst[],
+  nowMs = Date.now()
+): { newsFusion?: NewsFusionInput; enrichedCatalysts: NewsCatalyst[]; weightedSentiment: number; directCount: number } {
+  if (!catalysts || catalysts.length === 0) {
+    return { newsFusion: undefined, enrichedCatalysts: [], weightedSentiment: 0, directCount: 0 };
   }
 
-  const [articles, macroBase, tickerResults] = await Promise.all([
-    getLiveResearchArticles(),
-    fetchMacroBenchmarks(),
-    Promise.all(
-      TICKER_DEFINITIONS.map(async (def) => {
-        const [quoteData, liveNews] = await Promise.all([
-          fetchTickerQuoteWithFallback(def.symbol),
-          fetchLiveTickerNews(def),
-        ]);
-        const fallback = VERIFIED_MARKET_SNAPSHOT[def.symbol];
-        return { def, quoteData, fallback, liveNews, liveNewsCount: liveNews.length };
-      })
-    ),
-  ]);
-
-  const enrichedResults = tickerResults.map((item) => ({
-    ...item,
-    correlated: correlateArticlesForTicker(articles, item.def, item.liveNews),
+  const inputs: NewsArticleInput[] = catalysts.map((c) => ({
+    id: c.articleId,
+    title: c.title,
+    snippet: c.summarySnippet,
+    sourceName: c.sourceName,
+    publishedAt: c.publishedAt,
+    url: c.url,
+    authorityWeight: getSourceAuthorityWeight(c.sourceName, c.url),
+    matchType: c.matchType === 'ECOSYSTEM' ? 'ECOSYSTEM' : 'DIRECT',
+    stream: c.stream,
+    impactLevel: c.impactLevel,
   }));
 
-  // Compute live market breadth (% of tracked tech stocks trading above their 20-day SMA)
-  let aboveSma20Count = 0;
-  for (const item of enrichedResults) {
-    const closes = item.quoteData.bars.map((b) => b.c);
-    const sma20 = calculateSMAValue(closes, Math.min(20, closes.length));
-    if (item.quoteData.price >= sma20) aboveSma20Count++;
-  }
-  const marketBreadthPct = Math.round((aboveSma20Count / Math.max(1, enrichedResults.length)) * 100);
+  const fusion = computeStockNewsFusionSignal(inputs, nowMs);
+  const scoredById = new Map(fusion.scoredArticles.map((s) => [s.id, s]));
+  const articleImpacts: Record<string, number> = {};
 
-  const macro: MacroContextInput = {
-    ...macroBase,
-    marketBreadthPct,
+  const enrichedCatalysts: NewsCatalyst[] = catalysts.map((cat) => {
+    const scored = scoredById.get(cat.articleId);
+    if (!scored) return cat;
+    articleImpacts[cat.articleId] = scored.modelImpactPctPts;
+    return {
+      ...cat,
+      sentiment: scored.sentiment,
+      catalystType: scored.catalystCategory,
+      sentimentLabel: scored.label,
+      sentimentDrivers: scored.drivers.length > 0 ? scored.drivers : cat.sentimentDrivers,
+      modelImpactPctPts: scored.modelImpactPctPts,
+      ageLabel: cat.ageLabel || formatRelativeAgeLabel(cat.publishedAt, nowMs),
+    };
+  });
+
+  const newsFusion: NewsFusionInput = {
+    weightedSentiment: fusion.weightedSentiment,
+    calibratedLogOddsDelta: fusion.calibratedLogOddsDelta,
+    estimatedImpactPctPts: fusion.estimatedImpactPctPts,
+    bullishCount: fusion.bullishCount,
+    bearishCount: fusion.bearishCount,
+    neutralCount: fusion.neutralCount,
+    directCount: fusion.directCount,
+    newsVelocityScore: fusion.newsVelocityScore,
+    dominantCatalyst: fusion.dominantCatalyst,
+    articleImpacts,
   };
 
-  const totalChange = enrichedResults.reduce((acc, item) => acc + item.quoteData.changePercent, 0);
-  const techSectorMeanChange = enrichedResults.length > 0 ? totalChange / enrichedResults.length : 0;
+  return {
+    newsFusion,
+    enrichedCatalysts,
+    weightedSentiment: fusion.weightedSentiment,
+    directCount: fusion.directCount,
+  };
+}
 
-  const resolvedStocks: StockAnalysis[] = [];
-  let aggregateSentiment = 0;
-  let totalLiveNewsCount = 0;
+function buildNewsFusionFromFetchedItems(
+  items: readonly RawFetchedStockNewsItem[],
+  nowMs = Date.now()
+): { newsFusion?: NewsFusionInput; catalysts: NewsCatalyst[]; weightedSentiment: number; directCount: number } {
+  if (!items || items.length === 0) {
+    return { newsFusion: undefined, catalysts: [], weightedSentiment: 0, directCount: 0 };
+  }
 
-  for (const item of enrichedResults) {
-    totalLiveNewsCount += item.liveNewsCount;
+  const inputs: NewsArticleInput[] = items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    snippet: item.snippet,
+    sourceName: item.sourceName,
+    publishedAt: item.publishedAt,
+    url: item.url,
+    authorityWeight: item.authorityWeight,
+    matchType: item.matchType,
+    stream: item.sourceOrigin === 'LOCAL_RSS' ? 'AI_RESEARCH' : 'MARKET_NEWS',
+  }));
 
-    const topBench = item.def.benchmarkLab
-      ? VERIFIED_BENCHMARK_SNAPSHOT.find((b) => b.creator.lab === item.def.benchmarkLab)
-      : undefined;
+  const fusion = computeStockNewsFusionSignal(inputs, nowMs);
+  const articleImpacts: Record<string, number> = {};
+
+  const catalysts: NewsCatalyst[] = fusion.scoredArticles.map((scored) => {
+    articleImpacts[scored.id] = scored.modelImpactPctPts;
+    return {
+      articleId: scored.id,
+      title: scored.title,
+      sourceName: scored.sourceName,
+      publishedAt: scored.publishedAt,
+      sentiment: scored.sentiment,
+      correlationWeight: Math.round(Math.min(1, Math.max(0.2, scored.effectiveWeight)) * 100) / 100,
+      catalystType: scored.catalystCategory,
+      summarySnippet: scored.snippet || scored.title,
+      url: scored.url,
+      stream: scored.stream || 'MARKET_NEWS',
+      matchType: scored.matchType,
+      sentimentLabel: scored.label,
+      sentimentDrivers: scored.drivers,
+      impactLevel: scored.magnitude === 'HIGH' ? 'High' : 'Notable',
+      modelImpactPctPts: scored.modelImpactPctPts,
+      ageLabel: formatRelativeAgeLabel(scored.publishedAt, nowMs),
+    };
+  });
+
+  const newsFusion: NewsFusionInput = {
+    weightedSentiment: fusion.weightedSentiment,
+    calibratedLogOddsDelta: fusion.calibratedLogOddsDelta,
+    estimatedImpactPctPts: fusion.estimatedImpactPctPts,
+    bullishCount: fusion.bullishCount,
+    bearishCount: fusion.bearishCount,
+    neutralCount: fusion.neutralCount,
+    directCount: fusion.directCount,
+    newsVelocityScore: fusion.newsVelocityScore,
+    dominantCatalyst: fusion.dominantCatalyst,
+    articleImpacts,
+  };
+
+  return {
+    newsFusion,
+    catalysts,
+    weightedSentiment: fusion.weightedSentiment,
+    directCount: fusion.directCount,
+  };
+}
+
+function composeUpgradedThesis(
+  def: TickerMapping,
+  currentPrice: number,
+  changePercent: number,
+  prediction: ReturnType<typeof runXGBoostQuantModel>,
+  vixLevel: number,
+  newsSentiment: number,
+  directNewsCount: number,
+  catalysts: readonly NewsCatalyst[]
+): string {
+  const topDirect =
+    catalysts.find((c) => c.matchType !== 'ECOSYSTEM') ?? catalysts[0] ?? undefined;
+
+  return composeStockInvestmentThesis({
+    symbol: def.symbol,
+    companyName: def.companyName,
+    currentPrice,
+    changePercent,
+    predictedDirection: prediction.predictedDirection ?? 'FLAT',
+    upProbabilityPct: prediction.upProbabilityPct ?? 50,
+    expectedReturn5dPct: prediction.expectedReturn5dPct ?? 0,
+    expectedReturn30dPct: prediction.expectedReturn30dPct ?? 0,
+    smaAlignment: prediction.smaTrend ?? 'NEUTRAL_FLAT',
+    rsi14: prediction.rsi14 ?? 50,
+    pos52wPct:
+      typeof prediction.pos52w === 'number' && Number.isFinite(prediction.pos52w)
+        ? prediction.pos52w * 100
+        : 50,
+    vixLevel,
+    newsSentiment,
+    topCatalystHeadline: topDirect?.title ?? null,
+    directNewsCount,
+    riskLevel: prediction.riskLevel,
+  });
+}
+
+function getBenchmarkRankForTicker(def: TickerMapping):
+  | { modelName: string; rank: number; intelligenceIndex: number }
+  | undefined {
+  if (!def.benchmarkLab) return undefined;
+  const topBench = getTopBenchmarkForLab(def.benchmarkLab as FrontierLab);
+  if (!topBench) return undefined;
+  return {
+    modelName: topBench.name,
+    rank: topBench.metrics.rank,
+    intelligenceIndex: topBench.evaluations.intelligenceIndex,
+  };
+}
+
+/**
+ * Pure local instant search across the curated 64-ticker `TECH_UNIVERSE`,
+ * ranked by exact ticker > ticker prefix > company prefix > word match > keyword/sector match.
+ */
+export function searchLocalTechUniverse(query: string, limit = 15): StockSearchResult[] {
+  const trimmed = String(query || '').trim();
+  if (!trimmed) {
+    return TECH_UNIVERSE.slice(0, Math.min(limit, 12)).map((def) => ({
+      symbol: def.symbol,
+      name: def.companyName,
+      type: 'EQUITY',
+      sector: def.sectorLabel,
+      category: def.category,
+      isCurated: true,
+    }));
+  }
+
+  const upper = trimmed.toUpperCase().replace(/^\$/, '');
+  const lower = trimmed.toLowerCase().replace(/^\$/, '');
+  const scored: { result: StockSearchResult; score: number; order: number }[] = [];
+
+  for (let idx = 0; idx < TECH_UNIVERSE.length; idx++) {
+    const def = TECH_UNIVERSE[idx];
+    const symUpper = def.symbol.toUpperCase();
+    const nameLower = def.companyName.toLowerCase();
+    const sectorLower = def.sectorLabel.toLowerCase();
+
+    let score = 0;
+    if (symUpper === upper) {
+      score = 1000;
+    } else if (symUpper.startsWith(upper)) {
+      score = 820 - symUpper.length;
+    } else if (nameLower.startsWith(lower)) {
+      score = 680;
+    } else if (nameLower.split(/[\s.,-]+/).some((w) => w.startsWith(lower))) {
+      score = 560;
+    } else if (nameLower.includes(lower)) {
+      score = 440;
+    } else if (def.keywords.some((kw) => kw.toLowerCase().includes(lower))) {
+      score = 340;
+    } else if (sectorLower.includes(lower)) {
+      score = 260;
+    }
+
+    if (score > 0) {
+      scored.push({
+        score,
+        order: idx,
+        result: {
+          symbol: def.symbol,
+          name: def.companyName,
+          type: 'EQUITY',
+          sector: def.sectorLabel,
+          category: def.category,
+          isCurated: true,
+        },
+      });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.order - b.order);
+  return scored.slice(0, limit).map((item) => item.result);
+}
+
+/**
+ * Searches both the curated 64-ticker `TECH_UNIVERSE` and live Yahoo Finance equities/ETFs.
+ * Curated tech tickers are always prioritized first and deduplicated cleanly by symbol.
+ */
+export async function searchStocks(
+  query: string,
+  options?: { fetchImpl?: typeof fetch; timeoutMs?: number; limit?: number }
+): Promise<StockSearchResult[]> {
+  const trimmed = String(query || '').trim().slice(0, 64);
+  const maxResults = Math.max(1, Math.min(25, options?.limit ?? 15));
+
+  if (!trimmed) {
+    return searchLocalTechUniverse('', maxResults);
+  }
+
+  const cacheKey = trimmed.toLowerCase();
+  const cached = !options?.fetchImpl ? searchCache.get(cacheKey) : undefined;
+  if (cached) {
+    return cached.slice(0, maxResults);
+  }
+
+  const localResults = searchLocalTechUniverse(trimmed, maxResults);
+  const fetchImpl = options?.fetchImpl ?? globalThis.fetch;
+  const timeoutMs = options?.timeoutMs ?? 2500;
+
+  let yahooQuotes: YahooSearchQuoteItem[] = [];
+  try {
+    const url = `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(trimmed)}&quotesCount=10&newsCount=0`;
+    const res = await fetchImpl(url, {
+      headers: {
+        'User-Agent': YAHOO_USER_AGENT,
+        Accept: 'application/json',
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { quotes?: YahooSearchQuoteItem[] };
+      if (Array.isArray(json?.quotes)) {
+        yahooQuotes = json.quotes;
+      }
+    }
+  } catch {
+    // Graceful degradation: serve instant local tech matches if Yahoo search fails
+  }
+
+  const yahooBySymbol = new Map<string, YahooSearchQuoteItem>();
+  for (const q of yahooQuotes) {
+    const qType = String(q.quoteType || '').toUpperCase();
+    if (qType !== 'EQUITY' && qType !== 'ETF') continue;
+    const validSym = normalizeAndValidateSymbol(String(q.symbol || ''));
+    if (!validSym) continue;
+    if (!yahooBySymbol.has(validSym)) {
+      yahooBySymbol.set(validSym, q);
+    }
+  }
+
+  const merged: StockSearchResult[] = [];
+  const seen = new Set<string>();
+
+  // 1. Curated tech tickers first (enriched with Yahoo exchange if matched)
+  for (const local of localResults) {
+    const yf = yahooBySymbol.get(local.symbol);
+    merged.push({
+      ...local,
+      exchange: yf?.exchDisp || yf?.exchange || local.exchange,
+      isCurated: true,
+    });
+    seen.add(local.symbol);
+  }
+
+  // 2. Remaining Yahoo Finance matches (curated ones that didn't match locally first, then external)
+  const yahooExtras: StockSearchResult[] = [];
+  for (const [sym, q] of yahooBySymbol.entries()) {
+    if (seen.has(sym)) continue;
+    const curatedDef = getTickerDefinition(sym);
+    const displayName = decodeHtmlEntities(
+      String(curatedDef?.companyName || q.longname || q.shortname || sym)
+    ).trim();
+    const sector = curatedDef?.sectorLabel || q.sector || q.industry;
+    const isCurated = CURATED_TICKER_SET.has(sym);
+
+    yahooExtras.push({
+      symbol: sym,
+      name: displayName,
+      exchange: q.exchDisp || q.exchange,
+      type: String(q.quoteType || 'EQUITY').toUpperCase(),
+      sector,
+      category: curatedDef?.category ?? inferCategoryFromSector(sector, displayName),
+      isCurated,
+    });
+    seen.add(sym);
+  }
+
+  yahooExtras.sort((a, b) => Number(b.isCurated) - Number(a.isCurated));
+  const combined = [...merged, ...yahooExtras].slice(0, maxResults);
+
+  if (!options?.fetchImpl) {
+    searchCache.set(cacheKey, combined, SEARCH_CACHE_TTL_MS);
+  }
+
+  return combined;
+}
+
+/**
+ * Fetches OHLCV candles for any valid ticker across all 7 timeframes (`1D`–`5Y`).
+ * Uses `SingleFlight` coalescing, bounded TTL caching, `1M` `1h -> 1d` fallback,
+ * curated snapshot fallback on upstream failure, and returns `null` for unknown tickers.
+ */
+export async function getStockChart(
+  symbol: string,
+  timeframe: ChartTimeframe = '1Y',
+  options?: {
+    forceFresh?: boolean;
+    fetchImpl?: typeof fetch;
+    forecastCone?: ForecastConePoint[];
+  }
+): Promise<StockChartResponse | null> {
+  const validSymbol = normalizeAndValidateSymbol(symbol);
+  if (!validSymbol || !isValidChartTimeframe(timeframe)) {
+    return null;
+  }
+
+  const forceFresh = options?.forceFresh === true;
+  const fetchImpl = options?.fetchImpl ?? globalThis.fetch;
+  const config = TIMEFRAME_YAHOO_PARAMS[timeframe];
+  const cacheKey = `${validSymbol}:${timeframe}`;
+
+  if (!forceFresh && !options?.fetchImpl) {
+    const cached = chartCache.get(cacheKey);
+    if (cached) {
+      return options?.forecastCone ? { ...cached, forecastCone: options.forecastCone } : cached;
+    }
+  }
+
+  const flightKey = `${cacheKey}:${forceFresh ? 'fresh' : 'cached'}`;
+  const resolved = await chartSingleFlight.execute(flightKey, async () => {
+    if (!forceFresh && !options?.fetchImpl) {
+      const doubleCheck = chartCache.get(cacheKey);
+      if (doubleCheck) return doubleCheck;
+    }
+
+    let live = await fetchYahooChartRaw(
+      validSymbol,
+      config.range,
+      config.interval,
+      config.isIntraday,
+      3500,
+      fetchImpl
+    );
+
+    // 1M fallback from 1h -> 1d if intraday hourly bars are unavailable/empty
+    if ((!live || live.candles.length === 0) && config.fallbackInterval) {
+      live = await fetchYahooChartRaw(
+        validSymbol,
+        config.range,
+        config.fallbackInterval,
+        false,
+        3500,
+        fetchImpl
+      );
+    }
+
+    if (live && live.candles.length > 0) {
+      const firstClose = live.candles[0].close;
+      const lastClose = live.candles[live.candles.length - 1].close;
+      const currentPrice = live.price || lastClose;
+
+      let changeAmount: number;
+      let changePercent: number;
+      if (timeframe === '1D') {
+        changeAmount = live.changeAmount;
+        changePercent = live.changePercent;
+      } else {
+        const periodBase = live.chartPreviousClose || firstClose;
+        changeAmount = roundPrice(currentPrice - periodBase);
+        changePercent =
+          periodBase > 0
+            ? Math.round(((currentPrice - periodBase) / periodBase) * 10000) / 100
+            : 0;
+      }
+
+      const response: StockChartResponse = {
+        symbol: validSymbol,
+        timeframe,
+        currency: live.currency,
+        currentPrice,
+        previousClose: live.previousClose,
+        changeAmount,
+        changePercent,
+        candles: live.candles,
+        forecastCone: options?.forecastCone,
+        fetchedAt: new Date().toISOString(),
+      };
+
+      if (!options?.fetchImpl) {
+        chartCache.set(cacheKey, response, config.cacheTtlMs);
+      }
+      return response;
+    }
+
+    // Graceful curated fallback if Yahoo is temporarily unreachable
+    const fallback = getFallbackSnapshot(validSymbol);
+    if (!fallback) {
+      return null;
+    }
+
+    const fallbackCandles = buildFallbackCandlesFromSnapshot(fallback);
+    const fallbackResponse: StockChartResponse = {
+      symbol: validSymbol,
+      timeframe,
+      currency: 'USD',
+      currentPrice: fallback.price,
+      previousClose: roundPrice(fallback.price - fallback.changeAmount),
+      changeAmount: fallback.changeAmount,
+      changePercent: fallback.changePercent,
+      candles: fallbackCandles,
+      forecastCone: options?.forecastCone,
+      fetchedAt: new Date().toISOString(),
+    };
+
+    if (!options?.fetchImpl) {
+      chartCache.set(cacheKey, fallbackResponse, DEGRADED_CACHE_TTL_MS);
+    }
+    return fallbackResponse;
+  });
+
+  if (!resolved) return null;
+  return options?.forecastCone && !resolved.forecastCone
+    ? { ...resolved, forecastCone: options.forecastCone }
+    : resolved;
+}
+
+/**
+ * Universal on-demand deep stock analyzer supporting ANY valid publicly traded ticker
+ * (both the 64-ticker curated tech universe AND arbitrary searched stocks).
+ */
+export async function getStockDetail(
+  symbol: string,
+  timeframe: ChartTimeframe = '1Y',
+  forceFresh = false,
+  options?: { fetchImpl?: typeof fetch }
+): Promise<StockDetailResponse | null> {
+  const validSymbol = normalizeAndValidateSymbol(symbol);
+  if (!validSymbol || !isValidChartTimeframe(timeframe)) {
+    return null;
+  }
+
+  const cacheKey = `${validSymbol}:${timeframe}`;
+  if (!forceFresh && !options?.fetchImpl) {
+    const cached = detailCache.get(cacheKey);
+    if (cached) return cached;
+  }
+
+  const fetchImpl = options?.fetchImpl ?? globalThis.fetch;
+  const flightKey = `${cacheKey}:${forceFresh ? 'fresh' : 'cached'}`;
+
+  return detailSingleFlight.execute(flightKey, async () => {
+    if (!forceFresh && !options?.fetchImpl) {
+      const doubleCheck = detailCache.get(cacheKey);
+      if (doubleCheck) return doubleCheck;
+    }
+
+    const curatedDef = getTickerDefinition(validSymbol);
+    const fallback = getFallbackSnapshot(validSymbol);
+
+    const [live1y, requestedChart, macroBase, localArticles, extraMeta] = await Promise.all([
+      fetchYahooChartRaw(validSymbol, '1y', '1d', false, 3500, fetchImpl),
+      timeframe === '1Y'
+        ? Promise.resolve(null)
+        : getStockChart(validSymbol, timeframe, { forceFresh, fetchImpl }),
+      fetchMacroBenchmarks(forceFresh, fetchImpl),
+      getLiveResearchArticles(),
+      curatedDef ? Promise.resolve(null) : fetchYahooQuoteMetadata(validSymbol, fetchImpl),
+    ]);
+
+    // Unknown nonexistent ticker: not on Yahoo Finance AND not in curated universe
+    if (!live1y && !curatedDef) {
+      return null;
+    }
+
+    const companyName =
+      curatedDef?.companyName ||
+      extraMeta?.name ||
+      live1y?.companyName ||
+      validSymbol;
+    const def: TickerMapping =
+      curatedDef ?? buildDynamicTickerMapping(validSymbol, companyName, extraMeta?.sector);
+
+    const bars1y: OHLCVBar[] =
+      live1y && live1y.bars.length >= 5
+        ? live1y.bars
+        : fallback
+          ? buildFallbackBarsFromSnapshot(fallback)
+          : [];
+
+    const currentPrice = live1y?.price ?? fallback?.price ?? 0;
+    if (currentPrice <= 0) {
+      return null;
+    }
+
+    const changeAmount = live1y?.changeAmount ?? fallback?.changeAmount ?? 0;
+    const changePercent = live1y?.changePercent ?? fallback?.changePercent ?? 0;
+    const sparkline =
+      live1y && live1y.sparkline.length >= 5
+        ? live1y.sparkline
+        : fallback?.sparkline || [currentPrice];
+    const high52w = live1y?.high52w ?? fallback?.high52w;
+    const low52w = live1y?.low52w ?? fallback?.low52w;
+    const currency = live1y?.currency ?? 'USD';
+    const volumeFormatted = formatCompactVolume(live1y?.volume, fallback?.volume || 'N/A');
+
+    // Compute 20-day average volume from 1Y bars
+    const recentVolumes = bars1y
+      .slice(-20)
+      .map((b) => b.v)
+      .filter((v) => Number.isFinite(v) && v > 0);
+    const avgVol =
+      recentVolumes.length > 0
+        ? recentVolumes.reduce((sum, v) => sum + v, 0) / recentVolumes.length
+        : undefined;
+    const avgVolumeFormatted = avgVol ? formatCompactVolume(avgVol) : undefined;
+
+    // Fetch accurate multi-source per-stock news (Local + Yahoo + Google News Finance RSS)
+    const nowMs = Date.now();
+    const extraStrictPatterns: RegExp[] = [...def.strictPatterns];
+    if (!curatedDef && def.companyName && def.companyName.toUpperCase() !== def.symbol) {
+      const cleanedBrand = def.companyName
+        .replace(
+          /\s*(?:&|and)?\s*\b(?:Inc\.?|Corp\.?|Corporation|Ltd\.?|Limited|PLC|N\.V\.|S\.A\.|SE|Holdings?|Group|Technologies?|Co\.?|Company|Class\s+[A-Z])\b\.?/gi,
+          ''
+        )
+        .replace(/[&.,\s]+$/g, '')
+        .trim();
+      if (cleanedBrand.length >= 4 && cleanedBrand.toUpperCase() !== def.symbol) {
+        const escaped = cleanedBrand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        extraStrictPatterns.push(new RegExp(`\\b${escaped}\\b`, 'i'));
+      }
+    }
+
+    const newsFetch = await fetchMultiSourceStockNews({
+      symbol: def.symbol,
+      companyName: def.companyName,
+      strictPatterns: extraStrictPatterns,
+      ecosystemPatterns: def.ecosystemPatterns,
+      labs: def.labs,
+      localArticles: toLocalArticleLikeList(localArticles),
+      maxResults: 18,
+      maxAgeDays: 14,
+      timeoutMs: 3000,
+      fetchImpl,
+      nowMs,
+    });
+
+    const { newsFusion, catalysts, weightedSentiment, directCount } =
+      buildNewsFusionFromFetchedItems(newsFetch.items, nowMs);
+
+    // Derive macro breadth from cached overview if available, otherwise neutral 50%
+    const cachedOverview = overviewCache.get('overview');
+    const marketBreadthPct = cachedOverview?.macroRegime?.marketBreadthPct ?? 50;
+    const macro: MacroContextInput = {
+      ...macroBase,
+      marketBreadthPct,
+    };
 
     const prediction = runXGBoostQuantModel(
-      item.def.symbol,
-      item.def.companyName,
-      item.quoteData.changePercent,
-      item.correlated,
-      item.quoteData.sparkline,
-      techSectorMeanChange,
-      item.quoteData.price,
+      def.symbol,
+      def.companyName,
+      changePercent,
+      catalysts,
+      sparkline,
+      macro.qqqChange1dPct ?? 0,
+      currentPrice,
       {
-        ohlcvBars: item.quoteData.bars,
+        ohlcvBars: bars1y,
         macro,
-        todayVolume: item.quoteData.todayVolume,
-        benchmarkRank: topBench
-          ? {
-              modelName: topBench.name,
-              rank: topBench.metrics.rank,
-              intelligenceIndex: topBench.evaluations.intelligenceIndex,
-            }
-          : undefined,
+        todayVolume: live1y?.volume,
+        benchmarkRank: getBenchmarkRankForTicker(def),
+        newsFusion,
       }
     );
 
-    aggregateSentiment += prediction.signalScore;
+    const forecastCone =
+      prediction.forecastCone && prediction.forecastCone.length > 0
+        ? prediction.forecastCone
+        : generateForecastConePoints(
+            currentPrice,
+            prediction.expectedReturn5dPct ?? 0,
+            prediction.expectedReturn30dPct ?? 0,
+            prediction.forecastVolAnnualized ?? prediction.volatilityAnnualized ?? 32
+          );
+    prediction.forecastCone = forecastCone;
 
     const attributedArticles =
       prediction.decisionTree?.steps.find((s) => s.id === 'NEWS_CATALYSTS')?.evidenceArticles ||
-      item.correlated;
+      catalysts;
 
-    resolvedStocks.push({
-      symbol: item.def.symbol,
-      companyName: item.def.companyName,
-      category: item.def.category,
-      sectorLabel: item.def.sectorLabel,
-      currentPrice: item.quoteData.price,
-      changeAmount: item.quoteData.changeAmount,
-      changePercent: item.quoteData.changePercent,
-      currency: 'USD',
-      marketCapFormatted: item.fallback.marketCap,
-      volumeFormatted: item.quoteData.volumeFormatted,
-      sparkline: item.quoteData.sparkline,
-      high52w: item.quoteData.high52w,
-      low52w: item.quoteData.low52w,
+    prediction.thesis = composeUpgradedThesis(
+      def,
+      currentPrice,
+      changePercent,
+      prediction,
+      macro.vixLevel,
+      weightedSentiment,
+      directCount,
+      attributedArticles
+    );
+
+    const candles: ChartCandle[] =
+      timeframe === '1Y'
+        ? live1y && live1y.candles.length > 0
+          ? live1y.candles
+          : fallback
+            ? buildFallbackCandlesFromSnapshot(fallback)
+            : []
+        : requestedChart?.candles ?? live1y?.candles ?? [];
+
+    const nowIso = new Date(nowMs).toISOString();
+    const stock: StockAnalysis = {
+      symbol: def.symbol,
+      companyName: def.companyName,
+      category: def.category,
+      sectorLabel: def.sectorLabel,
+      currentPrice,
+      changeAmount,
+      changePercent,
+      currency,
+      marketCapFormatted: fallback?.marketCap || 'N/A',
+      volumeFormatted,
+      sparkline,
+      high52w,
+      low52w,
       prediction,
       correlatedArticles: attributedArticles,
-      lastModelRun: new Date().toISOString(),
-    });
+      lastModelRun: nowIso,
+    };
+
+    const detail: StockDetailResponse = {
+      stock,
+      isCurated: Boolean(curatedDef),
+      exchange: extraMeta?.exchange || live1y?.exchange,
+      marketState: live1y?.marketState,
+      dayHigh: live1y?.dayHigh,
+      dayLow: live1y?.dayLow,
+      openPrice: live1y?.openPrice,
+      previousClose: live1y?.previousClose,
+      avgVolumeFormatted,
+      candles,
+      timeframe,
+      forecastCone,
+      macroRegime: buildMacroRegimeSnapshot(macro, marketBreadthPct),
+      modelValidation: TRAINED_MODEL_ARTIFACT.validationMetrics,
+      fetchedAt: nowIso,
+    };
+
+    if (!options?.fetchImpl) {
+      detailCache.set(cacheKey, detail, live1y ? DETAIL_CACHE_TTL_MS : DEGRADED_CACHE_TTL_MS);
+    }
+
+    return detail;
+  });
+}
+
+/**
+ * Builds the complete 64-ticker Market Overview using Cloudflare-safe bounded concurrency,
+ * SingleFlight request coalescing, short degraded TTL (30s) when >50% of live fetches fail,
+ * and Wave 1 NLP fusion + institutional editorial theses.
+ */
+export async function getMarketOverview(
+  forceFresh = false,
+  options?: { fetchImpl?: typeof fetch }
+): Promise<MarketOverviewResponse> {
+  if (!forceFresh && !options?.fetchImpl) {
+    const cached = overviewCache.get('overview');
+    if (cached) return cached;
   }
 
-  const meanSentiment = resolvedStocks.length > 0 ? aggregateSentiment / resolvedStocks.length : 0;
-  let macroSentimentLabel = 'NEUTRAL_EQUILIBRIUM';
-  if (meanSentiment > 0.2) macroSentimentLabel = 'BULLISH_EXPANSION_PHASE';
-  else if (meanSentiment < -0.2) macroSentimentLabel = 'BEARISH_CONTRACTION_PHASE';
+  const fetchImpl = options?.fetchImpl ?? globalThis.fetch;
+  const flightKey = forceFresh ? 'overview:fresh' : 'overview:cached';
 
-  const macroRegime: MacroRegimeSnapshot = {
-    vixLevel: Math.round(macro.vixLevel * 100) / 100,
-    vixChange5dPct: macro.vixChange5dPct,
-    qqqChange1dPct: Math.round((macro.qqqChange1dPct ?? 0) * 100) / 100,
-    qqqChange5dPct: macro.qqqChange5dPct,
-    smhChange1dPct: Math.round((macro.smhChange1dPct ?? 0) * 100) / 100,
-    smhChange5dPct: macro.smhChange5dPct,
-    marketBreadthPct,
-    regimeLabel:
-      macro.vixLevel >= 26
-        ? 'HIGH_FEAR_STRESS'
-        : macro.vixLevel >= 19
-          ? 'ELEVATED_CAUTION'
-          : 'CALM_RISK_ON',
-  };
+  return overviewSingleFlight.execute(flightKey, async () => {
+    if (!forceFresh && !options?.fetchImpl) {
+      const doubleCheck = overviewCache.get('overview');
+      if (doubleCheck) return doubleCheck;
+    }
 
-  const overview: MarketOverviewResponse = {
-    timestamp: new Date().toISOString(),
-    macroSentimentScore: Math.round(meanSentiment * 100) / 100,
-    macroSentimentLabel,
-    activeDispatchesCount: articles.length,
-    stocks: resolvedStocks,
-    disclaimer:
-      'STRICTLY NOT FINANCIAL ADVICE (NFA). Trained Histogram-XGBoost model output and algorithmic news correlation for educational, research and entertainment purposes only.',
-    macroRegime,
-    modelValidation: TRAINED_MODEL_ARTIFACT.validationMetrics,
-    liveNewsCount: totalLiveNewsCount,
-  };
+    const flagshipDefs = TECH_UNIVERSE.filter((def) => FLAGSHIP_LIVE_NEWS_SYMBOLS.has(def.symbol));
 
-  cachedMarketOverview = {
-    timestamp: now,
-    data: overview,
-  };
+    const [articles, macroBase, quoteItems, flagshipNewsList] = await Promise.all([
+      getLiveResearchArticles(),
+      fetchMacroBenchmarks(forceFresh, fetchImpl),
+      mapWithConcurrency(TECH_UNIVERSE, OVERVIEW_QUOTE_CONCURRENCY, async (def) => {
+        const quoteData = await fetchCuratedQuoteWithFallback(def.symbol, fetchImpl);
+        const fallback = getFallbackSnapshot(def.symbol) ?? VERIFIED_MARKET_SNAPSHOT[def.symbol];
+        return { def, quoteData, fallback };
+      }),
+      mapWithConcurrency(flagshipDefs, OVERVIEW_NEWS_CONCURRENCY, async (def) => {
+        const liveNews = await fetchLightweightYahooTickerNews(def, fetchImpl);
+        return { symbol: def.symbol, liveNews };
+      }),
+    ]);
 
-  return overview;
+    const flagshipNewsMap = new Map<string, RawMarketArticle[]>(
+      flagshipNewsList.map((entry) => [entry.symbol, entry.liveNews])
+    );
+
+    let liveFetchSuccessCount = 0;
+    let aboveSma20Count = 0;
+    let totalChange = 0;
+
+    for (const item of quoteItems) {
+      if (item.quoteData.isLive) liveFetchSuccessCount++;
+      totalChange += item.quoteData.changePercent;
+
+      const closes = item.quoteData.bars.map((b) => b.c);
+      const sma20 = calculateSMAValue(closes, Math.min(20, closes.length));
+      if (item.quoteData.price >= sma20) aboveSma20Count++;
+    }
+
+    const marketBreadthPct = Math.round((aboveSma20Count / Math.max(1, quoteItems.length)) * 100);
+    const macro: MacroContextInput = {
+      ...macroBase,
+      marketBreadthPct,
+    };
+    const techSectorMeanChange = quoteItems.length > 0 ? totalChange / quoteItems.length : 0;
+
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const resolvedStocks: StockAnalysis[] = [];
+    let aggregateSentiment = 0;
+    let totalLiveNewsCount = 0;
+
+    for (const item of quoteItems) {
+      const liveNews = flagshipNewsMap.get(item.def.symbol) ?? [];
+      totalLiveNewsCount += liveNews.length;
+
+      const rawCorrelated = correlateArticlesForTicker(articles, item.def, liveNews);
+      const { newsFusion, enrichedCatalysts, weightedSentiment, directCount } =
+        buildNewsFusionFromCatalysts(rawCorrelated, nowMs);
+
+      const prediction = runXGBoostQuantModel(
+        item.def.symbol,
+        item.def.companyName,
+        item.quoteData.changePercent,
+        enrichedCatalysts,
+        item.quoteData.sparkline,
+        techSectorMeanChange,
+        item.quoteData.price,
+        {
+          ohlcvBars: item.quoteData.bars,
+          macro,
+          todayVolume: item.quoteData.todayVolume,
+          benchmarkRank: getBenchmarkRankForTicker(item.def),
+          newsFusion,
+        }
+      );
+
+      aggregateSentiment += prediction.signalScore;
+
+      const attributedArticles =
+        prediction.decisionTree?.steps.find((s) => s.id === 'NEWS_CATALYSTS')?.evidenceArticles ||
+        enrichedCatalysts;
+
+      prediction.thesis = composeUpgradedThesis(
+        item.def,
+        item.quoteData.price,
+        item.quoteData.changePercent,
+        prediction,
+        macro.vixLevel,
+        weightedSentiment,
+        directCount,
+        attributedArticles
+      );
+
+      resolvedStocks.push({
+        symbol: item.def.symbol,
+        companyName: item.def.companyName,
+        category: item.def.category,
+        sectorLabel: item.def.sectorLabel,
+        currentPrice: item.quoteData.price,
+        changeAmount: item.quoteData.changeAmount,
+        changePercent: item.quoteData.changePercent,
+        currency: item.quoteData.currency,
+        marketCapFormatted: item.fallback?.marketCap || 'N/A',
+        volumeFormatted: item.quoteData.volumeFormatted,
+        sparkline: item.quoteData.sparkline,
+        high52w: item.quoteData.high52w,
+        low52w: item.quoteData.low52w,
+        prediction,
+        correlatedArticles: attributedArticles,
+        lastModelRun: nowIso,
+      });
+    }
+
+    const meanSentiment = resolvedStocks.length > 0 ? aggregateSentiment / resolvedStocks.length : 0;
+    let macroSentimentLabel = 'NEUTRAL_EQUILIBRIUM';
+    if (meanSentiment > 0.2) macroSentimentLabel = 'BULLISH_EXPANSION_PHASE';
+    else if (meanSentiment < -0.2) macroSentimentLabel = 'BEARISH_CONTRACTION_PHASE';
+
+    const overview: MarketOverviewResponse = {
+      timestamp: nowIso,
+      macroSentimentScore: Math.round(meanSentiment * 100) / 100,
+      macroSentimentLabel,
+      activeDispatchesCount: articles.length,
+      stocks: resolvedStocks,
+      disclaimer: `STRICTLY ${INVESTING_UI_COPY.nfaDisclaimer.badge}. ${INVESTING_UI_COPY.nfaDisclaimer.body}`,
+      macroRegime: buildMacroRegimeSnapshot(macro, marketBreadthPct),
+      modelValidation: TRAINED_MODEL_ARTIFACT.validationMetrics,
+      liveNewsCount: totalLiveNewsCount,
+    };
+
+    const isHealthy = liveFetchSuccessCount >= Math.ceil(TECH_UNIVERSE.length / 2);
+    if (!options?.fetchImpl) {
+      overviewCache.set(
+        'overview',
+        overview,
+        isHealthy ? OVERVIEW_CACHE_TTL_MS : DEGRADED_CACHE_TTL_MS
+      );
+    }
+
+    return overview;
+  });
 }

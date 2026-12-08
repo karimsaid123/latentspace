@@ -51,7 +51,7 @@ describe('AI & Silicon Markets Quant Engine Suite', () => {
 
   it('validates verified market snapshot fallback data integrity', () => {
     const symbols = Object.keys(VERIFIED_MARKET_SNAPSHOT) as TickerSymbol[];
-    assert.equal(symbols.length, 30);
+    assert.equal(symbols.length, 64);
 
     for (const sym of symbols) {
       const snap = VERIFIED_MARKET_SNAPSHOT[sym];
@@ -196,7 +196,7 @@ describe('AI & Silicon Markets Quant Engine Suite', () => {
   it('resolves market overview with full stock roster and macro sentiment', async () => {
     const overview = await getMarketOverview();
     assert.ok(overview);
-    assert.equal(overview.stocks.length, 30);
+    assert.equal(overview.stocks.length, 64);
     assert.ok(typeof overview.macroSentimentScore === 'number');
     assert.ok(overview.disclaimer.includes('NOT FINANCIAL ADVICE'));
     

@@ -1,0 +1,338 @@
+import { describe, it, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  TIMEFRAME_YAHOO_PARAMS,
+  VALID_CHART_TIMEFRAMES,
+  clearStocksClientCaches,
+  getStockChart,
+  getStockDetail,
+  getYahooChartParamsForTimeframe,
+  isValidChartTimeframe,
+  mapWithConcurrency,
+  normalizeAndValidateSymbol,
+  searchLocalTechUniverse,
+  searchStocks,
+} from '../src/lib/stocks-client';
+import type { ChartTimeframe } from '../src/types/market';
+
+function buildMockYahooChartJson(symbol: string, count = 70, startPrice = 120) {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const timestamps: number[] = [];
+  const open: number[] = [];
+  const high: number[] = [];
+  const low: number[] = [];
+  const close: number[] = [];
+  const volume: number[] = [];
+
+  let price = startPrice;
+  for (let i = 0; i < count; i++) {
+    timestamps.push(nowSec - (count - 1 - i) * 86400);
+    const next = price * (1 + (i % 4 === 0 ? -0.008 : 0.009));
+    open.push(price);
+    high.push(Math.max(price, next) * 1.012);
+    low.push(Math.min(price, next) * 0.988);
+    close.push(next);
+    volume.push(15_000_000 + i * 50_000);
+    price = next;
+  }
+
+  const prevClose = close[close.length - 2] ?? startPrice;
+  const lastPrice = close[close.length - 1] ?? startPrice;
+
+  return {
+    chart: {
+      result: [
+        {
+          meta: {
+            symbol,
+            currency: 'USD',
+            fullExchangeName: 'NASDAQ',
+            marketState: 'REGULAR',
+            longName: `${symbol} Technologies Inc.`,
+            regularMarketPrice: lastPrice,
+            previousClose: prevClose,
+            chartPreviousClose: close[0],
+            regularMarketChange: lastPrice - prevClose,
+            regularMarketChangePercent: ((lastPrice - prevClose) / prevClose) * 100,
+            regularMarketDayHigh: high[high.length - 1],
+            regularMarketDayLow: low[low.length - 1],
+            regularMarketOpen: open[open.length - 1],
+            regularMarketVolume: volume[volume.length - 1],
+            fiftyTwoWeekHigh: Math.max(...high),
+            fiftyTwoWeekLow: Math.min(...low),
+          },
+          timestamp: timestamps,
+          indicators: {
+            quote: [{ open, high, low, close, volume }],
+          },
+        },
+      ],
+    },
+  };
+}
+
+describe('Universal Stocks Client & API Contract Suite', () => {
+  beforeEach(() => {
+    clearStocksClientCaches();
+  });
+
+  it('strictly validates and normalizes ticker symbols (anti-SSRF & anti-injection)', () => {
+    // Valid tickers
+    assert.equal(normalizeAndValidateSymbol('nvda'), 'NVDA');
+    assert.equal(normalizeAndValidateSymbol('  NVDA  '), 'NVDA');
+    assert.equal(normalizeAndValidateSymbol('BRK.B'), 'BRK.B');
+    assert.equal(normalizeAndValidateSymbol('rds-a'), 'RDS-A');
+    assert.equal(normalizeAndValidateSymbol('9988.HK'), '9988.HK');
+    assert.equal(normalizeAndValidateSymbol('A'), 'A');
+    assert.equal(normalizeAndValidateSymbol('ABCDEFGHIJ'), 'ABCDEFGHIJ');
+
+    // Invalid / injection / traversal / SSRF tickers
+    const invalidInputs = [
+      '',
+      '   ',
+      '../etc',
+      '..',
+      'A..B',
+      'NVDA?foo=1',
+      'NVDA/bar',
+      'NVDA#hash',
+      'NVDA@evil.com',
+      '$NVDA',
+      '.NVDA',
+      '-NVDA',
+      'ABCDEFGHIJK', // 11 chars (> 10 max)
+      'NV DA',
+      'http://169.254.169.254',
+    ];
+    for (const bad of invalidInputs) {
+      assert.equal(normalizeAndValidateSymbol(bad), null, `Expected "${bad}" to be rejected`);
+    }
+  });
+
+  it('maps all 7 chart timeframes to exact Yahoo range/interval and cache TTLs', () => {
+    assert.deepEqual(VALID_CHART_TIMEFRAMES, ['1D', '1W', '1M', '3M', '6M', '1Y', '5Y']);
+
+    const expected: Record<ChartTimeframe, { range: string; interval: string; ttl: number }> = {
+      '1D': { range: '1d', interval: '5m', ttl: 60_000 },
+      '1W': { range: '5d', interval: '15m', ttl: 60_000 },
+      '1M': { range: '1mo', interval: '1h', ttl: 300_000 },
+      '3M': { range: '3mo', interval: '1d', ttl: 300_000 },
+      '6M': { range: '6mo', interval: '1d', ttl: 300_000 },
+      '1Y': { range: '1y', interval: '1d', ttl: 300_000 },
+      '5Y': { range: '5y', interval: '1wk', ttl: 300_000 },
+    };
+
+    for (const tf of VALID_CHART_TIMEFRAMES) {
+      assert.equal(isValidChartTimeframe(tf), true);
+      const cfg = getYahooChartParamsForTimeframe(tf);
+      assert.equal(cfg.range, expected[tf].range);
+      assert.equal(cfg.interval, expected[tf].interval);
+      assert.equal(cfg.cacheTtlMs, expected[tf].ttl);
+    }
+    assert.equal(TIMEFRAME_YAHOO_PARAMS['1M'].fallbackInterval, '1d');
+    assert.equal(isValidChartTimeframe('2Y'), false);
+    assert.equal(isValidChartTimeframe('ALL'), false);
+  });
+
+  it('ranks local 64-ticker search results accurately and prioritizes curated tickers over external matches', async () => {
+    const exactNvda = searchLocalTechUniverse('nvda');
+    assert.ok(exactNvda.length >= 1);
+    assert.equal(exactNvda[0].symbol, 'NVDA');
+    assert.equal(exactNvda[0].isCurated, true);
+
+    const extendedCurated = searchLocalTechUniverse('rklb');
+    assert.equal(extendedCurated[0].symbol, 'RKLB');
+    assert.equal(extendedCurated[0].isCurated, true);
+
+    const mockFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          quotes: [
+            {
+              symbol: 'NVDA',
+              longname: 'NVIDIA Corporation',
+              exchDisp: 'NASDAQ',
+              quoteType: 'EQUITY',
+              sector: 'Technology',
+            },
+            {
+              symbol: 'NVDS',
+              shortname: 'Tradr 1.5X Short NVDA Daily ETF',
+              exchDisp: 'NASDAQ',
+              quoteType: 'ETF',
+            },
+            {
+              symbol: 'NVDA=X',
+              shortname: 'Invalid FX Symbol',
+              quoteType: 'CURRENCY',
+            },
+            {
+              symbol: 'NVDL',
+              shortname: 'GraniteShares 2x Long NVDA Daily ETF',
+              exchDisp: 'NASDAQ',
+              quoteType: 'ETF',
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+
+    const combined = await searchStocks('nvda', { fetchImpl: mockFetch });
+    assert.equal(combined[0].symbol, 'NVDA');
+    assert.equal(combined[0].isCurated, true);
+    assert.equal(combined[0].exchange, 'NASDAQ');
+
+    // Deduplicated NVDA, filtered out CURRENCY, preserved ETFs
+    const symbols = combined.map((r) => r.symbol);
+    assert.equal(symbols.filter((s) => s === 'NVDA').length, 1);
+    assert.ok(symbols.includes('NVDS'));
+    assert.ok(symbols.includes('NVDL'));
+    assert.ok(!symbols.includes('NVDA=X'));
+  });
+
+  it('handles 1M hourly-to-daily chart fallback, curated fallback, and unknown ticker 404 (null)', async () => {
+    const requestedUrls: string[] = [];
+    const mockFetch1M: typeof fetch = async (input) => {
+      const url = String(input);
+      requestedUrls.push(url);
+      if (url.includes('interval=1h')) {
+        return new Response(
+          JSON.stringify({ chart: { result: [{ meta: { regularMarketPrice: 185 }, timestamp: [], indicators: { quote: [{}] } }] } }),
+          { status: 200 }
+        );
+      }
+      return new Response(JSON.stringify(buildMockYahooChartJson('NVDA', 22, 180)), { status: 200 });
+    };
+
+    const chart1M = await getStockChart('NVDA', '1M', { fetchImpl: mockFetch1M });
+    assert.ok(chart1M);
+    assert.equal(chart1M.symbol, 'NVDA');
+    assert.equal(chart1M.timeframe, '1M');
+    assert.equal(chart1M.candles.length, 22);
+    assert.ok(requestedUrls.some((u) => u.includes('range=1mo&interval=1h')));
+    assert.ok(requestedUrls.some((u) => u.includes('range=1mo&interval=1d')));
+
+    // Unknown ticker returns null when Yahoo returns 404
+    const failingFetch: typeof fetch = async () => new Response('Not Found', { status: 404 });
+    const unknownChart = await getStockChart('ZZZZZ', '1Y', { fetchImpl: failingFetch });
+    assert.equal(unknownChart, null);
+
+    // Curated ticker degrades gracefully to fallback candles when Yahoo fails
+    const fallbackChart = await getStockChart('NVDA', '1Y', { fetchImpl: failingFetch });
+    assert.ok(fallbackChart);
+    assert.equal(fallbackChart.symbol, 'NVDA');
+    assert.ok(fallbackChart.candles.length >= 8);
+    assert.ok(fallbackChart.currentPrice > 0);
+  });
+
+  it('coalesces concurrent getStockChart requests via SingleFlight and serves warm cache', async () => {
+    let fetchCalls = 0;
+    const origFetch = globalThis.fetch;
+
+    globalThis.fetch = (async () => {
+      fetchCalls++;
+      await new Promise((r) => setTimeout(r, 25));
+      return new Response(JSON.stringify(buildMockYahooChartJson('AAPL', 30, 210)), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }) as typeof fetch;
+
+    try {
+      const [c1, c2, c3] = await Promise.all([
+        getStockChart('AAPL', '3M'),
+        getStockChart('AAPL', '3M'),
+        getStockChart('AAPL', '3M'),
+      ]);
+
+      assert.ok(c1 && c2 && c3);
+      assert.equal(fetchCalls, 1, 'Concurrent callers must coalesce into 1 upstream fetch');
+      assert.equal(c1.candles.length, 30);
+
+      // Subsequent call hits bounded TTL cache without another upstream fetch
+      const c4 = await getStockChart('AAPL', '3M');
+      assert.ok(c4);
+      assert.equal(fetchCalls, 1, 'Warm cache hit must avoid redundant upstream fetch');
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
+
+  it('analyzes arbitrary non-curated stocks end-to-end via getStockDetail with news fusion & XGBoost v3', async () => {
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url.includes('/v8/finance/chart/JPM')) {
+        return new Response(JSON.stringify(buildMockYahooChartJson('JPM', 80, 220)), { status: 200 });
+      }
+      if (url.includes('/v8/finance/chart/%5EVIX') || url.includes('/v8/finance/chart/^VIX')) {
+        return new Response(JSON.stringify(buildMockYahooChartJson('^VIX', 40, 17)), { status: 200 });
+      }
+      if (url.includes('/v8/finance/chart/QQQ') || url.includes('/v8/finance/chart/SMH')) {
+        return new Response(JSON.stringify(buildMockYahooChartJson('QQQ', 40, 500)), { status: 200 });
+      }
+      if (url.includes('/v1/finance/search')) {
+        return new Response(
+          JSON.stringify({
+            quotes: [
+              {
+                symbol: 'JPM',
+                longname: 'JPMorgan Chase & Co.',
+                exchDisp: 'NYSE',
+                quoteType: 'EQUITY',
+                sector: 'Financial Services',
+              },
+            ],
+            news: [
+              {
+                uuid: 'jpm-1',
+                title: 'JPMorgan Chase beats estimates and raises guidance on strong investment banking',
+                publisher: 'Reuters',
+                link: 'https://www.reuters.com/markets/jpm-beats',
+                providerPublishTime: Math.floor(Date.now() / 1000) - 3600,
+                relatedTickers: ['JPM'],
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      }
+      // Google News RSS
+      return new Response('<rss><channel></channel></rss>', { status: 200 });
+    };
+
+    const detail = await getStockDetail('JPM', '1Y', true, { fetchImpl: mockFetch });
+    assert.ok(detail);
+    assert.equal(detail.isCurated, false);
+    assert.equal(detail.stock.symbol, 'JPM');
+    assert.equal(detail.stock.companyName, 'JPMorgan Chase & Co.');
+    assert.equal(detail.exchange, 'NYSE');
+    assert.equal(detail.candles.length, 80);
+    assert.equal(detail.forecastCone.length, 7);
+    assert.ok(detail.stock.prediction.decisionTree?.steps.length === 5);
+    assert.ok(detail.stock.prediction.thesis.includes('JPM'));
+    assert.ok(detail.stock.correlatedArticles.length >= 1);
+    assert.equal(detail.stock.correlatedArticles[0].sentimentLabel, 'BULLISH');
+
+    // Nonexistent unknown ticker returns null
+    const failingFetch: typeof fetch = async () => new Response('Not Found', { status: 404 });
+    const missing = await getStockDetail('NOPE999', '1Y', true, { fetchImpl: failingFetch });
+    assert.equal(missing, null);
+  });
+
+  it('respects bounded concurrency limit in mapWithConcurrency', async () => {
+    let active = 0;
+    let peak = 0;
+    const items = Array.from({ length: 16 }, (_, i) => i);
+
+    const out = await mapWithConcurrency(items, 4, async (n) => {
+      active++;
+      peak = Math.max(peak, active);
+      await new Promise((r) => setTimeout(r, 5));
+      active--;
+      return n * 2;
+    });
+
+    assert.ok(peak <= 4, `Expected peak concurrency <= 4, got ${peak}`);
+    assert.deepEqual(out, items.map((n) => n * 2));
+  });
+});
