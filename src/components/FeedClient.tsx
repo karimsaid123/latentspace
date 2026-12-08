@@ -6,9 +6,10 @@ import EditorialSpread from '@/components/EditorialSpread';
 import EditorialModal from '@/components/EditorialModal';
 import Footer from '@/components/Footer';
 import { Article, AISummary, VectorPulseSnapshot } from '@/types';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, ArrowUp } from 'lucide-react';
 import { useSavedArticles } from '@/lib/saved-storage';
 import { articleMatchesVector, isValidVectorId } from '@/lib/vector-pulse';
+import { triggerWindGust } from '@/lib/meadow-world';
 
 interface FeedClientProps {
   initialArticles: Article[];
@@ -170,6 +171,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     (lab: string) => {
       setSelectedLab(lab);
       selectedLabRef.current = lab;
+      triggerWindGust({ xNorm: 0.2, yNorm: 0.92, strength: 0.45, direction: 1, tint: 'emerald' });
       if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
         if (lab === 'All') {
@@ -190,6 +192,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     (nextType: 'ALL' | 'DISPATCH' | 'RESEARCH_PAPER') => {
       setSelectedType(nextType);
       selectedTypeRef.current = nextType;
+      triggerWindGust({ xNorm: 0.72, yNorm: 0.92, strength: 0.45, direction: 1, tint: 'emerald' });
       if (selectedLabRef.current !== 'SAVED') {
         fetchArticles(
           searchQueryRef.current,
@@ -209,6 +212,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
       const normalized = isValidVectorId(nextVectorId) ? nextVectorId : null;
       setSelectedVector(normalized);
       selectedVectorRef.current = normalized;
+      triggerWindGust({ xNorm: 0.85, yNorm: 0.92, strength: 0.55, direction: -1, tint: 'alpine' });
 
       if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
@@ -501,6 +505,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
 
   const handleSync = useCallback(async () => {
     setIsSyncing(true);
+    triggerWindGust({ xNorm: 0.5, yNorm: 0.85, strength: 0.9, direction: 1, tint: 'alpine' });
     try {
       await fetch('/api/sync?force=1', {
         method: 'POST',
@@ -526,6 +531,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     if (incomingArticles) {
       setArticles(incomingArticles);
       setIncomingArticles(null);
+      triggerWindGust({ xNorm: 0.5, yNorm: 0.9, strength: 0.7, direction: 1, tint: 'emerald' });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [incomingArticles]);
@@ -548,15 +554,15 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
   }, [articles, selectedLab, selectedType, selectedVector, savedIdSet]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf9f6] text-black">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#14261B] dark:text-[#EAF6EC]">
       {incomingArticles && (
-        <div className="fixed top-6 left-1/2 -translate-x-1/2 z-40 animate-fade-in select-none">
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 animate-fade-in select-none">
           <button
             onClick={applyIncomingArticles}
-            className="bg-black text-[#faf9f6] border border-black font-mono text-[9px] tracking-widest uppercase px-5 py-2.5 shadow-2xl cursor-pointer hover:bg-black/85 transition-all flex items-center gap-3"
+            className="veld-btn-primary shadow-dew-lg px-5"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff8000]" />
-            <span>NEW TELEMETRY HARVESTED // CLICK TO VIEW LATEST</span>
+            <span className="w-2 h-2 rounded-full bg-[#B5D175] animate-pulse" />
+            <span>New dispatches arrived — View latest</span>
           </button>
         </div>
       )}
@@ -580,45 +586,59 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
         onSelectVector={handleSelectVector}
       />
 
-      <main className="flex-1 w-full">
+      <main className="flex-1 w-full pb-24">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-40 gap-3 font-mono text-[10px] tracking-widest uppercase text-black/50">
-            <RefreshCw className="w-5 h-5 animate-spin text-black" />
-            <span>FETCHING AUTONOMOUS FEEDS & PUBLICATIONS...</span>
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-24">
+            <div className="veld-glass p-12 flex flex-col items-center justify-center gap-3 text-center">
+              <RefreshCw className="w-5 h-5 animate-spin text-[#2F6140] dark:text-[#72C8A4]" />
+              <span className="veld-eyebrow">Syncing feeds &amp; research papers</span>
+            </div>
           </div>
         ) : displayedArticles.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-40 px-4 text-center font-mono text-xs uppercase tracking-widest text-black/60">
-            <span className="mb-2 font-bold">
-              {selectedLab === 'SAVED' ? 'NO SAVED ENTRIES YET' : 'NO TELEMETRY FOUND IN THIS SECTOR'}
-            </span>
-            <span className="text-[10px] text-black/40">
-              {selectedLab === 'SAVED'
-                ? 'CLICK [+ SAVE] ON ANY ARTICLE OR RESEARCH PAPER TO BOOKMARK IT HERE'
-                : 'TRY ADJUSTING YOUR LAB FILTER, RESEARCH VECTOR, PUBLICATION TYPE OR SEARCH QUERY'}
-            </span>
-            {(searchQuery || selectedLab !== 'All' || selectedType !== 'ALL' || selectedVector) && (
-              <button
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedType('ALL');
-                  selectedTypeRef.current = 'ALL';
-                  setSelectedVector(null);
-                  selectedVectorRef.current = null;
-                  if (typeof window !== 'undefined') {
-                    const url = new URL(window.location.href);
-                    url.searchParams.delete('vector');
-                    window.history.replaceState({}, '', url.toString());
-                  }
-                  handleSelectLab('All');
-                }}
-                className="mt-4 px-3 py-1 border border-black font-mono text-[10px] cursor-pointer hover:bg-black hover:text-white transition-colors"
-              >
-                [RESET ALL FILTERS]
-              </button>
-            )}
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16">
+            <div className="veld-glass p-12 sm:p-16 text-center max-w-xl mx-auto space-y-3">
+              <span className="veld-eyebrow block">
+                {selectedLab === 'SAVED' ? 'Saved Reading List' : 'No Matching Stories'}
+              </span>
+              <h2 className="text-xl font-semibold tracking-[-0.024em] text-[#14261B] dark:text-[#EAF6EC]">
+                {selectedLab === 'SAVED'
+                  ? 'No saved entries yet'
+                  : 'No dispatches match your filters'}
+              </h2>
+              <p className="text-sm text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed">
+                {selectedLab === 'SAVED'
+                  ? 'Bookmark any article or research paper while reading to collect it here.'
+                  : 'Try adjusting your lab sector, research vector, publication type, or search query.'}
+              </p>
+              {(searchQuery || selectedLab !== 'All' || selectedType !== 'ALL' || selectedVector) && (
+                <div className="pt-2">
+                  <button
+                    onClick={() => {
+                      setSearchQuery('');
+                      setSelectedType('ALL');
+                      selectedTypeRef.current = 'ALL';
+                      setSelectedVector(null);
+                      selectedVectorRef.current = null;
+                      if (typeof window !== 'undefined') {
+                        const url = new URL(window.location.href);
+                        url.searchParams.delete('vector');
+                        window.history.replaceState({}, '', url.toString());
+                      }
+                      handleSelectLab('All');
+                    }}
+                    className="veld-btn"
+                  >
+                    Reset all filters
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         ) : (
-          <div key={`${selectedLab}_${selectedType}_${selectedVector || 'ALL'}`} className="animate-fade-in">
+          <div
+            key={`${selectedLab}_${selectedType}_${selectedVector || 'ALL'}`}
+            className="veld-view-enter"
+          >
             <EditorialSpread
               articles={displayedArticles}
               onSelectArticle={handleOpenArticle}
@@ -632,10 +652,11 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
       {showBackToTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 right-6 z-40 bg-[#faf9f6] border border-black px-3.5 py-2 font-mono text-[9px] tracking-widest uppercase text-black hover:bg-black hover:text-[#faf9f6] transition-colors cursor-pointer shadow-lg animate-fade-in"
+          className="fixed bottom-6 right-6 z-40 veld-btn veld-btn-sm shadow-dew-lg animate-fade-in"
           title="Back to top"
         >
-          [↑ TOP]
+          <ArrowUp className="w-3.5 h-3.5" />
+          <span>Top</span>
         </button>
       )}
 

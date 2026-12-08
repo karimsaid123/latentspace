@@ -2,52 +2,43 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import { 
-  BarChart3, 
-  Zap, 
-  DollarSign, 
-  Activity, 
-  ExternalLink, 
-  ShieldCheck, 
-  Layers, 
-  Compass, 
-  TrendingUp, 
-  Sparkles, 
-  Cpu,
+import {
+  BarChart3,
+  Zap,
+  DollarSign,
+  ExternalLink,
   ArrowUpDown,
-  Check,
   Trophy,
-  Users
+  ArrowRight,
 } from 'lucide-react';
 import { getCompanyBrand, CompanyLogo } from '@/components/CompanyBrand';
-import { ModelBenchmark, BenchmarkResponse } from '@/types/benchmark';
-import { VERIFIED_BENCHMARK_SNAPSHOT } from '@/lib/benchmark-client';
+import { BenchmarkResponse } from '@/types/benchmark';
+import {
+  VERIFIED_BENCHMARK_SNAPSHOT,
+  VERIFIED_SNAPSHOT_UPDATED_AT,
+} from '@/lib/benchmark-client';
 import { LmsysArenaModel } from '@/lib/lmarena-client';
 import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
 import GlobalHeader from '@/components/GlobalHeader';
+import { triggerWindGust } from '@/lib/meadow-world';
 
-type MetricTab = 'intelligence' | 'speed' | 'cost';
 type CategoryFilter = 'ALL' | 'Frontier' | 'Open Weights' | 'Specialized';
 type TableSortField = 'rank' | 'intelligence' | 'speed' | 'cost' | 'name';
 
 export default function BenchmarksPage() {
   const [data, setData] = useState<BenchmarkResponse | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
   const [arenaModels, setArenaModels] = useState<LmsysArenaModel[]>([]);
   const [arenaLoading, setArenaLoading] = useState<boolean>(true);
-  const [activeMetricTab, setActiveMetricTab] = useState<MetricTab>('intelligence');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
   const [tableSort, setTableSort] = useState<TableSortField>('rank');
   const [sortAsc, setSortAsc] = useState<boolean>(false);
   const [selectedModelId, setSelectedModelId] = useState<string | null>(null);
 
-  // Scroll to top on mount
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
-  // Fetch benchmark telemetry from API or fallback
   useEffect(() => {
     const controller = new AbortController();
     async function loadBenchmarks() {
@@ -65,7 +56,7 @@ export default function BenchmarksPage() {
               notice: 'Independent analysis of AI models and benchmarks via Artificial Analysis API',
             },
             models: VERIFIED_BENCHMARK_SNAPSHOT,
-            lastUpdated: new Date().toISOString(),
+            lastUpdated: VERIFIED_SNAPSHOT_UPDATED_AT,
           });
         }
       } catch (err: any) {
@@ -79,12 +70,8 @@ export default function BenchmarksPage() {
             notice: 'Independent analysis of AI models and benchmarks via Artificial Analysis API',
           },
           models: VERIFIED_BENCHMARK_SNAPSHOT,
-          lastUpdated: new Date().toISOString(),
+          lastUpdated: VERIFIED_SNAPSHOT_UPDATED_AT,
         });
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
       }
     }
 
@@ -116,13 +103,11 @@ export default function BenchmarksPage() {
     return data?.models || VERIFIED_BENCHMARK_SNAPSHOT;
   }, [data]);
 
-  // Models filtered by category
   const filteredModels = useMemo(() => {
     if (categoryFilter === 'ALL') return models;
     return models.filter((m) => m.category === categoryFilter);
   }, [models, categoryFilter]);
 
-  // Sorted list for Graphs
   const intelligenceSorted = useMemo(() => {
     return [...models].sort(
       (a, b) => b.evaluations.intelligenceIndex - a.evaluations.intelligenceIndex
@@ -143,7 +128,8 @@ export default function BenchmarksPage() {
 
   const topIntelligenceModel = intelligenceSorted[0];
   const topSpeedModel = speedSorted[0];
-  const topCostModel = costSorted.find((m) => (m.evaluations.blendedPricePer1M || 0) > 0) || costSorted[0];
+  const topCostModel =
+    costSorted.find((m) => (m.evaluations.blendedPricePer1M || 0) > 0) || costSorted[0];
 
   // Dynamic chart scales so high-speed / wide-range models are never clipped
   const chartScales = useMemo(() => {
@@ -166,15 +152,17 @@ export default function BenchmarksPage() {
     };
   }, [models]);
 
-  // Sorted list for detailed table
   const tableSortedModels = useMemo(() => {
     const list = [...filteredModels];
     list.sort((a, b) => {
       let diff = 0;
       if (tableSort === 'rank') diff = a.metrics.rank - b.metrics.rank;
-      if (tableSort === 'intelligence') diff = b.evaluations.intelligenceIndex - a.evaluations.intelligenceIndex;
-      if (tableSort === 'speed') diff = b.evaluations.speedTokensPerSecond - a.evaluations.speedTokensPerSecond;
-      if (tableSort === 'cost') diff = (a.evaluations.blendedPricePer1M || 0) - (b.evaluations.blendedPricePer1M || 0);
+      if (tableSort === 'intelligence')
+        diff = b.evaluations.intelligenceIndex - a.evaluations.intelligenceIndex;
+      if (tableSort === 'speed')
+        diff = b.evaluations.speedTokensPerSecond - a.evaluations.speedTokensPerSecond;
+      if (tableSort === 'cost')
+        diff = (a.evaluations.blendedPricePer1M || 0) - (b.evaluations.blendedPricePer1M || 0);
       if (tableSort === 'name') diff = a.name.localeCompare(b.name);
       return sortAsc ? -diff : diff;
     });
@@ -190,20 +178,56 @@ export default function BenchmarksPage() {
     }
   };
 
-  // Lab aggregations
   const labHighlights = useMemo(() => {
     const labs = [
-      { id: 'google', name: 'Google DeepMind', labFilter: 'Google DeepMind', desc: 'Gemini 4 Multimodal Frontier & Orbital TPU Acceleration' },
-      { id: 'anthropic', name: 'Anthropic', labFilter: 'Anthropic', desc: 'Claude Fable 5.2 & Constitutional AI Agent Swarms' },
-      { id: 'openai', name: 'OpenAI', labFilter: 'OpenAI', desc: 'GPT-6.2 Astra & High-Throughput Reasoning Matrix' },
-      { id: 'deepseek', name: 'DeepSeek', labFilter: 'DeepSeek', desc: 'DeepSeek R1 / V4 Reasoning & Ultra-Efficient Open MoE Architecture' },
-      { id: 'xai', name: 'SpaceX & xAI', labFilter: 'SpaceX & xAI', desc: 'Grok 4.7 & Colossus Memphis Supercluster Compute' },
-      { id: 'mistral', name: 'Mistral AI', labFilter: 'Mistral AI', desc: 'Mistral Large 4 MoE & Sovereign Open Architecture' },
-      { id: 'moonshot', name: 'Moonshot AI', labFilter: 'Moonshot AI', desc: 'Kimi K3.1 Pro & Ultra-Long Context Mathematical Logic' },
+      {
+        id: 'google',
+        name: 'Google DeepMind',
+        labFilter: 'Google DeepMind',
+        desc: 'Gemini 4 multimodal frontier models & TPU acceleration.',
+      },
+      {
+        id: 'anthropic',
+        name: 'Anthropic',
+        labFilter: 'Anthropic',
+        desc: 'Claude Fable 5.2 & Constitutional AI agent workflows.',
+      },
+      {
+        id: 'openai',
+        name: 'OpenAI',
+        labFilter: 'OpenAI',
+        desc: 'GPT-6.2 Astra & high-throughput reasoning models.',
+      },
+      {
+        id: 'deepseek',
+        name: 'DeepSeek',
+        labFilter: 'DeepSeek',
+        desc: 'DeepSeek R1 / V4 reasoning & efficient open-weights MoE.',
+      },
+      {
+        id: 'xai',
+        name: 'SpaceX & xAI',
+        labFilter: 'SpaceX & xAI',
+        desc: 'Grok 4.7 trained on Colossus supercluster compute.',
+      },
+      {
+        id: 'mistral',
+        name: 'Mistral AI',
+        labFilter: 'Mistral AI',
+        desc: 'Mistral Large 4 MoE & sovereign open architecture.',
+      },
+      {
+        id: 'moonshot',
+        name: 'Moonshot AI',
+        labFilter: 'Moonshot AI',
+        desc: 'Kimi K3.1 Pro & long-context mathematical reasoning.',
+      },
     ];
 
     return labs.map((l) => {
-      const topModel = models.find((m) => m.creator.lab === l.labFilter || m.creator.name.toLowerCase().includes(l.id));
+      const topModel = models.find(
+        (m) => m.creator.lab === l.labFilter || m.creator.name.toLowerCase().includes(l.id)
+      );
       const brand = getCompanyBrand(l.labFilter);
       return {
         ...l,
@@ -214,172 +238,174 @@ export default function BenchmarksPage() {
   }, [models]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf9f6] text-black">
-      
-      {/* ─────────────────────────────────────────────────────────────
-          MINIMAL HEADER / TOP NAVIGATION
-      ───────────────────────────────────────────────────────────── */}
-      {/* Unified Zero-Shift Global Navigation */}
+    <div className="min-h-screen flex flex-col bg-transparent text-[#14261B] dark:text-[#EAF6EC]">
       <GlobalHeader active="benchmarks" />
 
-      {/* ─────────────────────────────────────────────────────────────
-          HERO & KPI METRICS SUMMARY
-      ───────────────────────────────────────────────────────────── */}
-      <main className="flex-1 w-full max-w-[1700px] mx-auto px-6 sm:px-12 py-10 select-none animate-fade-up">
-        
-        {/* Page Title & Mission Statement with Upward Bounce Animation */}
-        <section className="mb-12 animate-fade-up">
-          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[9px] uppercase tracking-widest text-black/50 mb-4 pb-2 border-b border-black/10">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 bg-black inline-block" />
-              <span className="font-bold text-black">INDEPENDENT TELEMETRY PROTOCOL</span>
-              <span>•</span>
-              <span>ARTIFICIAL ANALYSIS API (v5 INDEX)</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-black/40">EVALUATION STANDARD:</span>
-              <span className="font-bold text-black">MULTI-MODAL INTELLIGENCE & LATENCY</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-8">
-            <div className="lg:col-span-8">
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-[-0.04em] leading-[0.85] text-black">
-                BENCHMARK<br />RADAR
+      <main className="flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-10 pt-8 pb-24 select-none veld-view-enter space-y-12">
+        {/* ─────────────────────────────────────────────────────────────
+            HEADER & 3-COLUMN HAIRLINE KPI TELEMETRY STRIP
+        ───────────────────────────────────────────────────────────── */}
+        <section className="space-y-6 animate-fade-up">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="veld-eyebrow block mb-1.5">
+                Artificial Analysis v5 · LMSYS Arena
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#14261B] dark:text-[#EAF6EC]">
+                Benchmark Radar
               </h1>
             </div>
-            <div className="lg:col-span-4 font-mono text-xs uppercase text-black/70 leading-relaxed">
-              <p>
-                Real-time independent analysis of frontier artificial intelligence models. Evaluating multi-modal reasoning depth, token output latency, and compute cost efficiency across global labs.
-              </p>
-            </div>
+            <p className="text-[13.5px] text-[#3D5546] dark:text-[#A4C2AF] max-w-md leading-relaxed">
+              Independent evaluation of frontier reasoning depth, output speed, and token economics across {models.length} leading models.
+            </p>
           </div>
 
-          {/* Quick KPI Cards (3 Major Indicators) with Staggered Upward Bounce */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-black">
-            
-            {/* Card 1: Intelligence Leader */}
-            <div className="relative border border-black p-6 bg-white shadow-sm animate-fade-up-1">
-              <div className="flex justify-between items-center font-mono text-[9px] uppercase tracking-widest text-black/40 mb-3">
-                <span className="flex items-center gap-1.5 font-bold text-black">
-                  <BarChart3 className="w-3.5 h-3.5 text-blue-600" />
-                  INTELLIGENCE LEADER
+          {/* Hairline Horizontal KPI Strip */}
+          <div className="veld-glass veld-cloud-glow grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#163E26]/[0.09] dark:divide-[#8ED29E]/[0.14]">
+            {/* Intelligence Leader */}
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-3">
+                <span className="veld-eyebrow flex items-center gap-1.5">
+                  <BarChart3 className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#5CC486]" />
+                  Intelligence Leader
                 </span>
-                <span>AA INDEX v5</span>
+                <span className="font-mono text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+                  AA v5
+                </span>
               </div>
-              <div className="text-3xl sm:text-4xl font-black tracking-tight text-black mb-1">
-                {topIntelligenceModel?.evaluations.intelligenceIndex ?? 65} <span className="text-base text-black/40 font-mono">/ 100</span>
+              <div className="text-3xl font-semibold font-mono tabular-nums tracking-tight text-[#14261B] dark:text-[#EAF6EC]">
+                {topIntelligenceModel?.evaluations.intelligenceIndex ?? 65}
+                <span className="text-sm font-normal text-[#647C6D] dark:text-[#8CB89C] ml-1">
+                  / 100
+                </span>
               </div>
-              <div className="font-mono text-[10px] uppercase font-bold text-black">
-                {topIntelligenceModel?.name || 'CLAUDE FABLE 5.2 (MAX)'}
+              <div className="mt-2 text-[13.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC] truncate">
+                {topIntelligenceModel?.name || 'Claude Fable 5.2 (max)'}
               </div>
-              <div className="font-mono text-[9px] uppercase text-black/50 mt-1">
-                {topIntelligenceModel?.creator.name || 'Anthropic'} • {topIntelligenceModel?.category || 'Frontier'}
+              <div className="text-[12px] text-[#647C6D] dark:text-[#8CB89C]">
+                {topIntelligenceModel?.creator.name || 'Anthropic'} ·{' '}
+                {topIntelligenceModel?.category || 'Frontier'}
               </div>
             </div>
 
-            {/* Card 2: Speed Leader */}
-            <div className="relative border border-black p-6 bg-white shadow-sm animate-fade-up-2">
-              <div className="flex justify-between items-center font-mono text-[9px] uppercase tracking-widest text-black/40 mb-3">
-                <span className="flex items-center gap-1.5 font-bold text-black">
-                  <Zap className="w-3.5 h-3.5 text-amber-500" />
-                  THROUGHPUT LEADER
+            {/* Speed Leader */}
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-3">
+                <span className="veld-eyebrow flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-[#C47A1E] dark:text-[#E5B24C]" />
+                  Throughput Leader
                 </span>
-                <span>MEDIAN LATENCY</span>
+                <span className="font-mono text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+                  Median
+                </span>
               </div>
-              <div className="text-3xl sm:text-4xl font-black tracking-tight text-black mb-1">
-                {topSpeedModel?.evaluations.speedTokensPerSecond ?? 176} <span className="text-base text-black/40 font-mono">TOK/S</span>
+              <div className="text-3xl font-semibold font-mono tabular-nums tracking-tight text-[#14261B] dark:text-[#EAF6EC]">
+                {topSpeedModel?.evaluations.speedTokensPerSecond ?? 413}
+                <span className="text-sm font-normal text-[#647C6D] dark:text-[#8CB89C] ml-1">
+                  tok/s
+                </span>
               </div>
-              <div className="font-mono text-[10px] uppercase font-bold text-black">
-                {topSpeedModel?.name || 'DEEPSEEK V4.1 FLASH (MAX)'}
+              <div className="mt-2 text-[13.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC] truncate">
+                {topSpeedModel?.name || 'Muse Ember (max)'}
               </div>
-              <div className="font-mono text-[9px] uppercase text-black/50 mt-1">
-                {topSpeedModel?.creator.name || 'DeepSeek'} • {topSpeedModel?.category || 'Open Weights'}
+              <div className="text-[12px] text-[#647C6D] dark:text-[#8CB89C]">
+                {topSpeedModel?.creator.name || 'Meta AI'} ·{' '}
+                {topSpeedModel?.category || 'Frontier'}
               </div>
             </div>
 
-            {/* Card 3: Cost Efficiency Leader */}
-            <div className="relative border border-black p-6 bg-white shadow-sm animate-fade-up-3">
-              <div className="flex justify-between items-center font-mono text-[9px] uppercase tracking-widest text-black/40 mb-3">
-                <span className="flex items-center gap-1.5 font-bold text-black">
-                  <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
-                  COST EFFICIENCY
+            {/* Cost Efficiency Leader */}
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-3">
+                <span className="veld-eyebrow flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-[#297B9F] dark:text-[#58B4D4]" />
+                  Lowest Cost
                 </span>
-                <span>PER TASK</span>
+                <span className="font-mono text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+                  Blended / 1M
+                </span>
               </div>
-              <div className="text-3xl sm:text-4xl font-black tracking-tight text-black mb-1">
-                ${(topCostModel?.evaluations.blendedPricePer1M ?? 0.26).toFixed(2)} <span className="text-base text-black/40 font-mono">/ TASK</span>
+              <div className="text-3xl font-semibold font-mono tabular-nums tracking-tight text-[#14261B] dark:text-[#EAF6EC]">
+                ${(topCostModel?.evaluations.blendedPricePer1M ?? 0.2).toFixed(2)}
+                <span className="text-sm font-normal text-[#647C6D] dark:text-[#8CB89C] ml-1">
+                  / 1M
+                </span>
               </div>
-              <div className="font-mono text-[10px] uppercase font-bold text-black">
-                {topCostModel?.name || 'MIMO-V2.6-PRO'}
+              <div className="mt-2 text-[13.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC] truncate">
+                {topCostModel?.name || 'Claude Haiku 5.5'}
               </div>
-              <div className="font-mono text-[9px] uppercase text-black/50 mt-1">
-                {topCostModel?.creator.name || 'MiMo AI'} • {topCostModel?.category || 'Specialized'}
+              <div className="text-[12px] text-[#647C6D] dark:text-[#8CB89C]">
+                {topCostModel?.creator.name || 'Anthropic'} ·{' '}
+                {topCostModel?.category || 'Frontier'}
               </div>
             </div>
-
           </div>
         </section>
 
         {/* ─────────────────────────────────────────────────────────────
-            SECTION 1: THE THREE COMPARATIVE CHARTS (Side-by-Side Grid)
+            SECTION 01: TRI-METRIC COMPARATIVE CHARTS
         ───────────────────────────────────────────────────────────── */}
-        <ScrollReveal yOffset={45} className="mb-20">
-          <section>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-black font-mono text-[10px] tracking-widest uppercase">
-              <div className="flex items-center gap-3">
-                <span className="font-bold text-black">01 // TRI-METRIC COMPARATIVE GRAPHS</span>
-                <span className="text-black/40 hidden sm:inline">|</span>
-                <span className="text-black/60 hidden sm:inline">ARTIFICIAL ANALYSIS BENCHMARKS</span>
+        <ScrollReveal yOffset={12}>
+          <section className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-1">
+              <div>
+                <span className="veld-eyebrow block">01 · Comparative Charts</span>
+                <h2 className="text-xl font-semibold tracking-[-0.024em] text-[#14261B] dark:text-[#EAF6EC] mt-0.5">
+                  Intelligence, Speed &amp; Token Cost
+                </h2>
               </div>
-              <div className="text-black/40 text-[9px] mt-1 sm:mt-0">
-                SYNCHRONIZED WITH INDEPENDENT EVALUATION PIPELINE
-              </div>
+              <span className="text-[12px] text-[#647C6D] dark:text-[#8CB89C]">
+                Top 10 performers per dimension
+              </span>
             </div>
 
-            {/* 3 Column Graphs Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              
-              {/* ──── GRAPH 1: INTELLIGENCE ──── */}
-              <div className="border border-black p-6 bg-white relative flex flex-col justify-between">
-
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Graph 1: Intelligence */}
+              <div className="veld-glass p-6 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-black/10 font-mono text-[10px] uppercase">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.13]">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 bg-blue-600 inline-block" />
-                      <span className="font-bold text-black">INTELLIGENCE</span>
+                      <span className="w-2 h-2 rounded-full bg-[#2F6140] dark:bg-[#5CC486]" />
+                      <span className="text-[13.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                        Intelligence Index
+                      </span>
                     </div>
-                    <span className="text-black/40 text-[9px]">HIGHER IS BETTER</span>
+                    <span className="text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+                      Higher is better
+                    </span>
                   </div>
-                  <p className="font-mono text-[9px] uppercase text-black/50 mt-2 mb-6">
-                    Artificial Analysis Intelligence Index (0-100)
-                  </p>
 
-                  {/* Bars */}
-                  <div className="space-y-3.5">
-                    {intelligenceSorted.slice(0, 10).map((m, idx) => {
+                  <div className="space-y-3.5 mt-5">
+                    {intelligenceSorted.slice(0, 10).map((m) => {
                       const brand = getCompanyBrand(m.creator.lab || m.creator.name);
-                      const percentage = Math.min(100, Math.round((m.evaluations.intelligenceIndex / 65) * 100));
-
+                      const percentage = Math.min(
+                        100,
+                        Math.round((m.evaluations.intelligenceIndex / chartScales.maxIq) * 100)
+                      );
                       return (
                         <div key={m.id} className="group">
-                          <div className="flex items-center justify-between font-mono text-[9px] uppercase mb-1">
-                            <div className="flex items-center gap-2 truncate max-w-[200px]">
-                              <div className="w-4 h-4 border flex items-center justify-center p-0.5 shrink-0 bg-white" style={{ borderColor: brand.borderColor }}>
+                          <div className="flex items-center justify-between text-[12px] mb-1.5 gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <div
+                                className="w-4 h-4 rounded-[4px] border flex items-center justify-center p-0.5 shrink-0 bg-white dark:bg-[#132B1F]"
+                                style={{ borderColor: brand.borderColor }}
+                              >
                                 <CompanyLogo brandId={brand.id} className="w-2.5 h-2.5" />
                               </div>
-                              <span className="font-bold text-black truncate group-hover:underline">{m.name}</span>
+                              <span className="font-medium text-[#14261B] dark:text-[#EAF6EC] truncate">
+                                {m.name}
+                              </span>
                             </div>
-                            <span className="font-bold text-black font-mono">{m.evaluations.intelligenceIndex}</span>
+                            <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC] shrink-0">
+                              {m.evaluations.intelligenceIndex}
+                            </span>
                           </div>
-
-                          {/* Bar Track */}
-                          <div className="w-full h-2 bg-black/[0.04] overflow-hidden border border-black/10">
+                          <div className="w-full h-1.5 rounded-full bg-[#163E26]/[0.08] dark:bg-[#8ED29E]/[0.13] overflow-hidden">
                             <div
-                              className="h-full transition-all duration-700 group-hover:opacity-85"
+                              className="h-full rounded-full transition-all duration-500"
                               style={{
                                 width: `${percentage}%`,
-                                backgroundColor: brand.primaryColor || '#000000',
+                                backgroundColor: brand.primaryColor || '#2F6140',
                               }}
                             />
                           </div>
@@ -389,53 +415,61 @@ export default function BenchmarksPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 mt-6 border-t border-black/10 flex justify-between font-mono text-[8px] uppercase text-black/40">
-                  <span>SCALE: 0 - 65 INDEX</span>
-                  <span>N = 10 TOP PERFORMERS</span>
+                <div className="pt-4 mt-5 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex justify-between font-mono tabular-nums text-[10.5px] text-[#647C6D] dark:text-[#8CB89C]">
+                  <span>Scale 0–{chartScales.maxIq}</span>
+                  <span>Top 10</span>
                 </div>
               </div>
 
-              {/* ──── GRAPH 2: SPEED (TOKENS / SEC) ──── */}
-              <div className="border border-black p-6 bg-white relative flex flex-col justify-between">
-
+              {/* Graph 2: Speed */}
+              <div className="veld-glass p-6 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-black/10 font-mono text-[10px] uppercase">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.13]">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 bg-amber-500 inline-block" />
-                      <span className="font-bold text-black">SPEED</span>
+                      <span className="w-2 h-2 rounded-full bg-[#297B9F] dark:bg-[#58B4D4]" />
+                      <span className="text-[13.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                        Output Speed
+                      </span>
                     </div>
-                    <span className="text-black/40 text-[9px]">HIGHER IS BETTER</span>
+                    <span className="text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+                      Tokens / sec
+                    </span>
                   </div>
-                  <p className="font-mono text-[9px] uppercase text-black/50 mt-2 mb-6">
-                    Output tokens per second latency
-                  </p>
 
-                  {/* Bars */}
-                  <div className="space-y-3.5">
+                  <div className="space-y-3.5 mt-5">
                     {speedSorted.slice(0, 10).map((m) => {
                       const brand = getCompanyBrand(m.creator.lab || m.creator.name);
-                      const percentage = Math.min(100, Math.round((m.evaluations.speedTokensPerSecond / chartScales.maxSpeed) * 100));
-
+                      const percentage = Math.min(
+                        100,
+                        Math.round(
+                          (m.evaluations.speedTokensPerSecond / chartScales.maxSpeed) * 100
+                        )
+                      );
                       return (
                         <div key={m.id} className="group">
-                          <div className="flex items-center justify-between font-mono text-[9px] uppercase mb-1">
-                            <div className="flex items-center gap-2 truncate max-w-[200px]">
-                              <div className="w-4 h-4 border flex items-center justify-center p-0.5 shrink-0 bg-white" style={{ borderColor: brand.borderColor }}>
+                          <div className="flex items-center justify-between text-[12px] mb-1.5 gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <div
+                                className="w-4 h-4 rounded-[4px] border flex items-center justify-center p-0.5 shrink-0 bg-white dark:bg-[#132B1F]"
+                                style={{ borderColor: brand.borderColor }}
+                              >
                                 <CompanyLogo brandId={brand.id} className="w-2.5 h-2.5" />
                               </div>
-                              <span className="font-bold text-black truncate group-hover:underline">{m.name}</span>
+                              <span className="font-medium text-[#14261B] dark:text-[#EAF6EC] truncate">
+                                {m.name}
+                              </span>
                             </div>
-                            <span className="font-bold text-black font-mono">{m.evaluations.speedTokensPerSecond} <span className="text-[8px] text-black/50">T/S</span></span>
+                            <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC] shrink-0">
+                              {m.evaluations.speedTokensPerSecond}{' '}
+                              <span className="text-[10px] font-normal text-[#647C6D] dark:text-[#8CB89C]">
+                                t/s
+                              </span>
+                            </span>
                           </div>
-
-                          {/* Bar Track */}
-                          <div className="w-full h-2 bg-black/[0.04] overflow-hidden border border-black/10">
+                          <div className="w-full h-1.5 rounded-full bg-[#163E26]/[0.08] dark:bg-[#8ED29E]/[0.13] overflow-hidden">
                             <div
-                              className="h-full transition-all duration-700 group-hover:opacity-85"
-                              style={{
-                                width: `${percentage}%`,
-                                backgroundColor: '#2563EB',
-                              }}
+                              className="h-full rounded-full bg-[#297B9F] dark:bg-[#58B4D4] transition-all duration-500"
+                              style={{ width: `${percentage}%` }}
                             />
                           </div>
                         </div>
@@ -444,53 +478,61 @@ export default function BenchmarksPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 mt-6 border-t border-black/10 flex justify-between font-mono text-[8px] uppercase text-black/40">
-                  <span>SCALE: 0 - {chartScales.maxSpeed} TOK/S</span>
-                  <span>N = 10 TOP SPEED</span>
+                <div className="pt-4 mt-5 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex justify-between font-mono tabular-nums text-[10.5px] text-[#647C6D] dark:text-[#8CB89C]">
+                  <span>Scale 0–{chartScales.maxSpeed} tok/s</span>
+                  <span>Top 10</span>
                 </div>
               </div>
 
-              {/* ──── GRAPH 3: COST PER TASK (USD) ──── */}
-              <div className="border border-black p-6 bg-white relative flex flex-col justify-between">
-
+              {/* Graph 3: Blended Cost */}
+              <div className="veld-glass p-6 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-black/10 font-mono text-[10px] uppercase">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.13]">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 bg-orange-600 inline-block" />
-                      <span className="font-bold text-black">COST PER TASK</span>
+                      <span className="w-2 h-2 rounded-full bg-[#C47A1E] dark:bg-[#E5B24C]" />
+                      <span className="text-[13.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                        Blended Cost
+                      </span>
                     </div>
-                    <span className="text-black/40 text-[9px]">LOWER IS BETTER</span>
+                    <span className="text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+                      Lower is better
+                    </span>
                   </div>
-                  <p className="font-mono text-[9px] uppercase text-black/50 mt-2 mb-6">
-                    Weighted blended cost (USD) per Intelligence task
-                  </p>
 
-                  {/* Bars */}
-                  <div className="space-y-3.5">
+                  <div className="space-y-3.5 mt-5">
                     {costSorted.slice(0, 10).map((m) => {
                       const brand = getCompanyBrand(m.creator.lab || m.creator.name);
                       const cost = m.evaluations.blendedPricePer1M || 0;
-                      const percentage = Math.min(100, Math.round((cost / 14) * 100));
-
+                      const percentage = Math.min(
+                        100,
+                        Math.round((cost / chartScales.maxCost) * 100)
+                      );
+                      const barColor =
+                        cost < 2 ? '#2C734B' : cost < 8 ? '#C47A1E' : '#C24B30';
                       return (
                         <div key={m.id} className="group">
-                          <div className="flex items-center justify-between font-mono text-[9px] uppercase mb-1">
-                            <div className="flex items-center gap-2 truncate max-w-[200px]">
-                              <div className="w-4 h-4 border flex items-center justify-center p-0.5 shrink-0 bg-white" style={{ borderColor: brand.borderColor }}>
+                          <div className="flex items-center justify-between text-[12px] mb-1.5 gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <div
+                                className="w-4 h-4 rounded-[4px] border flex items-center justify-center p-0.5 shrink-0 bg-white dark:bg-[#132B1F]"
+                                style={{ borderColor: brand.borderColor }}
+                              >
                                 <CompanyLogo brandId={brand.id} className="w-2.5 h-2.5" />
                               </div>
-                              <span className="font-bold text-black truncate group-hover:underline">{m.name}</span>
+                              <span className="font-medium text-[#14261B] dark:text-[#EAF6EC] truncate">
+                                {m.name}
+                              </span>
                             </div>
-                            <span className="font-bold text-black font-mono">${cost.toFixed(2)}</span>
+                            <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC] shrink-0">
+                              ${cost.toFixed(2)}
+                            </span>
                           </div>
-
-                          {/* Bar Track */}
-                          <div className="w-full h-2 bg-black/[0.04] overflow-hidden border border-black/10">
+                          <div className="w-full h-1.5 rounded-full bg-[#163E26]/[0.08] dark:bg-[#8ED29E]/[0.13] overflow-hidden">
                             <div
-                              className="h-full transition-all duration-700 group-hover:opacity-85"
+                              className="h-full rounded-full transition-all duration-500"
                               style={{
                                 width: `${Math.max(5, percentage)}%`,
-                                backgroundColor: cost < 2 ? '#059669' : cost < 8 ? '#D97706' : '#DC2626',
+                                backgroundColor: barColor,
                               }}
                             />
                           </div>
@@ -500,162 +542,157 @@ export default function BenchmarksPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 mt-6 border-t border-black/10 flex justify-between font-mono text-[8px] uppercase text-black/40">
-                  <span>SCALE: $0 - $14 PER TASK</span>
-                  <span>N = 10 MOST EFFICIENT</span>
+                <div className="pt-4 mt-5 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex justify-between font-mono tabular-nums text-[10.5px] text-[#647C6D] dark:text-[#8CB89C]">
+                  <span>Scale $0–${chartScales.maxCost} / 1M</span>
+                  <span>Most efficient</span>
                 </div>
               </div>
-
             </div>
           </section>
         </ScrollReveal>
 
         {/* ─────────────────────────────────────────────────────────────
-            SECTION 2: 2D PARETO EFFICIENCY FRONTIER MATRIX (Scatter Plot)
+            SECTION 02: 2D PARETO EFFICIENCY FRONTIER (Deep Velvet Pine)
         ───────────────────────────────────────────────────────────── */}
-        <ScrollReveal yOffset={45} className="mb-20">
-          <section>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-black font-mono text-[10px] tracking-widest uppercase">
-            <div className="flex items-center gap-3">
-              <span className="font-bold text-black">02 // 2D PARETO EFFICIENCY FRONTIER</span>
-              <span className="text-black/40 hidden sm:inline">|</span>
-              <span className="text-black/60 hidden sm:inline">INTELLIGENCE vs. OUTPUT SPEED vs. COST</span>
+        <ScrollReveal yOffset={12}>
+          <section className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-1">
+              <div>
+                <span className="veld-eyebrow block">02 · Pareto Frontier</span>
+                <h2 className="text-xl font-semibold tracking-[-0.024em] text-[#14261B] dark:text-[#EAF6EC] mt-0.5">
+                  Intelligence vs. Output Speed
+                </h2>
+              </div>
+              <span className="text-[12px] text-[#647C6D] dark:text-[#8CB89C]">
+                Click any model node to inspect metrics
+              </span>
             </div>
-            <div className="text-black/40 text-[9px]">
-              QUADRANT MATRIX TELEMETRY
-            </div>
-          </div>
 
-          <div className="border border-black p-6 sm:p-8 bg-white relative">
+            <div className="veld-instrument p-5 sm:p-7">
+              <div className="relative w-full h-[410px] rounded-[14px] border border-[#8ED29E]/[0.14] bg-[#0B1912]/70 p-4 overflow-hidden">
+                {/* Quadrant Guidelines */}
+                <div className="absolute top-0 bottom-0 left-1/2 w-px border-r border-dashed border-[#8ED29E]/[0.18]" />
+                <div className="absolute left-0 right-0 top-1/2 h-px border-b border-dashed border-[#8ED29E]/[0.18]" />
 
-            {/* Matrix Container */}
-            <div className="relative w-full h-[400px] border border-black/20 bg-[#faf9f6]/60 p-4 overflow-hidden">
-              
-              {/* Quadrant Guidelines */}
-              <div className="absolute top-0 bottom-0 left-1/2 w-[1px] border-r border-dashed border-black/20" />
-              <div className="absolute left-0 right-0 top-1/2 h-[1px] border-b border-dashed border-black/20" />
+                {/* Quadrant Labels */}
+                <div className="absolute top-3 left-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#8CB89C]/75">
+                  Frontier Heavyweights
+                </div>
+                <div className="absolute top-3 right-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#72C8A4] text-right">
+                  High IQ &amp; High Speed
+                </div>
+                <div className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#8CB89C]/65">
+                  Specialized Reasoning
+                </div>
+                <div className="absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.08em] text-[#8CB89C]/75 text-right">
+                  High-Throughput Engines
+                </div>
 
-              {/* Quadrant Labels */}
-              <div className="absolute top-3 left-4 font-mono text-[8px] tracking-widest text-black/40 uppercase">
-                FRONTIER HEAVYWEIGHTS (HIGH IQ, MODERATE SPEED)
-              </div>
-              <div className="absolute top-3 right-4 font-mono text-[8px] tracking-widest text-black/40 uppercase text-right">
-                VELOCITY TITANS (HIGH IQ & HIGH SPEED)
-              </div>
-              <div className="absolute bottom-3 left-4 font-mono text-[8px] tracking-widest text-black/40 uppercase">
-                SPECIALIZED REASONING
-              </div>
-              <div className="absolute bottom-3 right-4 font-mono text-[8px] tracking-widest text-black/40 uppercase text-right">
-                HIGH-THROUGHPUT ENGINES
-              </div>
+                {/* Plotted Models */}
+                {models.map((m) => {
+                  const brand = getCompanyBrand(m.creator.lab || m.creator.name);
+                  const speedSpan = Math.max(1, chartScales.maxSpeed - chartScales.minSpeed);
+                  const iqSpan = Math.max(1, chartScales.maxIq - chartScales.minIq);
+                  const xPct = Math.max(
+                    8,
+                    Math.min(
+                      92,
+                      ((m.evaluations.speedTokensPerSecond - chartScales.minSpeed) / speedSpan) *
+                        84 +
+                        8
+                    )
+                  );
+                  const yPct = Math.max(
+                    10,
+                    Math.min(
+                      90,
+                      100 - (((m.evaluations.intelligenceIndex - chartScales.minIq) / iqSpan) * 80 + 10)
+                    )
+                  );
+                  const isSelected = selectedModelId === m.id;
 
-              {/* Plotted Models */}
-              {models.map((m) => {
-                const brand = getCompanyBrand(m.creator.lab || m.creator.name);
-                const speedSpan = Math.max(1, chartScales.maxSpeed - chartScales.minSpeed);
-                const iqSpan = Math.max(1, chartScales.maxIq - chartScales.minIq);
-                // X Axis: Speed (dynamic min..max) -> 8% to 92%
-                const xPct = Math.max(8, Math.min(92, ((m.evaluations.speedTokensPerSecond - chartScales.minSpeed) / speedSpan) * 84 + 8));
-                // Y Axis: Intelligence (dynamic min..max) -> Inverted (higher = top) -> 10% to 90%
-                const yPct = Math.max(10, Math.min(90, 100 - (((m.evaluations.intelligenceIndex - chartScales.minIq) / iqSpan) * 80 + 10)));
-                const isSelected = selectedModelId === m.id;
-
-                return (
-                  <div
-                    key={m.id}
-                    onClick={() => setSelectedModelId(isSelected ? null : m.id)}
-                    style={{ left: `${xPct}%`, top: `${yPct}%` }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-300 z-20 group ${
-                      isSelected ? 'scale-125 z-40' : 'hover:scale-110'
-                    }`}
-                  >
-                    {/* Model Plot Node */}
-                    <div 
-                      className="w-7 h-7 rounded-none border border-black flex items-center justify-center p-1 bg-white shadow-md transition-transform"
-                      style={{
-                        borderColor: brand.borderColor,
-                        backgroundColor: isSelected ? brand.bgTint : 'var(--card-bg, #ffffff)',
-                      }}
+                  return (
+                    <div
+                      key={m.id}
+                      onClick={() => setSelectedModelId(isSelected ? null : m.id)}
+                      style={{ left: `${xPct}%`, top: `${yPct}%` }}
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-200 z-20 group ${
+                        isSelected ? 'scale-125 z-40' : 'hover:scale-110'
+                      }`}
                     >
-                      <CompanyLogo brandId={brand.id} className="w-4 h-4" />
-                    </div>
+                      <div
+                        className={`w-7 h-7 rounded-[9px] border flex items-center justify-center p-1 bg-[#F7FCF8] shadow-md transition-all ${
+                          isSelected
+                            ? 'ring-2 ring-[#6EA456] border-[#6EA456]'
+                            : 'border-[#8ED29E]/40'
+                        }`}
+                      >
+                        <CompanyLogo brandId={brand.id} className="w-4 h-4" />
+                      </div>
 
-                    {/* Popover Pill on Hover or Select */}
-                    <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 ${isSelected ? 'flex' : 'hidden group-hover:flex'} flex-col items-center pointer-events-none z-50 whitespace-nowrap animate-fade-in`}>
-                      <div className="bg-black text-[#faf9f6] border border-black px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider shadow-xl flex flex-col gap-0.5">
-                        <span className="font-bold">{m.name}</span>
-                        <div className="flex items-center gap-2 text-[8px] opacity-80">
-                          <span>IQ: {m.evaluations.intelligenceIndex}</span>
-                          <span>•</span>
-                          <span>{m.evaluations.speedTokensPerSecond} TOK/S</span>
-                          <span>•</span>
-                          <span>${m.evaluations.blendedPricePer1M?.toFixed(2)}/TASK</span>
+                      {/* Tooltip */}
+                      <div
+                        className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 ${
+                          isSelected ? 'flex' : 'hidden group-hover:flex'
+                        } flex-col items-center pointer-events-none z-50 whitespace-nowrap animate-fade-in`}
+                      >
+                        <div className="rounded-[10px] bg-[#132B1F] text-[#EAF6EC] border border-[#8ED29E]/30 px-3 py-1.5 shadow-canopy flex flex-col gap-0.5">
+                          <span className="text-[11.5px] font-semibold">{m.name}</span>
+                          <div className="flex items-center gap-2 font-mono tabular-nums text-[10.5px] text-[#B7D3BF]">
+                            <span>IQ {m.evaluations.intelligenceIndex}</span>
+                            <span>·</span>
+                            <span>{m.evaluations.speedTokensPerSecond} t/s</span>
+                            <span>·</span>
+                            <span>${m.evaluations.blendedPricePer1M?.toFixed(2)}/1M</span>
+                          </div>
                         </div>
                       </div>
-                      <div className="w-1.5 h-1.5 bg-black rotate-45 -mt-1" />
+
+                      <span className="absolute top-full left-1/2 -translate-x-1/2 mt-1 font-mono text-[9.5px] text-[#CBEAD3]/90 whitespace-nowrap bg-[#0B1912]/80 px-1.5 rounded-[4px]">
+                        {m.slug.split('-')[0]}
+                      </span>
                     </div>
-
-                    {/* Subtle permanent label */}
-                    <span className="absolute top-full left-1/2 -translate-x-1/2 mt-1 font-mono text-[8px] uppercase tracking-wider text-black/60 font-bold whitespace-nowrap bg-[#faf9f6]/80 px-1">
-                      {m.slug.split('-')[0]}
-                    </span>
-                  </div>
-                );
-              })}
-
-            </div>
-
-            {/* Axis Descriptions */}
-            <div className="flex flex-wrap justify-between items-center pt-4 mt-2 font-mono text-[9px] uppercase tracking-widest text-black/50">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-black">X-AXIS:</span>
-                <span>OUTPUT SPEED (TOKENS / SECOND) →</span>
+                  );
+                })}
               </div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-black">Y-AXIS:</span>
-                <span>↑ INTELLIGENCE INDEX (REASONING DEPTH)</span>
-              </div>
-              <div className="text-black/40">
-                CLICK ANY NODE TO INSPECT TELEMETRY
+
+              <div className="flex flex-wrap justify-between items-center pt-4 gap-3 font-mono text-[11px] text-[#8CB89C]">
+                <span>X-Axis: Output speed (tokens/sec) →</span>
+                <span>↑ Y-Axis: Intelligence index</span>
               </div>
             </div>
-
-          </div>
-        </section>
-      </ScrollReveal>
+          </section>
+        </ScrollReveal>
 
         {/* ─────────────────────────────────────────────────────────────
-            SECTION 3: FRONTIER LAB HEAD-TO-HEAD MATRICES
+            SECTION 03: FRONTIER LAB HEAD-TO-HEAD
         ───────────────────────────────────────────────────────────── */}
-        <ScrollReveal yOffset={45} className="mb-20">
-          <section>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-black font-mono text-[10px] tracking-widest uppercase">
-            <div className="flex items-center gap-3">
-              <span className="font-bold text-black">03 // FRONTIER LAB HEAD-TO-HEAD</span>
-              <span className="text-black/40 hidden sm:inline">|</span>
-              <span className="text-black/60 hidden sm:inline">FLAGSHIP PERFORMANCE BREAKDOWN</span>
+        <ScrollReveal yOffset={12}>
+          <section className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-1">
+              <div>
+                <span className="veld-eyebrow block">03 · Lab Breakdown</span>
+                <h2 className="text-xl font-semibold tracking-[-0.024em] text-[#14261B] dark:text-[#EAF6EC] mt-0.5">
+                  Frontier Lab Flagships
+                </h2>
+              </div>
+              <span className="text-[12px] text-[#647C6D] dark:text-[#8CB89C] tabular-nums">
+                {labHighlights.length} research labs
+              </span>
             </div>
-            <div className="text-black/40 text-[9px]">
-              {labHighlights.length} GLOBAL RESEARCH ORGANIZATIONS
-            </div>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {labHighlights.map((lab) => {
-              const model = lab.topModel;
-
-              return (
-                <div 
-                  key={lab.id}
-                  className="border border-black p-6 bg-white relative flex flex-col justify-between group hover:shadow-lg transition-all"
-                >
-
-                  <div>
-                    {/* Lab Header */}
-                    <div className="flex items-center justify-between pb-4 border-b border-black/10">
-                      <div className="flex items-center gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {labHighlights.map((lab) => {
+                const model = lab.topModel;
+                return (
+                  <div
+                    key={lab.id}
+                    className="veld-glass p-6 flex flex-col justify-between transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-dew"
+                  >
+                    <div>
+                      <div className="flex items-center gap-3 pb-4 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.13]">
                         <div
-                          className="w-7 h-7 border flex items-center justify-center p-1 shrink-0"
+                          className="w-8 h-8 rounded-[9px] border flex items-center justify-center p-1 shrink-0"
                           style={{
                             borderColor: lab.brand.borderColor,
                             backgroundColor: lab.brand.bgTint,
@@ -664,214 +701,226 @@ export default function BenchmarksPage() {
                           <CompanyLogo brandId={lab.brand.id} className="w-4 h-4" />
                         </div>
                         <div>
-                          <h3 className="font-black text-lg tracking-tight uppercase text-black leading-none">
+                          <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC] leading-tight">
                             {lab.name}
                           </h3>
-                          <span className="font-mono text-[8px] uppercase tracking-wider text-black/50">
-                            VERIFIED FRONTIER
+                          <span className="text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+                            Verified Frontier Lab
                           </span>
                         </div>
                       </div>
-                    </div>
 
-                    <p className="font-mono text-[9px] uppercase text-black/60 my-3 leading-relaxed">
-                      {lab.desc}
-                    </p>
+                      <p className="text-[13px] text-[#3D5546] dark:text-[#A4C2AF] my-3.5 leading-relaxed">
+                        {lab.desc}
+                      </p>
 
-                    {/* Flagship Spec Box */}
-                    {model && (
-                      <div className="p-3 bg-[#faf9f6] border border-black/10 space-y-2 font-mono text-[9px] uppercase">
-                        <div className="flex justify-between items-center text-black font-bold">
-                          <span>FLAGSHIP:</span>
-                          <span className="truncate max-w-[150px]">{model.name}</span>
-                        </div>
-                        <div className="flex justify-between items-center text-black/70">
-                          <span>INTELLIGENCE:</span>
-                          <span className="font-bold text-black">{model.evaluations.intelligenceIndex} / 100</span>
-                        </div>
-                        <div className="flex justify-between items-center text-black/70">
-                          <span>SPEED:</span>
-                          <span className="font-bold text-black">{model.evaluations.speedTokensPerSecond} TOK/S</span>
-                        </div>
-                        <div className="flex justify-between items-center text-black/70">
-                          <span>INFERENCE COST:</span>
-                          <span className="font-bold text-black">${model.evaluations.blendedPricePer1M?.toFixed(2)} / 1M</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Link back to filter articles on homepage */}
-                  <div className="pt-4 mt-4 border-t border-black/10 flex justify-between items-center font-mono text-[9px]">
-                    <span className="text-black/40">STATUS: ACTIVE</span>
-                    <Link
-                      href={`/?lab=${encodeURIComponent(lab.labFilter)}`}
-                      className="font-bold uppercase text-black hover:underline underline-offset-4 flex items-center gap-1"
-                    >
-                      <span>VIEW LAB DISPATCHES</span>
-                      <span>→</span>
-                    </Link>
-                  </div>
-
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      </ScrollReveal>
-
-        {/* ─────────────────────────────────────────────────────────────
-            SECTION 4: COMPLETE VERIFIED TELEMETRY TABLE (Sortable & Filterable)
-        ───────────────────────────────────────────────────────────── */}
-        <ScrollReveal yOffset={45} className="mb-20">
-          <section>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-black font-mono text-[10px] tracking-widest uppercase">
-            <div className="flex items-center gap-3">
-              <span className="font-bold text-black">04 // VERIFIED TELEMETRY MATRIX</span>
-              <span className="text-black/40 hidden sm:inline">|</span>
-              <span className="text-black/60 hidden sm:inline">ALL EVALUATED MODELS</span>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 mt-2 sm:mt-0 flex-wrap">
-              {(['ALL', 'Frontier', 'Open Weights', 'Specialized'] as CategoryFilter[]).map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setCategoryFilter(cat)}
-                  className={`px-2.5 py-1 text-[9px] font-mono uppercase font-bold transition-all cursor-pointer ${
-                    categoryFilter === cat
-                      ? 'bg-black text-[#faf9f6] border border-black'
-                      : 'bg-transparent text-black/60 border border-black/20 hover:border-black'
-                  }`}
-                >
-                  [{cat === 'ALL' ? 'ALL CATEGORIES' : cat}]
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="border border-black bg-white overflow-x-auto relative">
-
-            <table className="w-full text-left font-mono text-[10px] uppercase">
-              <thead>
-                <tr className="border-b border-black bg-black/[0.03] text-black/60 select-none">
-                  <th 
-                    onClick={() => toggleSort('rank')}
-                    className="p-3.5 pl-5 cursor-pointer hover:text-black font-bold"
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <span># RANK</span>
-                      <ArrowUpDown className="w-2.5 h-2.5" />
-                    </div>
-                  </th>
-                  <th 
-                    onClick={() => toggleSort('name')}
-                    className="p-3.5 cursor-pointer hover:text-black font-bold"
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <span>MODEL IDENTITY</span>
-                      <ArrowUpDown className="w-2.5 h-2.5" />
-                    </div>
-                  </th>
-                  <th className="p-3.5 font-bold">ORGANIZATION</th>
-                  <th className="p-3.5 font-bold">CATEGORY</th>
-                  <th 
-                    onClick={() => toggleSort('intelligence')}
-                    className="p-3.5 cursor-pointer hover:text-black font-bold text-right"
-                  >
-                    <div className="flex items-center justify-end gap-1.5">
-                      <span>INTELLIGENCE (0-100)</span>
-                      <ArrowUpDown className="w-2.5 h-2.5" />
-                    </div>
-                  </th>
-                  <th 
-                    onClick={() => toggleSort('speed')}
-                    className="p-3.5 cursor-pointer hover:text-black font-bold text-right"
-                  >
-                    <div className="flex items-center justify-end gap-1.5">
-                      <span>OUTPUT SPEED</span>
-                      <ArrowUpDown className="w-2.5 h-2.5" />
-                    </div>
-                  </th>
-                  <th 
-                    onClick={() => toggleSort('cost')}
-                    className="p-3.5 pr-5 cursor-pointer hover:text-black font-bold text-right"
-                  >
-                    <div className="flex items-center justify-end gap-1.5">
-                      <span>BLENDED COST / 1M</span>
-                      <ArrowUpDown className="w-2.5 h-2.5" />
-                    </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-black/10">
-                {tableSortedModels.map((m) => {
-                  const brand = getCompanyBrand(m.creator.lab || m.creator.name);
-
-                  return (
-                    <tr 
-                      key={m.id}
-                      className="hover:bg-black/[0.02] transition-colors"
-                    >
-                      <td className="p-3.5 pl-5 font-bold text-black">
-                        {(m.metrics.rank).toString().padStart(2, '0')}
-                      </td>
-                      <td className="p-3.5">
-                        <div className="flex items-center gap-2.5">
-                          <div 
-                            className="w-5 h-5 border flex items-center justify-center p-0.5 shrink-0 bg-white"
-                            style={{ borderColor: brand.borderColor }}
-                          >
-                            <CompanyLogo brandId={brand.id} className="w-3 h-3" />
+                      {model && (
+                        <div className="veld-well p-3.5 space-y-2 text-[12px]">
+                          <div className="flex justify-between items-center gap-2">
+                            <span className="text-[#647C6D] dark:text-[#8CB89C]">Flagship</span>
+                            <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC] truncate max-w-[170px]">
+                              {model.name}
+                            </span>
                           </div>
-                          <span className="font-black text-black">{m.name}</span>
+                          <div className="flex justify-between items-center gap-2">
+                            <span className="text-[#647C6D] dark:text-[#8CB89C]">Intelligence</span>
+                            <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                              {model.evaluations.intelligenceIndex} / 100
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center gap-2">
+                            <span className="text-[#647C6D] dark:text-[#8CB89C]">Speed</span>
+                            <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                              {model.evaluations.speedTokensPerSecond} tok/s
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center gap-2">
+                            <span className="text-[#647C6D] dark:text-[#8CB89C]">Blended Cost</span>
+                            <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                              ${model.evaluations.blendedPricePer1M?.toFixed(2)} / 1M
+                            </span>
+                          </div>
                         </div>
-                      </td>
-                      <td className="p-3.5 text-black/70">
-                        {m.creator.name}
-                      </td>
-                      <td className="p-3.5">
-                        <span className="px-2 py-0.5 border border-black/20 text-[8px] tracking-wider text-black/60 bg-black/[0.02]">
-                          [{m.category}]
-                        </span>
-                      </td>
-                      <td className="p-3.5 text-right font-black text-black">
-                        {m.evaluations.intelligenceIndex} <span className="text-[8px] text-black/40 font-normal">/ 100</span>
-                      </td>
-                      <td className="p-3.5 text-right font-bold text-black">
-                        {m.evaluations.speedTokensPerSecond} <span className="text-[8px] text-black/40 font-normal">TOK/S</span>
-                      </td>
-                      <td className="p-3.5 pr-5 text-right font-bold text-black">
-                        ${m.evaluations.blendedPricePer1M?.toFixed(2)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </ScrollReveal>
+                      )}
+                    </div>
+
+                    <div className="pt-4 mt-4 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex justify-end">
+                      <Link
+                        href={`/news?lab=${encodeURIComponent(lab.labFilter)}`}
+                        className="text-[12.5px] font-semibold text-[#1F5134] dark:text-[#72C8A4] hover:underline inline-flex items-center gap-1"
+                      >
+                        <span>View lab dispatches</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </ScrollReveal>
 
         {/* ─────────────────────────────────────────────────────────────
-            SECTION 5: LMSYS CHATBOT ARENA (HUMAN PREFERENCE ELO)
+            SECTION 04: COMPLETE VERIFIED TELEMETRY TABLE
         ───────────────────────────────────────────────────────────── */}
-        <ScrollReveal yOffset={35} className="mb-16">
-          <section className="border border-black bg-white relative p-6 sm:p-8">
-
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-black/10 gap-4 mb-6">
+        <ScrollReveal yOffset={12}>
+          <section className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest text-black/60 uppercase">
-                  <Trophy className="w-3.5 h-3.5 text-black" />
-                  <span>HUMAN PREFERENCE EVALUATION</span>
-                  <span className="w-1.5 h-1.5 bg-black" />
-                  <span>LMSYS CHATBOT ARENA</span>
+                <span className="veld-eyebrow block">04 · Full Table</span>
+                <h2 className="text-xl font-semibold tracking-[-0.024em] text-[#14261B] dark:text-[#EAF6EC] mt-0.5">
+                  All Evaluated Models
+                </h2>
+              </div>
+
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {(['ALL', 'Frontier', 'Open Weights', 'Specialized'] as CategoryFilter[]).map(
+                  (cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => {
+                        setCategoryFilter(cat);
+                        triggerWindGust({
+                          xNorm: 0.6,
+                          yNorm: 0.92,
+                          strength: 0.45,
+                          direction: 1,
+                          tint: 'emerald',
+                        });
+                      }}
+                      className={
+                        categoryFilter === cat ? 'veld-chip veld-chip-active' : 'veld-chip'
+                      }
+                    >
+                      {cat === 'ALL' ? 'All Categories' : cat}
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+
+            <div className="veld-glass overflow-x-auto veld-scroll">
+              <table className="w-full text-left text-[13px]">
+                <thead>
+                  <tr className="border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4D6B59] dark:text-[#8CB89C] select-none">
+                    <th
+                      onClick={() => toggleSort('rank')}
+                      className="py-3.5 px-5 cursor-pointer hover:text-[#14261B] dark:hover:text-[#EAF6EC]"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        Rank <ArrowUpDown className="w-3 h-3" />
+                      </span>
+                    </th>
+                    <th
+                      onClick={() => toggleSort('name')}
+                      className="py-3.5 px-4 cursor-pointer hover:text-[#14261B] dark:hover:text-[#EAF6EC]"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        Model <ArrowUpDown className="w-3 h-3" />
+                      </span>
+                    </th>
+                    <th className="py-3.5 px-4">Creator</th>
+                    <th className="py-3.5 px-4">Category</th>
+                    <th
+                      onClick={() => toggleSort('intelligence')}
+                      className="py-3.5 px-4 cursor-pointer hover:text-[#14261B] dark:hover:text-[#EAF6EC] text-right"
+                    >
+                      <span className="inline-flex items-center justify-end gap-1.5">
+                        Intelligence <ArrowUpDown className="w-3 h-3" />
+                      </span>
+                    </th>
+                    <th
+                      onClick={() => toggleSort('speed')}
+                      className="py-3.5 px-4 cursor-pointer hover:text-[#14261B] dark:hover:text-[#EAF6EC] text-right"
+                    >
+                      <span className="inline-flex items-center justify-end gap-1.5">
+                        Speed <ArrowUpDown className="w-3 h-3" />
+                      </span>
+                    </th>
+                    <th
+                      onClick={() => toggleSort('cost')}
+                      className="py-3.5 px-5 cursor-pointer hover:text-[#14261B] dark:hover:text-[#EAF6EC] text-right"
+                    >
+                      <span className="inline-flex items-center justify-end gap-1.5">
+                        Cost / 1M <ArrowUpDown className="w-3 h-3" />
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.11]">
+                  {tableSortedModels.map((m) => {
+                    const brand = getCompanyBrand(m.creator.lab || m.creator.name);
+                    return (
+                      <tr
+                        key={m.id}
+                        className="hover:bg-[#E2F2E3]/45 dark:hover:bg-[#1B422A]/35 transition-colors"
+                      >
+                        <td className="py-3.5 px-5 font-mono tabular-nums font-semibold text-[#4D6B59] dark:text-[#8CB89C]">
+                          {m.metrics.rank.toString().padStart(2, '0')}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <div className="flex items-center gap-2.5">
+                            <div
+                              className="w-5 h-5 rounded-[5px] border flex items-center justify-center p-0.5 shrink-0 bg-white dark:bg-[#132B1F]"
+                              style={{ borderColor: brand.borderColor }}
+                            >
+                              <CompanyLogo brandId={brand.id} className="w-3 h-3" />
+                            </div>
+                            <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                              {m.name}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-4 text-[#3D5546] dark:text-[#A4C2AF]">
+                          {m.creator.name}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span className="veld-chip py-0.5 px-2 text-[11px] pointer-events-none">
+                            {m.category}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                          {m.evaluations.intelligenceIndex}
+                          <span className="text-[11px] font-normal text-[#647C6D] dark:text-[#8CB89C]">
+                            {' '}
+                            / 100
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-right font-mono tabular-nums font-medium text-[#14261B] dark:text-[#EAF6EC]">
+                          {m.evaluations.speedTokensPerSecond}{' '}
+                          <span className="text-[11px] font-normal text-[#647C6D] dark:text-[#8CB89C]">
+                            tok/s
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-5 text-right font-mono tabular-nums font-medium text-[#14261B] dark:text-[#EAF6EC]">
+                          ${m.evaluations.blendedPricePer1M?.toFixed(2)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </ScrollReveal>
+
+        {/* ─────────────────────────────────────────────────────────────
+            SECTION 05: LMSYS CHATBOT ARENA
+        ───────────────────────────────────────────────────────────── */}
+        <ScrollReveal yOffset={12}>
+          <section className="veld-glass p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] gap-4 mb-5">
+              <div>
+                <div className="veld-eyebrow flex items-center gap-1.5">
+                  <Trophy className="w-3.5 h-3.5 text-[#C47A1E] dark:text-[#E5B24C]" />
+                  <span>LMSYS Chatbot Arena</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black tracking-tight text-black mt-1 uppercase font-mono">
+                <h2 className="text-xl font-semibold tracking-[-0.024em] text-[#14261B] dark:text-[#EAF6EC] mt-1">
                   Crowdsourced Elo Leaderboard
                 </h2>
-                <p className="font-mono text-xs text-black/60 mt-1 max-w-2xl">
-                  Blind pairwise evaluations from over 1,000,000+ human chat interactions. Synced via Hugging Face Datasets API.
+                <p className="text-[13px] text-[#3D5546] dark:text-[#A4C2AF] mt-1 max-w-2xl">
+                  Blind pairwise evaluations from over 1,000,000 human chat comparisons via the Hugging Face Datasets API.
                 </p>
               </div>
 
@@ -879,68 +928,74 @@ export default function BenchmarksPage() {
                 href="https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[10px] uppercase font-bold tracking-wider px-3 py-1.5 border border-black bg-[#faf9f6] hover:bg-black hover:text-white transition-all flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"
+                className="veld-btn veld-btn-sm shrink-0 self-start sm:self-auto"
               >
-                <span>HUGGING FACE ARENA</span>
-                <ExternalLink className="w-3 h-3" />
+                <span>Hugging Face Arena</span>
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
 
             {arenaLoading ? (
-              <div className="p-12 text-center font-mono text-xs text-black/40">
-                LOADING LIVE LMSYS ARENA DATA...
-              </div>
+              <div className="py-12 text-center veld-eyebrow">Loading LMSYS Arena data…</div>
             ) : (
-              <div className="overflow-x-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-                <table className="w-full text-left font-mono text-[10px] uppercase">
+              <div className="overflow-x-auto veld-scroll">
+                <table className="w-full text-left text-[13px]">
                   <thead>
-                    <tr className="border-b border-black text-black/60">
-                      <th className="p-3 pl-4 w-16">RANK</th>
-                      <th className="p-3">MODEL</th>
-                      <th className="p-3">LAB / ORG</th>
-                      <th className="p-3 w-48">ARENA ELO</th>
-                      <th className="p-3 pr-4 text-right">COMMUNITY VOTES</th>
+                    <tr className="border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4D6B59] dark:text-[#8CB89C]">
+                      <th className="py-3 px-4 w-16">Rank</th>
+                      <th className="py-3 px-4">Model</th>
+                      <th className="py-3 px-4">Organization</th>
+                      <th className="py-3 px-4 w-52">Arena Elo</th>
+                      <th className="py-3 px-4 text-right">Votes</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-black/10">
+                  <tbody className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.11]">
                     {arenaModels.slice(0, 15).map((model) => {
                       const maxElo = arenaModels[0]?.elo || 1550;
                       const minElo = 1350;
-                      const pct = Math.max(10, Math.min(100, ((model.elo - minElo) / (maxElo - minElo)) * 100));
+                      const pct = Math.max(
+                        10,
+                        Math.min(100, ((model.elo - minElo) / (maxElo - minElo)) * 100)
+                      );
 
                       return (
-                        <tr key={model.modelName} className="hover:bg-black/5 transition-colors">
-                          <td className="p-3 pl-4">
+                        <tr
+                          key={model.modelName}
+                          className="hover:bg-[#E2F2E3]/45 dark:hover:bg-[#1B422A]/35 transition-colors"
+                        >
+                          <td className="py-3 px-4 font-mono tabular-nums">
                             {model.rank <= 3 ? (
-                              <span className="inline-flex items-center justify-center w-5 h-5 bg-black text-white font-black text-[9px]">
+                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-[7px] bg-[#DFF0E4] dark:bg-[#1B422A] text-[#154027] dark:text-[#72C8A4] border border-[#2F6140]/25 font-semibold text-[11px]">
                                 {model.rank}
                               </span>
                             ) : (
-                              <span className="font-bold text-black/60">#{model.rank}</span>
+                              <span className="font-medium text-[#647C6D] dark:text-[#8CB89C]">
+                                #{model.rank}
+                              </span>
                             )}
                           </td>
-                          <td className="p-3 font-bold text-black text-xs tracking-tight">
+                          <td className="py-3 px-4 font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                             {model.modelName}
                           </td>
-                          <td className="p-3">
-                            <span className="px-2 py-0.5 border border-black/20 text-[9px] font-mono tracking-wider bg-[#faf9f6]">
+                          <td className="py-3 px-4">
+                            <span className="veld-chip py-0.5 px-2 text-[11px] pointer-events-none">
                               {model.organization}
                             </span>
                           </td>
-                          <td className="p-3">
-                            <div className="flex items-center gap-2">
-                              <span className="font-black text-black text-xs w-10">
+                          <td className="py-3 px-4">
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC] w-11">
                                 {model.elo}
                               </span>
-                              <div className="flex-1 bg-black/10 h-2 overflow-hidden">
-                                <div 
-                                  className="bg-black h-full transition-all" 
-                                  style={{ width: `${pct}%` }} 
+                              <div className="flex-1 rounded-full bg-[#163E26]/[0.08] dark:bg-[#8ED29E]/[0.14] h-1.5 overflow-hidden">
+                                <div
+                                  className="bg-[#2F6140] dark:bg-[#5CC486] h-full rounded-full transition-all"
+                                  style={{ width: `${pct}%` }}
                                 />
                               </div>
                             </div>
                           </td>
-                          <td className="p-3 pr-4 text-right text-black/60 font-bold">
+                          <td className="py-3 px-4 text-right font-mono tabular-nums text-[#4D6B59] dark:text-[#8CB89C]">
                             {model.votes.toLocaleString()}
                           </td>
                         </tr>
@@ -954,53 +1009,52 @@ export default function BenchmarksPage() {
         </ScrollReveal>
 
         {/* ─────────────────────────────────────────────────────────────
-            SECTION 6: OFFICIAL TELEMETRY ATTRIBUTION
+            SECTION 06: ATTRIBUTION
         ───────────────────────────────────────────────────────────── */}
-        <ScrollReveal yOffset={35} className="mb-16">
-          <section className="border border-black p-6 sm:p-8 bg-[#faf9f6] relative">
-
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 font-mono text-[9px] uppercase tracking-wider text-black/60">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-black inline-block" />
-                <span className="font-bold text-black">DATA ATTRIBUTION & METHODOLOGY</span>
+        <ScrollReveal yOffset={12}>
+          <section className="veld-glass p-6 sm:p-7">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div className="space-y-1.5 max-w-2xl">
+                <span className="veld-eyebrow block">Data Attribution &amp; Methodology</span>
+                <p className="text-[13px] text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed">
+                  Intelligence scores, throughput, and token pricing are sourced from{' '}
+                  <strong className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                    Artificial Analysis
+                  </strong>
+                  . Human preference Elo ratings are ingested from{' '}
+                  <strong className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                    LMSYS Chatbot Arena
+                  </strong>{' '}
+                  via the Hugging Face Datasets Server API.
+                </p>
               </div>
-              <p className="leading-relaxed">
-                Empirical benchmark metrics, tokens-per-second throughput, and pricing are powered by{' '}
-                <strong className="text-black">Artificial Analysis</strong>. Human preference Elo ratings and win rates are ingested from{' '}
-                <strong className="text-black">LMSYS Chatbot Arena</strong> via the official Hugging Face Datasets Server API.
-              </p>
-            </div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
-              <a
-                href="https://artificialanalysis.ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 border border-black bg-white text-black font-bold hover:bg-black hover:text-white transition-all flex items-center gap-2 cursor-pointer shadow-xs"
-              >
-                <span>ARTIFICIAL ANALYSIS</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-              <a
-                href="https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 border border-black bg-white text-black font-bold hover:bg-black hover:text-white transition-all flex items-center gap-2 cursor-pointer shadow-xs"
-              >
-                <span>LMSYS ARENA</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  href="https://artificialanalysis.ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="veld-btn veld-btn-sm"
+                >
+                  <span>Artificial Analysis</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="veld-btn veld-btn-sm"
+                >
+                  <span>LMSYS Arena</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
-      </ScrollReveal>
-
+          </section>
+        </ScrollReveal>
       </main>
 
-      {/* Footer */}
       <Footer />
-
     </div>
   );
 }

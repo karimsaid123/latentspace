@@ -1,19 +1,8 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { 
-  Search, 
-  Cpu, 
-  Layers, 
-  Sparkles, 
-  ArrowRight, 
-  X,
-  Compass,
-  CheckCircle2,
-  Filter
-} from 'lucide-react';
+import { Search, ArrowRight, X } from 'lucide-react';
 import { CodexCategory, CodexLevel } from '@/types/codex';
 import { searchCodex, getCodexEntryById, EnrichedCodexEntry } from '@/lib/codex-engine';
 import articlesData from '../../../data/articles.json';
@@ -21,21 +10,22 @@ import CodexDetailModal from '@/components/CodexDetailModal';
 import Footer from '@/components/Footer';
 import GlobalHeader from '@/components/GlobalHeader';
 import ScrollReveal from '@/components/ScrollReveal';
+import { triggerWindGust } from '@/lib/meadow-world';
 
 const CATEGORIES: { id: CodexCategory | 'ALL'; label: string }[] = [
-  { id: 'ALL', label: 'ALL CONCEPTS' },
-  { id: 'FOUNDATIONS', label: 'FOUNDATIONS' },
-  { id: 'ARCHITECTURES', label: 'ARCHITECTURES' },
-  { id: 'TRAINING_ALIGNMENT', label: 'TRAINING & ALIGNMENT' },
-  { id: 'INFERENCE_SYSTEMS', label: 'INFERENCE & SYSTEMS' },
-  { id: 'FRONTIER_REASONING', label: 'FRONTIER REASONING' }
+  { id: 'ALL', label: 'All Concepts' },
+  { id: 'FOUNDATIONS', label: 'Foundations' },
+  { id: 'ARCHITECTURES', label: 'Architectures' },
+  { id: 'TRAINING_ALIGNMENT', label: 'Training & Alignment' },
+  { id: 'INFERENCE_SYSTEMS', label: 'Inference & Systems' },
+  { id: 'FRONTIER_REASONING', label: 'Frontier Reasoning' },
 ];
 
 const LEVELS: { id: CodexLevel | 'ALL'; label: string }[] = [
-  { id: 'ALL', label: 'ALL LEVELS' },
-  { id: 'BEGINNER', label: 'BEGINNER' },
-  { id: 'INTERMEDIATE', label: 'INTERMEDIATE' },
-  { id: 'FRONTIER', label: 'FRONTIER' }
+  { id: 'ALL', label: 'All Levels' },
+  { id: 'BEGINNER', label: 'Beginner' },
+  { id: 'INTERMEDIATE', label: 'Intermediate' },
+  { id: 'FRONTIER', label: 'Frontier' },
 ];
 
 function CodexContent() {
@@ -47,7 +37,6 @@ function CodexContent() {
   const [selectedLevel, setSelectedLevel] = useState<CodexLevel | 'ALL'>('ALL');
   const [selectedEntry, setSelectedEntry] = useState<EnrichedCodexEntry | null>(null);
 
-  // Initialize selected entry from URL parameter if present
   useEffect(() => {
     if (initialConcept) {
       const found = getCodexEntryById(initialConcept, articlesData);
@@ -62,7 +51,7 @@ function CodexContent() {
       {
         query,
         category: selectedCategory,
-        level: selectedLevel
+        level: selectedLevel,
       },
       articlesData
     );
@@ -76,188 +65,210 @@ function CodexContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf9f6] text-black font-mono selection:bg-black selection:text-white flex flex-col">
-      {/* Unified Zero-Shift Global Navigation */}
+    <div className="min-h-screen bg-transparent text-[#14261B] dark:text-[#EAF6EC] flex flex-col">
       <GlobalHeader active="codex" />
 
-      {/* Main Terminal Header */}
-      <main className="flex-1 max-w-[1700px] mx-auto w-full px-6 sm:px-12 py-8">
-        <ScrollReveal yOffset={20}>
-          <div className="pb-8 border-b-2 border-black">
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-black leading-none">
-              LatentSpace Codex
-            </h1>
-            <p className="mt-3 text-xs sm:text-sm font-sans font-medium text-black/70 max-w-3xl leading-relaxed">
-              Curated, peer-verified technical specifications covering foundational mathematics, deep neural architectures, alignment protocols, and inference systems. Linked directly to landmark arXiv papers.
-            </p>
+      <main className="flex-1 max-w-[1440px] mx-auto w-full px-5 sm:px-10 pt-8 pb-24 veld-view-enter space-y-8">
+        {/* Frosted Header & Filter Panel */}
+        <ScrollReveal yOffset={12}>
+          <section className="veld-glass-strong veld-cloud-glow p-6 sm:p-8 space-y-5">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+              <div>
+                <span className="veld-eyebrow block mb-1.5">Technical Reference</span>
+                <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#14261B] dark:text-[#EAF6EC]">
+                  LatentSpace Codex
+                </h1>
+              </div>
+              <p className="text-[13.5px] text-[#3D5546] dark:text-[#A4C2AF] max-w-xl leading-relaxed">
+                Foundational mathematics, neural architectures, alignment protocols, and inference systems — linked directly to landmark arXiv papers.
+              </p>
+            </div>
 
-            {/* Instant Search Engine Bar */}
-            <div className="mt-6 relative">
-              <div className="relative flex items-center border-2 border-black bg-white shadow-xs">
-                <div className="pl-4 pr-2 text-black/40">
-                  <Search className="w-5 h-5 text-black" />
+            {/* Instant Search Bar */}
+            <div className="relative flex items-center rounded-[13px] border border-[#163E26]/[0.14] dark:border-[#8ED29E]/[0.22] bg-white/85 dark:bg-[#0D2117]/80 shadow-xs focus-within:border-[#2F6140] dark:focus-within:border-[#6EA456] transition-colors">
+              <div className="pl-4 pr-2.5 text-[#647C6D] dark:text-[#8CB89C]">
+                <Search className="w-4 h-4" />
+              </div>
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search concepts (e.g. Attention, MoE, DPO, KV Cache, FlashAttention)…"
+                className="w-full py-3 pr-10 bg-transparent text-[13.5px] text-[#14261B] dark:text-[#EAF6EC] placeholder-[#647C6D]/80 dark:placeholder-[#8CB89C]/70 focus:outline-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="mr-2 veld-btn-ghost h-7 px-2 text-[11.5px]"
+                  aria-label="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* Category & Complexity Filter Chips (wrap cleanly) */}
+            <div className="space-y-2.5 pt-1">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="veld-eyebrow mr-1 shrink-0">Category</span>
+                {CATEGORIES.map((cat) => {
+                  const isSelected = selectedCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory(cat.id);
+                        triggerWindGust({
+                          xNorm: 0.3,
+                          yNorm: 0.92,
+                          strength: 0.45,
+                          direction: 1,
+                          tint: 'emerald',
+                        });
+                      }}
+                      className={isSelected ? 'veld-chip veld-chip-active' : 'veld-chip'}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="veld-eyebrow mr-1 shrink-0">Level</span>
+                {LEVELS.map((lvl) => {
+                  const isSelected = selectedLevel === lvl.id;
+                  return (
+                    <button
+                      key={lvl.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedLevel(lvl.id);
+                        triggerWindGust({
+                          xNorm: 0.45,
+                          yNorm: 0.92,
+                          strength: 0.45,
+                          direction: 1,
+                          tint: 'emerald',
+                        });
+                      }}
+                      className={isSelected ? 'veld-chip veld-chip-active' : 'veld-chip'}
+                    >
+                      {lvl.label}
+                    </button>
+                  );
+                })}
+
+                <div className="ml-auto font-mono tabular-nums text-[11.5px] text-[#647C6D] dark:text-[#8CB89C] hidden md:block">
+                  {results.length} {results.length === 1 ? 'specification' : 'specifications'}
                 </div>
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="SEARCH SPECIFICATIONS (E.G. 'ATTENTION', 'MOE', 'DPO', 'KV CACHE', 'FLASHATTENTION')..."
-                  className="w-full py-3.5 pr-10 bg-transparent font-mono text-xs sm:text-sm uppercase tracking-wider text-black placeholder-black/35 focus:outline-none"
-                />
-                {query && (
-                  <button
-                    onClick={() => setQuery('')}
-                    className="pr-4 text-xs font-bold text-black/40 hover:text-black cursor-pointer"
-                  >
-                    [CLEAR]
-                  </button>
-                )}
               </div>
             </div>
-
-            {/* Category Filter Pills */}
-            <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar scroll-smooth overscroll-x-contain -mx-6 px-6 sm:mx-0 sm:px-0" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              <span className="text-[10px] text-black font-bold shrink-0 mr-1 tracking-wider">
-                CATEGORY:
-              </span>
-              {CATEGORIES.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`h-7.5 sm:h-8 px-2.5 sm:px-3 border text-[10px] sm:text-[11px] font-mono tracking-wider shrink-0 cursor-pointer transition-colors flex items-center justify-center ${
-                      isSelected
-                        ? 'border-black bg-black text-[#faf9f6] font-bold'
-                        : 'border-black/25 bg-white text-black/75 hover:border-black hover:text-black hover:bg-black/5'
-                    }`}
-                  >
-                    [{cat.label}]
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Level Filter Pills */}
-            <div className="mt-2.5 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar scroll-smooth overscroll-x-contain -mx-6 px-6 sm:mx-0 sm:px-0" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              <span className="text-[10px] text-black font-bold shrink-0 mr-1 tracking-wider">
-                COMPLEXITY:
-              </span>
-              {LEVELS.map((lvl) => {
-                const isSelected = selectedLevel === lvl.id;
-                return (
-                  <button
-                    key={lvl.id}
-                    onClick={() => setSelectedLevel(lvl.id)}
-                    className={`h-7 sm:h-7.5 px-2.5 py-0.5 border text-[9px] sm:text-[10px] font-mono tracking-wider shrink-0 cursor-pointer transition-colors flex items-center justify-center ${
-                      isSelected
-                        ? 'border-black bg-black text-[#faf9f6] font-bold'
-                        : 'border-black/20 bg-white text-black/65 hover:border-black hover:text-black hover:bg-black/5'
-                    }`}
-                  >
-                    [{lvl.label}]
-                  </button>
-                );
-              })}
-
-              <div className="ml-auto text-[10px] text-black/50 shrink-0 font-bold hidden md:block">
-                SHOWING {results.length} SPECIFICATIONS
-              </div>
-            </div>
-          </div>
+          </section>
         </ScrollReveal>
 
         {/* Results Grid */}
-        <div className="py-8">
+        <section>
           {results.length === 0 ? (
-            <div className="p-16 border-2 border-dashed border-black/20 text-center">
-              <span className="font-bold text-sm text-black/40 uppercase block">
-                NO SPECIFICATIONS FOUND MATCHING &ldquo;{query}&rdquo;
-              </span>
-              <button
-                onClick={() => {
-                  setQuery('');
-                  setSelectedCategory('ALL');
-                  setSelectedLevel('ALL');
-                }}
-                className="mt-3 px-4 py-2 border border-black bg-white hover:bg-black hover:text-white transition-all text-xs font-bold"
-              >
-                [RESET ALL FILTERS]
-              </button>
+            <div className="veld-glass p-14 text-center max-w-lg mx-auto space-y-3">
+              <span className="veld-eyebrow block">No Matches</span>
+              <p className="text-[14px] text-[#3D5546] dark:text-[#A4C2AF]">
+                No concepts found matching &ldquo;{query}&rdquo;.
+              </p>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    setSelectedCategory('ALL');
+                    setSelectedLevel('ALL');
+                  }}
+                  className="veld-btn"
+                >
+                  Reset all filters
+                </button>
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {results.map((entry) => {
                 const levelColor = {
-                  BEGINNER: 'text-emerald-700 border-emerald-500/40 bg-emerald-500/5',
-                  INTERMEDIATE: 'text-blue-700 border-blue-500/40 bg-blue-500/5',
-                  FRONTIER: 'text-[#ff8000] border-[#ff8000]/40 bg-[#ff8000]/5'
+                  BEGINNER:
+                    'bg-[#E2F5E9] dark:bg-[#1B422A]/85 text-[#2C734B] dark:text-[#72C8A4] border-[#2C734B]/22',
+                  INTERMEDIATE:
+                    'bg-[#E2F4FA] dark:bg-[#163442]/85 text-[#297B9F] dark:text-[#58B4D4] border-[#297B9F]/22',
+                  FRONTIER:
+                    'bg-[#FDF5E5] dark:bg-[#3A2B14]/80 text-[#8E540E] dark:text-[#E5B24C] border-[#C47A1E]/25',
                 }[entry.level];
 
+                const categoryLabel = entry.category
+                  .toLowerCase()
+                  .replace(/_/g, ' ')
+                  .replace(/\b\w/g, (c) => c.toUpperCase());
+
                 return (
-                  <div
+                  <article
                     key={entry.id}
                     onClick={() => setSelectedEntry(entry)}
-                    className="border border-black bg-white p-5 hover:border-2 transition-all cursor-pointer flex flex-col justify-between group shadow-2xs relative"
+                    className="veld-glass p-5 sm:p-6 cursor-pointer flex flex-col justify-between group transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-dew"
                   >
-                    {/* Top Row */}
                     <div>
-                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-black/10">
-                        <span className="text-[9px] font-bold tracking-widest text-black/50 uppercase">
-                          {entry.category.replace('_', ' ')}
-                        </span>
-                        <span className={`text-[9px] font-bold px-1.5 py-0.2 border uppercase ${levelColor}`}>
-                          {entry.level}
+                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12]">
+                        <span className="veld-eyebrow truncate">{categoryLabel}</span>
+                        <span
+                          className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-[7px] border shrink-0 ${levelColor}`}
+                        >
+                          {entry.level.charAt(0) + entry.level.slice(1).toLowerCase()}
                         </span>
                       </div>
 
-                      {/* Header */}
-                      <div className="pt-3 pb-2">
-                        <div className="flex items-baseline gap-2">
-                          <h3 className="text-lg font-black uppercase text-black tracking-tight group-hover:underline">
-                            {entry.title}
-                          </h3>
-                        </div>
+                      <div className="pt-3.5 pb-1">
+                        <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC] group-hover:text-[#1F5134] dark:group-hover:text-[#CBEAD3] transition-colors">
+                          {entry.title}
+                        </h3>
                         {entry.acronym && (
-                          <span className="text-[10px] text-black/50 font-bold block mt-0.5">
-                            // {entry.acronym}
+                          <span className="font-mono text-[11px] text-[#647C6D] dark:text-[#8CB89C] block mt-0.5">
+                            {entry.acronym}
                           </span>
                         )}
-                        <p className="mt-2 text-xs font-sans text-black/75 leading-relaxed line-clamp-3">
+                        <p className="mt-2.5 text-[13px] text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed line-clamp-3">
                           {entry.summary}
                         </p>
                       </div>
                     </div>
 
-                    {/* Bottom Metadata */}
-                    <div className="pt-4 border-t border-black/10 mt-4 flex items-center justify-between text-[10px] text-black/60">
-                      <div className="flex items-center gap-2">
+                    <div className="pt-3.5 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] mt-4 flex items-center justify-between text-[11.5px] text-[#647C6D] dark:text-[#8CB89C]">
+                      <div className="flex items-center gap-2 flex-wrap">
                         {entry.canonicalPaper && (
-                          <span className="text-[9px] font-mono border border-black/20 px-1 bg-[#faf9f6]" title={entry.canonicalPaper.title}>
+                          <span
+                            className="font-mono tabular-nums text-[10.5px] px-2 py-0.5 rounded-[6px] bg-[#F0F8F1]/80 dark:bg-[#132B1F]/70 border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15]"
+                            title={entry.canonicalPaper.title}
+                          >
                             arXiv:{entry.canonicalPaper.arxivId || 'Paper'}
                           </span>
                         )}
                         {entry.mentionsCount > 0 && (
-                          <span className="text-[9px] text-[#ff8000] font-bold">
-                            {entry.mentionsCount} dispatches
+                          <span className="font-mono tabular-nums text-[11px] font-medium text-[#C47A1E] dark:text-[#E5B24C]">
+                            {entry.mentionsCount} mentions
                           </span>
                         )}
                       </div>
 
-                      <span className="font-bold text-black flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        <span>VIEW SPEC</span>
-                        <ArrowRight className="w-3 h-3" />
+                      <span className="font-semibold text-[#1F5134] dark:text-[#72C8A4] inline-flex items-center gap-1 shrink-0">
+                        <span>Inspect</span>
+                        <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" />
                       </span>
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
           )}
-        </div>
+        </section>
       </main>
 
-      {/* Detail Modal */}
       {selectedEntry && (
         <CodexDetailModal
           entry={selectedEntry}
@@ -266,7 +277,6 @@ function CodexContent() {
         />
       )}
 
-      {/* Footer */}
       <Footer />
     </div>
   );
@@ -274,9 +284,12 @@ function CodexContent() {
 
 export default function CodexPage() {
   return (
-    <Suspense fallback={<div className="p-12 font-mono text-xs text-black/40">LOADING CODEX...</div>}>
+    <Suspense
+      fallback={
+        <div className="max-w-[1440px] mx-auto px-6 py-16 veld-eyebrow">Loading Codex…</div>
+      }
+    >
       <CodexContent />
     </Suspense>
   );
 }
-

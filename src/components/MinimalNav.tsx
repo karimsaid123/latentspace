@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect, memo } from 'react';
+import { Activity } from 'lucide-react';
 import GlobalHeader from './GlobalHeader';
 import VectorPulse from './VectorPulse';
 import type { VectorPulseSnapshot } from '@/types';
@@ -27,15 +28,15 @@ interface MinimalNavProps {
 }
 
 export const LAB_FILTERS = [
-  { id: 'All', label: 'ALL LABS' },
-  { id: 'OpenAI', label: 'OPENAI' },
-  { id: 'Google DeepMind', label: 'DEEPMIND' },
-  { id: 'Anthropic', label: 'ANTHROPIC' },
-  { id: 'SpaceX & xAI', label: 'SPACEX & xAI' },
-  { id: 'DeepSeek', label: 'DEEPSEEK' },
-  { id: 'Mistral AI', label: 'MISTRAL' },
-  { id: 'Moonshot AI', label: 'KIMI / MOONSHOT' },
-  { id: 'Meta AI', label: 'META AI' },
+  { id: 'All', label: 'All Labs' },
+  { id: 'OpenAI', label: 'OpenAI' },
+  { id: 'Google DeepMind', label: 'DeepMind' },
+  { id: 'Anthropic', label: 'Anthropic' },
+  { id: 'SpaceX & xAI', label: 'xAI' },
+  { id: 'DeepSeek', label: 'DeepSeek' },
+  { id: 'Mistral AI', label: 'Mistral' },
+  { id: 'Moonshot AI', label: 'Moonshot' },
+  { id: 'Meta AI', label: 'Meta AI' },
   { id: 'NVIDIA', label: 'NVIDIA' },
 ];
 
@@ -100,61 +101,53 @@ const MinimalNav = memo(function MinimalNav({
       lastSyncedTime={lastSyncedTime}
       onSync={onSync}
     >
-      {/* Frontier Labs & Publications Filter Row */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3.5 mt-3 sm:mt-3.5 pt-3 pb-0.5 text-[10px] sm:text-[11px] md:text-xs text-black/60 border-t border-black/10">
-        
-        {/* Lab Sectors */}
-        <div 
-          className="flex items-center gap-2.5 sm:gap-3.5 overflow-x-auto no-scrollbar scroll-smooth overscroll-x-contain pb-1 -mx-4 px-4 sm:mx-0 sm:px-0"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          <span className="text-black font-bold shrink-0 tracking-wider">LAB SECTOR:</span>
+      {/* Botanical Filter Row: Labs + Publication Format + Vector Pulse */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 mt-3 pt-3 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
+        {/* Lab Sector Chips */}
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <span className="veld-eyebrow mr-1 shrink-0">Lab</span>
           {LAB_FILTERS.map((lab) => {
             const isSelected = selectedLab === lab.id;
             return (
               <button
                 key={lab.id}
+                type="button"
                 onClick={() => onSelectLab(lab.id)}
-                className={`hover:text-black transition-colors shrink-0 cursor-pointer font-mono tracking-wider whitespace-nowrap ${
-                  isSelected ? 'text-black font-black underline underline-offset-4 decoration-2' : 'text-black/60 hover:text-black'
-                }`}
+                className={isSelected ? 'veld-chip veld-chip-active' : 'veld-chip'}
               >
-                [{lab.label}]
+                {lab.label}
               </button>
             );
           })}
         </div>
 
-        {/* Publication Format Selector & Vector Pulse Dropdown Trigger */}
-        <div 
-          className="flex items-center gap-2.5 sm:gap-3 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-black/10 font-mono tracking-wider overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          <span className="text-black font-bold shrink-0">TYPE:</span>
-          <button
-            onClick={() => onSelectType('ALL')}
-            className={`hover:text-black transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
-              selectedType === 'ALL' ? 'text-black font-black underline underline-offset-4 decoration-2' : 'text-black/60 hover:text-black'
-            }`}
-          >
-            [ALL ENTRIES]
-          </button>
-          <button
-            onClick={() => onSelectType('DISPATCH')}
-            className={`hover:text-black transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
-              selectedType === 'DISPATCH' ? 'text-black font-black underline underline-offset-4 decoration-2' : 'text-black/60 hover:text-black'
-            }`}
-          >
-            [NEWS]
-          </button>
-          <button
-            onClick={() => onSelectType('RESEARCH_PAPER')}
-            className={`hover:text-black transition-colors cursor-pointer flex items-center gap-1 shrink-0 whitespace-nowrap ${
-              selectedType === 'RESEARCH_PAPER' ? 'text-black font-black underline underline-offset-4 decoration-2' : 'text-black/60 hover:text-black'
-            }`}
-          >
-            <span>[RESEARCH]</span>
-          </button>
+        {/* Publication Type Segmented Rail & Vector Pulse Trigger */}
+        <div className="flex items-center gap-2 shrink-0 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12]">
+          <div className="inline-flex items-center gap-0.5 rounded-[11px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.16] bg-[#D9EAE0]/[0.55] dark:bg-[#0D2117]/[0.70] p-[3px]">
+            {(
+              [
+                { id: 'ALL', label: 'All' },
+                { id: 'DISPATCH', label: 'News' },
+                { id: 'RESEARCH_PAPER', label: 'Research' },
+              ] as const
+            ).map((opt) => {
+              const isSelected = selectedType === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onSelectType(opt.id)}
+                  className={`px-2.5 py-1 rounded-[8px] text-[12px] font-medium transition-all cursor-pointer whitespace-nowrap ${
+                    isSelected
+                      ? 'bg-white/95 dark:bg-[#1B422A] text-[#14261B] dark:text-[#EAF6EC] shadow-xs font-semibold'
+                      : 'text-[#3D5546] dark:text-[#A4C2AF] hover:text-[#14261B] dark:hover:text-[#EAF6EC]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
           {vectorPulse && onSelectVector && (
             <button
@@ -162,25 +155,24 @@ const MinimalNav = memo(function MinimalNav({
               type="button"
               aria-expanded={isPulseOpen}
               onClick={() => setIsPulseOpen((prev) => !prev)}
-              className={`hover:text-black transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
-                activeVector || isPulseOpen
-                  ? 'text-black font-black underline underline-offset-4 decoration-2'
-                  : 'text-black/60 hover:text-black'
-              }`}
+              className={activeVector || isPulseOpen ? 'veld-chip veld-chip-active' : 'veld-chip'}
               title="Research Vector Pulse"
             >
-              [PULSE]
+              <Activity className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#72C8A4]" />
+              <span>{activeVector ? activeVector.label : 'Pulse'}</span>
+              {activeVector && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C47A1E] dark:bg-[#E5B24C]" />
+              )}
             </button>
           )}
         </div>
-
       </div>
 
-      {/* Floating Research Vector Pulse Dropdown */}
+      {/* Floating Research Vector Pulse Popover */}
       {isPulseOpen && vectorPulse && onSelectVector && (
         <div
           ref={pulsePopoverRef}
-          className="absolute right-4 sm:right-8 lg:right-12 left-4 sm:left-auto sm:w-[520px] lg:w-[560px] top-full mt-1 z-40"
+          className="absolute right-4 sm:right-8 lg:right-10 left-4 sm:left-auto sm:w-[540px] lg:w-[580px] top-full mt-2 z-40"
         >
           <VectorPulse
             snapshot={vectorPulse}

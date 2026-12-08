@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, memo } from 'react';
+import { X } from 'lucide-react';
 import type { VectorMomentumStatus, VectorPulseSnapshot } from '@/types';
 
 interface VectorPulseProps {
@@ -12,30 +13,30 @@ interface VectorPulseProps {
 }
 
 function formatSyncAge(lastSyncedTime?: number, nowMs?: number): string {
-  if (!lastSyncedTime || !nowMs || lastSyncedTime <= 0) return 'LIVE TELEMETRY';
+  if (!lastSyncedTime || !nowMs || lastSyncedTime <= 0) return 'Live telemetry';
   const diffMin = Math.max(0, Math.floor((nowMs - lastSyncedTime) / 60_000));
-  if (diffMin < 1) return 'UPDATED: JUST NOW';
-  if (diffMin === 1) return 'UPDATED: 1 MIN AGO';
-  if (diffMin < 60) return `UPDATED: ${diffMin} MIN AGO`;
+  if (diffMin < 1) return 'Updated just now';
+  if (diffMin === 1) return 'Updated 1m ago';
+  if (diffMin < 60) return `Updated ${diffMin}m ago`;
   const hrs = Math.floor(diffMin / 60);
-  return `UPDATED: ${hrs}H AGO`;
+  return `Updated ${hrs}h ago`;
 }
 
-function getStatusBadgeClass(status: VectorMomentumStatus, isSelected: boolean): string {
+function getStatusPillClass(status: VectorMomentumStatus, isSelected: boolean): string {
   if (isSelected) {
-    return 'text-[#ff8000] font-bold';
+    return 'bg-[#2F6140] text-[#F7FDF7] border-[#1F5134]';
   }
   switch (status) {
     case 'SURGING':
-      return 'text-[#ff8000] font-bold';
+      return 'bg-[#FDF5E5] dark:bg-[#3A2B14]/75 text-[#8E540E] dark:text-[#E5B24C] border-[#C47A1E]/25';
     case 'HIGH':
-      return 'text-[#00aa66] font-bold';
+      return 'bg-[#E2F5E9] dark:bg-[#1B422A]/80 text-[#2C734B] dark:text-[#72C8A4] border-[#2C734B]/22';
     case 'ACTIVE':
-      return 'text-black font-bold';
+      return 'bg-[#E2F4FA] dark:bg-[#163442]/80 text-[#297B9F] dark:text-[#58B4D4] border-[#297B9F]/22';
     case 'STABLE':
-      return 'text-black/60';
+      return 'bg-[#F0F8F1] dark:bg-[#132B1F]/70 text-[#4D6B59] dark:text-[#8CB89C] border-[#163E26]/12 dark:border-[#8ED29E]/16';
     case 'COOLING':
-      return 'text-black/45';
+      return 'bg-[#FDF1EC] dark:bg-[#3B1E18]/75 text-[#96341E] dark:text-[#E67658] border-[#C24B30]/22';
   }
 }
 
@@ -72,39 +73,38 @@ const VectorPulse = memo(function VectorPulse({
     <div
       role="dialog"
       aria-label="Research Vector Pulse"
-      className="w-full bg-[#faf9f6] text-black border border-black shadow-2xl px-3.5 sm:px-4 py-3 font-mono animate-fade-in select-none"
+      className="w-full veld-glass-strong p-4 sm:p-5 text-[#14261B] dark:text-[#EAF6EC] animate-modal-in select-none"
     >
-      {/* Top Header Line */}
-      <div className="flex items-center justify-between gap-2 pb-2 border-b border-black text-[9px] sm:text-[9.5px] tracking-widest uppercase">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#ff8000] shrink-0" />
-          <span className="font-bold text-black truncate">
-            VECTOR PULSE // {snapshot.windowDays}D MOMENTUM
+      {/* Top Header */}
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15]">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-[#2F6140] dark:bg-[#5CC486] shrink-0" />
+          <span className="veld-eyebrow truncate">
+            Research Pulse · {snapshot.windowDays}D Momentum
           </span>
-          <span className="text-black/45 shrink-0">[N={snapshot.corpusSize}]</span>
+          <span className="font-mono tabular-nums text-[11px] text-[#647C6D] dark:text-[#8CB89C] shrink-0">
+            (n={snapshot.corpusSize})
+          </span>
         </div>
 
         <button
           type="button"
           onClick={onClose}
-          className="text-black/60 hover:text-black transition-colors cursor-pointer font-bold shrink-0"
+          className="veld-btn-ghost h-7 w-7 p-0 shrink-0"
+          aria-label="Close Research Pulse"
         >
-          [✕]
+          <X className="w-3.5 h-3.5" />
         </button>
       </div>
 
       {/* Vector Rows */}
-      <div className="divide-y divide-black/10 py-0.5">
+      <div className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.11] py-1">
         {visibleVectors.map((item, idx) => {
           const rank = String(idx + 1).padStart(2, '0');
           const isSelected = selectedVectorId === item.id;
           const isPositive = item.deltaPct >= 0;
           const signedDelta = `${isPositive ? '+' : ''}${item.deltaPct}%`;
-          const arrow = isPositive ? '▲' : '▼';
-
-          const barCount12 = Math.max(1, Math.min(12, Math.round(item.barBlocks * 0.6)));
-          const barFilled12 = '█'.repeat(barCount12);
-          const barEmpty12 = '░'.repeat(12 - barCount12);
+          const fillPct = Math.max(8, Math.min(100, Math.round((item.barBlocks / 20) * 100)));
 
           return (
             <button
@@ -115,71 +115,56 @@ const VectorPulse = memo(function VectorPulse({
                 onClose();
               }}
               aria-pressed={isSelected}
-              className={`w-full text-left py-1.5 px-1.5 transition-colors cursor-pointer grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:gap-2.5 text-[9.5px] sm:text-[10px] tracking-wider ${
-                isSelected ? 'bg-black text-[#faf9f6]' : 'hover:bg-black/[0.04] text-black'
+              className={`w-full text-left py-2 px-2.5 my-0.5 rounded-[11px] transition-colors cursor-pointer grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_92px_auto] items-center gap-2.5 text-[12.5px] ${
+                isSelected
+                  ? 'bg-[#DFF0E4] dark:bg-[#1B422A]/85 text-[#154027] dark:text-[#CBEAD3]'
+                  : 'hover:bg-[#E2F2E3]/60 dark:hover:bg-[#1B422A]/45 text-[#14261B] dark:text-[#EAF6EC]'
               }`}
             >
-              {/* Column 1: Rank + Vector Label + Corpus Hits */}
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span
-                  className={`shrink-0 ${
-                    isSelected ? 'text-[#ff8000] font-bold' : 'text-black/45'
-                  }`}
-                >
-                  {rank}.
+              {/* Column 1: Rank + Label + Hits */}
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-mono tabular-nums text-[11px] text-[#647C6D] dark:text-[#8CB89C] shrink-0">
+                  {rank}
                 </span>
-                <span className="font-bold truncate">{item.label}</span>
+                <span className="font-semibold truncate">{item.label}</span>
                 <span
-                  className={`text-[8.5px] shrink-0 ${
-                    isSelected ? 'opacity-70' : 'text-black/40'
-                  }`}
+                  className="font-mono tabular-nums text-[11px] text-[#647C6D] dark:text-[#8CB89C] shrink-0"
                   title={`${item.recentCount} recent / ${item.baselineCount} baseline publications`}
                 >
-                  ({item.totalCount})
+                  {item.totalCount}
                 </span>
               </div>
 
-              {/* Column 2: Compact 12-block ASCII Density Bar */}
-              <div className="hidden sm:flex items-center tracking-normal text-[9.5px] shrink-0">
-                <span className={isSelected ? 'opacity-50' : 'text-black/35'}>[</span>
-                <span
-                  className={
-                    isSelected || item.status === 'SURGING' ? 'text-[#ff8000]' : 'text-black'
-                  }
-                >
-                  {barFilled12}
-                </span>
-                <span className={isSelected ? 'opacity-25' : 'text-black/15'}>
-                  {barEmpty12}
-                </span>
-                <span className={isSelected ? 'opacity-50' : 'text-black/35'}>]</span>
+              {/* Column 2: Smooth Botanical Density Bar */}
+              <div className="hidden sm:block h-1.5 w-full rounded-full bg-[#163E26]/[0.09] dark:bg-[#8ED29E]/[0.14] overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    item.status === 'SURGING'
+                      ? 'bg-[#C47A1E] dark:bg-[#E5B24C]'
+                      : 'bg-[#2F6140] dark:bg-[#5CC486]'
+                  }`}
+                  style={{ width: `${fillPct}%` }}
+                />
               </div>
 
-              {/* Column 3: Delta % + Direction + Status Tag */}
-              <div className="flex items-center justify-end gap-1.5 shrink-0 tabular-nums">
-                <span className="font-bold w-[42px] text-right">{signedDelta}</span>
+              {/* Column 3: Delta % + Status Pill */}
+              <div className="flex items-center justify-end gap-2 shrink-0 font-mono tabular-nums">
                 <span
-                  className={
+                  className={`text-[11.5px] font-semibold w-[46px] text-right ${
                     isPositive
-                      ? isSelected
-                        ? 'text-[#ff8000]'
-                        : item.status === 'SURGING'
-                          ? 'text-[#ff8000]'
-                          : 'text-[#00aa66]'
-                      : isSelected
-                        ? 'opacity-70'
-                        : 'text-black/45'
-                  }
+                      ? 'text-[#2C734B] dark:text-[#5CC486]'
+                      : 'text-[#C24B30] dark:text-[#E67658]'
+                  }`}
                 >
-                  {arrow}
+                  {signedDelta}
                 </span>
                 <span
-                  className={`w-[66px] text-right hidden sm:inline-block ${getStatusBadgeClass(
+                  className={`hidden sm:inline-flex items-center justify-center min-w-[68px] px-2 py-0.5 rounded-[7px] border text-[10px] font-semibold tracking-wide ${getStatusPillClass(
                     item.status,
                     isSelected
                   )}`}
                 >
-                  [{isSelected ? 'ACTIVE' : item.status}]
+                  {isSelected ? 'ACTIVE' : item.status}
                 </span>
               </div>
             </button>
@@ -188,8 +173,8 @@ const VectorPulse = memo(function VectorPulse({
       </div>
 
       {/* Footer Control Strip */}
-      <div className="pt-2 border-t border-black flex flex-wrap items-center justify-between gap-2 text-[8.5px] sm:text-[9px] tracking-widest uppercase text-black/55">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="pt-3 mt-1 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#647C6D] dark:text-[#8CB89C]">
+        <div className="flex flex-wrap items-center gap-2">
           {activeVector ? (
             <button
               type="button"
@@ -197,26 +182,28 @@ const VectorPulse = memo(function VectorPulse({
                 onSelectVector(null);
                 onClose();
               }}
-              className="text-[#ff8000] hover:underline font-bold cursor-pointer"
+              className="veld-btn-ghost h-7 px-2.5 text-[11px] text-[#C24B30] dark:text-[#E67658]"
             >
-              [CLEAR ACTIVE FILTER ✕]
+              Clear active vector
             </button>
           ) : (
-            <span>[SELECT VECTOR TO FILTER FEED]</span>
+            <span>Select a topic to filter the feed</span>
           )}
 
           {snapshot.vectors.length > 5 && (
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="text-black/75 hover:text-black font-bold cursor-pointer transition-colors"
+              className="veld-btn-ghost h-7 px-2.5 text-[11px]"
             >
-              [{showAll ? 'TOP 5 −' : `ALL ${snapshot.vectors.length} +`}]
+              {showAll ? 'Show top 5' : `Show all ${snapshot.vectors.length}`}
             </button>
           )}
         </div>
 
-        <div className="text-black/45">{formatSyncAge(lastSyncedTime, nowMs)}</div>
+        <span className="font-mono tabular-nums text-[11px]">
+          {formatSyncAge(lastSyncedTime, nowMs)}
+        </span>
       </div>
     </div>
   );
