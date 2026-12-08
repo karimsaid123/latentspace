@@ -9,7 +9,16 @@ import type {
   StockChartResponse,
 } from '@/types/market';
 import { triggerWindGust } from '@/lib/meadow-world';
-import { RefreshCw, TrendingUp, BarChart2, Newspaper, Sparkles } from 'lucide-react';
+import {
+  RefreshCw,
+  TrendingUp,
+  BarChart2,
+  Newspaper,
+  Sparkles,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+} from 'lucide-react';
 
 export interface ChartHoverState {
   price: number;
@@ -83,11 +92,10 @@ function formatAxisDate(candle: ChartCandle, timeframe: ChartTimeframe): string 
   if (timeframe === '1D') {
     return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
   }
-  if (timeframe === '1W' || timeframe === '1M') {
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  }
   if (timeframe === '5Y') {
-    return d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' });
+    const mon = d.toLocaleDateString('en-US', { month: 'short' });
+    const yr = String(d.getFullYear()).slice(-2);
+    return `${mon} '${yr}`;
   }
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
@@ -95,18 +103,26 @@ function formatAxisDate(candle: ChartCandle, timeframe: ChartTimeframe): string 
 function formatFullDate(candle: ChartCandle, timeframe: ChartTimeframe): string {
   const d = new Date(candle.time * 1000);
   if (Number.isNaN(d.getTime())) return candle.date;
-  if (timeframe === '1D' || timeframe === '1W') {
-    return d.toLocaleString('en-US', {
-      month: 'short',
-      day: 'numeric',
+  if (timeframe === '1D') {
+    return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+  }
+  if (timeframe === '1W' || timeframe === '1M') {
+    const day = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const time = d.toLocaleTimeString('en-US', {
       hour: '2-digit',
       minute: '2-digit',
+      hour12: false,
     });
+    return `${day} · ${time}`;
+  }
+  if (timeframe === '5Y') {
+    const mon = d.toLocaleDateString('en-US', { month: 'short' });
+    const yr = String(d.getFullYear()).slice(-2);
+    return `${mon} '${yr}`;
   }
   return d.toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
-    year: 'numeric',
   });
 }
 
@@ -120,12 +136,16 @@ function formatVolumeCompact(v: number): string {
 
 function buildPolylinePath(
   values: (number | null)[],
+  startIdx: number,
+  endIdx: number,
   xForIdx: (idx: number) => number,
   yForPrice: (p: number) => number
 ): string {
   let d = '';
   let started = false;
-  for (let i = 0; i < values.length; i++) {
+  const from = Math.max(0, startIdx);
+  const to = Math.min(values.length - 1, endIdx);
+  for (let i = from; i <= to; i++) {
     const val = values[i];
     if (val === null || !Number.isFinite(val)) {
       started = false;
@@ -151,11 +171,12 @@ export default function InteractiveStockChart({
   onHoverPriceChange,
   onTimeframeChange,
 }: InteractiveStockChartProps) {
-  const [activeTimeframe, setActiveTimeframe] = useState<ChartTimeframe>(initialTimeframe);
+  const [selectedTimeframe, setSelectedTimeframe] = useState<ChartTimeframe>(initialTimeframe);
+  const [displayedTimeframe, setDisplayedTimeframe] = useState<ChartTimeframe>(initialTimeframe);
   const [chartCache, setChartCache] = useState<Partial<Record<ChartTimeframe, ChartCandle[]>>>(() => ({
     [initialTimeframe]: initialCandles,
   }));
-  const [isLoadingTf, setIsLoadingTf] = useState(false);
+  const [loadingTimeframe, setLoadingTimeframe] = useState<ChartTimeframe | null>(null);
   const [tfError, setTfError] = useState<string | null>(null);
 
   const [chartMode, setChartMode] = useState<ChartMode>('line');
@@ -173,15 +194,39 @@ export default function InteractiveStockChart({
     articles: NewsCatalyst[];
   } | null>(null);
 
+  const [viewRange, setViewRange] = useState<[number, number]>(() => [
+    0,
+    Math.max(0, initialCandles.length - 1),
+  ]);
+  const [isPanning, setIsPanning] = useState(false);
+
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const plotContainerRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const requestSeqRef = useRef(0);
+  const dragRef = useRef<{
+    active: boolean;
+    didDrag: boolean;
+    startX: number;
+    startViewStart: number;
+    startViewEnd: number;
+  }>({ active: false, didDrag: false, startX: 0, startViewStart: 0, startViewEnd: 0 });
+  const pinchRef = useRef<{
+    active: boolean;
+    lastDist: number;
+  }>({ active: false, lastDist: 0 });
 
   useEffect(() => {
+    abortRef.current?.abort();
+    requestSeqRef.current += 1;
     setChartCache({ [initialTimeframe]: initialCandles });
-    setActiveTimeframe(initialTimeframe);
+    setSelectedTimeframe(initialTimeframe);
+    setDisplayedTimeframe(initialTimeframe);
+    setLoadingTimeframe(null);
     setHoverIdx(null);
     setHoveredNewsPin(null);
     setTfError(null);
+    setViewRange([0, Math.max(0, initialCandles.length - 1)]);
   }, [symbol, initialCandles, initialTimeframe]);
 
   useEffect(() => {
@@ -190,11 +235,8 @@ export default function InteractiveStockChart({
 
   const handleSelectTimeframe = useCallback(
     async (tf: ChartTimeframe) => {
-      setActiveTimeframe(tf);
-      setHoverIdx(null);
-      setHoveredNewsPin(null);
+      setSelectedTimeframe(tf);
       setTfError(null);
-      onHoverPriceChange?.(null);
 
       triggerWindGust({
         xNorm: 0.35,
@@ -204,14 +246,23 @@ export default function InteractiveStockChart({
         tint: 'emerald',
       });
 
-      if (chartCache[tf] && chartCache[tf]!.length > 0) {
+      const cached = chartCache[tf];
+      if (cached && cached.length > 0) {
+        abortRef.current?.abort();
+        requestSeqRef.current += 1;
+        setLoadingTimeframe(null);
+        setDisplayedTimeframe(tf);
+        setHoverIdx(null);
+        setHoveredNewsPin(null);
+        onHoverPriceChange?.(null);
         return;
       }
 
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
-      setIsLoadingTf(true);
+      const reqId = ++requestSeqRef.current;
+      setLoadingTimeframe(tf);
 
       try {
         const res = await fetch(
@@ -222,19 +273,26 @@ export default function InteractiveStockChart({
           throw new Error(`Failed to fetch ${tf} chart (${res.status})`);
         }
         const json: StockChartResponse = await res.json();
+        if (reqId !== requestSeqRef.current || controller.signal.aborted) return;
+
         const validCandles = Array.isArray(json.candles)
           ? json.candles.filter(
               (c) => Number.isFinite(c.close) && Number.isFinite(c.high) && Number.isFinite(c.low)
             )
           : [];
         setChartCache((prev) => ({ ...prev, [tf]: validCandles }));
+        setDisplayedTimeframe(tf);
+        setHoverIdx(null);
+        setHoveredNewsPin(null);
+        onHoverPriceChange?.(null);
         onTimeframeChange?.(tf, json);
       } catch (err: unknown) {
         if ((err as { name?: string })?.name === 'AbortError') return;
+        if (reqId !== requestSeqRef.current) return;
         setTfError(`Could not load ${tf} candles.`);
       } finally {
-        if (!controller.signal.aborted) {
-          setIsLoadingTf(false);
+        if (reqId === requestSeqRef.current && !controller.signal.aborted) {
+          setLoadingTimeframe(null);
         }
       }
     },
@@ -242,16 +300,29 @@ export default function InteractiveStockChart({
   );
 
   const candles = useMemo(() => {
-    const raw = chartCache[activeTimeframe] || initialCandles || [];
+    const raw = chartCache[displayedTimeframe] || initialCandles || [];
     return raw.filter((c) => Number.isFinite(c.close) && c.close > 0);
-  }, [chartCache, activeTimeframe, initialCandles]);
+  }, [chartCache, displayedTimeframe, initialCandles]);
+
+  // Reset visible window whenever symbol, displayed timeframe, or candle count changes
+  useEffect(() => {
+    setViewRange([0, Math.max(0, candles.length - 1)]);
+  }, [symbol, displayedTimeframe, candles.length]);
+
+  const maxIdx = Math.max(0, candles.length - 1);
+  const viewStart = Math.max(0, Math.min(viewRange[0], maxIdx));
+  const viewEnd = Math.max(viewStart, Math.min(viewRange[1], maxIdx));
+  const visibleCount = Math.max(1, viewEnd - viewStart + 1);
+  const minWindow = Math.min(12, Math.max(1, candles.length));
+  const isZoomed = candles.length > 1 && (viewStart > 0 || viewEnd < maxIdx);
+  const isAtRightEdge = candles.length === 0 || viewEnd >= maxIdx;
 
   const periodBaseline = useMemo(() => {
-    if (activeTimeframe === '1D' && previousClose && previousClose > 0) {
+    if (displayedTimeframe === '1D' && previousClose && previousClose > 0) {
       return previousClose;
     }
     return candles[0]?.open || candles[0]?.close || currentPrice || 1;
-  }, [activeTimeframe, previousClose, candles, currentPrice]);
+  }, [displayedTimeframe, previousClose, candles, currentPrice]);
 
   const latestClose = candles[candles.length - 1]?.close ?? currentPrice;
   const periodChangeAmt = latestClose - periodBaseline;
@@ -260,9 +331,14 @@ export default function InteractiveStockChart({
 
   // Veld Deep Velvet Pine botanical LED colors
   const lineColor = isPeriodUp ? '#5CC486' : '#E67658';
+  const cleanSym = symbol.replace(/[^a-zA-Z0-9]/g, '');
   const gradientId = useMemo(
-    () => `veld-chart-grad-${symbol.replace(/[^a-zA-Z0-9]/g, '')}-${activeTimeframe}`,
-    [symbol, activeTimeframe]
+    () => `veld-chart-grad-${cleanSym}-${displayedTimeframe}`,
+    [cleanSym, displayedTimeframe]
+  );
+  const clipId = useMemo(
+    () => `veld-chart-clip-${cleanSym}-${displayedTimeframe}`,
+    [cleanSym, displayedTimeframe]
   );
 
   const sma20 = useMemo(() => (showSma20 ? computeSmaSeries(candles, 20) : []), [candles, showSma20]);
@@ -273,12 +349,21 @@ export default function InteractiveStockChart({
     [candles, showBollinger]
   );
 
+  const coneAllowedTimeframe = displayedTimeframe !== '1D' && displayedTimeframe !== '1W';
   const activeCone = useMemo(() => {
-    if (!showForecastCone || !forecastCone || forecastCone.length < 2) return [];
+    if (
+      !showForecastCone ||
+      !coneAllowedTimeframe ||
+      !isAtRightEdge ||
+      !forecastCone ||
+      forecastCone.length < 2
+    ) {
+      return [];
+    }
     return forecastCone.filter(
       (pt) => Number.isFinite(pt.base) && Number.isFinite(pt.low) && Number.isFinite(pt.high)
     );
-  }, [showForecastCone, forecastCone]);
+  }, [showForecastCone, coneAllowedTimeframe, isAtRightEdge, forecastCone]);
 
   const newsMarkers = useMemo(() => {
     if (!showNewsPins || candles.length === 0 || correlatedArticles.length === 0) return [];
@@ -305,11 +390,13 @@ export default function InteractiveStockChart({
       grouped.set(bestIdx, existing);
     }
 
-    return Array.from(grouped.entries()).map(([candleIdx, articles]) => ({
-      candleIdx,
-      articles,
-    }));
-  }, [showNewsPins, candles, correlatedArticles]);
+    return Array.from(grouped.entries())
+      .filter(([candleIdx]) => candleIdx >= viewStart && candleIdx <= viewEnd)
+      .map(([candleIdx, articles]) => ({
+        candleIdx,
+        articles,
+      }));
+  }, [showNewsPins, candles, correlatedArticles, viewStart, viewEnd]);
 
   const SVG_W = 900;
   const SVG_H = showVolume ? 410 : 340;
@@ -325,23 +412,38 @@ export default function InteractiveStockChart({
   const coneWidthPx = activeCone.length > 0 ? Math.round(PLOT_W * 0.17) : 0;
   const candleAreaW = PLOT_W - coneWidthPx - coneGapPx;
 
+  // Dynamic Y-Axis Auto-Scale strictly from the currently visible slice
   const { minY, maxY, maxVol } = useMemo(() => {
     let lo = Infinity;
     let hi = -Infinity;
     let mv = 1;
 
-    for (const c of candles) {
+    for (let i = viewStart; i <= viewEnd && i < candles.length; i++) {
+      const c = candles[i];
       if (c.low < lo) lo = c.low;
       if (c.high > hi) hi = c.high;
       if (c.volume > mv) mv = c.volume;
-    }
 
-    if (bollinger) {
-      for (let i = 0; i < candles.length; i++) {
+      if (bollinger) {
         const u = bollinger.upper[i];
         const l = bollinger.lower[i];
         if (u !== null && u > hi) hi = u;
         if (l !== null && l < lo) lo = l;
+      }
+      if (showSma20 && sma20[i] !== null && sma20[i] !== undefined) {
+        const v = sma20[i]!;
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+      if (showSma50 && sma50[i] !== null && sma50[i] !== undefined) {
+        const v = sma50[i]!;
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+      if (showSma200 && sma200[i] !== null && sma200[i] !== undefined) {
+        const v = sma200[i]!;
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
       }
     }
 
@@ -350,7 +452,7 @@ export default function InteractiveStockChart({
       if (pt.high > hi) hi = pt.high;
     }
 
-    if (activeTimeframe === '1D' && previousClose && previousClose > 0) {
+    if (displayedTimeframe === '1D' && previousClose && previousClose > 0) {
       if (previousClose < lo) lo = previousClose;
       if (previousClose > hi) hi = previousClose;
     }
@@ -360,20 +462,35 @@ export default function InteractiveStockChart({
       hi = currentPrice * 1.1 || 100;
     }
 
-    const span = Math.max(hi - lo, hi * 0.02, 0.5);
+    const span = Math.max(hi - lo, hi * 0.015, 0.25);
     return {
       minY: Math.max(0, lo - span * 0.08),
       maxY: hi + span * 0.08,
       maxVol: mv,
     };
-  }, [candles, bollinger, activeCone, activeTimeframe, previousClose, currentPrice]);
+  }, [
+    candles,
+    viewStart,
+    viewEnd,
+    bollinger,
+    showSma20,
+    sma20,
+    showSma50,
+    sma50,
+    showSma200,
+    sma200,
+    activeCone,
+    displayedTimeframe,
+    previousClose,
+    currentPrice,
+  ]);
 
   const xForIdx = useCallback(
     (idx: number) => {
-      if (candles.length <= 1) return PAD_LEFT + candleAreaW / 2;
-      return PAD_LEFT + (idx / (candles.length - 1)) * candleAreaW;
+      if (visibleCount <= 1) return PAD_LEFT + candleAreaW / 2;
+      return PAD_LEFT + ((idx - viewStart) / (visibleCount - 1)) * candleAreaW;
     },
-    [candles.length, candleAreaW]
+    [visibleCount, viewStart, candleAreaW]
   );
 
   const yForPrice = useCallback(
@@ -385,16 +502,23 @@ export default function InteractiveStockChart({
     [maxY, minY, PRICE_H]
   );
 
+  const visibleCandles = useMemo(
+    () => candles.slice(viewStart, viewEnd + 1),
+    [candles, viewStart, viewEnd]
+  );
+
   const { linePath, areaPath } = useMemo(() => {
-    if (candles.length === 0) return { linePath: '', areaPath: '' };
-    const pts = candles.map((c, i) => `${xForIdx(i).toFixed(1)},${yForPrice(c.close).toFixed(1)}`);
+    if (visibleCandles.length === 0) return { linePath: '', areaPath: '' };
+    const pts = visibleCandles.map(
+      (c, offset) => `${xForIdx(viewStart + offset).toFixed(1)},${yForPrice(c.close).toFixed(1)}`
+    );
     const lp = `M${pts.join(' L')}`;
-    const firstX = xForIdx(0).toFixed(1);
-    const lastX = xForIdx(candles.length - 1).toFixed(1);
+    const firstX = xForIdx(viewStart).toFixed(1);
+    const lastX = xForIdx(viewStart + visibleCandles.length - 1).toFixed(1);
     const bottomY = (PAD_TOP + PRICE_H).toFixed(1);
     const ap = `${lp} L${lastX},${bottomY} L${firstX},${bottomY} Z`;
     return { linePath: lp, areaPath: ap };
-  }, [candles, xForIdx, yForPrice, PRICE_H]);
+  }, [visibleCandles, viewStart, xForIdx, yForPrice, PRICE_H]);
 
   const coneGeometry = useMemo(() => {
     if (activeCone.length < 2 || candles.length === 0) return null;
@@ -431,40 +555,275 @@ export default function InteractiveStockChart({
     };
   }, [activeCone, candles.length, xForIdx, coneWidthPx, yForPrice]);
 
+  // Apply cursor-anchored zoom
+  const applyZoom = useCallback(
+    (scaleFactor: number, anchorRatio = 0.5) => {
+      if (candles.length <= minWindow) return;
+      setViewRange(([curStart, curEnd]) => {
+        const clampedStart = Math.max(0, Math.min(curStart, maxIdx));
+        const clampedEnd = Math.max(clampedStart, Math.min(curEnd, maxIdx));
+        const curSpan = clampedEnd - clampedStart + 1;
+        const nextSpan = Math.max(
+          minWindow,
+          Math.min(candles.length, Math.round(curSpan * scaleFactor))
+        );
+        if (nextSpan === curSpan) {
+          // Ensure single-notch zoom still steps when rounding stalls
+          if (scaleFactor < 1 && curSpan > minWindow) {
+            const stepped = Math.max(minWindow, curSpan - 2);
+            const anchorIdx = clampedStart + anchorRatio * (curSpan - 1);
+            let nextStart = Math.round(anchorIdx - anchorRatio * (stepped - 1));
+            nextStart = Math.max(0, Math.min(candles.length - stepped, nextStart));
+            return [nextStart, nextStart + stepped - 1];
+          }
+          if (scaleFactor > 1 && curSpan < candles.length) {
+            const stepped = Math.min(candles.length, curSpan + 2);
+            const anchorIdx = clampedStart + anchorRatio * (curSpan - 1);
+            let nextStart = Math.round(anchorIdx - anchorRatio * (stepped - 1));
+            nextStart = Math.max(0, Math.min(candles.length - stepped, nextStart));
+            return [nextStart, nextStart + stepped - 1];
+          }
+          return [clampedStart, clampedEnd];
+        }
+        const anchorIdx = clampedStart + anchorRatio * (curSpan - 1);
+        let nextStart = Math.round(anchorIdx - anchorRatio * (nextSpan - 1));
+        nextStart = Math.max(0, Math.min(candles.length - nextSpan, nextStart));
+        return [nextStart, nextStart + nextSpan - 1];
+      });
+    },
+    [candles.length, maxIdx, minWindow]
+  );
+
+  const resetZoom = useCallback(() => {
+    setViewRange([0, Math.max(0, candles.length - 1)]);
+  }, [candles.length]);
+
+  const getAnchorRatioFromClientX = useCallback(
+    (clientX: number) => {
+      if (!svgRef.current) return 0.5;
+      const rect = svgRef.current.getBoundingClientRect();
+      if (rect.width <= 0) return 0.5;
+      const relSvgX = ((clientX - rect.left) / rect.width) * SVG_W;
+      const clampedX = Math.max(PAD_LEFT, Math.min(PAD_LEFT + candleAreaW, relSvgX));
+      return candleAreaW > 0 ? (clampedX - PAD_LEFT) / candleAreaW : 0.5;
+    },
+    [candleAreaW]
+  );
+
+  // Non-passive wheel listener for smooth cursor-anchored zoom (prevents page scroll)
+  useEffect(() => {
+    const el = plotContainerRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (candles.length <= 2) return;
+      e.preventDefault();
+
+      // Horizontal two-finger swipe pans when zoomed in
+      if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+        setViewRange(([curStart, curEnd]) => {
+          const span = curEnd - curStart;
+          if (span >= maxIdx) return [curStart, curEnd];
+          const step = Math.max(1, Math.round((Math.abs(e.deltaX) / 40) * Math.max(1, span * 0.08)));
+          const delta = e.deltaX > 0 ? step : -step;
+          let nextStart = curStart + delta;
+          nextStart = Math.max(0, Math.min(maxIdx - span, nextStart));
+          return [nextStart, nextStart + span];
+        });
+        return;
+      }
+
+      if (Math.abs(e.deltaY) < 0.5) return;
+      const anchorRatio = getAnchorRatioFromClientX(e.clientX);
+      const factor = e.deltaY < 0 ? 0.9 : 1.12;
+      applyZoom(factor, anchorRatio);
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [candles.length, maxIdx, applyZoom, getAnchorRatioFromClientX]);
+
   const handlePointerScrub = useCallback(
     (clientX: number) => {
       if (!svgRef.current || candles.length === 0) return;
-      const rect = svgRef.current.getBoundingClientRect();
-      if (rect.width <= 0) return;
-      const relSvgX = ((clientX - rect.left) / rect.width) * SVG_W;
-      const clampedX = Math.max(PAD_LEFT, Math.min(PAD_LEFT + candleAreaW, relSvgX));
-      const ratio = candleAreaW > 0 ? (clampedX - PAD_LEFT) / candleAreaW : 0;
+      const ratio = getAnchorRatioFromClientX(clientX);
       const idx = Math.max(
-        0,
-        Math.min(candles.length - 1, Math.round(ratio * (candles.length - 1)))
+        viewStart,
+        Math.min(viewEnd, viewStart + Math.round(ratio * Math.max(0, visibleCount - 1)))
       );
       setHoverIdx(idx);
 
       const c = candles[idx];
+      if (!c) return;
       const delta = c.close - periodBaseline;
       const pct = periodBaseline > 0 ? (delta / periodBaseline) * 100 : 0;
       onHoverPriceChange?.({
         price: c.close,
         changeAmount: delta,
         changePercent: pct,
-        dateLabel: formatFullDate(c, activeTimeframe),
+        dateLabel: formatFullDate(c, displayedTimeframe),
         candle: c,
       });
     },
-    [candles, candleAreaW, periodBaseline, activeTimeframe, onHoverPriceChange]
+    [
+      candles,
+      getAnchorRatioFromClientX,
+      viewStart,
+      viewEnd,
+      visibleCount,
+      periodBaseline,
+      displayedTimeframe,
+      onHoverPriceChange,
+    ]
   );
 
   const clearHover = useCallback(() => {
+    dragRef.current.active = false;
+    setIsPanning(false);
     setHoverIdx(null);
     onHoverPriceChange?.(null);
   }, [onHoverPriceChange]);
 
-  const activeCandle = hoverIdx !== null ? candles[hoverIdx] : candles[candles.length - 1];
+  const handleSvgPointerDown = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
+      if (e.pointerType === 'touch') return; // handled by touch handlers
+      if (isZoomed && e.button === 0) {
+        dragRef.current = {
+          active: true,
+          didDrag: false,
+          startX: e.clientX,
+          startViewStart: viewStart,
+          startViewEnd: viewEnd,
+        };
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+      } else {
+        handlePointerScrub(e.clientX);
+      }
+    },
+    [isZoomed, viewStart, viewEnd, handlePointerScrub]
+  );
+
+  const handleSvgPointerMove = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
+      if (e.pointerType === 'touch') return;
+      if (dragRef.current.active && svgRef.current) {
+        const dx = e.clientX - dragRef.current.startX;
+        if (!dragRef.current.didDrag && Math.abs(dx) > 3) {
+          dragRef.current.didDrag = true;
+          setIsPanning(true);
+        }
+        if (dragRef.current.didDrag) {
+          const rect = svgRef.current.getBoundingClientRect();
+          const plotPx = rect.width * (candleAreaW / SVG_W);
+          if (plotPx > 0) {
+            const span = dragRef.current.startViewEnd - dragRef.current.startViewStart;
+            const shift = Math.round((-dx / plotPx) * span);
+            let nextStart = dragRef.current.startViewStart + shift;
+            nextStart = Math.max(0, Math.min(maxIdx - span, nextStart));
+            setViewRange([nextStart, nextStart + span]);
+          }
+          return;
+        }
+      }
+      handlePointerScrub(e.clientX);
+    },
+    [candleAreaW, maxIdx, handlePointerScrub]
+  );
+
+  const handleSvgPointerUp = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
+      if (dragRef.current.active) {
+        const wasDragging = dragRef.current.didDrag;
+        dragRef.current.active = false;
+        dragRef.current.didDrag = false;
+        setIsPanning(false);
+        try {
+          e.currentTarget.releasePointerCapture?.(e.pointerId);
+        } catch {
+          // ignore if not captured
+        }
+        if (!wasDragging) {
+          handlePointerScrub(e.clientX);
+        }
+      }
+    },
+    [handlePointerScrub]
+  );
+
+  // Touch support: 2-finger pinch-to-zoom + 1-finger pan (when zoomed) or scrub
+  const handleTouchStart = useCallback(
+    (e: React.TouchEvent<SVGSVGElement>) => {
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchRef.current = { active: true, lastDist: Math.hypot(dx, dy) };
+        dragRef.current.active = false;
+      } else if (e.touches.length === 1) {
+        pinchRef.current.active = false;
+        if (isZoomed) {
+          dragRef.current = {
+            active: true,
+            didDrag: false,
+            startX: e.touches[0].clientX,
+            startViewStart: viewStart,
+            startViewEnd: viewEnd,
+          };
+        } else {
+          handlePointerScrub(e.touches[0].clientX);
+        }
+      }
+    },
+    [isZoomed, viewStart, viewEnd, handlePointerScrub]
+  );
+
+  const handleTouchMove = useCallback(
+    (e: React.TouchEvent<SVGSVGElement>) => {
+      if (e.touches.length === 2 && pinchRef.current.active) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        if (pinchRef.current.lastDist > 0 && Math.abs(dist - pinchRef.current.lastDist) > 4) {
+          const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          const anchorRatio = getAnchorRatioFromClientX(midX);
+          const scaleFactor = pinchRef.current.lastDist / dist;
+          applyZoom(scaleFactor, anchorRatio);
+          pinchRef.current.lastDist = dist;
+        }
+      } else if (e.touches.length === 1) {
+        if (dragRef.current.active && svgRef.current) {
+          const dx = e.touches[0].clientX - dragRef.current.startX;
+          if (!dragRef.current.didDrag && Math.abs(dx) > 4) {
+            dragRef.current.didDrag = true;
+            setIsPanning(true);
+          }
+          if (dragRef.current.didDrag) {
+            const rect = svgRef.current.getBoundingClientRect();
+            const plotPx = rect.width * (candleAreaW / SVG_W);
+            if (plotPx > 0) {
+              const span = dragRef.current.startViewEnd - dragRef.current.startViewStart;
+              const shift = Math.round((-dx / plotPx) * span);
+              let nextStart = dragRef.current.startViewStart + shift;
+              nextStart = Math.max(0, Math.min(maxIdx - span, nextStart));
+              setViewRange([nextStart, nextStart + span]);
+            }
+          }
+        } else {
+          handlePointerScrub(e.touches[0].clientX);
+        }
+      }
+    },
+    [applyZoom, getAnchorRatioFromClientX, candleAreaW, maxIdx, handlePointerScrub]
+  );
+
+  const handleTouchEnd = useCallback(() => {
+    pinchRef.current.active = false;
+    dragRef.current.active = false;
+    dragRef.current.didDrag = false;
+    setIsPanning(false);
+  }, []);
+
+  const activeCandle =
+    hoverIdx !== null && candles[hoverIdx] ? candles[hoverIdx] : candles[candles.length - 1];
   const activeDelta = activeCandle ? activeCandle.close - periodBaseline : periodChangeAmt;
   const activeDeltaPct = periodBaseline > 0 ? (activeDelta / periodBaseline) * 100 : periodChangePct;
 
@@ -478,23 +837,26 @@ export default function InteractiveStockChart({
   }, [minY, maxY]);
 
   const xTickIndices = useMemo(() => {
-    if (candles.length <= 1) return [0];
-    const count = Math.min(6, candles.length);
+    if (visibleCount <= 1) return [viewStart];
+    const count = Math.min(6, visibleCount);
     const out: number[] = [];
     for (let i = 0; i < count; i++) {
-      out.push(Math.round((i * (candles.length - 1)) / (count - 1)));
+      out.push(viewStart + Math.round((i * (visibleCount - 1)) / (count - 1)));
     }
     return Array.from(new Set(out));
-  }, [candles.length]);
+  }, [viewStart, visibleCount]);
 
-  const candleWidth = Math.max(
-    2,
-    Math.min(11, (candleAreaW / Math.max(1, candles.length)) * 0.65)
-  );
+  const candleWidth = Math.max(2, Math.min(18, (candleAreaW / Math.max(1, visibleCount)) * 0.66));
+
+  const svgCursorClass = isPanning
+    ? 'cursor-grabbing'
+    : isZoomed
+      ? 'cursor-grab'
+      : 'cursor-crosshair';
 
   return (
     <div className="veld-instrument overflow-hidden h-full flex flex-col">
-      {/* Top Bar: Timeframes + Chart Mode + Overlays + Live OHLCV HUD */}
+      {/* Top Bar: Timeframes + Chart Mode + Zoom Controls + Overlays + Live OHLCV HUD */}
       <div className="p-4 sm:p-5 border-b border-[#8ED29E]/[0.14] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Timeframe Selector Pills */}
@@ -504,7 +866,7 @@ export default function InteractiveStockChart({
             aria-label="Chart timeframe"
           >
             {TIMEFRAMES.map((tf) => {
-              const isSelected = activeTimeframe === tf;
+              const isSelected = selectedTimeframe === tf;
               return (
                 <button
                   key={tf}
@@ -522,16 +884,10 @@ export default function InteractiveStockChart({
                 </button>
               );
             })}
-            {isLoadingTf && (
-              <span className="inline-flex items-center gap-1 px-2 font-mono text-[10px] text-[#8CB89C]">
-                <RefreshCw className="w-3 h-3 animate-spin text-[#58B4D4]" />
-                Loading
-              </span>
-            )}
           </div>
 
-          {/* Chart Mode Switch: Area vs Candles */}
-          <div className="flex items-center gap-1.5">
+          {/* Chart Mode Switch + Zoom Controls */}
+          <div className="flex items-center gap-1.5 flex-wrap">
             <button
               type="button"
               onClick={() => setChartMode('line')}
@@ -558,6 +914,40 @@ export default function InteractiveStockChart({
               <BarChart2 className="w-3.5 h-3.5 text-[#58B4D4]" />
               <span>Candles</span>
             </button>
+
+            <div className="h-4 w-px bg-[#8ED29E]/15 mx-0.5 hidden sm:block" />
+
+            <button
+              type="button"
+              onClick={() => applyZoom(1.25, 0.5)}
+              disabled={!isZoomed}
+              className="veld-btn-pine !h-8 !px-2 text-[11.5px] disabled:opacity-35 disabled:cursor-not-allowed"
+              title="Zoom out"
+              aria-label="Zoom out"
+            >
+              <ZoomOut className="w-3.5 h-3.5 text-[#96BCA4]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => applyZoom(0.75, 0.5)}
+              disabled={visibleCount <= minWindow}
+              className="veld-btn-pine !h-8 !px-2 text-[11.5px] disabled:opacity-35 disabled:cursor-not-allowed"
+              title="Zoom in"
+              aria-label="Zoom in"
+            >
+              <ZoomIn className="w-3.5 h-3.5 text-[#96BCA4]" />
+            </button>
+            {isZoomed && (
+              <button
+                type="button"
+                onClick={resetZoom}
+                className="veld-btn-pine !h-8 !px-2.5 text-[11px] !border-[#E5B24C]/40 !text-[#F7DF9F]"
+                title="Reset zoom (or double-click chart)"
+              >
+                <RotateCcw className="w-3 h-3 text-[#E5B24C]" />
+                <span>Reset</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -592,11 +982,21 @@ export default function InteractiveStockChart({
           {forecastCone.length > 0 && (
             <button
               type="button"
-              onClick={() => setShowForecastCone((v) => !v)}
-              className={`px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition-all ${
-                showForecastCone
-                  ? 'border-[#E5B24C]/45 bg-[#E5B24C]/18 text-[#F7DF9F]'
-                  : 'border-[#8ED29E]/12 bg-[#0B1B13]/40 text-[#7EA38D] hover:text-[#CFE5D6]'
+              disabled={!coneAllowedTimeframe}
+              onClick={() => {
+                if (coneAllowedTimeframe) setShowForecastCone((v) => !v);
+              }}
+              title={
+                coneAllowedTimeframe
+                  ? 'Toggle 30D ML Forecast Cone'
+                  : '30D cone available on 1M–5Y'
+              }
+              className={`px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 transition-all ${
+                !coneAllowedTimeframe
+                  ? 'border-[#8ED29E]/10 bg-[#0B1B13]/30 text-[#668574] opacity-50 cursor-not-allowed'
+                  : showForecastCone
+                    ? 'border-[#E5B24C]/45 bg-[#E5B24C]/18 text-[#F7DF9F] cursor-pointer'
+                    : 'border-[#8ED29E]/12 bg-[#0B1B13]/40 text-[#7EA38D] hover:text-[#CFE5D6] cursor-pointer'
               }`}
             >
               <Sparkles className="w-3 h-3 text-[#E5B24C]" />
@@ -625,7 +1025,9 @@ export default function InteractiveStockChart({
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#8ED29E]/[0.12] font-mono text-[11px] tabular-nums">
             <div className="flex items-center gap-3 flex-wrap text-[#9AC0A8]">
               <span className="font-semibold text-[#CBEAD3]">
-                {hoverIdx !== null ? formatFullDate(activeCandle, activeTimeframe) : `${activeTimeframe} Latest`}
+                {hoverIdx !== null
+                  ? formatFullDate(activeCandle, displayedTimeframe)
+                  : `${displayedTimeframe} Latest`}
               </span>
               <span>
                 O <strong className="text-[#EAF6EC]">${activeCandle.open.toFixed(2)}</strong>
@@ -651,7 +1053,7 @@ export default function InteractiveStockChart({
             >
               {activeDelta >= 0 ? '+' : ''}
               {activeDelta.toFixed(2)} ({activeDeltaPct >= 0 ? '+' : ''}
-              {activeDeltaPct.toFixed(2)}% {activeTimeframe})
+              {activeDeltaPct.toFixed(2)}% {displayedTimeframe})
             </div>
           </div>
         )}
@@ -664,7 +1066,7 @@ export default function InteractiveStockChart({
             <span>{tfError}</span>
             <button
               type="button"
-              onClick={() => handleSelectTimeframe(activeTimeframe)}
+              onClick={() => handleSelectTimeframe(selectedTimeframe)}
               className="underline font-semibold cursor-pointer"
             >
               Retry
@@ -674,25 +1076,47 @@ export default function InteractiveStockChart({
 
         {candles.length === 0 ? (
           <div className="h-[320px] flex items-center justify-center text-xs font-mono text-[#8CB89C]">
-            No historical price candles available for {activeTimeframe}
+            No historical price candles available for {displayedTimeframe}
           </div>
         ) : (
-          <div className="relative select-none touch-none">
+          <div ref={plotContainerRef} className="relative select-none touch-none">
+            {/* Subtle Zero-Flash Corner Loading Badge */}
+            {loadingTimeframe && (
+              <div className="absolute top-2 left-2 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#0B1B13]/90 border border-[#58B4D4]/35 font-mono text-[10.5px] font-semibold text-[#CBEAD3] shadow-md pointer-events-none">
+                <RefreshCw className="w-3 h-3 animate-spin text-[#58B4D4]" />
+                <span>Loading {loadingTimeframe}…</span>
+              </div>
+            )}
+
             <svg
               ref={svgRef}
               viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-              className="w-full h-auto block cursor-crosshair text-[#EAF6EC]"
+              className={`w-full h-auto block text-[#EAF6EC] ${svgCursorClass}`}
               role="img"
-              aria-label={`${symbol} ${activeTimeframe} interactive price chart`}
-              onPointerMove={(e) => handlePointerScrub(e.clientX)}
-              onPointerDown={(e) => handlePointerScrub(e.clientX)}
+              aria-label={`${symbol} ${displayedTimeframe} interactive price chart`}
+              onPointerMove={handleSvgPointerMove}
+              onPointerDown={handleSvgPointerDown}
+              onPointerUp={handleSvgPointerUp}
+              onPointerCancel={handleSvgPointerUp}
               onPointerLeave={clearHover}
+              onDoubleClick={resetZoom}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
             >
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={lineColor} stopOpacity="0.30" />
                   <stop offset="100%" stopColor={lineColor} stopOpacity="0.01" />
                 </linearGradient>
+                <clipPath id={clipId}>
+                  <rect
+                    x={PAD_LEFT - 2}
+                    y={PAD_TOP - 4}
+                    width={candleAreaW + 4}
+                    height={PRICE_H + (showVolume ? VOL_GAP + VOL_H : 0) + 8}
+                  />
+                </clipPath>
               </defs>
 
               {/* Horizontal Price Gridlines + Y-axis labels */}
@@ -723,114 +1147,190 @@ export default function InteractiveStockChart({
               })}
 
               {/* 1D Previous Close Reference Line */}
-              {activeTimeframe === '1D' && previousClose && previousClose > 0 && (
-                <line
-                  x1={PAD_LEFT}
-                  y1={yForPrice(previousClose)}
-                  x2={PAD_LEFT + candleAreaW}
-                  y2={yForPrice(previousClose)}
-                  stroke="#E5B24C"
-                  strokeOpacity="0.60"
-                  strokeDasharray="4 4"
-                  strokeWidth="1.2"
-                />
-              )}
-
-              {/* Bollinger Band Envelope */}
-              {bollinger && (
+              {displayedTimeframe === '1D' && previousClose && previousClose > 0 && (
                 <g>
-                  <path
-                    d={buildPolylinePath(bollinger.upper, xForIdx, yForPrice)}
-                    fill="none"
-                    stroke="#72C8A4"
-                    strokeWidth="1"
-                    strokeDasharray="3 3"
-                    strokeOpacity="0.6"
+                  <line
+                    x1={PAD_LEFT}
+                    y1={yForPrice(previousClose)}
+                    x2={PAD_LEFT + candleAreaW}
+                    y2={yForPrice(previousClose)}
+                    stroke="#E5B24C"
+                    strokeOpacity="0.68"
+                    strokeDasharray="4 4"
+                    strokeWidth="1.25"
                   />
-                  <path
-                    d={buildPolylinePath(bollinger.lower, xForIdx, yForPrice)}
-                    fill="none"
-                    stroke="#72C8A4"
-                    strokeWidth="1"
-                    strokeDasharray="3 3"
-                    strokeOpacity="0.6"
+                  <rect
+                    x={PAD_LEFT + 4}
+                    y={yForPrice(previousClose) - 16}
+                    width="92"
+                    height="14"
+                    rx="3"
+                    fill="#142F21"
+                    fillOpacity="0.9"
+                    stroke="#E5B24C"
+                    strokeOpacity="0.4"
+                    strokeWidth="0.75"
                   />
+                  <text
+                    x={PAD_LEFT + 9}
+                    y={yForPrice(previousClose) - 6}
+                    fontSize="8.5"
+                    fontFamily="var(--font-mono)"
+                    fontWeight="600"
+                    fill="#F7DF9F"
+                  >
+                    Prev ${previousClose.toFixed(2)}
+                  </text>
                 </g>
               )}
 
-              {/* Primary Price Series: Area Line OR Candlesticks */}
-              {chartMode === 'line' ? (
-                <g>
-                  <path d={areaPath} fill={`url(#${gradientId})`} />
+              {/* Clipped Price & Overlay Plot Area */}
+              <g clipPath={`url(#${clipId})`}>
+                {/* Bollinger Band Envelope */}
+                {bollinger && (
+                  <g>
+                    <path
+                      d={buildPolylinePath(bollinger.upper, viewStart, viewEnd, xForIdx, yForPrice)}
+                      fill="none"
+                      stroke="#72C8A4"
+                      strokeWidth="1"
+                      strokeDasharray="3 3"
+                      strokeOpacity="0.6"
+                    />
+                    <path
+                      d={buildPolylinePath(bollinger.lower, viewStart, viewEnd, xForIdx, yForPrice)}
+                      fill="none"
+                      stroke="#72C8A4"
+                      strokeWidth="1"
+                      strokeDasharray="3 3"
+                      strokeOpacity="0.6"
+                    />
+                  </g>
+                )}
+
+                {/* Primary Price Series: Area Line OR Candlesticks */}
+                {chartMode === 'line' ? (
+                  <g>
+                    <path d={areaPath} fill={`url(#${gradientId})`} />
+                    <path
+                      d={linePath}
+                      fill="none"
+                      stroke={lineColor}
+                      strokeWidth="2.3"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    />
+                  </g>
+                ) : (
+                  <g>
+                    {visibleCandles.map((c, offset) => {
+                      const idx = viewStart + offset;
+                      const x = xForIdx(idx);
+                      const yHigh = yForPrice(c.high);
+                      const yLow = yForPrice(c.low);
+                      const yOpen = yForPrice(c.open);
+                      const yClose = yForPrice(c.close);
+                      const up = c.close >= c.open;
+                      const color = up ? '#5CC486' : '#E67658';
+                      const bodyTop = Math.min(yOpen, yClose);
+                      const bodyH = Math.max(1.6, Math.abs(yClose - yOpen));
+                      return (
+                        <g key={`${c.time}-${idx}`}>
+                          <line x1={x} y1={yHigh} x2={x} y2={yLow} stroke={color} strokeWidth="1.25" />
+                          <rect
+                            x={x - candleWidth / 2}
+                            y={bodyTop}
+                            width={candleWidth}
+                            height={bodyH}
+                            rx="1"
+                            fill={color}
+                            fillOpacity={up ? '0.9' : '0.92'}
+                          />
+                        </g>
+                      );
+                    })}
+                  </g>
+                )}
+
+                {/* Moving Average Overlays */}
+                {showSma20 && sma20.length > 0 && (
                   <path
-                    d={linePath}
+                    d={buildPolylinePath(sma20, viewStart, viewEnd, xForIdx, yForPrice)}
                     fill="none"
-                    stroke={lineColor}
-                    strokeWidth="2.3"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
+                    stroke="#E5B24C"
+                    strokeWidth="1.4"
+                    strokeOpacity="0.9"
                   />
-                </g>
-              ) : (
-                <g>
-                  {candles.map((c, i) => {
-                    const x = xForIdx(i);
-                    const yHigh = yForPrice(c.high);
-                    const yLow = yForPrice(c.low);
-                    const yOpen = yForPrice(c.open);
-                    const yClose = yForPrice(c.close);
-                    const up = c.close >= c.open;
-                    const color = up ? '#5CC486' : '#E67658';
-                    const bodyTop = Math.min(yOpen, yClose);
-                    const bodyH = Math.max(1.6, Math.abs(yClose - yOpen));
-                    return (
-                      <g key={c.time + '-' + i}>
-                        <line x1={x} y1={yHigh} x2={x} y2={yLow} stroke={color} strokeWidth="1.25" />
+                )}
+                {showSma50 && sma50.length > 0 && (
+                  <path
+                    d={buildPolylinePath(sma50, viewStart, viewEnd, xForIdx, yForPrice)}
+                    fill="none"
+                    stroke="#58B4D4"
+                    strokeWidth="1.4"
+                    strokeOpacity="0.9"
+                  />
+                )}
+                {showSma200 && sma200.length > 0 && (
+                  <path
+                    d={buildPolylinePath(sma200, viewStart, viewEnd, xForIdx, yForPrice)}
+                    fill="none"
+                    stroke="#8CB0C4"
+                    strokeWidth="1.5"
+                    strokeOpacity="0.88"
+                  />
+                )}
+
+                {/* Volume Histogram Sub-Panel */}
+                {showVolume && (
+                  <g>
+                    {visibleCandles.map((c, offset) => {
+                      const idx = viewStart + offset;
+                      const x = xForIdx(idx);
+                      const h = maxVol > 0 ? Math.max(1, (c.volume / maxVol) * VOL_H) : 1;
+                      const y = PAD_TOP + PRICE_H + VOL_GAP + (VOL_H - h);
+                      const up = c.close >= c.open;
+                      return (
                         <rect
+                          key={`v-${c.time}-${idx}`}
                           x={x - candleWidth / 2}
-                          y={bodyTop}
+                          y={y}
                           width={candleWidth}
-                          height={bodyH}
-                          rx="1"
-                          fill={color}
-                          fillOpacity={up ? '0.9' : '0.92'}
+                          height={h}
+                          rx="0.8"
+                          fill={up ? '#5CC486' : '#E67658'}
+                          fillOpacity="0.34"
                         />
-                      </g>
-                    );
-                  })}
+                      );
+                    })}
+                  </g>
+                )}
+              </g>
+
+              {/* Volume Divider & Label */}
+              {showVolume && (
+                <g>
+                  <line
+                    x1={PAD_LEFT}
+                    y1={PAD_TOP + PRICE_H + VOL_GAP - 4}
+                    x2={SVG_W - PAD_RIGHT}
+                    y2={PAD_TOP + PRICE_H + VOL_GAP - 4}
+                    stroke="#8ED29E"
+                    strokeOpacity="0.14"
+                  />
+                  <text
+                    x={SVG_W - PAD_RIGHT + 8}
+                    y={PAD_TOP + PRICE_H + VOL_GAP + 10}
+                    fontSize="9"
+                    fontFamily="var(--font-mono)"
+                    fill="#7EA38D"
+                  >
+                    VOL
+                  </text>
                 </g>
               )}
 
-              {/* Moving Average Overlays */}
-              {showSma20 && sma20.length > 0 && (
-                <path
-                  d={buildPolylinePath(sma20, xForIdx, yForPrice)}
-                  fill="none"
-                  stroke="#E5B24C"
-                  strokeWidth="1.4"
-                  strokeOpacity="0.9"
-                />
-              )}
-              {showSma50 && sma50.length > 0 && (
-                <path
-                  d={buildPolylinePath(sma50, xForIdx, yForPrice)}
-                  fill="none"
-                  stroke="#58B4D4"
-                  strokeWidth="1.4"
-                  strokeOpacity="0.9"
-                />
-              )}
-              {showSma200 && sma200.length > 0 && (
-                <path
-                  d={buildPolylinePath(sma200, xForIdx, yForPrice)}
-                  fill="none"
-                  stroke="#8CB0C4"
-                  strokeWidth="1.5"
-                  strokeOpacity="0.88"
-                />
-              )}
-
-              {/* XGBoost 30-Day Forecast Cone */}
+              {/* XGBoost 30-Day Forecast Cone (1M–5Y only, when right edge visible) */}
               {coneGeometry && (
                 <g>
                   <line
@@ -960,47 +1460,6 @@ export default function InteractiveStockChart({
                 );
               })}
 
-              {/* Volume Histogram Sub-Panel */}
-              {showVolume && (
-                <g>
-                  <line
-                    x1={PAD_LEFT}
-                    y1={PAD_TOP + PRICE_H + VOL_GAP - 4}
-                    x2={SVG_W - PAD_RIGHT}
-                    y2={PAD_TOP + PRICE_H + VOL_GAP - 4}
-                    stroke="#8ED29E"
-                    strokeOpacity="0.14"
-                  />
-                  {candles.map((c, i) => {
-                    const x = xForIdx(i);
-                    const h = maxVol > 0 ? Math.max(1, (c.volume / maxVol) * VOL_H) : 1;
-                    const y = PAD_TOP + PRICE_H + VOL_GAP + (VOL_H - h);
-                    const up = c.close >= c.open;
-                    return (
-                      <rect
-                        key={`v-${c.time}-${i}`}
-                        x={x - candleWidth / 2}
-                        y={y}
-                        width={candleWidth}
-                        height={h}
-                        rx="0.8"
-                        fill={up ? '#5CC486' : '#E67658'}
-                        fillOpacity="0.34"
-                      />
-                    );
-                  })}
-                  <text
-                    x={SVG_W - PAD_RIGHT + 8}
-                    y={PAD_TOP + PRICE_H + VOL_GAP + 10}
-                    fontSize="9"
-                    fontFamily="var(--font-mono)"
-                    fill="#7EA38D"
-                  >
-                    VOL
-                  </text>
-                </g>
-              )}
-
               {/* X-Axis Date Labels */}
               {xTickIndices.map((idx) => {
                 const c = candles[idx];
@@ -1016,7 +1475,7 @@ export default function InteractiveStockChart({
                     fontFamily="var(--font-mono)"
                     fill="#8CB89C"
                   >
-                    {formatAxisDate(c, activeTimeframe)}
+                    {formatAxisDate(c, displayedTimeframe)}
                   </text>
                 );
               })}
@@ -1036,54 +1495,57 @@ export default function InteractiveStockChart({
               )}
 
               {/* Interactive Crosshair Overlay */}
-              {hoverIdx !== null && candles[hoverIdx] && (
-                <g pointerEvents="none">
-                  <line
-                    x1={xForIdx(hoverIdx)}
-                    y1={PAD_TOP}
-                    x2={xForIdx(hoverIdx)}
-                    y2={PAD_TOP + PRICE_H + (showVolume ? VOL_GAP + VOL_H : 0)}
-                    stroke="#CBEAD3"
-                    strokeOpacity="0.40"
-                    strokeDasharray="3 3"
-                  />
-                  <line
-                    x1={PAD_LEFT}
-                    y1={yForPrice(candles[hoverIdx].close)}
-                    x2={SVG_W - PAD_RIGHT}
-                    y2={yForPrice(candles[hoverIdx].close)}
-                    stroke="#CBEAD3"
-                    strokeOpacity="0.30"
-                    strokeDasharray="3 3"
-                  />
-                  <circle
-                    cx={xForIdx(hoverIdx)}
-                    cy={yForPrice(candles[hoverIdx].close)}
-                    r="5"
-                    fill={lineColor}
-                    stroke="#0B1B13"
-                    strokeWidth="2"
-                  />
-                  <rect
-                    x={SVG_W - PAD_RIGHT + 3}
-                    y={yForPrice(candles[hoverIdx].close) - 9}
-                    width={PAD_RIGHT - 6}
-                    height="18"
-                    rx="4"
-                    fill="#2C6B46"
-                  />
-                  <text
-                    x={SVG_W - PAD_RIGHT + 8}
-                    y={yForPrice(candles[hoverIdx].close) + 3.5}
-                    fontSize="9.5"
-                    fontFamily="var(--font-mono)"
-                    fontWeight="700"
-                    fill="#F2FAF4"
-                  >
-                    ${candles[hoverIdx].close.toFixed(2)}
-                  </text>
-                </g>
-              )}
+              {hoverIdx !== null &&
+                hoverIdx >= viewStart &&
+                hoverIdx <= viewEnd &&
+                candles[hoverIdx] && (
+                  <g pointerEvents="none">
+                    <line
+                      x1={xForIdx(hoverIdx)}
+                      y1={PAD_TOP}
+                      x2={xForIdx(hoverIdx)}
+                      y2={PAD_TOP + PRICE_H + (showVolume ? VOL_GAP + VOL_H : 0)}
+                      stroke="#CBEAD3"
+                      strokeOpacity="0.40"
+                      strokeDasharray="3 3"
+                    />
+                    <line
+                      x1={PAD_LEFT}
+                      y1={yForPrice(candles[hoverIdx].close)}
+                      x2={SVG_W - PAD_RIGHT}
+                      y2={yForPrice(candles[hoverIdx].close)}
+                      stroke="#CBEAD3"
+                      strokeOpacity="0.30"
+                      strokeDasharray="3 3"
+                    />
+                    <circle
+                      cx={xForIdx(hoverIdx)}
+                      cy={yForPrice(candles[hoverIdx].close)}
+                      r="5"
+                      fill={lineColor}
+                      stroke="#0B1B13"
+                      strokeWidth="2"
+                    />
+                    <rect
+                      x={SVG_W - PAD_RIGHT + 3}
+                      y={yForPrice(candles[hoverIdx].close) - 9}
+                      width={PAD_RIGHT - 6}
+                      height="18"
+                      rx="4"
+                      fill="#2C6B46"
+                    />
+                    <text
+                      x={SVG_W - PAD_RIGHT + 8}
+                      y={yForPrice(candles[hoverIdx].close) + 3.5}
+                      fontSize="9.5"
+                      fontFamily="var(--font-mono)"
+                      fontWeight="700"
+                      fill="#F2FAF4"
+                    >
+                      ${candles[hoverIdx].close.toFixed(2)}
+                    </text>
+                  </g>
+                )}
             </svg>
 
             {/* Hovered News Catalyst Pin Preview Card */}
@@ -1111,7 +1573,9 @@ export default function InteractiveStockChart({
 
         {/* Legend Footer */}
         <div className="mt-2.5 pt-2.5 border-t border-[#8ED29E]/[0.12] flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#8CB89C] tabular-nums">
-          <span>Scrub chart to inspect OHLCV ({currency}) · Shaded gold cone = 30D 80% range</span>
+          <span>
+            Scroll/pinch to zoom · Drag to pan · Double-click to reset ({currency})
+          </span>
           {activeCone.length > 0 && (
             <span className="font-semibold text-[#EAF6EC]">
               30D Range: ${activeCone[activeCone.length - 1].low.toFixed(2)} — $
