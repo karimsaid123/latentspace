@@ -27,18 +27,18 @@ export default function CodexDetailModal({
   onSelectRelated,
 }: CodexDetailModalProps) {
   useEffect(() => {
+    if (!entry) return;
+    const prevOverflow = document.body.style.overflow;
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         onClose();
       }
     }
-    if (entry) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    }
+    window.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = prevOverflow;
     };
   }, [entry, onClose]);
 
@@ -64,11 +64,11 @@ export default function CodexDetailModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto veld-scroll veld-glass-strong rounded-[22px] p-6 sm:p-8 text-[#14261B] dark:text-[#EAF6EC] select-text animate-modal-in"
+        className="relative w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col veld-glass-strong rounded-[22px] text-[#14261B] dark:text-[#EAF6EC] select-text animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Control Bar */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] gap-3">
+        {/* Top Control Bar (fixed inside rounded frame — zero corner clipping artifact) */}
+        <div className="shrink-0 flex items-center justify-between px-6 sm:px-8 pt-5 pb-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] gap-3">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="veld-chip py-0.5 px-2.5 text-[11px] pointer-events-none">
               {categoryLabel}
@@ -95,6 +95,9 @@ export default function CodexDetailModal({
             <span>Close</span>
           </button>
         </div>
+
+        {/* Scrollable Content Body */}
+        <div className="flex-1 overflow-y-auto veld-scroll px-6 sm:px-8 pb-7">
 
         {/* Title & Summary */}
         <div className="pt-6 pb-2">
@@ -261,6 +264,7 @@ export default function CodexDetailModal({
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

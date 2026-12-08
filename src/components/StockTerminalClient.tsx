@@ -477,8 +477,8 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
             </section>
 
             {/* 2. MAIN SPLIT LAYOUT: Deep Velvet Pine Chart (8/12) + Deep Velvet Pine XGBoost Card (4/12) */}
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-8">
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:items-stretch">
+              <div className="lg:col-span-8 flex flex-col">
                 <InteractiveStockChart
                   symbol={stock.symbol}
                   initialCandles={detail.candles}
@@ -493,7 +493,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
               </div>
 
               {/* Right Column: Deep Velvet Pine XGBoost v3 Forecast Card */}
-              <div className="lg:col-span-4 veld-instrument p-5 space-y-4">
+              <div className="lg:col-span-4 veld-instrument p-5 space-y-4 h-full flex flex-col justify-between">
                 {(() => {
                   const upProb = pred.upProbabilityPct ?? 50;
                   const exp30d = pred.expectedReturn30dPct ?? 0;

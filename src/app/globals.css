@@ -161,7 +161,7 @@ html.dark {
     background-color: var(--background);
     color: var(--meadow-ink);
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -172,7 +172,7 @@ html.dark {
     min-height: 100vh;
     background-color: var(--background);
     color: var(--meadow-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background-color 220ms ease, color 220ms ease;
   }
 }
@@ -580,7 +580,7 @@ html.dark .veld-eyebrow {
   color: #8CB89C;
 }
 
-/* Buttery 190ms route/view entrance */
+/* Buttery 190ms route/view entrance — uses `backwards` + `transform: none` so ancestors never trap `position: fixed` modals */
 @keyframes veldViewEnter {
   from {
     opacity: 0;
@@ -588,11 +588,11 @@ html.dark .veld-eyebrow {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 .veld-view-enter {
-  animation: veldViewEnter 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: veldViewEnter 190ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Custom botanical scrollbars */
@@ -864,7 +864,7 @@ nextjs-portal,
   background: transparent !important;
 }
 
-/* Soft Botanical Animations (Refined — smooth 10px rise, no jarring bounce) */
+/* Soft Botanical Animations (Refined — smooth 10px rise, releases transform cleanly so fixed modals stay viewport-anchored) */
 @keyframes editorialFadeUp {
   0% {
     opacity: 0;
@@ -872,7 +872,7 @@ nextjs-portal,
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -892,7 +892,7 @@ nextjs-portal,
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: none;
   }
 }
 
@@ -918,35 +918,31 @@ nextjs-portal,
 }
 
 .animate-fade-up {
-  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .animate-fade-up-1 {
-  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
-  opacity: 0;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
 }
 
 .animate-fade-up-2 {
-  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-  opacity: 0;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
 }
 
 .animate-fade-up-3 {
-  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-  opacity: 0;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
 }
 
 .animate-fade-up-4 {
-  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-  opacity: 0;
+  animation: editorialFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
 }
 
 .animate-fade-in {
-  animation: editorialFadeIn 0.26s ease-out forwards;
+  animation: editorialFadeIn 0.26s ease-out backwards;
 }
 
 .animate-modal-in {
-  animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .animate-marquee {

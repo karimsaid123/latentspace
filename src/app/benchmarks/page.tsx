@@ -588,72 +588,118 @@ export default function BenchmarksPage() {
                   High-Throughput Engines
                 </div>
 
-                {/* Plotted Models */}
-                {models.map((m) => {
-                  const brand = getCompanyBrand(m.creator.lab || m.creator.name);
+                {/* Plotted Models (padded IQ/Speed domain + deterministic cluster label de-overlap) */}
+                {(() => {
                   const speedSpan = Math.max(1, chartScales.maxSpeed - chartScales.minSpeed);
-                  const iqSpan = Math.max(1, chartScales.maxIq - chartScales.minIq);
-                  const xPct = Math.max(
-                    8,
-                    Math.min(
-                      92,
-                      ((m.evaluations.speedTokensPerSecond - chartScales.minSpeed) / speedSpan) *
-                        84 +
-                        8
-                    )
-                  );
-                  const yPct = Math.max(
-                    10,
-                    Math.min(
-                      90,
-                      100 - (((m.evaluations.intelligenceIndex - chartScales.minIq) / iqSpan) * 80 + 10)
-                    )
-                  );
-                  const isSelected = selectedModelId === m.id;
+                  const rawIqSpan = Math.max(1, chartScales.maxIq - chartScales.minIq);
+                  const iqPad = Math.max(4, rawIqSpan * 0.11);
+                  const iqMinPadded = Math.max(0, chartScales.minIq - iqPad);
+                  const iqMaxPadded = chartScales.maxIq + iqPad;
+                  const iqSpanPadded = Math.max(1, iqMaxPadded - iqMinPadded);
 
-                  return (
-                    <div
-                      key={m.id}
-                      onClick={() => setSelectedModelId(isSelected ? null : m.id)}
-                      style={{ left: `${xPct}%`, top: `${yPct}%` }}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-200 z-20 group ${
-                        isSelected ? 'scale-125 z-40' : 'hover:scale-110'
-                      }`}
-                    >
+                  const positioned = models.map((m) => {
+                    const xPct = Math.max(
+                      7,
+                      Math.min(
+                        93,
+                        ((m.evaluations.speedTokensPerSecond - chartScales.minSpeed) / speedSpan) *
+                          84 +
+                          8
+                      )
+                    );
+                    const yPct = Math.max(
+                      12,
+                      Math.min(
+                        82,
+                        100 -
+                          (((m.evaluations.intelligenceIndex - iqMinPadded) / iqSpanPadded) * 70 +
+                            16)
+                      )
+                    );
+                    return { m, xPct, yPct };
+                  });
+
+                  const placements: ('bottom' | 'top' | 'right' | 'left')[] = [];
+                  for (let i = 0; i < positioned.length; i++) {
+                    const cur = positioned[i];
+                    let nearbyCount = 0;
+                    for (let j = 0; j < i; j++) {
+                      const prev = positioned[j];
+                      if (
+                        Math.abs(cur.xPct - prev.xPct) < 8.5 &&
+                        Math.abs(cur.yPct - prev.yPct) < 11
+                      ) {
+                        nearbyCount++;
+                      }
+                    }
+                    const cycle: ('bottom' | 'top' | 'right' | 'left')[] =
+                      cur.xPct > 84
+                        ? ['left', 'top', 'bottom', 'left']
+                        : cur.yPct > 74
+                          ? ['top', 'right', 'left', 'top']
+                          : ['bottom', 'top', 'right', 'left'];
+                    placements.push(cycle[nearbyCount % cycle.length]);
+                  }
+
+                  return positioned.map(({ m, xPct, yPct }, idx) => {
+                    const brand = getCompanyBrand(m.creator.lab || m.creator.name);
+                    const isSelected = selectedModelId === m.id;
+                    const labelPos = placements[idx];
+                    const labelClass =
+                      labelPos === 'top'
+                        ? 'bottom-full left-1/2 -translate-x-1/2 mb-1'
+                        : labelPos === 'right'
+                          ? 'left-full top-1/2 -translate-y-1/2 ml-1.5'
+                          : labelPos === 'left'
+                            ? 'right-full top-1/2 -translate-y-1/2 mr-1.5'
+                            : 'top-full left-1/2 -translate-x-1/2 mt-1';
+
+                    return (
                       <div
-                        className={`w-7 h-7 rounded-[9px] border flex items-center justify-center p-1 bg-[#F7FCF8] shadow-md transition-all ${
-                          isSelected
-                            ? 'ring-2 ring-[#6EA456] border-[#6EA456]'
-                            : 'border-[#8ED29E]/40'
+                        key={m.id}
+                        onClick={() => setSelectedModelId(isSelected ? null : m.id)}
+                        style={{ left: `${xPct}%`, top: `${yPct}%` }}
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-200 z-20 group ${
+                          isSelected ? 'scale-125 z-40' : 'hover:scale-110'
                         }`}
                       >
-                        <CompanyLogo brandId={brand.id} className="w-4 h-4" />
-                      </div>
+                        <div
+                          className={`w-7 h-7 rounded-[9px] border flex items-center justify-center p-1 bg-[#F7FCF8] shadow-md transition-all ${
+                            isSelected
+                              ? 'ring-2 ring-[#6EA456] border-[#6EA456]'
+                              : 'border-[#8ED29E]/40'
+                          }`}
+                        >
+                          <CompanyLogo brandId={brand.id} className="w-4 h-4" />
+                        </div>
 
-                      {/* Tooltip */}
-                      <div
-                        className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 ${
-                          isSelected ? 'flex' : 'hidden group-hover:flex'
-                        } flex-col items-center pointer-events-none z-50 whitespace-nowrap animate-fade-in`}
-                      >
-                        <div className="rounded-[10px] bg-[#132B1F] text-[#EAF6EC] border border-[#8ED29E]/30 px-3 py-1.5 shadow-canopy flex flex-col gap-0.5">
-                          <span className="text-[11.5px] font-semibold">{m.name}</span>
-                          <div className="flex items-center gap-2 font-mono tabular-nums text-[10.5px] text-[#B7D3BF]">
-                            <span>IQ {m.evaluations.intelligenceIndex}</span>
-                            <span>·</span>
-                            <span>{m.evaluations.speedTokensPerSecond} t/s</span>
-                            <span>·</span>
-                            <span>${m.evaluations.blendedPricePer1M?.toFixed(2)}/1M</span>
+                        {/* Tooltip */}
+                        <div
+                          className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 ${
+                            isSelected ? 'flex' : 'hidden group-hover:flex'
+                          } flex-col items-center pointer-events-none z-50 whitespace-nowrap animate-fade-in`}
+                        >
+                          <div className="rounded-[10px] bg-[#132B1F] text-[#EAF6EC] border border-[#8ED29E]/30 px-3 py-1.5 shadow-canopy flex flex-col gap-0.5">
+                            <span className="text-[11.5px] font-semibold">{m.name}</span>
+                            <div className="flex items-center gap-2 font-mono tabular-nums text-[10.5px] text-[#B7D3BF]">
+                              <span>IQ {m.evaluations.intelligenceIndex}</span>
+                              <span>·</span>
+                              <span>{m.evaluations.speedTokensPerSecond} t/s</span>
+                              <span>·</span>
+                              <span>${m.evaluations.blendedPricePer1M?.toFixed(2)}/1M</span>
+                            </div>
                           </div>
                         </div>
-                      </div>
 
-                      <span className="absolute top-full left-1/2 -translate-x-1/2 mt-1 font-mono text-[9.5px] text-[#CBEAD3]/90 whitespace-nowrap bg-[#0B1912]/80 px-1.5 rounded-[4px]">
-                        {m.slug.split('-')[0]}
-                      </span>
-                    </div>
-                  );
-                })}
+                        <span
+                          className={`absolute ${labelClass} font-mono text-[9.5px] text-[#CBEAD3]/90 whitespace-nowrap bg-[#0B1912]/85 px-1.5 rounded-[4px] pointer-events-none`}
+                        >
+                          {m.slug.split('-')[0]}
+                        </span>
+                      </div>
+                    );
+                  });
+                })()}
               </div>
 
               <div className="flex flex-wrap justify-between items-center pt-4 gap-3 font-mono text-[11px] text-[#8CB89C]">

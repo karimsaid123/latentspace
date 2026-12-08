@@ -493,7 +493,7 @@ export default function InteractiveStockChart({
   );
 
   return (
-    <div className="veld-instrument overflow-hidden">
+    <div className="veld-instrument overflow-hidden h-full flex flex-col">
       {/* Top Bar: Timeframes + Chart Mode + Overlays + Live OHLCV HUD */}
       <div className="p-4 sm:p-5 border-b border-[#8ED29E]/[0.14] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -658,7 +658,7 @@ export default function InteractiveStockChart({
       </div>
 
       {/* Main SVG Interactive Plot on Deep Velvet Pine */}
-      <div className="relative p-3 sm:p-4 bg-[#0B1912]/70">
+      <div className="relative p-3 sm:p-4 bg-[#0B1912]/70 flex-1 flex flex-col justify-between">
         {tfError && (
           <div className="mb-3 px-3 py-2 rounded-[10px] border border-[#E67658]/35 bg-[#E67658]/15 text-[#FAD4C8] text-[12px] flex items-center justify-between">
             <span>{tfError}</span>
