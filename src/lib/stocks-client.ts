@@ -107,20 +107,39 @@ const MACRO_CACHE_TTL_MS = 3 * 60_000;
 const DETAIL_CACHE_TTL_MS = 2 * 60_000;
 const SEARCH_CACHE_TTL_MS = 60_000;
 
-const OVERVIEW_QUOTE_CONCURRENCY = 10;
-const OVERVIEW_NEWS_CONCURRENCY = 6;
+const OVERVIEW_QUOTE_CONCURRENCY = 8;
+const OVERVIEW_NEWS_CONCURRENCY = 5;
+const SPARK_BATCH_SIZE = 15;
 
-const FLAGSHIP_LIVE_NEWS_SYMBOLS: ReadonlySet<string> = new Set([
+export const TOP_20_FULL_OHLCV_SYMBOLS: ReadonlySet<string> = new Set([
+  'NVDA',
+  'MSFT',
+  'AAPL',
+  'GOOGL',
+  'AMZN',
+  'META',
+  'TSLA',
+  'TSM',
+  'AMD',
+  'AVGO',
+  'ASML',
+  'ARM',
+  'PLTR',
+  'ORCL',
+  'CRM',
+  'CRWD',
+  'PANW',
+  'NFLX',
+  'COIN',
+  'SMCI',
+]);
+
+export const FLAGSHIP_LIVE_NEWS_SYMBOLS: ReadonlySet<string> = new Set([
   'NVDA',
   'MSFT',
   'AAPL',
   'GOOGL',
   'META',
-  'AMZN',
-  'TSLA',
-  'TSM',
-  'AMD',
-  'AVGO',
 ]);
 
 interface TtlEntry<T> {
@@ -491,10 +510,224 @@ function buildFallbackCandlesFromSnapshot(fallback: FallbackStockSnapshot): Char
   });
 }
 
-async function fetchCuratedQuoteWithFallback(
-  symbol: TickerSymbol,
+interface ParsedSparkQuote {
+  symbol: string;
+  price: number;
+  changeAmount: number;
+  changePercent: number;
+  bars: OHLCVBar[];
+  sparkline: number[];
+  high52w?: number;
+  low52w?: number;
+  volume?: number;
+  currency: string;
+}
+
+function buildSparkQuoteFromSeries(
+  symbol: string,
+  timestamps: readonly unknown[],
+  closesRaw: readonly unknown[],
+  meta?: {
+    price?: unknown;
+    changeAmount?: unknown;
+    changePercent?: unknown;
+    previousClose?: unknown;
+    high52w?: unknown;
+    low52w?: unknown;
+    volume?: unknown;
+    currency?: unknown;
+  }
+): ParsedSparkQuote | null {
+  const validPoints: { ts: number; close: number }[] = [];
+  let lastTs = -1;
+
+  for (let i = 0; i < timestamps.length; i++) {
+    const ts = timestamps[i];
+    const c = closesRaw[i];
+    if (
+      typeof ts === 'number' &&
+      Number.isFinite(ts) &&
+      ts > lastTs &&
+      typeof c === 'number' &&
+      Number.isFinite(c) &&
+      c > 0
+    ) {
+      validPoints.push({ ts, close: c });
+      lastTs = ts;
+    }
+  }
+
+  if (validPoints.length < 2) return null;
+
+  const bars: OHLCVBar[] = [];
+  let maxClose = -Infinity;
+  let minClose = Infinity;
+
+  for (let i = 0; i < validPoints.length; i++) {
+    const { ts, close: c } = validPoints[i];
+    const prevClose = i > 0 ? validPoints[i - 1].close : c;
+    const o = prevClose;
+    const move = Math.abs(c - prevClose);
+    const envelope = Math.max(c * 0.005, move * 0.35);
+    const h = Math.max(o, c) + envelope;
+    const l = Math.max(0.01, Math.min(o, c) - envelope);
+
+    if (c > maxClose) maxClose = c;
+    if (c < minClose) minClose = c;
+
+    bars.push({
+      t: Math.floor(ts / 86400),
+      o,
+      h,
+      l,
+      c,
+      v: 1_000_000,
+    });
+  }
+
+  const closes = validPoints.map((p) => p.close);
+  const lastClose = closes[closes.length - 1];
+  const prevDayClose =
+    closes.length >= 2
+      ? closes[closes.length - 2]
+      : typeof meta?.previousClose === 'number' && Number.isFinite(meta.previousClose)
+        ? meta.previousClose
+        : lastClose;
+
+  const price =
+    typeof meta?.price === 'number' && Number.isFinite(meta.price) && meta.price > 0
+      ? meta.price
+      : lastClose;
+  const changeAmount =
+    typeof meta?.changeAmount === 'number' && Number.isFinite(meta.changeAmount)
+      ? meta.changeAmount
+      : price - prevDayClose;
+  const changePercent =
+    typeof meta?.changePercent === 'number' && Number.isFinite(meta.changePercent)
+      ? meta.changePercent
+      : prevDayClose > 0
+        ? ((price - prevDayClose) / prevDayClose) * 100
+        : 0;
+
+  return {
+    symbol,
+    price: roundPrice(price),
+    changeAmount: roundPrice(changeAmount),
+    changePercent: Math.round(changePercent * 100) / 100,
+    bars,
+    sparkline: closes.slice(-15).map((c) => roundPrice(c)),
+    high52w:
+      typeof meta?.high52w === 'number' && Number.isFinite(meta.high52w)
+        ? roundPrice(meta.high52w)
+        : roundPrice(maxClose),
+    low52w:
+      typeof meta?.low52w === 'number' && Number.isFinite(meta.low52w)
+        ? roundPrice(meta.low52w)
+        : roundPrice(minClose),
+    volume:
+      typeof meta?.volume === 'number' && Number.isFinite(meta.volume)
+        ? meta.volume
+        : undefined,
+    currency: typeof meta?.currency === 'string' && meta.currency ? meta.currency : 'USD',
+  };
+}
+
+/**
+ * Parses Yahoo Finance `/v8/finance/spark` JSON responses in both the live flat symbol-map
+ * shape (`{ NVDA: { symbol, timestamp, close, fulldayPrice, ... } }`) and the wrapped
+ * `spark.result[]` shape (`{ spark: { result: [{ symbol, response: [...] }] } }`).
+ */
+export function parseYahooSparkPayload(payload: unknown): Map<string, ParsedSparkQuote> {
+  const results = new Map<string, ParsedSparkQuote>();
+  if (!payload || typeof payload !== 'object') return results;
+
+  const obj = payload as Record<string, unknown>;
+  const sparkWrapped = (obj.spark as { result?: unknown } | undefined)?.result;
+
+  if (Array.isArray(sparkWrapped)) {
+    for (const entry of sparkWrapped) {
+      if (!entry || typeof entry !== 'object') continue;
+      const rec = entry as {
+        symbol?: unknown;
+        response?: Array<{
+          meta?: Record<string, unknown>;
+          timestamp?: unknown[];
+          indicators?: { quote?: Array<{ close?: unknown[] }> };
+        }>;
+      };
+      const resp0 = Array.isArray(rec.response) ? rec.response[0] : undefined;
+      const sym = String(rec.symbol || resp0?.meta?.symbol || '').trim().toUpperCase();
+      if (!sym || !resp0) continue;
+
+      const timestamps = Array.isArray(resp0.timestamp) ? resp0.timestamp : [];
+      const closes = Array.isArray(resp0.indicators?.quote?.[0]?.close)
+        ? resp0.indicators!.quote![0].close!
+        : [];
+      const parsed = buildSparkQuoteFromSeries(sym, timestamps, closes, {
+        price: resp0.meta?.regularMarketPrice,
+        changeAmount: resp0.meta?.regularMarketChange,
+        changePercent: resp0.meta?.regularMarketChangePercent,
+        previousClose: resp0.meta?.previousClose ?? resp0.meta?.chartPreviousClose,
+        high52w: resp0.meta?.fiftyTwoWeekHigh,
+        low52w: resp0.meta?.fiftyTwoWeekLow,
+        volume: resp0.meta?.regularMarketVolume,
+        currency: resp0.meta?.currency,
+      });
+      if (parsed) {
+        results.set(sym, parsed);
+      }
+    }
+    return results;
+  }
+
+  for (const [key, rawVal] of Object.entries(obj)) {
+    if (!rawVal || typeof rawVal !== 'object') continue;
+    const item = rawVal as Record<string, unknown>;
+    const sym = String(item.symbol || key).trim().toUpperCase();
+    const timestamps = Array.isArray(item.timestamp) ? item.timestamp : [];
+    const closes = Array.isArray(item.close) ? item.close : [];
+    if (!sym || timestamps.length === 0 || closes.length === 0) continue;
+
+    const parsed = buildSparkQuoteFromSeries(sym, timestamps, closes, {
+      price: item.fulldayPrice,
+      changeAmount: item.fulldayChange,
+      changePercent: item.fulldayChangePercent,
+      previousClose: item.previousClose ?? item.chartPreviousClose,
+    });
+    if (parsed) {
+      results.set(sym, parsed);
+    }
+  }
+
+  return results;
+}
+
+async function fetchYahooSparkBatch(
+  symbols: readonly string[],
+  range: '3mo' | '1y' = '1y',
+  timeoutMs = 3000,
   fetchImpl: typeof fetch = globalThis.fetch
-): Promise<{
+): Promise<Map<string, ParsedSparkQuote>> {
+  if (symbols.length === 0) return new Map();
+  try {
+    const encodedSymbols = symbols.map((s) => encodeURIComponent(s)).join(',');
+    const url = `https://query1.finance.yahoo.com/v8/finance/spark?symbols=${encodedSymbols}&range=${range}&interval=1d`;
+    const res = await fetchImpl(url, {
+      headers: {
+        'User-Agent': YAHOO_USER_AGENT,
+        Accept: 'application/json',
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) return new Map();
+    const data = await res.json();
+    return parseYahooSparkPayload(data);
+  } catch {
+    return new Map();
+  }
+}
+
+interface ResolvedCuratedQuote {
   isLive: boolean;
   price: number;
   changeAmount: number;
@@ -506,26 +739,10 @@ async function fetchCuratedQuoteWithFallback(
   high52w?: number;
   low52w?: number;
   currency: string;
-}> {
+}
+
+function buildFallbackCuratedQuote(symbol: TickerSymbol): ResolvedCuratedQuote {
   const fallback = getFallbackSnapshot(symbol) ?? VERIFIED_MARKET_SNAPSHOT[symbol];
-  const live = await fetchYahooChartRaw(symbol, '1y', '1d', false, 2600, fetchImpl);
-
-  if (live && live.bars.length >= 5) {
-    return {
-      isLive: true,
-      price: live.price,
-      changeAmount: live.changeAmount,
-      changePercent: live.changePercent,
-      sparkline: live.sparkline.length >= 5 ? live.sparkline : fallback?.sparkline || [live.price],
-      bars: live.bars,
-      volumeFormatted: formatCompactVolume(live.volume, fallback?.volume || 'N/A'),
-      todayVolume: live.volume,
-      high52w: live.high52w || fallback?.high52w,
-      low52w: live.low52w || fallback?.low52w,
-      currency: live.currency,
-    };
-  }
-
   const safeFallback: FallbackStockSnapshot = fallback ?? {
     price: 100,
     changeAmount: 0,
@@ -549,6 +766,55 @@ async function fetchCuratedQuoteWithFallback(
     low52w: safeFallback.low52w,
     currency: 'USD',
   };
+}
+
+function resolveSparkQuoteWithFallback(
+  symbol: TickerSymbol,
+  spark: ParsedSparkQuote | undefined
+): ResolvedCuratedQuote {
+  const fallback = getFallbackSnapshot(symbol) ?? VERIFIED_MARKET_SNAPSHOT[symbol];
+  if (spark && spark.bars.length >= 5) {
+    return {
+      isLive: true,
+      price: spark.price,
+      changeAmount: spark.changeAmount,
+      changePercent: spark.changePercent,
+      sparkline: spark.sparkline.length >= 5 ? spark.sparkline : fallback?.sparkline || [spark.price],
+      bars: spark.bars,
+      volumeFormatted: formatCompactVolume(spark.volume, fallback?.volume || 'N/A'),
+      todayVolume: spark.volume,
+      high52w: spark.high52w || fallback?.high52w,
+      low52w: spark.low52w || fallback?.low52w,
+      currency: spark.currency,
+    };
+  }
+  return buildFallbackCuratedQuote(symbol);
+}
+
+async function fetchCuratedQuoteWithFallback(
+  symbol: TickerSymbol,
+  fetchImpl: typeof fetch = globalThis.fetch
+): Promise<ResolvedCuratedQuote> {
+  const fallback = getFallbackSnapshot(symbol) ?? VERIFIED_MARKET_SNAPSHOT[symbol];
+  const live = await fetchYahooChartRaw(symbol, '1y', '1d', false, 2600, fetchImpl);
+
+  if (live && live.bars.length >= 5) {
+    return {
+      isLive: true,
+      price: live.price,
+      changeAmount: live.changeAmount,
+      changePercent: live.changePercent,
+      sparkline: live.sparkline.length >= 5 ? live.sparkline : fallback?.sparkline || [live.price],
+      bars: live.bars,
+      volumeFormatted: formatCompactVolume(live.volume, fallback?.volume || 'N/A'),
+      todayVolume: live.volume,
+      high52w: live.high52w || fallback?.high52w,
+      low52w: live.low52w || fallback?.low52w,
+      currency: live.currency,
+    };
+  }
+
+  return buildFallbackCuratedQuote(symbol);
 }
 
 interface RawMarketArticle {
@@ -693,11 +959,26 @@ async function fetchMacroBenchmarks(
       if (doubleCheck) return doubleCheck;
     }
 
-    const [vix, qqq, smh] = await Promise.all([
-      fetchYahooChartRaw('^VIX', '3mo', '1d', false, 2400, fetchImpl),
-      fetchYahooChartRaw('QQQ', '3mo', '1d', false, 2400, fetchImpl),
-      fetchYahooChartRaw('SMH', '3mo', '1d', false, 2400, fetchImpl),
-    ]);
+    // Batch ^VIX, QQQ, SMH into 1 Cloudflare-safe /v8/finance/spark fetch,
+    // falling back to individual /chart fetches only if the spark batch is empty.
+    const sparkMacro = await fetchYahooSparkBatch(['^VIX', 'QQQ', 'SMH'], '3mo', 2400, fetchImpl);
+    let vix: { price: number; changePercent: number; bars: OHLCVBar[] } | null =
+      sparkMacro.get('^VIX') ?? null;
+    let qqq: { price: number; changePercent: number; bars: OHLCVBar[] } | null =
+      sparkMacro.get('QQQ') ?? null;
+    let smh: { price: number; changePercent: number; bars: OHLCVBar[] } | null =
+      sparkMacro.get('SMH') ?? null;
+
+    if (!vix && !qqq && !smh) {
+      const [vixChart, qqqChart, smhChart] = await Promise.all([
+        fetchYahooChartRaw('^VIX', '3mo', '1d', false, 2400, fetchImpl),
+        fetchYahooChartRaw('QQQ', '3mo', '1d', false, 2400, fetchImpl),
+        fetchYahooChartRaw('SMH', '3mo', '1d', false, 2400, fetchImpl),
+      ]);
+      vix = vixChart;
+      qqq = qqqChart;
+      smh = smhChart;
+    }
 
     const computeRet5 = (bars: OHLCVBar[] | undefined, fallback: number) => {
       if (!bars || bars.length < 6) return fallback;
@@ -1509,20 +1790,48 @@ export async function getMarketOverview(
     }
 
     const flagshipDefs = TECH_UNIVERSE.filter((def) => FLAGSHIP_LIVE_NEWS_SYMBOLS.has(def.symbol));
+    const top20Defs = TECH_UNIVERSE.filter((def) => TOP_20_FULL_OHLCV_SYMBOLS.has(def.symbol));
+    const sparkDefs = TECH_UNIVERSE.filter((def) => !TOP_20_FULL_OHLCV_SYMBOLS.has(def.symbol));
 
-    const [articles, macroBase, quoteItems, flagshipNewsList] = await Promise.all([
+    // Chunk remaining 44 tickers into 3 batched /v8/finance/spark requests (<=15 symbols each)
+    const sparkBatches: string[][] = [];
+    for (let i = 0; i < sparkDefs.length; i += SPARK_BATCH_SIZE) {
+      sparkBatches.push(sparkDefs.slice(i, i + SPARK_BATCH_SIZE).map((d) => d.symbol));
+    }
+
+    const [articles, macroBase, top20Quotes, sparkBatchMaps, flagshipNewsList] = await Promise.all([
       getLiveResearchArticles(),
       fetchMacroBenchmarks(forceFresh, fetchImpl),
-      mapWithConcurrency(TECH_UNIVERSE, OVERVIEW_QUOTE_CONCURRENCY, async (def) => {
+      mapWithConcurrency(top20Defs, OVERVIEW_QUOTE_CONCURRENCY, async (def) => {
         const quoteData = await fetchCuratedQuoteWithFallback(def.symbol, fetchImpl);
-        const fallback = getFallbackSnapshot(def.symbol) ?? VERIFIED_MARKET_SNAPSHOT[def.symbol];
-        return { def, quoteData, fallback };
+        return { symbol: def.symbol, quoteData };
       }),
+      Promise.all(
+        sparkBatches.map((batch) => fetchYahooSparkBatch(batch, '1y', 3000, fetchImpl))
+      ),
       mapWithConcurrency(flagshipDefs, OVERVIEW_NEWS_CONCURRENCY, async (def) => {
         const liveNews = await fetchLightweightYahooTickerNews(def, fetchImpl);
         return { symbol: def.symbol, liveNews };
       }),
     ]);
+
+    const top20QuoteMap = new Map<string, ResolvedCuratedQuote>(
+      top20Quotes.map((entry) => [entry.symbol, entry.quoteData])
+    );
+    const mergedSparkMap = new Map<string, ParsedSparkQuote>();
+    for (const batchMap of sparkBatchMaps) {
+      for (const [sym, parsed] of batchMap.entries()) {
+        mergedSparkMap.set(sym, parsed);
+      }
+    }
+
+    const quoteItems = TECH_UNIVERSE.map((def) => {
+      const quoteData =
+        top20QuoteMap.get(def.symbol) ??
+        resolveSparkQuoteWithFallback(def.symbol, mergedSparkMap.get(def.symbol));
+      const fallback = getFallbackSnapshot(def.symbol) ?? VERIFIED_MARKET_SNAPSHOT[def.symbol];
+      return { def, quoteData, fallback };
+    });
 
     const flagshipNewsMap = new Map<string, RawMarketArticle[]>(
       flagshipNewsList.map((entry) => [entry.symbol, entry.liveNews])
