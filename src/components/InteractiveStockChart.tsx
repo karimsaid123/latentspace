@@ -317,12 +317,21 @@ export default function InteractiveStockChart({
   const isZoomed = candles.length > 1 && (viewStart > 0 || viewEnd < maxIdx);
   const isAtRightEdge = candles.length === 0 || viewEnd >= maxIdx;
 
+  // Sanity-guard 1D previousClose against stale/unadjusted split chartPreviousClose outliers
+  const safePrevClose = useMemo(() => {
+    if (displayedTimeframe !== '1D' || !previousClose || previousClose <= 0) return null;
+    const refPrice = candles[0]?.open || candles[candles.length - 1]?.close || currentPrice;
+    if (!refPrice || refPrice <= 0) return previousClose;
+    const ratio = previousClose / refPrice;
+    return ratio >= 0.5 && ratio <= 2.0 ? previousClose : null;
+  }, [displayedTimeframe, previousClose, candles, currentPrice]);
+
   const periodBaseline = useMemo(() => {
-    if (displayedTimeframe === '1D' && previousClose && previousClose > 0) {
-      return previousClose;
+    if (safePrevClose !== null) {
+      return safePrevClose;
     }
     return candles[0]?.open || candles[0]?.close || currentPrice || 1;
-  }, [displayedTimeframe, previousClose, candles, currentPrice]);
+  }, [safePrevClose, candles, currentPrice]);
 
   const latestClose = candles[candles.length - 1]?.close ?? currentPrice;
   const periodChangeAmt = latestClose - periodBaseline;
@@ -452,9 +461,9 @@ export default function InteractiveStockChart({
       if (pt.high > hi) hi = pt.high;
     }
 
-    if (displayedTimeframe === '1D' && previousClose && previousClose > 0) {
-      if (previousClose < lo) lo = previousClose;
-      if (previousClose > hi) hi = previousClose;
+    if (safePrevClose !== null) {
+      if (safePrevClose < lo) lo = safePrevClose;
+      if (safePrevClose > hi) hi = safePrevClose;
     }
 
     if (!Number.isFinite(lo) || !Number.isFinite(hi)) {
@@ -462,7 +471,7 @@ export default function InteractiveStockChart({
       hi = currentPrice * 1.1 || 100;
     }
 
-    const span = Math.max(hi - lo, hi * 0.015, 0.25);
+    const span = Math.max(hi - lo, hi * 0.008, 0.005);
     return {
       minY: Math.max(0, lo - span * 0.08),
       maxY: hi + span * 0.08,
@@ -480,8 +489,7 @@ export default function InteractiveStockChart({
     showSma200,
     sma200,
     activeCone,
-    displayedTimeframe,
-    previousClose,
+    safePrevClose,
     currentPrice,
   ]);
 
@@ -1147,13 +1155,13 @@ export default function InteractiveStockChart({
               })}
 
               {/* 1D Previous Close Reference Line */}
-              {displayedTimeframe === '1D' && previousClose && previousClose > 0 && (
+              {safePrevClose !== null && (
                 <g>
                   <line
                     x1={PAD_LEFT}
-                    y1={yForPrice(previousClose)}
+                    y1={yForPrice(safePrevClose)}
                     x2={PAD_LEFT + candleAreaW}
-                    y2={yForPrice(previousClose)}
+                    y2={yForPrice(safePrevClose)}
                     stroke="#E5B24C"
                     strokeOpacity="0.68"
                     strokeDasharray="4 4"
@@ -1161,7 +1169,7 @@ export default function InteractiveStockChart({
                   />
                   <rect
                     x={PAD_LEFT + 4}
-                    y={yForPrice(previousClose) - 16}
+                    y={yForPrice(safePrevClose) - 16}
                     width="92"
                     height="14"
                     rx="3"
@@ -1173,13 +1181,13 @@ export default function InteractiveStockChart({
                   />
                   <text
                     x={PAD_LEFT + 9}
-                    y={yForPrice(previousClose) - 6}
+                    y={yForPrice(safePrevClose) - 6}
                     fontSize="8.5"
                     fontFamily="var(--font-mono)"
                     fontWeight="600"
                     fill="#F7DF9F"
                   >
-                    Prev ${previousClose.toFixed(2)}
+                    Prev ${safePrevClose.toFixed(2)}
                   </text>
                 </g>
               )}
