@@ -1,8 +1,16 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import Link from 'next/link';
-import { ExternalLink, X, BookOpen, Cpu, Sparkles, ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react';
+import {
+  ExternalLink,
+  X,
+  BookOpen,
+  Cpu,
+  ArrowRight,
+  CheckCircle2,
+  AlertTriangle,
+  FileText,
+} from 'lucide-react';
 import { EnrichedCodexEntry } from '@/lib/codex-engine';
 import PaperSignalsBar from './PaperSignalsBar';
 import MathFormula from './MathFormula';
@@ -16,7 +24,7 @@ interface CodexDetailModalProps {
 export default function CodexDetailModal({
   entry,
   onClose,
-  onSelectRelated
+  onSelectRelated,
 }: CodexDetailModalProps) {
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -36,98 +44,103 @@ export default function CodexDetailModal({
 
   if (!entry) return null;
 
-  const levelColor = {
-    BEGINNER: 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/30',
-    INTERMEDIATE: 'bg-blue-500/10 text-blue-800 dark:text-blue-300 border-blue-500/30',
-    FRONTIER: 'bg-[#ff8000]/10 text-[#d96c00] dark:text-[#ff9933] border-[#ff8000]/30'
+  const levelBadge = {
+    BEGINNER:
+      'bg-[#E2F5E9] dark:bg-[#1B422A]/85 text-[#2C734B] dark:text-[#72C8A4] border-[#2C734B]/22',
+    INTERMEDIATE:
+      'bg-[#E2F4FA] dark:bg-[#163442]/85 text-[#297B9F] dark:text-[#58B4D4] border-[#297B9F]/22',
+    FRONTIER:
+      'bg-[#FDF5E5] dark:bg-[#3A2B14]/80 text-[#8E540E] dark:text-[#E5B24C] border-[#C47A1E]/25',
   }[entry.level];
 
+  const categoryLabel = entry.category
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-xs animate-fade-in"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0B1B13]/45 backdrop-blur-md animate-fade-in"
       onClick={onClose}
     >
-      <div 
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#faf9f6] border-2 border-black p-5 sm:p-8 font-mono select-text shadow-2xl"
+      <div
+        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto veld-scroll veld-glass-strong rounded-[22px] p-6 sm:p-8 text-[#14261B] dark:text-[#EAF6EC] select-text animate-modal-in"
         onClick={(e) => e.stopPropagation()}
-        style={{ scrollbarWidth: 'thin' }}
       >
-        {/* Geometric Corner Accents */}
-        <div className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-black" />
-        <div className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-black" />
-        <div className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-black" />
-        <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-black" />
-
         {/* Top Control Bar */}
-        <div className="flex items-center justify-between pb-4 border-b border-black/15 gap-3">
-          <div className="flex items-center gap-2 text-[10px] sm:text-xs uppercase tracking-wider flex-wrap">
-            <span className="px-2 py-0.5 border border-black/25 bg-black/5 font-bold text-black">
-              [{entry.category.replace('_', ' ')}]
+        <div className="flex items-center justify-between pb-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] gap-3">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="veld-chip py-0.5 px-2.5 text-[11px] pointer-events-none">
+              {categoryLabel}
             </span>
-            <span className={`px-2 py-0.5 border font-bold ${levelColor}`}>
-              [{entry.level} LEVEL]
+            <span
+              className={`px-2.5 py-0.5 rounded-[8px] border text-[11px] font-semibold ${levelBadge}`}
+            >
+              {entry.level.charAt(0) + entry.level.slice(1).toLowerCase()}
             </span>
             {entry.acronym && (
-              <span className="text-black/60 hidden sm:inline">
-                // {entry.acronym}
+              <span className="font-mono text-[12px] text-[#647C6D] dark:text-[#8CB89C] hidden sm:inline">
+                · {entry.acronym}
               </span>
             )}
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="px-2.5 py-1 border border-black hover:bg-black hover:text-white transition-colors cursor-pointer text-xs font-bold tracking-wider"
+            className="veld-btn veld-btn-sm shrink-0"
+            aria-label="Close specification"
           >
-            [ESC / CLOSE]
+            <X className="w-3.5 h-3.5" />
+            <span>Close</span>
           </button>
         </div>
 
-        {/* Title */}
-        <div className="pt-5 pb-3">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-black leading-tight">
+        {/* Title & Summary */}
+        <div className="pt-6 pb-2">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC] leading-tight">
             {entry.title}
           </h1>
-          <p className="mt-3 text-xs sm:text-sm font-sans font-medium text-black/80 leading-relaxed max-w-3xl">
+          <p className="mt-3 text-[15px] text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed max-w-3xl">
             {entry.summary}
           </p>
         </div>
 
-        {/* Mathematical Blueprint (if present) */}
+        {/* Mathematical Blueprint (Deep Velvet Pine Instrument Surface) */}
         {entry.mathematics && (
-          <div className="my-5 p-4 sm:p-5 border border-black bg-white">
-            <div className="flex items-center gap-2 text-[10px] tracking-widest text-black/60 uppercase pb-2 mb-2 border-b border-black/10">
-              <Cpu className="w-3.5 h-3.5 text-black" />
-              <span>MATHEMATICAL FORMULATION & BLUEPRINT</span>
+          <div className="veld-instrument my-6 p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8CB89C] pb-3 mb-3 border-b border-[#8ED29E]/[0.14]">
+              <Cpu className="w-3.5 h-3.5 text-[#5CC486]" />
+              <span>Mathematical Formulation</span>
             </div>
-            <div className="py-2 text-center overflow-x-auto text-base sm:text-lg font-bold text-black tracking-wider">
+            <div className="py-3 text-center overflow-x-auto text-base sm:text-lg text-[#EAF6EC] [&_.katex]:text-[#EAF6EC]">
               <MathFormula formula={entry.mathematics.formula} />
             </div>
-            <p className="mt-2 text-[11px] text-black/70 font-sans leading-normal">
+            <p className="mt-3 pt-3 border-t border-[#8ED29E]/[0.12] text-[13px] text-[#B7D3BF] leading-relaxed">
               {entry.mathematics.explanation}
             </p>
           </div>
         )}
 
         {/* Technical Deep Dive */}
-        <div className="my-6">
-          <div className="flex items-center gap-2 text-[10px] tracking-widest text-black/60 uppercase pb-2 mb-3 border-b border-black/10">
-            <BookOpen className="w-3.5 h-3.5 text-black" />
-            <span>TECHNICAL MECHANICS & INNER WORKINGS</span>
+        <div className="my-6 space-y-3">
+          <div className="flex items-center gap-2">
+            <BookOpen className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#72C8A4]" />
+            <span className="veld-eyebrow">Technical Mechanics</span>
+            <div className="h-px flex-1 bg-[#163E26]/[0.09] dark:bg-[#8ED29E]/[0.15]" />
           </div>
-          <p className="font-sans text-xs sm:text-sm leading-relaxed text-black/85">
+          <p className="text-[14.5px] leading-[1.7] text-[#1D3426] dark:text-[#DCECE0]">
             {entry.technicalDeepDive}
           </p>
         </div>
 
-        {/* Key Takeaways */}
-        <div className="my-6 p-4 border border-black/20 bg-black/[0.02]">
-          <span className="text-[10px] tracking-widest text-black/60 uppercase block font-bold mb-2">
-            [CORE PRINCIPLES]
-          </span>
-          <ul className="space-y-1.5 text-xs font-sans text-black/80">
+        {/* Core Principles */}
+        <div className="veld-well my-6 p-5">
+          <span className="veld-eyebrow block mb-3">Core Principles</span>
+          <ul className="space-y-2 text-[13.5px] text-[#284031] dark:text-[#C4DEC9] leading-relaxed">
             {entry.keyTakeaways.map((takeaway, idx) => (
-              <li key={idx} className="flex items-start gap-2">
-                <span className="font-mono text-black font-bold">›</span>
+              <li key={idx} className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2F6140] dark:bg-[#5CC486] mt-2 shrink-0" />
                 <span>{takeaway}</span>
               </li>
             ))}
@@ -136,30 +149,30 @@ export default function CodexDetailModal({
 
         {/* Trade-offs Grid (Advantages vs Limitations) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-          <div className="p-4 border border-black/20 bg-emerald-500/[0.03]">
-            <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-emerald-800 dark:text-emerald-400 uppercase mb-2">
+          <div className="rounded-[14px] p-4 sm:p-5 border border-[#2C734B]/22 bg-[#E2F5E9]/65 dark:bg-[#163423]/65">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-[#2C734B] dark:text-[#72C8A4] mb-2.5">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>KEY ADVANTAGES</span>
+              <span>Key Advantages</span>
             </div>
-            <ul className="space-y-1 text-[11px] font-sans text-black/80">
+            <ul className="space-y-1.5 text-[13px] text-[#1D3426] dark:text-[#D1E8D7] leading-relaxed">
               {entry.tradeoffs.advantages.map((adv, idx) => (
-                <li key={idx} className="flex items-start gap-1.5">
-                  <span className="text-emerald-600 font-mono font-bold">+</span>
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="text-[#2C734B] dark:text-[#5CC486] font-mono font-bold">+</span>
                   <span>{adv}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="p-4 border border-black/20 bg-orange-500/[0.03]">
-            <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-orange-800 dark:text-orange-400 uppercase mb-2">
+          <div className="rounded-[14px] p-4 sm:p-5 border border-[#C24B30]/22 bg-[#FDF1EC]/75 dark:bg-[#341E19]/65">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-[#96341E] dark:text-[#E67658] mb-2.5">
               <AlertTriangle className="w-3.5 h-3.5" />
-              <span>LIMITATIONS & TRADEOFFS</span>
+              <span>Limitations &amp; Trade-offs</span>
             </div>
-            <ul className="space-y-1 text-[11px] font-sans text-black/80">
+            <ul className="space-y-1.5 text-[13px] text-[#2E221D] dark:text-[#EBD5CD] leading-relaxed">
               {entry.tradeoffs.limitations.map((lim, idx) => (
-                <li key={idx} className="flex items-start gap-1.5">
-                  <span className="text-orange-600 font-mono font-bold">-</span>
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="text-[#C24B30] dark:text-[#E67658] font-mono font-bold">−</span>
                   <span>{lim}</span>
                 </li>
               ))}
@@ -169,28 +182,28 @@ export default function CodexDetailModal({
 
         {/* Canonical Landmark Paper */}
         {entry.canonicalPaper && (
-          <div className="my-6 p-4 sm:p-5 border border-black bg-white">
-            <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-black/10">
-              <span className="text-[10px] tracking-widest text-black/60 uppercase font-bold flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-black" />
-                <span>CANONICAL LANDMARK PAPER</span>
+          <div className="veld-well my-6 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.13]">
+              <span className="veld-eyebrow flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#72C8A4]" />
+                <span>Canonical Paper</span>
               </span>
               <a
                 href={entry.canonicalPaper.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 border border-black/30 hover:border-black hover:bg-black hover:text-white transition-all flex items-center gap-1"
+                className="veld-btn veld-btn-sm"
               >
-                <span>OPEN ARXIV</span>
-                <ExternalLink className="w-2.5 h-2.5" />
+                <span>Open arXiv</span>
+                <ExternalLink className="w-3 h-3" />
               </a>
             </div>
 
-            <div className="pt-1">
-              <h4 className="text-sm sm:text-base font-bold text-black uppercase">
+            <div>
+              <h4 className="text-[15.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC] leading-snug">
                 {entry.canonicalPaper.title}
               </h4>
-              <p className="text-[11px] text-black/60 mt-1 font-mono">
+              <p className="text-[12.5px] text-[#4D6B59] dark:text-[#8CB89C] mt-1 tabular-nums">
                 {entry.canonicalPaper.authors} ({entry.canonicalPaper.year})
               </p>
 
@@ -205,22 +218,22 @@ export default function CodexDetailModal({
 
         {/* Live Mentions in LatentSpace Dispatches */}
         {entry.recentMentions.length > 0 && (
-          <div className="my-6 p-4 border border-black/15 bg-black/[0.01]">
-            <span className="text-[10px] tracking-widest text-black/60 uppercase font-bold block mb-2">
-              [MENTIONED IN {entry.mentionsCount} LIVE DISPATCHES]
+          <div className="veld-well my-6 p-5">
+            <span className="veld-eyebrow block mb-2.5 tabular-nums">
+              Mentioned in {entry.mentionsCount} Dispatches
             </span>
-            <div className="divide-y divide-black/10">
+            <div className="divide-y divide-[#163E26]/[0.08] dark:divide-[#8ED29E]/[0.12]">
               {entry.recentMentions.map((art) => (
-                <div key={art.id} className="py-2 flex items-center justify-between gap-3">
+                <div key={art.id} className="py-2.5 flex items-center justify-between gap-3">
                   <a
                     href={art.canonicalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-sans font-medium text-black hover:underline line-clamp-1"
+                    className="text-[13.5px] font-medium text-[#14261B] dark:text-[#EAF6EC] hover:text-[#1F5134] dark:hover:text-[#72C8A4] hover:underline line-clamp-1"
                   >
                     {art.title}
                   </a>
-                  <span className="text-[9px] text-black/50 shrink-0 font-mono uppercase">
+                  <span className="text-[11.5px] text-[#647C6D] dark:text-[#8CB89C] shrink-0">
                     {art.sourceName}
                   </span>
                 </div>
@@ -229,21 +242,20 @@ export default function CodexDetailModal({
           </div>
         )}
 
-        {/* Related Concepts (Clickable) */}
+        {/* Related Concepts */}
         {entry.relatedIds.length > 0 && (
-          <div className="pt-4 border-t border-black/15">
-            <span className="text-[10px] tracking-widest text-black/60 uppercase block font-bold mb-2">
-              [RELATED ARCHITECTURES & CONCEPTS]
-            </span>
+          <div className="pt-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15]">
+            <span className="veld-eyebrow block mb-2.5">Related Concepts</span>
             <div className="flex flex-wrap gap-2">
               {entry.relatedIds.map((relId) => (
                 <button
                   key={relId}
+                  type="button"
                   onClick={() => onSelectRelated(relId)}
-                  className="px-2.5 py-1 border border-black/30 hover:border-black bg-white hover:bg-black hover:text-white transition-all text-[11px] font-mono uppercase cursor-pointer flex items-center gap-1"
+                  className="veld-chip"
                 >
-                  <span>{relId.replace('-', ' ')}</span>
-                  <ArrowRight className="w-2.5 h-2.5" />
+                  <span className="capitalize">{relId.replace(/-/g, ' ')}</span>
+                  <ArrowRight className="w-3 h-3" />
                 </button>
               ))}
             </div>
@@ -253,4 +265,3 @@ export default function CodexDetailModal({
     </div>
   );
 }
-

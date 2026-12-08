@@ -4,13 +4,7 @@ import React, { useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Article } from '@/types';
 import { getCompanyBrand, CompanyLogo } from '@/components/CompanyBrand';
-import { 
-  X, 
-  Copy, 
-  Check, 
-  Share2, 
-  Send
-} from 'lucide-react';
+import { X, Copy, Check, Share2, Send } from 'lucide-react';
 
 interface ArticleShareModalProps {
   article: Article;
@@ -33,15 +27,14 @@ export default function ArticleShareModal({
 
   const brand = getCompanyBrand(article.lab || article.source?.name);
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://latentspace.science';
-  const shareUrl = `${origin}/?article=${encodeURIComponent(article.id)}`;
+  const shareUrl = `${origin}/news?article=${encodeURIComponent(article.id)}`;
 
   const cleanSummary = (article.aiSummary?.tldr || article.contentSnippet || '')
     .split(/\n{2,}/)[0]
     .trim();
   const labText = article.lab || 'Frontier AI';
   const sourceText = article.source?.name || 'LatentSpace';
-  
-  // Clean, minimal formatted template text for clipboard / social sharing
+
   const formattedPostText = `${article.title}\n\n${cleanSummary}\n\nRead on LatentSpace:\n${shareUrl}`;
 
   const handleCopyLink = async () => {
@@ -99,41 +92,39 @@ export default function ArticleShareModal({
   });
 
   const modalContent = (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm select-none animate-fade-in">
-      {/* Backdrop */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0B1B13]/45 backdrop-blur-md select-none animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} />
 
-      {/* Main Container Box in Pure Swiss Monospace Theme */}
-      <div className="relative w-full max-w-2xl bg-[#faf9f6] text-black border border-black z-10 overflow-hidden shadow-2xl animate-modal-in flex flex-col">
-
+      {/* Frosted Share Modal */}
+      <div className="relative w-full max-w-2xl veld-glass-strong rounded-[22px] text-[#14261B] dark:text-[#EAF6EC] z-10 overflow-hidden animate-modal-in flex flex-col">
         {/* Header Row */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-black font-mono text-[9px] uppercase tracking-widest text-black/60 bg-black/[0.02]">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-black inline-block" />
-            <span className="font-bold text-black">SHARE // ARTICLE TEMPLATE</span>
-            <span className="text-black/40">[{article.id.slice(0, 8)}]</span>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15]">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2 h-2 rounded-full bg-[#2F6140] dark:bg-[#5CC486]" />
+            <span className="veld-eyebrow">Share Dispatch</span>
+            <span className="font-mono tabular-nums text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+              #{article.id.slice(0, 8)}
+            </span>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="w-7 h-7 border border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors cursor-pointer"
-            title="Close"
+            className="veld-btn-ghost h-8 w-8 p-0"
+            aria-label="Close share dialog"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Scrollable Share Body */}
-        <div className="p-6 sm:p-8 space-y-6 overflow-y-auto max-h-[80vh]">
-          
-          {/* THE OFFICIAL SHARABLE ARTICLE TEMPLATE CARD */}
-          <div className="relative p-6 sm:p-7 border border-black bg-white shadow-sm transition-all">
-            {/* Template Top Tag & Lab Identity */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/10 font-mono text-[9px] tracking-widest uppercase">
-              <div className="flex items-center gap-2.5">
-                {/* Brand Logo & Name */}
+        <div className="p-6 sm:p-7 space-y-6 overflow-y-auto veld-scroll max-h-[80vh]">
+          {/* Preview Card */}
+          <div className="veld-well p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.13] text-[11.5px]">
+              <div className="flex items-center gap-2">
                 <div
-                  className="w-6 h-6 border flex items-center justify-center p-0.5 shrink-0"
+                  className="w-6 h-6 rounded-[7px] border flex items-center justify-center p-0.5 shrink-0"
                   style={{
                     backgroundColor: brand.bgTint,
                     borderColor: brand.borderColor,
@@ -141,152 +132,118 @@ export default function ArticleShareModal({
                 >
                   <CompanyLogo brandId={brand.id} className="w-3.5 h-3.5" />
                 </div>
-                <span className="font-black text-black" style={{ color: brand.textColor }}>
-                  [{brand.name.toUpperCase()}]
+                <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                  {brand.name}
                 </span>
-                <span className="text-black/30">•</span>
-                <span className="text-black/50">{sourceText}</span>
+                <span className="text-[#647C6D] dark:text-[#8CB89C]">·</span>
+                <span className="text-[#3D5546] dark:text-[#A4C2AF]">{sourceText}</span>
               </div>
 
-              <div className="flex items-center gap-2 text-black/40">
+              <div className="flex items-center gap-2 text-[#647C6D] dark:text-[#8CB89C] font-mono tabular-nums text-[11px]">
                 <span>{formattedDate}</span>
-                <span>•</span>
-                <span className="font-bold text-black">
-                  {article.entryType === 'RESEARCH_PAPER' ? '[RESEARCH]' : '[DISPATCH]'}
+                <span>·</span>
+                <span className="font-semibold text-[#2F6140] dark:text-[#72C8A4]">
+                  {article.entryType === 'RESEARCH_PAPER' ? 'Research' : 'Dispatch'}
                 </span>
               </div>
             </div>
 
-            {/* Article Headline */}
-            <h3 className="text-xl sm:text-2xl font-black uppercase tracking-[-0.03em] leading-tight text-black mt-4 mb-4">
+            <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.022em] leading-snug text-[#14261B] dark:text-[#EAF6EC]">
               {article.title}
             </h3>
 
-            {/* Template Quote / TL;DR Box */}
-            <div 
-              className="p-4 bg-[#faf9f6] border-l-2 font-sans text-xs sm:text-sm leading-relaxed text-black/90 my-4"
-              style={{ borderLeftColor: brand.primaryColor }}
-            >
-              <span className="font-mono text-[8px] font-bold uppercase tracking-widest text-black/40 block mb-1">
-                EXECUTIVE SUMMARY:
-              </span>
+            <div className="p-3.5 rounded-[12px] bg-white/75 dark:bg-[#0D2117]/75 border-l-2 border-[#2F6140] dark:border-[#5CC486] text-[13px] leading-relaxed text-[#284031] dark:text-[#C4DEC9]">
+              <span className="veld-eyebrow block mb-1">Summary</span>
               {cleanSummary}
             </div>
 
-            {/* Telemetry Badge Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-black/10 font-mono text-[9px] uppercase tracking-wider text-black/50">
-              <div className="flex items-center gap-3">
-                <span>IMPACT: <strong className="text-black">{article.aiSummary?.impact || 'NOTABLE'}</strong></span>
-                <span>•</span>
-                <span>SECTOR: <strong className="text-black">{labText}</strong></span>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.13] text-[11px] text-[#647C6D] dark:text-[#8CB89C]">
+              <div className="flex items-center gap-2.5">
+                <span>
+                  Impact:{' '}
+                  <strong className="text-[#14261B] dark:text-[#EAF6EC]">
+                    {article.aiSummary?.impact || 'Notable'}
+                  </strong>
+                </span>
+                <span>·</span>
+                <span>
+                  Lab: <strong className="text-[#14261B] dark:text-[#EAF6EC]">{labText}</strong>
+                </span>
               </div>
-
-              <div className="font-bold text-black flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-[#ff8000] rounded-full" />
-                <span>LATENTSPACE.SCIENCE</span>
+              <div className="font-mono text-[11px] font-medium text-[#2F6140] dark:text-[#72C8A4] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2F6140] dark:bg-[#5CC486]" />
+                <span>latentspace.science</span>
               </div>
             </div>
-
           </div>
 
-          {/* QUICK SHARING CONTROLS */}
-          <div className="space-y-4">
-            <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-black/50 block">
-              QUICK SHARE VIA:
-            </span>
+          {/* Quick Sharing Controls */}
+          <div className="space-y-3">
+            <span className="veld-eyebrow block">Share via</span>
 
-            {/* Social Share Buttons Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-[10px] uppercase font-bold">
-              {/* X / Twitter */}
-              <button
-                onClick={handleShareX}
-                className="p-2.5 border border-black bg-white hover:bg-black hover:text-white transition-all cursor-pointer flex items-center justify-center gap-2 text-center"
-              >
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" onClick={handleShareX} className="veld-btn veld-btn-sm">
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
-                <span>X / TWITTER</span>
+                <span>X / Twitter</span>
               </button>
 
-              {/* LinkedIn */}
-              <button
-                onClick={handleShareLinkedIn}
-                className="p-2.5 border border-black bg-white hover:bg-black hover:text-white transition-all cursor-pointer flex items-center justify-center gap-2 text-center"
-              >
+              <button type="button" onClick={handleShareLinkedIn} className="veld-btn veld-btn-sm">
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                 </svg>
-                <span>LINKEDIN</span>
+                <span>LinkedIn</span>
               </button>
 
-              {/* WhatsApp */}
-              <button
-                onClick={handleShareWhatsApp}
-                className="p-2.5 border border-black bg-white hover:bg-black hover:text-white transition-all cursor-pointer flex items-center justify-center gap-2 text-center"
-              >
+              <button type="button" onClick={handleShareWhatsApp} className="veld-btn veld-btn-sm">
                 <Send className="w-3.5 h-3.5" />
-                <span>WHATSAPP</span>
+                <span>WhatsApp</span>
               </button>
 
-              {/* Native System Share */}
-              <button
-                onClick={handleNativeShare}
-                className="p-2.5 border border-black bg-white hover:bg-black hover:text-white transition-all cursor-pointer flex items-center justify-center gap-2 text-center"
-              >
+              <button type="button" onClick={handleNativeShare} className="veld-btn veld-btn-sm">
                 <Share2 className="w-3.5 h-3.5" />
-                <span>MORE...</span>
+                <span>More…</span>
               </button>
             </div>
 
-            {/* Direct Link Copy & Formatted Template Copy */}
-            <div className="flex flex-col sm:flex-row gap-2 pt-2">
+            {/* Direct Link & Summary Copy */}
+            <div className="flex flex-col sm:flex-row gap-2 pt-1">
               <button
+                type="button"
                 onClick={handleCopyLink}
-                className={`flex-1 py-3 px-4 border border-black font-mono text-[10px] uppercase font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  copiedLink
-                    ? 'bg-black text-[#faf9f6]'
-                    : 'bg-black text-[#faf9f6] hover:bg-black/85'
-                }`}
+                className="veld-btn-primary flex-1"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedLink ? 'LINK COPIED! ✓' : 'COPY DIRECT ARTICLE LINK'}</span>
+                <span>{copiedLink ? 'Link copied' : 'Copy article link'}</span>
               </button>
 
               <button
+                type="button"
                 onClick={handleCopyText}
-                className={`py-3 px-4 border border-black font-mono text-[10px] uppercase font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                  copiedText
-                    ? 'bg-black text-white'
-                    : 'bg-white text-black hover:bg-black hover:text-white'
-                }`}
+                className="veld-btn"
                 title="Copy summary to clipboard"
               >
                 {copiedText ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedText ? 'SUMMARY COPIED! ✓' : 'COPY SUMMARY'}</span>
+                <span>{copiedText ? 'Summary copied' : 'Copy summary'}</span>
               </button>
             </div>
 
-            {/* Display Direct URL for Transparency */}
-            <div className="p-2.5 bg-black/[0.02] border border-black/10 font-mono text-[9px] text-black/60 truncate select-all flex items-center justify-between">
+            {/* Direct URL */}
+            <div className="veld-well px-3 py-2 font-mono text-[11px] text-[#4D6B59] dark:text-[#8CB89C] truncate select-all flex items-center justify-between gap-2">
               <span className="truncate">{shareUrl}</span>
-              <span className="font-bold text-black shrink-0 ml-2">[URL]</span>
+              <span className="veld-eyebrow shrink-0">URL</span>
             </div>
-
           </div>
-
         </div>
 
-        {/* Modal Bottom Footer */}
-        <div className="px-6 py-3 border-t border-black/10 flex items-center justify-between font-mono text-[9px] uppercase tracking-widest text-black/40 bg-black/[0.01]">
-          <span>LATENTSPACE // VERIFIED FRONTIER AI DISPATCH</span>
-          <button
-            onClick={onClose}
-            className="font-bold text-black hover:underline cursor-pointer"
-          >
-            [CLOSE]
+        {/* Footer */}
+        <div className="px-6 py-3 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] flex items-center justify-between text-[11.5px] text-[#647C6D] dark:text-[#8CB89C]">
+          <span>LatentSpace · Verified AI Dispatch</span>
+          <button type="button" onClick={onClose} className="veld-btn-ghost h-7 px-2.5 text-[11.5px]">
+            Close
           </button>
         </div>
-
       </div>
     </div>
   );

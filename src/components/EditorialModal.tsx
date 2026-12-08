@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Article, AISummary } from '@/types';
-import { ExternalLink, Share2 } from 'lucide-react';
+import { ExternalLink, Share2, Bookmark, BookmarkCheck, X, FileText } from 'lucide-react';
 import ArticleShareModal from './ArticleShareModal';
 import { getCompanyBrand, CompanyLogo } from './CompanyBrand';
 import PaperSignalsBar from './PaperSignalsBar';
@@ -40,7 +40,7 @@ function renderKeyPointText(point: string): React.ReactNode {
     const rest = boldPrefixMatch[2].trim();
     return (
       <>
-        <strong className="font-semibold text-black">{label}:</strong>{' '}
+        <strong className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">{label}:</strong>{' '}
         <span>{rest}</span>
       </>
     );
@@ -146,7 +146,7 @@ export default function EditorialModal({
     .filter(Boolean);
 
   const modalContent = (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/60 backdrop-blur-sm select-none animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#0B1B13]/45 backdrop-blur-md select-none animate-fade-in">
       <div
         className="fixed inset-0"
         onClick={(e) => {
@@ -155,44 +155,55 @@ export default function EditorialModal({
         }}
       />
 
-      {/* Reader Sheet */}
-      <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col bg-[#faf9f6] text-black border border-black z-10 overflow-hidden shadow-2xl animate-modal-in">
-
-        {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-black/10 font-mono text-[10px] tracking-widest text-black/60">
-          <div className="flex items-center gap-2.5">
-            <span className="font-bold text-black uppercase">[{article.source?.name || 'LATENTSPACE'}]</span>
+      {/* Frosted Reader Sheet */}
+      <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col veld-glass-strong rounded-[22px] text-[#14261B] dark:text-[#EAF6EC] z-10 overflow-hidden animate-modal-in">
+        {/* Top Control Bar */}
+        <div className="flex items-center justify-between gap-3 px-6 py-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="text-[12.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC] truncate">
+              {article.source?.name || 'LatentSpace'}
+            </span>
             {isEnriching ? (
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-black/5 text-black/70 border border-black/15 text-[9px] font-mono tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff8000] animate-pulse" />
-                EXTRACTING FULL BRIEFING...
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-[#FDF5E5] dark:bg-[#3A2B14]/75 text-[#8E540E] dark:text-[#E5B24C] border border-[#C47A1E]/25 text-[11px] font-medium shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C47A1E] dark:bg-[#E5B24C] animate-pulse" />
+                Extracting full brief…
               </span>
             ) : summary?.generatedWith === 'gemini' ? (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#00aa66]/10 text-[#00aa66] border border-[#00aa66]/30 text-[9px] font-mono font-bold tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00aa66]" />
-                VERIFIED BRIEF
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-[#E2F5E9] dark:bg-[#1B422A]/85 text-[#2C734B] dark:text-[#72C8A4] border border-[#2C734B]/22 text-[11px] font-medium shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2C734B] dark:bg-[#5CC486]" />
+                Verified brief
               </span>
             ) : null}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5 shrink-0">
             {onToggleBookmark && (
               <button
+                type="button"
                 onClick={() => onToggleBookmark(article.id)}
-                className={`cursor-pointer transition-colors uppercase font-mono ${
-                  isBookmarked ? 'text-black font-bold' : 'text-black/60 hover:text-black'
-                }`}
+                className="veld-btn-ghost h-8 px-2.5 text-[12px]"
               >
-                [{isBookmarked ? <><span className="text-[#ff8000]">★</span> SAVED</> : '+ SAVE'}]
+                {isBookmarked ? (
+                  <>
+                    <BookmarkCheck className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#72C8A4]" />
+                    <span>Saved</span>
+                  </>
+                ) : (
+                  <>
+                    <Bookmark className="w-3.5 h-3.5" />
+                    <span>Save</span>
+                  </>
+                )}
               </button>
             )}
 
             <button
+              type="button"
               onClick={() => setIsShareOpen(true)}
-              className="text-black/60 hover:text-black cursor-pointer transition-colors uppercase font-mono flex items-center gap-1.5"
+              className="veld-btn-ghost h-8 px-2.5 text-[12px]"
             >
               <Share2 className="w-3.5 h-3.5" />
-              <span>[SHARE]</span>
+              <span className="hidden sm:inline">Share</span>
             </button>
 
             <button
@@ -201,57 +212,59 @@ export default function EditorialModal({
                 e.stopPropagation();
                 onClose();
               }}
-              className="font-bold text-black hover:opacity-60 cursor-pointer uppercase font-mono ml-1"
+              className="veld-btn-ghost h-8 w-8 p-0"
+              aria-label="Close briefing"
             >
-              [CLOSE ✕]
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-10 space-y-8 select-text">
-
+        {/* Scrollable Editorial Body */}
+        <div className="flex-1 overflow-y-auto veld-scroll p-6 sm:p-9 space-y-7 select-text">
           <div className="space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase">
+            <div className="flex flex-wrap items-center gap-2 text-[12px]">
               <div
-                className="w-4 h-4 border flex items-center justify-center p-0.5 shrink-0"
+                className="w-5 h-5 rounded-[6px] border flex items-center justify-center p-0.5 shrink-0"
                 style={{ backgroundColor: brand.bgTint, borderColor: brand.borderColor }}
               >
-                <CompanyLogo brandId={brand.id} className="w-2.5 h-2.5" />
+                <CompanyLogo brandId={brand.id} className="w-3 h-3" />
               </div>
-              <span className="font-bold tracking-wider" style={{ color: brand.textColor }}>
-                {article.lab || 'FRONTIER LAB'}
-              </span>
+              {article.lab && (
+                <span className="font-semibold text-[#1F5134] dark:text-[#72C8A4]">
+                  {article.lab}
+                </span>
+              )}
               {article.arxivId && (
-                <span className="font-mono text-[9px] font-semibold text-black/40 ml-1">
-                  [{article.arxivId}]
+                <span className="font-mono tabular-nums text-[11px] text-[#4D6B59] dark:text-[#8CB89C] px-2 py-0.5 rounded-[7px] bg-[#F0F8F1]/80 dark:bg-[#132B1F]/70 border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.16]">
+                  {article.arxivId}
                 </span>
               )}
             </div>
 
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight leading-snug text-black">
+            <h2 className="text-xl sm:text-2xl md:text-[30px] font-semibold tracking-[-0.028em] leading-[1.2] text-[#14261B] dark:text-[#EAF6EC]">
               {article.title}
             </h2>
 
             {article.entryType === 'RESEARCH_PAPER' && article.arxivId && (
-              <PaperSignalsBar arxivId={article.arxivId} />
+              <div className="pt-1">
+                <PaperSignalsBar arxivId={article.arxivId} />
+              </div>
             )}
           </div>
 
           {/* 01: Comprehensive Information-Dense Briefing */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-black/50 shrink-0">
-                {'01 // SUMMARY'}
-              </span>
-              <div className="h-px flex-1 bg-black/10" />
+              <span className="veld-eyebrow shrink-0">01 · Summary</span>
+              <div className="h-px flex-1 bg-[#163E26]/[0.09] dark:bg-[#8ED29E]/[0.15]" />
             </div>
 
             <div className="space-y-4">
               {summaryParagraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="font-sans text-base sm:text-[17px] leading-[1.72] text-black/90 font-normal antialiased"
+                  className="text-[15.5px] sm:text-[16.5px] leading-[1.72] text-[#1D3426] dark:text-[#DCECE0] font-normal antialiased"
                 >
                   {paragraph}
                 </p>
@@ -261,21 +274,19 @@ export default function EditorialModal({
 
           {/* 02: High-Signal Factual Key Points */}
           {summary?.takeaways && summary.takeaways.length > 0 && (
-            <div className="space-y-4 pt-2">
+            <div className="space-y-4 pt-1">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-black/50 shrink-0">
-                  {'02 // KEY POINTS'}
-                </span>
-                <div className="h-px flex-1 bg-black/10" />
+                <span className="veld-eyebrow shrink-0">02 · Key Points</span>
+                <div className="h-px flex-1 bg-[#163E26]/[0.09] dark:bg-[#8ED29E]/[0.15]" />
               </div>
-              <ul className="space-y-3.5">
+              <ul className="space-y-3">
                 {summary.takeaways.map((point, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3.5 font-sans text-sm sm:text-[15.5px] leading-[1.62] text-black/85"
+                    className="veld-well p-3.5 flex items-start gap-3 text-[14px] sm:text-[15px] leading-[1.6] text-[#284031] dark:text-[#C4DEC9]"
                   >
-                    <span className="font-mono text-xs font-bold text-[#ff8000] mt-0.5 shrink-0">
-                      [{idx + 1}]
+                    <span className="w-5 h-5 rounded-full bg-[#DFF0E4] dark:bg-[#1B422A] text-[#154027] dark:text-[#72C8A4] font-mono tabular-nums text-[11px] font-semibold flex items-center justify-center mt-0.5 shrink-0">
+                      {idx + 1}
                     </span>
                     <span className="antialiased">{renderKeyPointText(point)}</span>
                   </li>
@@ -283,14 +294,12 @@ export default function EditorialModal({
               </ul>
             </div>
           )}
-
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-black/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[10px]">
-          <div className="flex items-center gap-3 text-black/50">
+        <div className="px-6 py-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#647C6D] dark:text-[#8CB89C] tabular-nums">
             <span>
-              RECORDED:{' '}
               {new Date(article.pubDate).toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'short',
@@ -299,21 +308,22 @@ export default function EditorialModal({
             </span>
             {article.author && article.author !== article.source?.name && (
               <>
-                <span>•</span>
-                <span>BY {article.author.toUpperCase()}</span>
+                <span>·</span>
+                <span>By {article.author}</span>
               </>
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {safePdfUrl && (
               <a
                 href={safePdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 font-bold uppercase text-black border border-black px-3.5 py-2 hover:bg-black hover:text-white transition-colors cursor-pointer text-[11px] tracking-wider"
+                className="veld-btn veld-btn-sm"
               >
-                <span>OPEN PDF ↗</span>
+                <FileText className="w-3.5 h-3.5" />
+                <span>Open PDF</span>
               </a>
             )}
 
@@ -322,19 +332,18 @@ export default function EditorialModal({
                 href={safeArticleLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 font-bold uppercase text-white bg-black px-4 py-2 hover:bg-[#ff8000] hover:text-black transition-all cursor-pointer shadow-sm text-[11px] tracking-wider"
+                className="veld-btn-primary veld-btn-sm"
               >
                 <span>
                   {article.entryType === 'RESEARCH_PAPER'
-                    ? 'VIEW ON ARXIV'
-                    : `READ ON ${article.source?.name || 'SOURCE'}`}
+                    ? 'View on arXiv'
+                    : `Read on ${article.source?.name || 'Source'}`}
                 </span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
         </div>
-
       </div>
 
       {/* Branded Article Share Modal */}
