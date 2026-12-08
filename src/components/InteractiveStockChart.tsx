@@ -307,20 +307,21 @@ export default function InteractiveStockChart({
     }));
   }, [showNewsPins, candles, correlatedArticles]);
 
-  // SVG Layout dimensions (crisp 900 x 400 coordinate system)
+  // SVG Layout dimensions (crisp 900 x 410 coordinate system)
   const SVG_W = 900;
   const SVG_H = showVolume ? 410 : 340;
   const PAD_LEFT = 14;
-  const PAD_RIGHT = activeCone.length > 0 ? 78 : 66;
+  const PAD_RIGHT = 66;
   const PAD_TOP = 20;
   const PRICE_H = showVolume ? 275 : 285;
   const VOL_GAP = 16;
   const VOL_H = showVolume ? 64 : 0;
   const PLOT_W = SVG_W - PAD_LEFT - PAD_RIGHT;
 
-  // Reserve 18% of horizontal width on the right for the 30-day XGBoost forecast cone
-  const coneWidthPx = activeCone.length > 0 ? Math.round(PLOT_W * 0.19) : 0;
-  const candleAreaW = PLOT_W - coneWidthPx;
+  // Reserve space on the right for the 30-day XGBoost forecast cone + clean gap before Y-axis ticks
+  const coneGapPx = activeCone.length > 0 ? 54 : 0;
+  const coneWidthPx = activeCone.length > 0 ? Math.round(PLOT_W * 0.17) : 0;
+  const candleAreaW = PLOT_W - coneWidthPx - coneGapPx;
 
   const { minY, maxY, maxVol } = useMemo(() => {
     let lo = Infinity;
@@ -651,7 +652,7 @@ export default function InteractiveStockChart({
       </div>
 
       {/* Main SVG Interactive Plot */}
-      <div className="relative p-2 sm:p-3 bg-[#faf9f6]/50">
+      <div className="relative p-2 sm:p-3 bg-[#faf9f6] dark:bg-[#0d0d10]">
         {tfError && (
           <div className="mb-2 px-3 py-1.5 border border-rose-600/40 bg-rose-500/10 text-rose-800 dark:text-rose-300 text-[10px] flex items-center justify-between">
             <span>{tfError}</span>
@@ -860,38 +861,70 @@ export default function InteractiveStockChart({
                     strokeDasharray="5 3"
                   />
 
-                  {/* Bull / Base / Bear target markers */}
+                  {/* Bull / Base / Bear target markers with solid pill labels separated from Y-axis */}
                   <circle cx={coneGeometry.endX} cy={coneGeometry.highY} r="3" fill="#059669" />
                   <circle cx={coneGeometry.endX} cy={coneGeometry.baseY} r="3.5" fill="#ff8000" />
                   <circle cx={coneGeometry.endX} cy={coneGeometry.lowY} r="3" fill="#e11d48" />
 
-                  <text
-                    x={coneGeometry.endX + 6}
-                    y={coneGeometry.highY + 3}
-                    fontSize="9"
-                    fontWeight="700"
-                    fill="#059669"
-                  >
-                    +${coneGeometry.lastPt.high.toFixed(0)}
-                  </text>
-                  <text
-                    x={coneGeometry.endX + 6}
-                    y={coneGeometry.baseY + 3}
-                    fontSize="9"
-                    fontWeight="800"
-                    fill="#ff8000"
-                  >
-                    30D ${coneGeometry.lastPt.base.toFixed(0)}
-                  </text>
-                  <text
-                    x={coneGeometry.endX + 6}
-                    y={coneGeometry.lowY + 3}
-                    fontSize="9"
-                    fontWeight="700"
-                    fill="#e11d48"
-                  >
-                    -${coneGeometry.lastPt.low.toFixed(0)}
-                  </text>
+                  <g>
+                    <rect
+                      x={coneGeometry.endX + 5}
+                      y={coneGeometry.highY - 7}
+                      width="44"
+                      height="14"
+                      rx="2"
+                      fill="#059669"
+                    />
+                    <text
+                      x={coneGeometry.endX + 8}
+                      y={coneGeometry.highY + 3}
+                      fontSize="8.5"
+                      fontWeight="700"
+                      fill="#ffffff"
+                    >
+                      ${coneGeometry.lastPt.high.toFixed(0)}
+                    </text>
+                  </g>
+
+                  <g>
+                    <rect
+                      x={coneGeometry.endX + 5}
+                      y={coneGeometry.baseY - 7}
+                      width="44"
+                      height="14"
+                      rx="2"
+                      fill="#ff8000"
+                    />
+                    <text
+                      x={coneGeometry.endX + 8}
+                      y={coneGeometry.baseY + 3}
+                      fontSize="8.5"
+                      fontWeight="800"
+                      fill="#000000"
+                    >
+                      ${coneGeometry.lastPt.base.toFixed(0)}
+                    </text>
+                  </g>
+
+                  <g>
+                    <rect
+                      x={coneGeometry.endX + 5}
+                      y={coneGeometry.lowY - 7}
+                      width="44"
+                      height="14"
+                      rx="2"
+                      fill="#e11d48"
+                    />
+                    <text
+                      x={coneGeometry.endX + 8}
+                      y={coneGeometry.lowY + 3}
+                      fontSize="8.5"
+                      fontWeight="700"
+                      fill="#ffffff"
+                    >
+                      ${coneGeometry.lastPt.low.toFixed(0)}
+                    </text>
+                  </g>
                 </g>
               )}
 
