@@ -54,16 +54,16 @@ function BinaryTreeNodeView({
     const val = node.leafValue ?? node.expectedValue;
     return (
       <div
-        className={`p-2 border text-center font-mono text-[10px] transition-all ${
+        className={`p-2.5 rounded-[11px] border text-center font-mono text-[10.5px] tabular-nums transition-all ${
           onActivePath
-            ? 'border-[#ff8000] bg-[#ff8000]/15 text-black font-bold ring-1 ring-[#ff8000]/40'
-            : 'border-black/20 bg-black/[0.02] text-black/50 opacity-65'
+            ? 'border-[#E5B24C]/60 bg-[#E5B24C]/18 text-[#F8E7B4] font-semibold ring-1 ring-[#E5B24C]/30'
+            : 'border-[#8ED29E]/14 bg-[#0B1B13]/60 text-[#7EA38D] opacity-60'
         }`}
       >
         <div className="text-[9px] uppercase tracking-wider">
-          {onActivePath ? '✓ LEAF HIT' : 'LEAF'}
+          {onActivePath ? '✓ Leaf Hit' : 'Leaf'}
         </div>
-        <div className="text-xs font-black mt-0.5">
+        <div className="text-[12px] font-bold mt-0.5">
           {val >= 0 ? '+' : ''}
           {val.toFixed(4)}
         </div>
@@ -77,22 +77,24 @@ function BinaryTreeNodeView({
   return (
     <div className="flex flex-col items-center w-full">
       <div
-        className={`w-full max-w-[260px] p-2 border text-center font-mono text-[10px] ${
+        className={`w-full max-w-[260px] p-2.5 rounded-[12px] border text-center font-mono text-[10.5px] tabular-nums ${
           onActivePath
-            ? 'border-black bg-white text-black shadow-xs'
-            : 'border-black/20 bg-black/[0.02] text-black/50 opacity-65'
+            ? 'border-[#8ED29E]/35 bg-[#163626]/90 text-[#EAF6EC] shadow-xs'
+            : 'border-[#8ED29E]/12 bg-[#0B1B13]/60 text-[#7EA38D] opacity-60'
         }`}
       >
         {isRoot && (
-          <span className="text-[8px] uppercase tracking-widest text-[#d96c00] dark:text-[#ff9933] font-bold block">
-            ROOT SPLIT
+          <span className="text-[8.5px] uppercase tracking-widest text-[#E5B24C] font-semibold block mb-0.5">
+            Root Split
           </span>
         )}
-        <div className="font-bold text-[11px] truncate">{node.humanLabel || node.featureKey}</div>
-        <div className="text-[10px] text-black/70 mt-0.5">
+        <div className="font-sans font-semibold text-[11.5px] truncate">
+          {node.humanLabel || node.featureKey}
+        </div>
+        <div className="text-[10px] text-[#9BC0A8] mt-0.5">
           Split ≤ {formatThresholdVal(node.featureKey, node.threshold)}
           {onActivePath && node.actualValue !== undefined && (
-            <span className="block text-[9px] font-bold text-[#d96c00] dark:text-[#ff9933] mt-0.5">
+            <span className="block text-[9.5px] font-semibold text-[#E5B24C] mt-0.5">
               Actual: {formatThresholdVal(node.featureKey, node.actualValue)}
             </span>
           )}
@@ -100,40 +102,34 @@ function BinaryTreeNodeView({
       </div>
 
       {/* Connector lines */}
-      <div className="w-px h-3 bg-black/25" />
-      <div className="w-3/4 h-px bg-black/25" />
+      <div className="w-px h-3 bg-[#8ED29E]/25" />
+      <div className="w-3/4 h-px bg-[#8ED29E]/25" />
 
       <div className="grid grid-cols-2 gap-2.5 w-full pt-2">
         <div className="flex flex-col items-center">
           <span
-            className={`text-[8px] font-mono font-bold px-1.5 py-0.5 mb-1 border ${
+            className={`text-[8.5px] font-mono font-semibold px-2 py-0.5 mb-1.5 rounded-[6px] border ${
               onActivePath && wentLeft
-                ? 'border-[#ff8000] bg-[#ff8000]/15 text-black'
-                : 'border-black/15 text-black/45'
+                ? 'border-[#E5B24C]/55 bg-[#E5B24C]/18 text-[#F8E7B4]'
+                : 'border-[#8ED29E]/15 text-[#7EA38D]'
             }`}
           >
             YES (≤)
           </span>
-          <BinaryTreeNodeView
-            node={node.left!}
-            onActivePath={onActivePath && wentLeft}
-          />
+          <BinaryTreeNodeView node={node.left!} onActivePath={onActivePath && wentLeft} />
         </div>
 
         <div className="flex flex-col items-center">
           <span
-            className={`text-[8px] font-mono font-bold px-1.5 py-0.5 mb-1 border ${
+            className={`text-[8.5px] font-mono font-semibold px-2 py-0.5 mb-1.5 rounded-[6px] border ${
               onActivePath && wentRight
-                ? 'border-[#ff8000] bg-[#ff8000]/15 text-black'
-                : 'border-black/15 text-black/45'
+                ? 'border-[#E5B24C]/55 bg-[#E5B24C]/18 text-[#F8E7B4]'
+                : 'border-[#8ED29E]/15 text-[#7EA38D]'
             }`}
           >
             NO (&gt;)
           </span>
-          <BinaryTreeNodeView
-            node={node.right!}
-            onActivePath={onActivePath && wentRight}
-          />
+          <BinaryTreeNodeView node={node.right!} onActivePath={onActivePath && wentRight} />
         </div>
       </div>
     </div>
@@ -143,58 +139,61 @@ function BinaryTreeNodeView({
 function EmbeddedNewsEvidence({ articles }: { articles: NewsCatalyst[] }) {
   if (!articles || articles.length === 0) {
     return (
-      <div className="mt-3 p-2.5 border border-dashed border-black/20 bg-black/[0.02] text-[11px] font-sans text-black/60">
+      <div className="mt-3 p-3 rounded-[11px] border border-dashed border-[#163E26]/[0.16] dark:border-[#8ED29E]/[0.18] bg-[#F0F8F1]/60 dark:bg-[#0E2218]/60 text-[12px] text-[#4D6B59] dark:text-[#9BC0A8]">
         No direct financial headlines or research papers matched this company today, so the News branch kept the probability unchanged (0.0% pts).
       </div>
     );
   }
 
   return (
-    <div className="mt-3 pt-3 border-t border-black/15 space-y-2">
-      <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-black/70">
-        <span className="flex items-center gap-1.5">
-          <Newspaper className="w-3.5 h-3.5 text-[#ff8000]" />
-          <span>Exact News &amp; Research Behind This Step ({articles.length})</span>
+    <div className="mt-3 pt-3 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.12] space-y-2">
+      <div className="flex items-center justify-between">
+        <span className="veld-eyebrow flex items-center gap-1.5">
+          <Newspaper className="w-3.5 h-3.5 text-[#C47A1E] dark:text-[#E5B24C]" />
+          <span>Exact News Behind This Step ({articles.length})</span>
         </span>
-        <span className="text-black/50">Click headline to open</span>
+        <span className="text-[11px] text-[#647C6D] dark:text-[#8CB89C]">Click headline to read</span>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         {articles.slice(0, 6).map((art, i) => {
           const pts = art.modelImpactPctPts ?? 0;
-          const isBull = (art.sentimentLabel || (art.sentiment >= 0.15 ? 'BULLISH' : art.sentiment <= -0.15 ? 'BEARISH' : 'NEUTRAL')) === 'BULLISH';
-          const isBear = (art.sentimentLabel || (art.sentiment >= 0.15 ? 'BULLISH' : art.sentiment <= -0.15 ? 'BEARISH' : 'NEUTRAL')) === 'BEARISH';
+          const label =
+            art.sentimentLabel ||
+            (art.sentiment >= 0.15 ? 'BULLISH' : art.sentiment <= -0.15 ? 'BEARISH' : 'NEUTRAL');
+          const isBull = label === 'BULLISH';
+          const isBear = label === 'BEARISH';
           const badgeClasses = isBull
-            ? 'border-emerald-600/35 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+            ? 'border-[#2C734B]/24 bg-[#E2F5E9]/85 text-[#1B5736] dark:border-[#5CC486]/30 dark:bg-[#1B422A]/75 dark:text-[#7CE0A1]'
             : isBear
-              ? 'border-rose-600/35 bg-rose-500/10 text-rose-800 dark:text-rose-300'
-              : 'border-black/20 bg-black/5 text-black/70';
+              ? 'border-[#C24B30]/24 bg-[#FDF1EC]/90 text-[#96341E] dark:border-[#E67658]/30 dark:bg-[#3A1D16]/75 dark:text-[#F09A82]'
+              : 'border-[#163E26]/14 bg-[#F0F8F1]/75 text-[#4D6B59] dark:border-[#8ED29E]/16 dark:bg-[#132B1F]/70 dark:text-[#9BC0A8]';
 
           const safeHref = art.url && /^https?:\/\//i.test(art.url) ? art.url : undefined;
 
           return (
             <div
               key={`${art.articleId}-${i}`}
-              className="p-2.5 border border-black/15 bg-white text-xs flex flex-col gap-1.5"
+              className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.13] bg-white/78 dark:bg-[#11271C]/72 text-xs flex flex-col gap-1.5"
             >
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start justify-between gap-2.5">
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap mb-1 font-mono text-[9px]">
+                  <div className="flex items-center gap-1.5 flex-wrap mb-1 text-[10px] font-medium">
                     <span
-                      className={`px-1.5 py-0.5 border font-bold ${
+                      className={`px-1.5 py-0.5 rounded-[6px] border ${
                         art.stream === 'MARKET_NEWS'
-                          ? 'border-[#ff8000]/50 bg-[#ff8000]/10 text-[#b85a00] dark:text-[#ff9933]'
-                          : 'border-blue-600/35 bg-blue-500/10 text-blue-800 dark:text-blue-300'
+                          ? 'border-[#C47A1E]/26 bg-[#FDF5E5]/90 text-[#8E540E] dark:border-[#E5B24C]/30 dark:bg-[#362812]/75 dark:text-[#F0CA7B]'
+                          : 'border-[#297B9F]/24 bg-[#E2F4FA]/85 text-[#1D5A76] dark:border-[#58B4D4]/30 dark:bg-[#163442]/75 dark:text-[#8CD2EC]'
                       }`}
                     >
-                      {art.stream === 'MARKET_NEWS' ? 'LIVE MARKET' : 'AI RESEARCH'}
+                      {art.stream === 'MARKET_NEWS' ? 'Live Market' : 'AI Research'}
                     </span>
                     {art.matchType && (
-                      <span className="px-1.5 py-0.5 border border-black/15 bg-black/[0.03] text-black/65 font-bold">
+                      <span className="px-1.5 py-0.5 rounded-[6px] border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.14] bg-[#F0F8F1]/75 dark:bg-[#153123]/75 text-[#4D6B59] dark:text-[#9BC0A8]">
                         {art.matchType}
                       </span>
                     )}
-                    <span className="text-black/55">
+                    <span className="text-[#647C6D] dark:text-[#8CB89C]">
                       {art.sourceName} {art.ageLabel ? `· ${art.ageLabel}` : ''}
                     </span>
                   </div>
@@ -204,31 +203,33 @@ function EmbeddedNewsEvidence({ articles }: { articles: NewsCatalyst[] }) {
                       href={safeHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-sans font-bold text-xs text-black hover:underline inline-flex items-start gap-1 leading-snug"
+                      className="font-medium text-[12.5px] text-[#14261B] dark:text-[#EAF6EC] hover:text-[#2F6140] dark:hover:text-[#7CE0A1] inline-flex items-start gap-1 leading-snug"
                     >
                       <span>{art.title}</span>
-                      <ExternalLink className="w-3 h-3 shrink-0 mt-0.5 text-black/45" />
+                      <ExternalLink className="w-3 h-3 shrink-0 mt-0.5 opacity-55" />
                     </a>
                   ) : (
-                    <span className="font-sans font-bold text-xs text-black leading-snug block">
+                    <span className="font-medium text-[12.5px] text-[#14261B] dark:text-[#EAF6EC] leading-snug block">
                       {art.title}
                     </span>
                   )}
                 </div>
 
-                <div className={`shrink-0 px-2 py-1 border font-mono text-[10px] font-bold text-right ${badgeClasses}`}>
-                  <div>{isBull ? 'BULLISH' : isBear ? 'BEARISH' : 'NEUTRAL'}</div>
-                  <div className="text-[11px] font-black">{formatImpactPts(pts)}</div>
+                <div
+                  className={`shrink-0 px-2 py-1 rounded-[8px] border font-mono text-[10px] font-semibold tabular-nums text-right ${badgeClasses}`}
+                >
+                  <div>{isBull ? 'Bullish' : isBear ? 'Bearish' : 'Neutral'}</div>
+                  <div className="text-[11px]">{formatImpactPts(pts)}</div>
                 </div>
               </div>
 
               {art.sentimentDrivers && art.sentimentDrivers.length > 0 && (
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[9px] font-mono text-black/50 uppercase">Why:</span>
+                  <span className="text-[10px] text-[#647C6D] dark:text-[#8CB89C]">Drivers:</span>
                   {art.sentimentDrivers.map((drv, dIdx) => (
                     <span
                       key={dIdx}
-                      className="text-[9px] font-mono px-1.5 py-0.5 bg-black/5 border border-black/15 text-black/80"
+                      className="text-[10px] font-mono px-1.5 py-0.5 rounded-[6px] bg-[#F0F8F1]/80 dark:bg-[#153123]/75 border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] text-[#3D5546] dark:text-[#CBEAD3]"
                     >
                       {drv}
                     </span>
@@ -280,108 +281,110 @@ export default function DecisionTreeVisualizer({
   const selectedTree = tree.trainedTrees[selectedTreeIdx] || tree.trainedTrees[0];
 
   return (
-    <div className="my-6 border-2 border-black bg-[#faf9f6] p-4 sm:p-6 font-mono">
-      {/* Header + Mode Switch */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-black/15">
+    <div className="veld-glass p-5 sm:p-6">
+      {/* Header + Segmented Mode Switch */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
         <div>
-          <div className="flex items-center gap-2 text-xs font-black text-black uppercase tracking-wider">
-            <GitBranch className="w-4 h-4 text-[#ff8000]" />
-            <span>[OPEN GLASS-BOX DECISION TREE // HOW THIS PREDICTION WAS MADE]</span>
+          <div className="veld-eyebrow flex items-center gap-1.5">
+            <GitBranch className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#6EA456]" />
+            <span>Glass-Box Decision Tree</span>
           </div>
-          <p className="font-sans text-xs text-black/70 mt-1">
-            Full step-by-step transparency showing every checkpoint, rule, and news article used for <strong>${stock.symbol}</strong>.
-          </p>
+          <h2 className="text-[18px] font-semibold tracking-[-0.025em] text-[#14261B] dark:text-[#EAF6EC] mt-0.5">
+            How the forecast for ${stock.symbol} was built
+          </h2>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Decision tree view mode">
+        <div
+          className="inline-flex items-center rounded-[11px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#D9EAE0]/[0.58] dark:bg-[#132B1F]/[0.82] p-[3px] shrink-0"
+          role="tablist"
+          aria-label="Decision tree view mode"
+        >
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === 'plain'}
             onClick={() => setViewMode('plain')}
-            className={`px-2.5 py-1.5 border text-[10px] font-bold tracking-wider cursor-pointer transition-colors ${
+            className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium transition-all cursor-pointer ${
               viewMode === 'plain'
-                ? 'border-black bg-black text-[#faf9f6]'
-                : 'border-black/30 bg-white text-black hover:border-black'
+                ? 'bg-white/[0.95] dark:bg-[#1F4B33] text-[#14261B] dark:text-[#F2FAF4] shadow-xs'
+                : 'text-[#486253] dark:text-[#9BC0A8] hover:text-[#14261B] dark:hover:text-[#EAF6EC]'
             }`}
           >
-            [PLAIN ENGLISH TREE]
+            Plain English
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === 'technical'}
             onClick={() => setViewMode('technical')}
-            className={`px-2.5 py-1.5 border text-[10px] font-bold tracking-wider cursor-pointer transition-colors ${
+            className={`px-3 py-1.5 rounded-[8px] text-[12px] font-medium transition-all cursor-pointer ${
               viewMode === 'technical'
-                ? 'border-black bg-black text-[#faf9f6]'
-                : 'border-black/30 bg-white text-black hover:border-black'
+                ? 'bg-white/[0.95] dark:bg-[#1F4B33] text-[#14261B] dark:text-[#F2FAF4] shadow-xs'
+                : 'text-[#486253] dark:text-[#9BC0A8] hover:text-[#14261B] dark:hover:text-[#EAF6EC]'
             }`}
           >
-            [RAW XGBOOST TREES]
+            Raw XGBoost Trees
           </button>
         </div>
       </div>
 
       {viewMode === 'plain' ? (
-        <div className="pt-5 space-y-6">
+        <div className="pt-5 space-y-5 veld-view-enter">
           {/* 1. Calibrated Upside vs Downside Odds Meter */}
-          <div className="p-4 border-2 border-black bg-white">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div className="veld-cloud-glow rounded-[16px] border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.14] p-4 sm:p-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
               <div>
-                <div className="flex items-center gap-2 flex-wrap mb-1">
-                  <span className="text-[10px] uppercase tracking-widest text-black/55 font-bold">
-                    FINAL MODEL VERDICT · {tree.horizonLabel}
-                  </span>
-                  <span className="px-1.5 py-0.5 border border-black bg-black text-[#faf9f6] text-[9px] font-black">
-                    {pred.confidencePercent}% CONFIDENCE
+                <div className="flex items-center gap-2 flex-wrap mb-1.5">
+                  <span className="veld-eyebrow">Model Verdict · {tree.horizonLabel}</span>
+                  <span className="px-2 py-0.5 rounded-[7px] bg-[#DFF0E4] dark:bg-[#1B422A] border border-[#2F6140]/20 dark:border-[#6EA456]/30 font-mono text-[10.5px] font-semibold tabular-nums text-[#154027] dark:text-[#CBEAD3]">
+                    {pred.confidencePercent}% certainty
                   </span>
                 </div>
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center gap-2.5 flex-wrap">
                   <span
-                    className={`px-2 py-0.5 border text-xs font-black ${
+                    className={`px-2.5 py-1 rounded-[9px] border font-mono text-[12px] font-semibold tabular-nums ${
                       isBullLean
-                        ? 'border-emerald-600/50 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300'
+                        ? 'border-[#2C734B]/24 bg-[#E2F5E9]/85 text-[#1B5736] dark:border-[#5CC486]/30 dark:bg-[#1B422A]/75 dark:text-[#7CE0A1]'
                         : isBearLean
-                          ? 'border-rose-600/50 bg-rose-500/12 text-rose-800 dark:text-rose-300'
-                          : 'border-blue-600/40 bg-blue-500/10 text-blue-800 dark:text-blue-300'
+                          ? 'border-[#C24B30]/24 bg-[#FDF1EC]/90 text-[#96341E] dark:border-[#E67658]/30 dark:bg-[#3A1D16]/75 dark:text-[#F09A82]'
+                          : 'border-[#297B9F]/22 bg-[#E2F4FA]/85 text-[#1D5A76] dark:border-[#58B4D4]/30 dark:bg-[#163442]/75 dark:text-[#8CD2EC]'
                     }`}
                   >
                     {isBullLean
-                      ? `↑ PREDICTED RISE ${exp30d >= 0 ? '+' : ''}${exp30d.toFixed(1)}% (30D)`
+                      ? `↑ Rise ${exp30d >= 0 ? '+' : ''}${exp30d.toFixed(1)}% (30D)`
                       : isBearLean
-                        ? `↓ PREDICTED DROP ${exp30d.toFixed(1)}% (30D)`
-                        : `↔ SIDEWAYS ${exp30d >= 0 ? '+' : ''}${exp30d.toFixed(1)}% (30D)`}
+                        ? `↓ Drop ${exp30d.toFixed(1)}% (30D)`
+                        : `↔ Sideways ${exp30d >= 0 ? '+' : ''}${exp30d.toFixed(1)}% (30D)`}
                   </span>
-                  <span className="text-xs font-bold text-black">
-                    TARGET: ${targetPrice.toFixed(2)} · 5D EST: {exp5d >= 0 ? '+' : ''}
+                  <span className="font-mono text-[12px] tabular-nums font-medium text-[#3D5546] dark:text-[#CBEAD3]">
+                    Target ${targetPrice.toFixed(2)} · 5D {exp5d >= 0 ? '+' : ''}
                     {exp5d.toFixed(1)}%
                   </span>
                 </div>
-                <h3 className="text-sm sm:text-base font-black text-black mt-1.5">
+                <h3 className="text-[15px] font-semibold tracking-[-0.015em] text-[#14261B] dark:text-[#EAF6EC] mt-2">
                   {tree.verdictHeadline}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0">
+              <div className="flex items-center gap-4 shrink-0 font-mono tabular-nums">
                 <div className="text-right">
-                  <span className="text-[9px] text-black/55 block">UPSIDE ODDS</span>
+                  <span className="veld-eyebrow block">Upside</span>
                   <span
-                    className={`text-xl font-black ${
+                    className={`text-[22px] font-semibold ${
                       isBullLean
-                        ? 'text-emerald-700 dark:text-emerald-400'
+                        ? 'text-[#2C734B] dark:text-[#5CC486]'
                         : isBearLean
-                          ? 'text-rose-700 dark:text-rose-400'
-                          : 'text-black'
+                          ? 'text-[#C24B30] dark:text-[#E67658]'
+                          : 'text-[#14261B] dark:text-[#EAF6EC]'
                     }`}
                   >
                     {upProb.toFixed(1)}%
                   </span>
                 </div>
-                <div className="h-8 w-px bg-black/15" />
+                <div className="h-8 w-px bg-[#163E26]/[0.12] dark:bg-[#8ED29E]/[0.16]" />
                 <div className="text-right">
-                  <span className="text-[9px] text-black/55 block">DOWNSIDE ODDS</span>
-                  <span className="text-xl font-black text-black/80">
+                  <span className="veld-eyebrow block">Downside</span>
+                  <span className="text-[22px] font-semibold text-[#3D5546] dark:text-[#B7D3BF]">
                     {downProb.toFixed(1)}%
                   </span>
                 </div>
@@ -389,55 +392,58 @@ export default function DecisionTreeVisualizer({
             </div>
 
             {/* Visual Odds Gauge Bar */}
-            <div className="relative h-4 w-full border border-black/30 bg-black/5 overflow-hidden">
+            <div className="relative h-3 w-full rounded-full bg-[#163E26]/[0.09] dark:bg-[#8ED29E]/[0.14] overflow-hidden">
               <div
-                className={`h-full transition-all duration-300 ${
+                className={`h-full rounded-full transition-all duration-300 ${
                   isBullLean
-                    ? 'bg-emerald-600/80'
+                    ? 'bg-[#2C734B] dark:bg-[#5CC486]'
                     : isBearLean
-                      ? 'bg-rose-600/75'
-                      : 'bg-blue-600/70'
+                      ? 'bg-[#C24B30] dark:bg-[#E67658]'
+                      : 'bg-[#297B9F] dark:bg-[#58B4D4]'
                 }`}
                 style={{ width: `${upProb}%` }}
               />
-              {/* 50% coin-flip marker */}
               <div
-                className="absolute top-0 bottom-0 w-0.5 bg-black z-10"
+                className="absolute top-0 bottom-0 w-0.5 bg-[#14261B]/55 dark:bg-[#EAF6EC]/60 z-10"
                 style={{ left: '50%' }}
                 title="50% Neutral Baseline"
               />
             </div>
-            <div className="flex justify-between text-[9px] text-black/55 mt-1 font-bold">
-              <span>0% BEARISH</span>
-              <span>50% COIN FLIP</span>
-              <span>100% BULLISH</span>
+            <div className="flex justify-between font-mono text-[10px] text-[#647C6D] dark:text-[#8CB89C] mt-1.5">
+              <span>0% Bearish</span>
+              <span>50% Coin Flip</span>
+              <span>100% Bullish</span>
             </div>
 
-            <p className="mt-3 font-sans text-xs sm:text-sm text-black/85 leading-relaxed">
+            <p className="mt-3 text-[13px] text-[#3D5546] dark:text-[#B7D3BF] leading-relaxed">
               {tree.verdictSummary}
             </p>
           </div>
 
           {/* 2. Bull vs Bear Tug-of-War Summary */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 border border-emerald-600/40 bg-emerald-500/[0.06]">
-              <div className="flex items-center gap-1.5 text-xs font-black text-emerald-800 dark:text-emerald-300 uppercase pb-2 mb-2.5 border-b border-emerald-600/20">
+            <div className="p-4 rounded-[16px] border border-[#2C734B]/22 bg-[#E2F5E9]/55 dark:border-[#5CC486]/24 dark:bg-[#163626]/65">
+              <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1B5736] dark:text-[#7CE0A1] pb-2 mb-2.5 border-b border-[#2C734B]/16 dark:border-[#5CC486]/18">
                 <TrendingUp className="w-4 h-4" />
-                <span>Pushing Odds UP (Bullish Drivers)</span>
+                <span>Pushing Odds Up</span>
               </div>
               {tree.bullishFactors.length === 0 ? (
-                <p className="font-sans text-xs text-black/60 italic">
+                <p className="text-[12.5px] text-[#4D6B59] dark:text-[#9BC0A8]">
                   No major positive drivers are pushing odds upward right now.
                 </p>
               ) : (
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {tree.bullishFactors.map((f) => (
-                    <li key={f.id} className="flex items-start justify-between gap-2 text-xs">
-                      <div className="font-sans">
-                        <span className="font-bold text-black block">{f.label}</span>
-                        <span className="text-[11px] text-black/70">{f.plainExplanation}</span>
+                    <li key={f.id} className="flex items-start justify-between gap-2 text-[12.5px]">
+                      <div>
+                        <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC] block">
+                          {f.label}
+                        </span>
+                        <span className="text-[11.5px] text-[#4D6B59] dark:text-[#9BC0A8]">
+                          {f.plainExplanation}
+                        </span>
                       </div>
-                      <span className="shrink-0 px-1.5 py-0.5 border border-emerald-600/40 bg-white font-mono text-[10px] font-black text-emerald-800 dark:text-emerald-300">
+                      <span className="shrink-0 px-2 py-0.5 rounded-[7px] border border-[#2C734B]/24 bg-white/85 dark:bg-[#11271C]/85 font-mono text-[10.5px] font-semibold tabular-nums text-[#1B5736] dark:text-[#7CE0A1]">
                         {formatImpactPts(f.impactPctPts)}
                       </span>
                     </li>
@@ -446,24 +452,28 @@ export default function DecisionTreeVisualizer({
               )}
             </div>
 
-            <div className="p-4 border border-rose-600/40 bg-rose-500/[0.06]">
-              <div className="flex items-center gap-1.5 text-xs font-black text-rose-800 dark:text-rose-300 uppercase pb-2 mb-2.5 border-b border-rose-600/20">
+            <div className="p-4 rounded-[16px] border border-[#C24B30]/22 bg-[#FDF1EC]/65 dark:border-[#E67658]/24 dark:bg-[#331B15]/60">
+              <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#96341E] dark:text-[#F09A82] pb-2 mb-2.5 border-b border-[#C24B30]/16 dark:border-[#E67658]/18">
                 <TrendingDown className="w-4 h-4" />
-                <span>Pulling Odds DOWN (Bearish Drivers)</span>
+                <span>Pulling Odds Down</span>
               </div>
               {tree.bearishFactors.length === 0 ? (
-                <p className="font-sans text-xs text-black/60 italic">
+                <p className="text-[12.5px] text-[#4D6B59] dark:text-[#9BC0A8]">
                   No major negative drivers are pulling odds downward right now.
                 </p>
               ) : (
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {tree.bearishFactors.map((f) => (
-                    <li key={f.id} className="flex items-start justify-between gap-2 text-xs">
-                      <div className="font-sans">
-                        <span className="font-bold text-black block">{f.label}</span>
-                        <span className="text-[11px] text-black/70">{f.plainExplanation}</span>
+                    <li key={f.id} className="flex items-start justify-between gap-2 text-[12.5px]">
+                      <div>
+                        <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC] block">
+                          {f.label}
+                        </span>
+                        <span className="text-[11.5px] text-[#4D6B59] dark:text-[#9BC0A8]">
+                          {f.plainExplanation}
+                        </span>
                       </div>
-                      <span className="shrink-0 px-1.5 py-0.5 border border-rose-600/40 bg-white font-mono text-[10px] font-black text-rose-800 dark:text-rose-300">
+                      <span className="shrink-0 px-2 py-0.5 rounded-[7px] border border-[#C24B30]/24 bg-white/85 dark:bg-[#11271C]/85 font-mono text-[10.5px] font-semibold tabular-nums text-[#96341E] dark:text-[#F09A82]">
                         {formatImpactPts(f.impactPctPts)}
                       </span>
                     </li>
@@ -476,12 +486,10 @@ export default function DecisionTreeVisualizer({
           {/* 3. Visual 5-Stage Branching Decision Tree */}
           <div>
             {/* Root Node */}
-            <div className="max-w-xl mx-auto p-3 border-2 border-black bg-white text-center">
-              <span className="text-[9px] uppercase tracking-widest text-black/55 font-bold block">
-                DECISION TREE ROOT · HISTORICAL STARTING POINT
-              </span>
-              <span className="text-sm font-black text-black">
-                START AT {tree.baseProbabilityPct.toFixed(1)}% BASELINE ODDS FOR ${stock.symbol}
+            <div className="max-w-xl mx-auto p-3.5 rounded-[14px] border border-[#163E26]/[0.12] dark:border-[#8ED29E]/[0.16] bg-white/80 dark:bg-[#132B1F]/80 text-center shadow-soft">
+              <span className="veld-eyebrow block">Decision Tree Root · Baseline</span>
+              <span className="font-mono text-[14px] font-semibold tabular-nums text-[#14261B] dark:text-[#EAF6EC]">
+                Start at {tree.baseProbabilityPct.toFixed(1)}% baseline odds for ${stock.symbol}
               </span>
             </div>
 
@@ -489,106 +497,109 @@ export default function DecisionTreeVisualizer({
               const stepTone =
                 step.sentiment === 'BULLISH'
                   ? {
-                      border: 'border-emerald-600/60',
-                      bg: 'bg-emerald-500/[0.06]',
-                      badge: 'border-emerald-600/40 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
+                      border: 'border-[#2C734B]/35 dark:border-[#5CC486]/35',
+                      bg: 'bg-[#E2F5E9]/55 dark:bg-[#163626]/65',
+                      badge:
+                        'border-[#2C734B]/24 bg-[#E2F5E9]/85 text-[#1B5736] dark:border-[#5CC486]/30 dark:bg-[#1B422A]/75 dark:text-[#7CE0A1]',
                     }
                   : step.sentiment === 'BEARISH'
                     ? {
-                        border: 'border-rose-600/60',
-                        bg: 'bg-rose-500/[0.06]',
-                        badge: 'border-rose-600/40 bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                        border: 'border-[#C24B30]/35 dark:border-[#E67658]/35',
+                        bg: 'bg-[#FDF1EC]/65 dark:bg-[#331B15]/60',
+                        badge:
+                          'border-[#C24B30]/24 bg-[#FDF1EC]/90 text-[#96341E] dark:border-[#E67658]/30 dark:bg-[#3A1D16]/75 dark:text-[#F09A82]',
                       }
                     : {
-                        border: 'border-black/40',
-                        bg: 'bg-black/[0.03]',
-                        badge: 'border-black/25 bg-black/5 text-black/75',
+                        border: 'border-[#163E26]/[0.16] dark:border-[#8ED29E]/[0.20]',
+                        bg: 'bg-[#F0F8F1]/65 dark:bg-[#132B1F]/65',
+                        badge:
+                          'border-[#163E26]/[0.14] bg-[#F0F8F1]/80 text-[#3D5546] dark:border-[#8ED29E]/[0.18] dark:bg-[#153123]/75 dark:text-[#CBEAD3]',
                       };
 
               return (
                 <div key={step.id} className="flex flex-col items-center">
-                  {/* Connector line */}
-                  <div className="flex flex-col items-center py-1 text-black/40">
-                    <div className="w-0.5 h-4 bg-black/25" />
+                  <div className="flex flex-col items-center py-1 text-[#4D6B59]/50 dark:text-[#8CB89C]/50">
+                    <div className="w-0.5 h-3.5 bg-[#2F6140]/25 dark:bg-[#8ED29E]/25" />
                     <ArrowDown className="w-3.5 h-3.5 -mt-1" />
                   </div>
 
                   {/* Decision Node Card */}
-                  <div className="w-full border-2 border-black bg-white p-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-black/10">
+                  <div className="w-full rounded-[16px] border border-[#163E26]/[0.11] dark:border-[#8ED29E]/[0.15] bg-white/82 dark:bg-[#11271C]/78 p-4 shadow-soft">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12]">
                       <div>
-                        <span className="text-[10px] font-bold text-[#d96c00] dark:text-[#ff9933] uppercase tracking-wider">
-                          CHECKPOINT {step.stepNumber} OF 5 · {step.title}
+                        <span className="veld-eyebrow !text-[#2F6140] dark:!text-[#7CE0A1]">
+                          Checkpoint {step.stepNumber} of 5 · {step.title}
                         </span>
-                        <h4 className="font-sans font-bold text-sm text-black mt-0.5">
+                        <h4 className="font-semibold text-[14px] text-[#14261B] dark:text-[#EAF6EC] mt-0.5">
                           {step.question}
                         </h4>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
-                        <span className={`px-2 py-0.5 border text-[10px] font-black ${stepTone.badge}`}>
+                      <div className="flex items-center gap-2 shrink-0 font-mono tabular-nums">
+                        <span
+                          className={`px-2 py-0.5 rounded-[7px] border text-[11px] font-semibold ${stepTone.badge}`}
+                        >
                           {formatImpactPts(step.impactPctPts)}
                         </span>
-                        <span className="px-2 py-0.5 border border-black bg-black text-[#faf9f6] text-[10px] font-black">
-                          → {step.runningProbabilityPct.toFixed(1)}% UP
+                        <span className="px-2 py-0.5 rounded-[7px] bg-[#DFF0E4] dark:bg-[#1B422A] border border-[#2F6140]/22 dark:border-[#6EA456]/30 text-[#154027] dark:text-[#CBEAD3] text-[11px] font-semibold">
+                          → {step.runningProbabilityPct.toFixed(1)}% up
                         </span>
                       </div>
                     </div>
 
-                    <div className="mt-2 px-2.5 py-1.5 bg-black/[0.03] border border-black/10 text-[11px] font-sans text-black/80 space-y-1">
+                    <div className="veld-well mt-2.5 px-3 py-2 text-[12px] text-[#3D5546] dark:text-[#B7D3BF] space-y-0.5">
                       <div>
-                        <strong className="font-mono text-[10px] uppercase text-black">Measured:</strong>{' '}
+                        <strong className="font-medium text-[#14261B] dark:text-[#EAF6EC]">
+                          Measured:
+                        </strong>{' '}
                         {step.measuredSummary}
                       </div>
                       {step.technicalDetail && (
-                        <div className="font-mono text-[10px] text-black/60">
+                        <div className="font-mono text-[10.5px] tabular-nums text-[#647C6D] dark:text-[#8CB89C]">
                           {step.technicalDetail}
                         </div>
                       )}
                     </div>
 
-                    {/* Left vs Right Branch Fork */}
+                    {/* Active vs Alternative Branch */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-                      {/* Active Chosen Branch */}
-                      <div className={`p-3 border-2 ${stepTone.border} ${stepTone.bg}`}>
+                      <div className={`p-3 rounded-[12px] border ${stepTone.border} ${stepTone.bg}`}>
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-black">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#ff8000]" />
-                            <span>[ACTIVE PATH]</span>
+                          <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#14261B] dark:text-[#EAF6EC]">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#2C734B] dark:text-[#5CC486]" />
+                            <span>Active Path</span>
                           </span>
-                          <span className="text-[9px] font-bold text-black/60">
+                          <span className="font-mono text-[10px] text-[#4D6B59] dark:text-[#9BC0A8]">
                             {step.chosenBranch.condition}
                           </span>
                         </div>
-                        <div className="font-bold text-xs text-black mb-1">
+                        <div className="font-semibold text-[12.5px] text-[#14261B] dark:text-[#EAF6EC] mb-1">
                           {step.chosenBranch.label}
                         </div>
-                        <p className="font-sans text-[11px] text-black/80 leading-relaxed">
+                        <p className="text-[12px] text-[#3D5546] dark:text-[#B7D3BF] leading-relaxed">
                           {step.chosenBranch.explanation}
                         </p>
                       </div>
 
-                      {/* Untaken Alternative Branch */}
-                      <div className="p-3 border border-dashed border-black/25 bg-black/[0.015] opacity-65">
+                      <div className="p-3 rounded-[12px] border border-dashed border-[#163E26]/[0.14] dark:border-[#8ED29E]/[0.16] bg-[#F0F8F1]/40 dark:bg-[#0D2016]/45 opacity-70">
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-black/60">
+                          <span className="inline-flex items-center gap-1 text-[10.5px] font-medium uppercase tracking-wider text-[#647C6D] dark:text-[#8CB89C]">
                             <CircleDashed className="w-3.5 h-3.5" />
-                            <span>[NOT TAKEN]</span>
+                            <span>Not Taken</span>
                           </span>
-                          <span className="text-[9px] text-black/50">
+                          <span className="font-mono text-[10px] text-[#647C6D] dark:text-[#8CB89C]">
                             {step.alternativeBranch.condition}
                           </span>
                         </div>
-                        <div className="font-bold text-xs text-black/75 mb-1">
+                        <div className="font-medium text-[12.5px] text-[#3D5546] dark:text-[#9BC0A8] mb-1">
                           {step.alternativeBranch.label}
                         </div>
-                        <p className="font-sans text-[11px] text-black/65 leading-relaxed">
+                        <p className="text-[12px] text-[#647C6D] dark:text-[#8CB89C] leading-relaxed">
                           {step.alternativeBranch.explanation}
                         </p>
                       </div>
                     </div>
 
-                    {/* News Evidence embedded inside Step 4 */}
                     {step.id === 'NEWS_CATALYSTS' && (
                       <EmbeddedNewsEvidence articles={step.evidenceArticles || []} />
                     )}
@@ -597,33 +608,30 @@ export default function DecisionTreeVisualizer({
               );
             })}
 
-            {/* Connector to Final Leaf */}
-            <div className="flex flex-col items-center py-1 text-black/40">
-              <div className="w-0.5 h-4 bg-black/25" />
+            <div className="flex flex-col items-center py-1 text-[#4D6B59]/50 dark:text-[#8CB89C]/50">
+              <div className="w-0.5 h-3.5 bg-[#2F6140]/25 dark:bg-[#8ED29E]/25" />
               <ArrowDown className="w-3.5 h-3.5 -mt-1" />
             </div>
 
             {/* Final Leaf Node */}
-            <div className="p-4 border-2 border-black bg-white text-center">
-              <span className="text-[10px] uppercase tracking-widest text-black/60 font-bold block mb-2">
-                FINAL DECISION LEAF · STEP-BY-STEP CALCULATION
-              </span>
-              <div className="flex items-center justify-center flex-wrap gap-1.5 text-[10px] font-mono">
-                <span className="px-2 py-1 border border-black/20 bg-black/5 font-bold">
+            <div className="p-4 rounded-[16px] border border-[#2F6140]/22 dark:border-[#6EA456]/28 bg-white/85 dark:bg-[#132B1F]/85 text-center shadow-soft">
+              <span className="veld-eyebrow block mb-2.5">Final Decision Leaf</span>
+              <div className="flex items-center justify-center flex-wrap gap-1.5 font-mono text-[11px] tabular-nums">
+                <span className="px-2 py-1 rounded-[8px] border border-[#163E26]/[0.12] dark:border-[#8ED29E]/[0.16] bg-[#F0F8F1]/80 dark:bg-[#0F241A]/80 font-medium text-[#14261B] dark:text-[#EAF6EC]">
                   Base {tree.baseProbabilityPct.toFixed(1)}%
                 </span>
                 {tree.steps.map((s) => (
                   <React.Fragment key={s.id}>
-                    <span className="text-black/40">→</span>
-                    <span className="px-2 py-1 border border-black/20 bg-white font-bold">
+                    <span className="text-[#647C6D] dark:text-[#8CB89C]">→</span>
+                    <span className="px-2 py-1 rounded-[8px] border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.14] bg-white/85 dark:bg-[#11271C]/85 font-medium text-[#14261B] dark:text-[#EAF6EC]">
                       S{s.stepNumber}: {s.impactPctPts >= 0 ? '+' : ''}
                       {s.impactPctPts.toFixed(1)}
                     </span>
                   </React.Fragment>
                 ))}
-                <span className="text-black/40">=</span>
-                <span className="px-2.5 py-1 border border-black bg-black text-[#faf9f6] font-black text-xs">
-                  {tree.finalProbabilityPct.toFixed(1)}% UPSIDE (
+                <span className="text-[#647C6D] dark:text-[#8CB89C]">=</span>
+                <span className="px-3 py-1 rounded-[9px] bg-[#245838] text-[#F7FDF7] font-semibold text-[12px]">
+                  {tree.finalProbabilityPct.toFixed(1)}% Upside (
                   {INVESTING_UI_COPY.trajectoryLabels[stock.prediction.trajectory] ||
                     stock.prediction.trajectory.replace(/_/g, ' ')}
                   )
@@ -633,41 +641,42 @@ export default function DecisionTreeVisualizer({
           </div>
         </div>
       ) : (
-        /* TECHNICAL VIEW: Walk-Forward Scorecard + Exact Saabas Attributions + Real Binary XGBoost Trees */
-        <div className="pt-5 space-y-6">
+        /* TECHNICAL VIEW: Deep Velvet Pine Instrument Panels */
+        <div className="pt-5 space-y-5 veld-view-enter">
           {/* 1. Out-of-Sample Walk-Forward Scorecard */}
           {modelValidation && (
-            <div className="p-4 border-2 border-black bg-white">
-              <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-black/15 flex-wrap">
-                <span className="flex items-center gap-1.5 text-xs font-black uppercase text-black">
-                  <ShieldCheck className="w-4 h-4 text-[#ff8000]" />
+            <div className="veld-instrument p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#8ED29E]/[0.14] flex-wrap">
+                <span className="flex items-center gap-2 text-[13px] font-semibold text-[#EAF6EC]">
+                  <ShieldCheck className="w-4 h-4 text-[#5CC486]" />
                   <span>4-Fold Purged Walk-Forward Validation ({modelValidation.modelVersion})</span>
                 </span>
-                <span className="text-[10px] text-black/60">
-                  {modelValidation.trainingSamples.toLocaleString()} train rows · {modelValidation.validationSamples.toLocaleString()} strict OOS rows
+                <span className="font-mono text-[11px] tabular-nums text-[#8CB89C]">
+                  {modelValidation.trainingSamples.toLocaleString()} train ·{' '}
+                  {modelValidation.validationSamples.toLocaleString()} OOS rows
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
-                <div className="p-2.5 border border-black/15 bg-black/[0.02]">
-                  <span className="text-[9px] text-black/55 block">5D DIRECTION OOS</span>
-                  <span className="text-base font-black text-black">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono tabular-nums">
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">5D Direction OOS</span>
+                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
                     {modelValidation.directionOosAccuracyPct.toFixed(2)}%
                   </span>
-                  <span className="text-[9px] text-emerald-700 dark:text-emerald-400 block font-bold">
+                  <span className="text-[10px] text-[#5CC486] block">
                     vs {modelValidation.oldHeuristicOosAccuracyPct.toFixed(2)}% legacy
                   </span>
                 </div>
 
                 <div
-                  className="p-2.5 border border-black/15 bg-black/[0.02]"
+                  className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65"
                   title={TECHNICAL_INDICATOR_GLOSSARY['Brier Score']}
                 >
-                  <span className="text-[9px] text-black/55 block">CALIBRATED BRIER</span>
-                  <span className="text-base font-black text-black">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">Calibrated Brier</span>
+                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
                     {(modelValidation.calibratedBrierScore ?? modelValidation.brierScore).toFixed(4)}
                   </span>
-                  <span className="text-[9px] text-black/55 block">
+                  <span className="text-[10px] text-[#8CB89C] block">
                     base {modelValidation.baselineBrierScore.toFixed(4)}
                     {modelValidation.calibrationEce !== undefined
                       ? ` · ECE ${modelValidation.calibrationEce.toFixed(3)}`
@@ -675,37 +684,37 @@ export default function DecisionTreeVisualizer({
                   </span>
                 </div>
 
-                <div className="p-2.5 border border-black/15 bg-black/[0.02]">
-                  <span className="text-[9px] text-black/55 block">PEER ALPHA OOS</span>
-                  <span className="text-base font-black text-black">
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">Peer Alpha OOS</span>
+                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
                     {modelValidation.alphaOosAccuracyPct.toFixed(2)}%
                   </span>
-                  <span className="text-[9px] text-black/55 block">
+                  <span className="text-[10px] text-[#8CB89C] block">
                     {modelValidation.universeTickerCount
                       ? `${modelValidation.universeTickerCount}-ticker universe`
-                      : 'vs tech peer median'}
+                      : 'vs tech median'}
                   </span>
                 </div>
 
-                <div className="p-2.5 border border-black/15 bg-black/[0.02]">
-                  <span className="text-[9px] text-black/55 block">VOL REGIME OOS</span>
-                  <span className="text-base font-black text-black">
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">Vol Regime OOS</span>
+                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
                     {modelValidation.volRegimeOosAccuracyPct.toFixed(2)}%
                   </span>
-                  <span className="text-[9px] text-black/55 block">
-                    Vol R² = {modelValidation.volRegressorOosR2.toFixed(3)}
+                  <span className="text-[10px] text-[#8CB89C] block">
+                    R² = {modelValidation.volRegressorOosR2.toFixed(3)}
                   </span>
                 </div>
 
                 <div
-                  className="p-2.5 border border-black/15 bg-black/[0.02]"
+                  className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65"
                   title={TECHNICAL_INDICATOR_GLOSSARY['Forecast Cone (80%)']}
                 >
-                  <span className="text-[9px] text-black/55 block">30D 80% CI COVERAGE</span>
-                  <span className="text-base font-black text-black">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">30D 80% Coverage</span>
+                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
                     {modelValidation.channel80CoveragePct.toFixed(1)}%
                   </span>
-                  <span className="text-[9px] text-emerald-700 dark:text-emerald-400 block font-bold">
+                  <span className="text-[10px] text-[#5CC486] block">
                     vs {modelValidation.oldChannelCoveragePct.toFixed(1)}% legacy
                   </span>
                 </div>
@@ -713,45 +722,47 @@ export default function DecisionTreeVisualizer({
             </div>
           )}
 
-          {/* 2. Exact Tree-Path (Saabas) Feature Attribution Table */}
-          <div className="p-4 border border-black/25 bg-white">
+          {/* 2. Exact Calibrated Saabas Attribution Table */}
+          <div className="veld-instrument p-4 sm:p-5">
             <div
-              className="flex items-center justify-between pb-2 mb-3 border-b border-black/15 flex-wrap gap-2"
+              className="flex items-center justify-between pb-3 mb-3 border-b border-[#8ED29E]/[0.14] flex-wrap gap-2"
               title={TECHNICAL_INDICATOR_GLOSSARY['Saabas Attribution']}
             >
-              <span className="flex items-center gap-1.5 text-xs font-black uppercase text-black">
-                <BarChart2 className="w-4 h-4 text-[#ff8000]" />
-                <span>Exact Calibrated Saabas Tree-Path Attributions</span>
+              <span className="flex items-center gap-2 text-[13px] font-semibold text-[#EAF6EC]">
+                <BarChart2 className="w-4 h-4 text-[#E5B24C]" />
+                <span>Calibrated Saabas Tree-Path Attributions</span>
               </span>
-              <span className="text-[10px] text-black/55">Zero-drift sum matches final output</span>
+              <span className="font-mono text-[10.5px] text-[#8CB89C]">
+                Zero-drift sum matches final probability
+              </span>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-[11px] font-mono border-collapse">
+            <div className="overflow-x-auto veld-scroll">
+              <table className="w-full text-left text-[12px] font-mono tabular-nums border-collapse">
                 <thead>
-                  <tr className="border-b border-black/15 text-[9px] text-black/55 uppercase">
-                    <th className="py-1.5 pr-3">Feature</th>
-                    <th className="py-1.5 pr-3">Measured Value</th>
-                    <th className="py-1.5 pr-3 text-right">Log-Odds Δ</th>
-                    <th className="py-1.5 text-right">Odds Shift</th>
+                  <tr className="border-b border-[#8ED29E]/[0.14] text-[10px] text-[#8CB89C] uppercase">
+                    <th className="py-2 pr-3 font-medium">Feature</th>
+                    <th className="py-2 pr-3 font-medium">Measured</th>
+                    <th className="py-2 pr-3 text-right font-medium">Log-Odds Δ</th>
+                    <th className="py-2 text-right font-medium">Odds Shift</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/10">
+                <tbody className="divide-y divide-[#8ED29E]/[0.10]">
                   {tree.featureAttributions.map((fa) => (
-                    <tr key={fa.key}>
-                      <td className="py-1.5 pr-3 font-bold text-black">{fa.label}</td>
-                      <td className="py-1.5 pr-3 text-black/75">{fa.valueFormatted}</td>
-                      <td className="py-1.5 pr-3 text-right font-bold">
+                    <tr key={fa.key} className="hover:bg-[#1B422A]/35 transition-colors">
+                      <td className="py-2 pr-3 font-sans font-medium text-[#EAF6EC]">{fa.label}</td>
+                      <td className="py-2 pr-3 text-[#B7D3BF]">{fa.valueFormatted}</td>
+                      <td className="py-2 pr-3 text-right text-[#CBEAD3]">
                         {fa.logOddsImpact >= 0 ? '+' : ''}
                         {fa.logOddsImpact.toFixed(4)}
                       </td>
                       <td
-                        className={`py-1.5 text-right font-black ${
+                        className={`py-2 text-right font-semibold ${
                           fa.pctPtsImpact > 0.05
-                            ? 'text-emerald-700 dark:text-emerald-400'
+                            ? 'text-[#5CC486]'
                             : fa.pctPtsImpact < -0.05
-                              ? 'text-rose-700 dark:text-rose-400'
-                              : 'text-black/60'
+                              ? 'text-[#E67658]'
+                              : 'text-[#8CB89C]'
                         }`}
                       >
                         {formatImpactPts(fa.pctPtsImpact)}
@@ -763,16 +774,20 @@ export default function DecisionTreeVisualizer({
             </div>
           </div>
 
-          {/* 3. Interactive Trained Binary XGBoost Tree Diagrams (Top 6 Contributing Trees) */}
+          {/* 3. Interactive Trained Binary XGBoost Tree Diagrams */}
           {tree.trainedTrees.length > 0 ? (
-            <div className="p-4 border border-black/25 bg-white">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-black/15">
-                <div className="flex items-center gap-1.5 text-xs font-black uppercase text-black">
-                  <Cpu className="w-4 h-4 text-[#ff8000]" />
+            <div className="veld-instrument p-4 sm:p-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 mb-4 border-b border-[#8ED29E]/[0.14]">
+                <div className="flex items-center gap-2 text-[13px] font-semibold text-[#EAF6EC]">
+                  <Cpu className="w-4 h-4 text-[#58B4D4]" />
                   <span>Top Contributing Trained XGBoost Trees (Depth 2)</span>
                 </div>
 
-                <div className="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Trained XGBoost trees">
+                <div
+                  className="flex items-center gap-1.5 flex-wrap"
+                  role="tablist"
+                  aria-label="Trained XGBoost trees"
+                >
                   {tree.trainedTrees.map((tr, idx) => (
                     <button
                       key={tr.treeIndex}
@@ -780,10 +795,10 @@ export default function DecisionTreeVisualizer({
                       role="tab"
                       aria-selected={selectedTreeIdx === idx}
                       onClick={() => setSelectedTreeIdx(idx)}
-                      className={`px-2 py-1 border text-[10px] font-bold cursor-pointer transition-colors ${
+                      className={`veld-btn-pine !h-7 !px-2.5 font-mono text-[10.5px] tabular-nums ${
                         selectedTreeIdx === idx
-                          ? 'border-black bg-black text-[#faf9f6]'
-                          : 'border-black/25 bg-white text-black hover:border-black'
+                          ? '!border-[#E5B24C]/55 !bg-[#285E3E] !text-[#F8E7B4]'
+                          : 'opacity-70 hover:opacity-100'
                       }`}
                     >
                       Tree #{tr.treeIndex} ({tr.contributionLogOdds >= 0 ? '+' : ''}
@@ -795,21 +810,21 @@ export default function DecisionTreeVisualizer({
 
               {selectedTree && (
                 <div>
-                  <div className="mb-4 text-[11px] text-black/75 flex items-center justify-between flex-wrap gap-2">
+                  <div className="mb-4 text-[11.5px] text-[#9BC0A8] flex items-center justify-between flex-wrap gap-2">
                     <span>
-                      Showing actual split thresholds learned during 5-year training for{' '}
-                      <strong>Tree #{selectedTree.treeIndex}</strong>
+                      Split thresholds learned over 5-year training for{' '}
+                      <strong className="text-[#EAF6EC]">Tree #{selectedTree.treeIndex}</strong>
                     </span>
-                    <span className="font-bold text-black">
-                      Leaf Weight: {selectedTree.leafValue >= 0 ? '+' : ''}
-                      {selectedTree.leafValue.toFixed(4)} → Contribution:{' '}
+                    <span className="font-mono tabular-nums text-[#EAF6EC]">
+                      Leaf {selectedTree.leafValue >= 0 ? '+' : ''}
+                      {selectedTree.leafValue.toFixed(4)} →{' '}
                       {selectedTree.contributionLogOdds >= 0 ? '+' : ''}
                       {selectedTree.contributionLogOdds.toFixed(4)} log-odds (
                       {formatImpactPts(selectedTree.contributionPctPts)})
                     </span>
                   </div>
 
-                  <div className="overflow-x-auto pb-2">
+                  <div className="overflow-x-auto pb-2 veld-scroll">
                     <div className="min-w-[460px]">
                       <BinaryTreeNodeView node={selectedTree.root} isRoot onActivePath />
                     </div>
@@ -818,7 +833,7 @@ export default function DecisionTreeVisualizer({
               )}
             </div>
           ) : (
-            <div className="p-4 border border-dashed border-black/25 bg-white text-xs font-sans text-black/65">
+            <div className="veld-instrument p-4 text-[12.5px] text-[#9BC0A8]">
               Trained binary decision tree traces require full 1-year OHLCV trading history. This ticker currently has limited history, so the model ran in lightweight fallback mode.
             </div>
           )}

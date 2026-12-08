@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import type { StockDetailResponse, NewsCatalyst } from '@/types/market';
 import { INVESTING_UI_COPY, TECHNICAL_INDICATOR_GLOSSARY } from '@/lib/investing-copy';
+import { triggerWindGust } from '@/lib/meadow-world';
 import GlobalHeader from '@/components/GlobalHeader';
 import Footer from '@/components/Footer';
 import InteractiveStockChart, { ChartHoverState } from '@/components/InteractiveStockChart';
@@ -55,7 +56,6 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
   const [jumpInput, setJumpInput] = useState('');
   const [isWatchlisted, setIsWatchlisted] = useState(false);
 
-  // Sync watchlist membership from localStorage
   useEffect(() => {
     try {
       const raw = localStorage.getItem(WATCHLIST_STORAGE_KEY);
@@ -88,6 +88,13 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
     } catch {
       setIsWatchlisted((v) => !v);
     }
+    triggerWindGust({
+      xNorm: 0.82,
+      yNorm: 0.9,
+      strength: 0.55,
+      direction: 0,
+      tint: 'sunlit',
+    });
   }, [normalizedSymbol]);
 
   const fetchDetail = useCallback(
@@ -101,6 +108,13 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
 
       if (forceFresh) {
         setIsRefreshing(true);
+        triggerWindGust({
+          xNorm: 0.15,
+          yNorm: 0.92,
+          strength: 1.0,
+          direction: 1,
+          tint: 'alpine',
+        });
       } else {
         setIsLoading(true);
       }
@@ -152,13 +166,13 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
     const cleaned = jumpInput.trim().toUpperCase().replace(/^\$/, '');
     if (!cleaned) return;
     setJumpInput('');
+    triggerWindGust({ xNorm: 0.5, yNorm: 0.92, strength: 0.7, direction: 1, tint: 'emerald' });
     router.push(`/stocks/${encodeURIComponent(cleaned)}`);
   };
 
   const stock = detail?.stock;
   const pred = stock?.prediction;
 
-  // Filtered per-stock news
   const newsCounts = useMemo(() => {
     const all = stock?.correlatedArticles || [];
     let bullish = 0;
@@ -181,7 +195,6 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
     return all;
   }, [stock, newsFilter]);
 
-  // 52-week range position percentage
   const range52wPct = useMemo(() => {
     if (!stock) return 50;
     if (typeof pred?.pos52w === 'number' && Number.isFinite(pred.pos52w)) {
@@ -196,43 +209,36 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
     return 50;
   }, [stock, pred]);
 
-  // Display price (live scrub price overrides static price while scrubbing!)
   const displayPrice = hoverState?.price ?? stock?.currentPrice ?? 0;
   const displayChangeAmt = hoverState?.changeAmount ?? stock?.changeAmount ?? 0;
   const displayChangePct = hoverState?.changePercent ?? stock?.changePercent ?? 0;
   const isDisplayUp = displayChangeAmt >= 0;
 
   return (
-    <div className="min-h-screen bg-[#faf9f6] text-black font-mono flex flex-col">
-      <GlobalHeader active="investing" />
+    <div className="min-h-screen bg-transparent text-[#14261B] dark:text-[#EAF6EC] flex flex-col">
+      <GlobalHeader active="investing" isSyncing={isRefreshing} />
 
-      <main className="flex-1 max-w-[1700px] mx-auto w-full px-4 sm:px-8 lg:px-12 py-6 space-y-6">
-        {/* Top Breadcrumb + Quick Ticker Jump Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/15">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-black/75 hover:text-black transition-colors"
-          >
+      <main className="flex-1 max-w-[1680px] mx-auto w-full px-4 sm:px-8 lg:px-10 pt-5 pb-24 space-y-6 veld-view-enter">
+        {/* Top Breadcrumb + Quick Ticker Jump */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <Link href="/" className="veld-btn-ghost self-start">
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>[← ALL TECH MARKETS]</span>
+            <span>All Tech Markets</span>
           </Link>
 
-          <form onSubmit={handleQuickJump} className="flex items-center gap-1.5">
-            <div className="flex items-center border border-black/40 bg-white px-2.5 py-1 focus-within:border-black">
-              <Search className="w-3.5 h-3.5 text-black/50 mr-1.5" />
+          <form onSubmit={handleQuickJump} className="flex items-center gap-2">
+            <div className="flex items-center rounded-[11px] border border-[#163E26]/[0.12] dark:border-[#8ED29E]/[0.16] bg-white/80 dark:bg-[#11271C]/80 backdrop-blur-md px-3 py-1.5">
+              <Search className="w-3.5 h-3.5 text-[#647C6D] dark:text-[#8CB89C] mr-2 shrink-0" />
               <input
                 type="text"
                 value={jumpInput}
                 onChange={(e) => setJumpInput(e.target.value)}
-                placeholder="Jump to ticker (e.g. ANET, SAP)..."
-                className="w-44 sm:w-56 bg-transparent text-xs font-mono text-black placeholder-black/40 focus:outline-none uppercase"
+                placeholder="Jump to ticker (e.g. ANET, SAP)…"
+                className="w-44 sm:w-52 bg-transparent font-mono text-[12.5px] text-[#14261B] dark:text-[#EAF6EC] placeholder-[#647C6D] dark:placeholder-[#8CB89C]/70 focus:outline-none uppercase"
               />
             </div>
-            <button
-              type="submit"
-              className="px-2.5 py-1 border border-black bg-black text-[#faf9f6] text-[10px] font-bold cursor-pointer hover:bg-[#ff8000] hover:border-[#ff8000] hover:text-black transition-colors"
-            >
-              [GO]
+            <button type="submit" className="veld-btn-primary veld-btn-sm">
+              Go
             </button>
           </form>
         </div>
@@ -240,57 +246,50 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
         {/* Loading Skeleton */}
         {isLoading && (
           <div className="space-y-6 animate-pulse">
-            <div className="h-24 border-2 border-black/15 bg-white p-5" />
+            <div className="veld-glass h-28 p-6" />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-8 h-[460px] border-2 border-black/15 bg-white" />
-              <div className="lg:col-span-4 h-[460px] border-2 border-black/15 bg-white" />
+              <div className="lg:col-span-8 veld-instrument h-[460px] opacity-80" />
+              <div className="lg:col-span-4 veld-instrument h-[460px] opacity-80" />
             </div>
-            <div className="h-32 border-2 border-black/15 bg-white" />
+            <div className="veld-glass h-36" />
           </div>
         )}
 
         {/* Not Found / Error State */}
         {!isLoading && errorKind && (
-          <div className="p-8 sm:p-12 border-2 border-black bg-white text-center space-y-4">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#d96c00] dark:text-[#ff9933]">
-              {errorKind === 'not_found' ? '[TICKER NOT FOUND]' : '[TELEMETRY ERROR]'}
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-black">
+          <div className="veld-glass-strong p-8 sm:p-12 text-center space-y-4">
+            <span className="veld-eyebrow !text-[#C47A1E] dark:!text-[#E5B24C]">
+              {errorKind === 'not_found' ? 'Ticker Not Found' : 'Telemetry Unavailable'}
+            </span>
+            <h1 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC]">
               {errorKind === 'not_found'
                 ? `Could not analyze $${normalizedSymbol}`
                 : `Unable to load $${normalizedSymbol}`}
             </h1>
-            <p className="font-sans text-sm text-black/70 max-w-lg mx-auto">{errorMessage}</p>
+            <p className="text-[14px] text-[#4D6B59] dark:text-[#9BC0A8] max-w-lg mx-auto">
+              {errorMessage}
+            </p>
 
-            <div className="flex items-center justify-center gap-2 flex-wrap pt-2">
+            <div className="flex items-center justify-center gap-2.5 flex-wrap pt-2">
               {errorKind === 'network' && (
                 <button
                   type="button"
                   onClick={() => fetchDetail(true)}
-                  className="px-4 py-2 border-2 border-black bg-black text-[#faf9f6] text-xs font-bold cursor-pointer"
+                  className="veld-btn-primary"
                 >
-                  [RETRY ANALYSIS]
+                  Retry Analysis
                 </button>
               )}
-              <Link
-                href="/"
-                className="px-4 py-2 border-2 border-black bg-white text-black text-xs font-bold hover:bg-black hover:text-[#faf9f6] transition-colors"
-              >
-                [BACK TO TECH SCREENER]
+              <Link href="/" className="veld-btn">
+                Back to Tech Markets
               </Link>
             </div>
 
-            <div className="pt-4 border-t border-black/10">
-              <div className="text-[10px] text-black/50 uppercase font-bold mb-2">
-                JUMP TO POPULAR TECH LEADERS:
-              </div>
+            <div className="pt-5 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
+              <span className="veld-eyebrow block mb-2.5">Popular Tech Leaders</span>
               <div className="flex items-center justify-center gap-1.5 flex-wrap">
                 {POPULAR_TICKERS.map((sym) => (
-                  <Link
-                    key={sym}
-                    href={`/stocks/${sym}`}
-                    className="px-2.5 py-1 border border-black/25 bg-[#faf9f6] text-xs font-bold hover:border-black hover:bg-black hover:text-[#faf9f6] transition-colors"
-                  >
+                  <Link key={sym} href={`/stocks/${sym}`} className="veld-chip font-mono">
                     ${sym}
                   </Link>
                 ))}
@@ -302,56 +301,60 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
         {/* Loaded Stock Terminal */}
         {!isLoading && detail && stock && pred && (
           <>
-            {/* 1. HERO HEADER & KEY STATISTICS */}
-            <section className="border-2 border-black bg-white p-5 sm:p-6 space-y-5">
+            {/* 1. FROSTED HERO HEADER & KEY STATISTICS */}
+            <section className="veld-glass-strong veld-cloud-glow p-5 sm:p-6 space-y-5">
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 flex-wrap text-[10px] font-bold uppercase tracking-wider">
-                    <span className="px-2 py-0.5 border border-black/25 bg-black/5 text-black">
-                      [{stock.category.replace(/_/g, ' ')}]
+                  <div className="flex items-center gap-2 flex-wrap text-[11px] font-medium">
+                    <span className="px-2 py-0.5 rounded-[7px] border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.14] bg-white/75 dark:bg-[#11271C]/75 text-[#3D5546] dark:text-[#B7D3BF]">
+                      {stock.category.replace(/_/g, ' ')}
                     </span>
                     <span
-                      className={`px-2 py-0.5 border ${
+                      className={`px-2 py-0.5 rounded-[7px] border ${
                         detail.isCurated
-                          ? 'border-emerald-600/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
-                          : 'border-[#ff8000]/50 bg-[#ff8000]/10 text-[#b85a00] dark:text-[#ff9933]'
+                          ? 'border-[#2C734B]/24 bg-[#E2F5E9]/85 text-[#1B5736] dark:border-[#5CC486]/30 dark:bg-[#1B422A]/75 dark:text-[#7CE0A1]'
+                          : 'border-[#C47A1E]/26 bg-[#FDF5E5]/90 text-[#8E540E] dark:border-[#E5B24C]/30 dark:bg-[#362812]/75 dark:text-[#F0CA7B]'
                       }`}
                     >
-                      {detail.isCurated ? 'CURATED TECH UNIVERSE' : 'ON-DEMAND LIVE ANALYSIS'}
+                      {detail.isCurated ? 'Curated Tech' : 'On-Demand Live'}
                     </span>
                     {detail.exchange && (
-                      <span className="text-black/55">{detail.exchange}</span>
+                      <span className="font-mono text-[#647C6D] dark:text-[#8CB89C]">
+                        {detail.exchange}
+                      </span>
                     )}
                     {detail.marketState && (
-                      <span className="text-black/55">· {detail.marketState}</span>
+                      <span className="font-mono text-[#647C6D] dark:text-[#8CB89C]">
+                        · {detail.marketState}
+                      </span>
                     )}
                   </div>
 
                   <div className="flex items-baseline gap-3 flex-wrap">
-                    <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-black leading-none">
+                    <h1 className="font-mono text-[32px] sm:text-[42px] font-semibold tracking-[-0.03em] text-[#14261B] dark:text-[#EAF6EC] leading-none">
                       ${stock.symbol}
                     </h1>
-                    <span className="text-base sm:text-xl font-bold text-black/75">
+                    <span className="text-[17px] sm:text-[20px] font-medium text-[#3D5546] dark:text-[#B7D3BF]">
                       {stock.companyName}
                     </span>
                   </div>
-                  <p className="font-sans text-xs text-black/60">{stock.sectorLabel}</p>
+                  <p className="text-[13px] text-[#647C6D] dark:text-[#8CB89C]">{stock.sectorLabel}</p>
                 </div>
 
-                {/* Live Price + Actions */}
+                {/* Live Price + Ceramic Actions */}
                 <div className="flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-end justify-between gap-3">
-                  <div className="lg:text-right">
-                    <div className="text-3xl sm:text-4xl font-black text-black leading-none">
+                  <div className="lg:text-right font-mono tabular-nums">
+                    <div className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.025em] text-[#14261B] dark:text-[#EAF6EC] leading-none">
                       ${displayPrice.toFixed(2)}
-                      <span className="text-xs font-bold text-black/45 ml-1.5">
+                      <span className="text-[12px] font-medium text-[#647C6D] dark:text-[#8CB89C] ml-1.5">
                         {stock.currency}
                       </span>
                     </div>
                     <div
-                      className={`mt-1.5 inline-flex items-center gap-1 text-xs sm:text-sm font-black ${
+                      className={`mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold ${
                         isDisplayUp
-                          ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-rose-700 dark:text-rose-400'
+                          ? 'text-[#2C734B] dark:text-[#5CC486]'
+                          : 'text-[#C24B30] dark:text-[#E67658]'
                       }`}
                     >
                       {isDisplayUp ? (
@@ -364,7 +367,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                         {displayChangeAmt.toFixed(2)} ({isDisplayUp ? '+' : ''}
                         {displayChangePct.toFixed(2)}%)
                       </span>
-                      <span className="text-[10px] text-black/50 font-normal ml-1">
+                      <span className="text-[11px] font-sans font-normal text-[#647C6D] dark:text-[#8CB89C]">
                         {hoverState ? `· ${hoverState.dateLabel}` : '· 1D'}
                       </span>
                     </div>
@@ -374,92 +377,98 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     <button
                       type="button"
                       onClick={toggleWatchlist}
-                      className={`px-3 py-1.5 border text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                        isWatchlisted
-                          ? 'border-[#ff8000] bg-[#ff8000]/15 text-black'
-                          : 'border-black/35 bg-white text-black hover:border-black'
-                      }`}
+                      className="veld-btn veld-btn-sm"
                     >
                       <Star
                         className={`w-3.5 h-3.5 ${
-                          isWatchlisted ? 'fill-[#ff8000] text-[#ff8000]' : ''
+                          isWatchlisted
+                            ? 'fill-[#C47A1E] text-[#C47A1E] dark:fill-[#E5B24C] dark:text-[#E5B24C]'
+                            : 'text-[#4D6B59] dark:text-[#8CB89C]'
                         }`}
                       />
-                      <span>{isWatchlisted ? 'WATCHLISTED' : 'WATCHLIST'}</span>
+                      <span>{isWatchlisted ? 'Watchlisted' : 'Watchlist'}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => fetchDetail(true)}
                       disabled={isRefreshing}
-                      className="px-3 py-1.5 border border-black bg-white text-xs font-bold hover:bg-black hover:text-[#faf9f6] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="veld-btn veld-btn-sm"
                     >
-                      <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
-                      <span>REFRESH</span>
+                      <RefreshCw
+                        className={`w-3.5 h-3.5 text-[#2F6140] dark:text-[#6EA456] ${
+                          isRefreshing ? 'animate-spin' : ''
+                        }`}
+                      />
+                      <span>Refresh</span>
                     </button>
                   </div>
                 </div>
               </div>
 
-              {/* Yahoo Finance Key Stats Strip + 52-Week Range Bar */}
-              <div className="pt-4 border-t border-black/15 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs">
+              {/* Hairline Key Stats Strip + 52-Week Range Bar */}
+              <div className="pt-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 font-mono text-[12.5px] tabular-nums">
                 <div>
-                  <span className="text-[9px] text-black/55 block uppercase">PREV CLOSE</span>
-                  <span className="font-bold text-black">
+                  <span className="veld-eyebrow block">Prev Close</span>
+                  <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {detail.previousClose ? `$${detail.previousClose.toFixed(2)}` : '—'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] text-black/55 block uppercase">OPEN</span>
-                  <span className="font-bold text-black">
+                  <span className="veld-eyebrow block">Open</span>
+                  <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {detail.openPrice ? `$${detail.openPrice.toFixed(2)}` : '—'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] text-black/55 block uppercase">DAY RANGE</span>
-                  <span className="font-bold text-black">
+                  <span className="veld-eyebrow block">Day Range</span>
+                  <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {detail.dayLow && detail.dayHigh
                       ? `$${detail.dayLow.toFixed(2)} – $${detail.dayHigh.toFixed(2)}`
                       : '—'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] text-black/55 block uppercase">MARKET CAP</span>
-                  <span className="font-bold text-black">{stock.marketCapFormatted}</span>
+                  <span className="veld-eyebrow block">Market Cap</span>
+                  <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                    {stock.marketCapFormatted}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[9px] text-black/55 block uppercase">VOLUME</span>
-                  <span className="font-bold text-black">
+                  <span className="veld-eyebrow block">Volume</span>
+                  <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {stock.volumeFormatted}
                     {detail.avgVolumeFormatted ? (
-                      <span className="text-[9px] text-black/50 block font-normal">
+                      <span className="text-[10.5px] text-[#647C6D] dark:text-[#8CB89C] block font-normal">
                         avg {detail.avgVolumeFormatted}
                       </span>
                     ) : null}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] text-black/55 block uppercase">P/E · BETA</span>
-                  <span className="font-bold text-black">
+                  <span className="veld-eyebrow block">P/E · Beta</span>
+                  <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {detail.peRatio ? detail.peRatio.toFixed(1) : '—'} ·{' '}
                     {detail.beta ? detail.beta.toFixed(2) : '—'}
                   </span>
                 </div>
                 <div className="col-span-2 sm:col-span-4 lg:col-span-1">
-                  <div className="flex items-center justify-between text-[9px] text-black/55 uppercase">
-                    <span>52W RANGE</span>
-                    <span className="font-bold text-black">{range52wPct.toFixed(0)}%</span>
+                  <div className="flex items-center justify-between">
+                    <span className="veld-eyebrow">52W Range</span>
+                    <span className="text-[11px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                      {range52wPct.toFixed(0)}%
+                    </span>
                   </div>
-                  <div className="relative h-2 bg-black/10 my-1">
+                  <div className="relative h-2 rounded-full bg-[#163E26]/[0.10] dark:bg-[#8ED29E]/[0.14] my-1.5">
                     <div
-                      className="h-full bg-black/30"
+                      className="h-full rounded-full bg-[#2F6140]/50 dark:bg-[#5CC486]/45"
                       style={{ width: `${range52wPct}%` }}
                     />
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 w-2 h-3 bg-[#ff8000] border border-black"
-                      style={{ left: `calc(${Math.min(96, Math.max(4, range52wPct))}% - 4px)` }}
+                      className="absolute top-1/2 -translate-y-1/2 w-2.5 h-3.5 rounded-sm bg-[#C47A1E] dark:bg-[#E5B24C] border border-white dark:border-[#0B1B13]"
+                      style={{ left: `calc(${Math.min(95, Math.max(5, range52wPct))}% - 5px)` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[9px] font-bold text-black/70">
+                  <div className="flex justify-between text-[10px] text-[#647C6D] dark:text-[#8CB89C]">
                     <span>${stock.low52w?.toFixed(0) ?? '—'}</span>
                     <span>${stock.high52w?.toFixed(0) ?? '—'}</span>
                   </div>
@@ -467,7 +476,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
               </div>
             </section>
 
-            {/* 2. MAIN SPLIT LAYOUT: Interactive Chart (8/12) + XGBoost Command Card (4/12) */}
+            {/* 2. MAIN SPLIT LAYOUT: Deep Velvet Pine Chart (8/12) + Deep Velvet Pine XGBoost Card (4/12) */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <div className="lg:col-span-8">
                 <InteractiveStockChart
@@ -483,8 +492,8 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                 />
               </div>
 
-              {/* Right Column: XGBoost Quant Prediction Command Card */}
-              <div className="lg:col-span-4 border-2 border-black bg-white p-5 space-y-4">
+              {/* Right Column: Deep Velvet Pine XGBoost v3 Forecast Card */}
+              <div className="lg:col-span-4 veld-instrument p-5 space-y-4">
                 {(() => {
                   const upProb = pred.upProbabilityPct ?? 50;
                   const exp30d = pred.expectedReturn30dPct ?? 0;
@@ -504,162 +513,154 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
 
                   return (
                     <>
-                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-black/15">
-                        <span className="text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5">
-                          <Cpu className="w-3.5 h-3.5 text-[#ff8000]" />
-                          <span>XGBOOST v3 FORECAST</span>
+                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#8ED29E]/[0.14]">
+                        <span className="veld-eyebrow !text-[#9BC0A8] flex items-center gap-1.5">
+                          <Cpu className="w-3.5 h-3.5 text-[#5CC486]" />
+                          <span>XGBoost v3 Forecast</span>
                         </span>
-                        <span className="px-2 py-0.5 border border-black bg-black text-[#faf9f6] text-[10px] font-black">
-                          {pred.confidencePercent}% CERTAINTY
+                        <span className="px-2 py-0.5 rounded-[7px] bg-[#1D462F] border border-[#8ED29E]/25 font-mono text-[10.5px] font-semibold tabular-nums text-[#CBEAD3]">
+                          {pred.confidencePercent}% certainty
                         </span>
                       </div>
 
                       {/* Primary Direction Banner */}
                       <div
-                        className={`p-3.5 border-2 ${
+                        className={`p-3.5 rounded-[14px] border ${
                           dir === 'UP'
-                            ? 'border-emerald-600/55 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300'
+                            ? 'border-[#5CC486]/35 bg-[#1B422A]/75 text-[#7CE0A1]'
                             : dir === 'DOWN'
-                              ? 'border-rose-600/55 bg-rose-500/12 text-rose-800 dark:text-rose-300'
-                              : 'border-blue-600/45 bg-blue-500/10 text-blue-800 dark:text-blue-300'
+                              ? 'border-[#E67658]/35 bg-[#3B1E17]/75 text-[#F4A58E]'
+                              : 'border-[#58B4D4]/35 bg-[#163442]/75 text-[#9DD7EC]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2.5">
                             {dir === 'UP' ? (
-                              <TrendingUp className="w-6 h-6 shrink-0" />
+                              <TrendingUp className="w-5 h-5 shrink-0" />
                             ) : dir === 'DOWN' ? (
-                              <TrendingDown className="w-6 h-6 shrink-0" />
+                              <TrendingDown className="w-5 h-5 shrink-0" />
                             ) : (
-                              <Minus className="w-6 h-6 shrink-0" />
+                              <Minus className="w-5 h-5 shrink-0" />
                             )}
                             <div>
-                              <div className="text-lg font-black leading-none">
+                              <div className="font-mono text-[18px] font-semibold tabular-nums leading-none">
                                 {dir === 'UP'
-                                  ? `↑ RISE ${exp30d >= 0 ? '+' : ''}${exp30d.toFixed(1)}%`
+                                  ? `↑ Rise ${exp30d >= 0 ? '+' : ''}${exp30d.toFixed(1)}%`
                                   : dir === 'DOWN'
-                                    ? `↓ DROP ${exp30d.toFixed(1)}%`
-                                    : `↔ FLAT ${exp30d >= 0 ? '+' : ''}${exp30d.toFixed(1)}%`}
+                                    ? `↓ Drop ${exp30d.toFixed(1)}%`
+                                    : `↔ Flat ${exp30d >= 0 ? '+' : ''}${exp30d.toFixed(1)}%`}
                               </div>
-                              <div className="text-[10px] text-black/70 font-bold mt-1">
-                                30D EXPECTED · 5D: {exp5d >= 0 ? '+' : ''}
+                              <div className="font-mono text-[11px] tabular-nums text-[#CBEAD3]/80 mt-1">
+                                30D est · 5D {exp5d >= 0 ? '+' : ''}
                                 {exp5d.toFixed(1)}%
                               </div>
                             </div>
                           </div>
 
-                          <div className="text-right">
-                            <div className="text-xl font-black leading-none">
+                          <div className="text-right font-mono tabular-nums">
+                            <div className="text-[20px] font-semibold leading-none">
                               {upProb.toFixed(1)}%
                             </div>
-                            <div className="text-[9px] text-black/65 font-bold mt-1">
-                              UP ODDS
-                            </div>
+                            <div className="text-[10px] text-[#CBEAD3]/75 mt-1">up odds</div>
                           </div>
                         </div>
                       </div>
 
                       {/* Calibrated Probability Gauge */}
                       <div>
-                        <div className="relative h-3 w-full border border-black/30 bg-black/5 overflow-hidden">
+                        <div className="relative h-2.5 w-full rounded-full bg-[#08150E]/90 border border-[#8ED29E]/[0.16] overflow-hidden">
                           <div
-                            className={`h-full ${
+                            className={`h-full rounded-full ${
                               dir === 'UP'
-                                ? 'bg-emerald-600'
+                                ? 'bg-[#5CC486]'
                                 : dir === 'DOWN'
-                                  ? 'bg-rose-600'
-                                  : 'bg-blue-600'
+                                  ? 'bg-[#E67658]'
+                                  : 'bg-[#58B4D4]'
                             }`}
                             style={{ width: `${Math.min(98, Math.max(2, upProb))}%` }}
                           />
                           <div
-                            className="absolute top-0 bottom-0 w-0.5 bg-black"
+                            className="absolute top-0 bottom-0 w-0.5 bg-[#EAF6EC]/60"
                             style={{ left: '50%' }}
                           />
                         </div>
-                        <div className="flex justify-between text-[9px] text-black/55 font-bold mt-1">
-                          <span>0% BEAR</span>
-                          <span>50% NEUTRAL</span>
-                          <span>100% BULL</span>
+                        <div className="flex justify-between font-mono text-[9.5px] text-[#8CB89C] mt-1">
+                          <span>0% Bear</span>
+                          <span>50% Neutral</span>
+                          <span>100% Bull</span>
                         </div>
                       </div>
 
                       {/* 30-Day 80% Forecast Channel Bar */}
                       {ch && (
                         <div
-                          className="p-3 border border-black/20 bg-black/[0.02] space-y-2"
+                          className="p-3.5 rounded-[14px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 space-y-2"
                           title={TECHNICAL_INDICATOR_GLOSSARY['Forecast Cone (80%)']}
                         >
-                          <div className="flex items-center justify-between text-[9px] font-bold uppercase text-black/60">
-                            <span>30D 80% TARGET CHANNEL</span>
-                            <span className="text-[#d96c00] dark:text-[#ff9933]">
-                              BASE ${ch.base.toFixed(2)}
+                          <div className="flex items-center justify-between text-[10px] font-mono">
+                            <span className="text-[#8CB89C] uppercase">30D 80% Channel</span>
+                            <span className="text-[#E5B24C] font-semibold tabular-nums">
+                              Base ${ch.base.toFixed(2)}
                             </span>
                           </div>
-                          <div className="flex justify-between text-xs font-black">
-                            <span className="text-rose-700 dark:text-rose-400">
-                              ${ch.low.toFixed(2)}
-                            </span>
-                            <span className="text-black">${stock.currentPrice.toFixed(2)}</span>
-                            <span className="text-emerald-700 dark:text-emerald-400">
-                              ${ch.high.toFixed(2)}
-                            </span>
+                          <div className="flex justify-between font-mono text-[13px] font-semibold tabular-nums">
+                            <span className="text-[#E67658]">${ch.low.toFixed(2)}</span>
+                            <span className="text-[#EAF6EC]">${stock.currentPrice.toFixed(2)}</span>
+                            <span className="text-[#5CC486]">${ch.high.toFixed(2)}</span>
                           </div>
-                          <div className="relative h-2 bg-black/10">
+                          <div className="relative h-2 rounded-full bg-[#1C3B2B]">
                             <div
-                              className="absolute top-1/2 -translate-y-1/2 w-2.5 h-3.5 bg-[#ff8000] border border-black"
+                              className="absolute top-1/2 -translate-y-1/2 w-2.5 h-3.5 rounded-sm bg-[#E5B24C] border border-[#0B1B13]"
                               style={{ left: `calc(${curPos}% - 5px)` }}
                             />
                           </div>
-                          <div className="flex justify-between text-[8px] text-black/50 uppercase">
-                            <span>BEAR BOUND</span>
-                            <span>CURRENT</span>
-                            <span>BULL BOUND</span>
+                          <div className="flex justify-between font-mono text-[9px] text-[#8CB89C] uppercase">
+                            <span>Bear</span>
+                            <span>Current</span>
+                            <span>Bull</span>
                           </div>
                         </div>
                       )}
 
                       {/* Compact Quant Sub-Metrics */}
-                      <div className="grid grid-cols-2 gap-2 text-[10px]">
-                        <div className="p-2 border border-black/15 bg-white">
-                          <span className="text-[8px] text-black/55 block">PEER ALPHA (5D)</span>
-                          <span className="text-sm font-black text-black">
+                      <div className="grid grid-cols-2 gap-2 font-mono tabular-nums">
+                        <div className="p-2.5 rounded-[11px] border border-[#8ED29E]/[0.12] bg-[#0B1B13]/60">
+                          <span className="text-[9.5px] text-[#8CB89C] uppercase block">Peer Alpha (5D)</span>
+                          <span className="text-[15px] font-semibold text-[#EAF6EC]">
                             {(pred.peerOutperformProbPct ?? 50).toFixed(1)}%
                           </span>
                         </div>
-                        <div className="p-2 border border-black/15 bg-white">
-                          <span className="text-[8px] text-black/55 block">HIGH-VOL RISK</span>
-                          <span className="text-sm font-black text-black">
+                        <div className="p-2.5 rounded-[11px] border border-[#8ED29E]/[0.12] bg-[#0B1B13]/60">
+                          <span className="text-[9.5px] text-[#8CB89C] uppercase block">High-Vol Risk</span>
+                          <span className="text-[15px] font-semibold text-[#EAF6EC]">
                             {(pred.highVolRegimeProbPct ?? 30).toFixed(0)}%
                           </span>
                         </div>
-                        <div className="p-2 border border-black/15 bg-white">
-                          <span className="text-[8px] text-black/55 block">FORECAST VOL</span>
-                          <span className="text-sm font-black text-black">
+                        <div className="p-2.5 rounded-[11px] border border-[#8ED29E]/[0.12] bg-[#0B1B13]/60">
+                          <span className="text-[9.5px] text-[#8CB89C] uppercase block">Forecast Vol</span>
+                          <span className="text-[15px] font-semibold text-[#EAF6EC]">
                             {(pred.forecastVolAnnualized ?? pred.volatilityAnnualized ?? 30).toFixed(0)}%/yr
                           </span>
                         </div>
-                        <div className="p-2 border border-black/15 bg-white">
-                          <span className="text-[8px] text-black/55 block">RISK REGIME</span>
-                          <span className="text-sm font-black text-black">
+                        <div className="p-2.5 rounded-[11px] border border-[#8ED29E]/[0.12] bg-[#0B1B13]/60">
+                          <span className="text-[9.5px] text-[#8CB89C] uppercase block">Risk Regime</span>
+                          <span className="font-sans text-[13.5px] font-semibold text-[#EAF6EC]">
                             {INVESTING_UI_COPY.riskLabels[pred.riskLevel] || pred.riskLevel}
                           </span>
                         </div>
                       </div>
 
                       {/* Plain-English Investment Thesis */}
-                      <div className="pt-3 border-t border-black/15">
-                        <div className="text-[9px] font-bold uppercase tracking-wider text-black/55 mb-1">
-                          PLAIN-ENGLISH MODEL THESIS
-                        </div>
-                        <p className="font-sans text-xs text-black/85 leading-relaxed">
+                      <div className="pt-3 border-t border-[#8ED29E]/[0.14]">
+                        <span className="veld-eyebrow !text-[#8CB89C] block mb-1.5">Model Thesis</span>
+                        <p className="text-[12.5px] text-[#D2E8D8] leading-relaxed">
                           {pred.thesis}
                         </p>
                       </div>
 
-                      {/* Compact NFA Banner */}
-                      <div className="p-2.5 border border-[#ff8000]/50 bg-[#ff8000]/10 text-[10px] font-sans text-black/80 flex items-start gap-2">
-                        <AlertTriangle className="w-3.5 h-3.5 text-[#ff8000] shrink-0 mt-0.5" />
+                      {/* Subtle Warm-Amber NFA Note */}
+                      <div className="p-2.5 rounded-[11px] border border-[#E5B24C]/28 bg-[#E5B24C]/10 text-[11px] text-[#F0DFB6] flex items-start gap-2">
+                        <AlertTriangle className="w-3.5 h-3.5 text-[#E5B24C] shrink-0 mt-0.5" />
                         <span>{INVESTING_UI_COPY.nfaDisclaimer.short}</span>
                       </div>
                     </>
@@ -668,18 +669,18 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
               </div>
             </section>
 
-            {/* 3. TECHNICAL & HISTORICAL TREND TELEMETRY BAR (with Glossary Tooltips) */}
-            <section className="border-2 border-black bg-white p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-black/15 flex-wrap">
-                <span className="text-xs font-black uppercase tracking-wider text-black">
-                  [TECHNICAL &amp; HISTORICAL TREND TELEMETRY]
-                </span>
-                <span className="text-[10px] text-black/55">
-                  HOVER ANY INDICATOR FOR PLAIN-ENGLISH DEFINITION
+            {/* 3. TECHNICAL & HISTORICAL TREND TELEMETRY */}
+            <section className="veld-glass p-5">
+              <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] flex-wrap">
+                <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
+                  Technical &amp; Trend Telemetry
+                </h2>
+                <span className="text-[11.5px] text-[#647C6D] dark:text-[#8CB89C]">
+                  Hover any indicator for plain-English definition
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2.5 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2.5">
                 {[
                   {
                     label: 'RSI-14',
@@ -702,15 +703,15 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     label: 'SMA 20/50/200',
                     value:
                       pred.smaTrend === 'UPWARD_EXPANSION'
-                        ? 'UPTREND ↑'
+                        ? 'Uptrend ↑'
                         : pred.smaTrend === 'DOWNWARD_DRIFT'
-                          ? 'DOWNTREND ↓'
-                          : 'MIXED —',
+                          ? 'Downtrend ↓'
+                          : 'Mixed',
                     sub: `20: $${pred.sma20?.toFixed(0) ?? '—'} · 50: $${pred.sma50?.toFixed(0) ?? '—'}`,
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['SMA 20/50/200'],
                   },
                   {
-                    label: 'DIST SMA-50',
+                    label: 'Dist SMA-50',
                     value:
                       pred.distSma50 !== undefined
                         ? `${pred.distSma50 >= 0 ? '+' : ''}${pred.distSma50.toFixed(1)}%`
@@ -719,7 +720,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['SMA 20/50/200'],
                   },
                   {
-                    label: 'DIST SMA-200',
+                    label: 'Dist SMA-200',
                     value:
                       pred.distSma200 !== undefined
                         ? `${pred.distSma200 >= 0 ? '+' : ''}${pred.distSma200.toFixed(1)}%`
@@ -728,14 +729,14 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['SMA 20/50/200'],
                   },
                   {
-                    label: 'BOLLINGER %B',
+                    label: 'Bollinger %B',
                     value:
                       pred.bbPctB !== undefined ? `${(pred.bbPctB * 100).toFixed(0)}%` : '—',
                     sub: 'Envelope pos',
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['Bollinger %B'],
                   },
                   {
-                    label: 'MACD HIST',
+                    label: 'MACD Hist',
                     value:
                       pred.macdHistNorm !== undefined
                         ? `${pred.macdHistNorm >= 0 ? '+' : ''}${pred.macdHistNorm.toFixed(2)}σ`
@@ -756,13 +757,13 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['RVOL-20'],
                   },
                   {
-                    label: '52W POSITION',
+                    label: '52W Position',
                     value: `${range52wPct.toFixed(0)}%`,
                     sub: 'Low→High band',
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['52W Position'],
                   },
                   {
-                    label: 'TREND STRENGTH',
+                    label: 'Trend Strength',
                     value:
                       pred.trendStrength !== undefined
                         ? `${pred.trendStrength >= 0 ? '+' : ''}${(pred.trendStrength * 100).toFixed(0)}`
@@ -776,7 +777,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                       'Composite multi-horizon score combining 21D/63D returns and SMA-20/50/200 alignment.',
                   },
                   {
-                    label: '21D RETURN',
+                    label: '21D Return',
                     value:
                       pred.return21dPct !== undefined
                         ? `${pred.return21dPct >= 0 ? '+' : ''}${pred.return21dPct.toFixed(1)}%`
@@ -792,14 +793,18 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                   <div
                     key={metric.label}
                     title={metric.tooltip}
-                    className="p-2.5 border border-black/15 bg-black/[0.015] hover:border-black transition-colors"
+                    className="veld-well p-3 transition-colors hover:border-[#2F6140]/28 dark:hover:border-[#8ED29E]/28"
                   >
-                    <div className="flex items-center justify-between gap-1 text-[9px] text-black/55 font-bold uppercase">
-                      <span>{metric.label}</span>
-                      <Info className="w-3 h-3 text-black/35 shrink-0" />
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="veld-eyebrow">{metric.label}</span>
+                      <Info className="w-3 h-3 text-[#647C6D]/70 dark:text-[#8CB89C]/70 shrink-0" />
                     </div>
-                    <div className="text-sm font-black text-black mt-0.5">{metric.value}</div>
-                    <div className="text-[9px] text-black/55 mt-0.5 truncate">{metric.sub}</div>
+                    <div className="font-mono text-[15px] font-semibold tabular-nums text-[#14261B] dark:text-[#EAF6EC] mt-1">
+                      {metric.value}
+                    </div>
+                    <div className="font-mono text-[10.5px] tabular-nums text-[#647C6D] dark:text-[#8CB89C] mt-0.5 truncate">
+                      {metric.sub}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -815,34 +820,37 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
             </section>
 
             {/* 5. PER-STOCK ACCURATE NEWS & CATALYSTS FEED */}
-            <section className="border-2 border-black bg-white p-5 sm:p-6 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/15">
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-black uppercase tracking-wider text-black">
-                  <Radio className="w-4 h-4 text-[#ff8000]" />
-                  <span>
-                    COMPANY NEWS &amp; CATALYSTS FOR ${stock.symbol} ({newsCounts.all})
+            <section className="veld-glass p-5 sm:p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
+                <div className="flex items-center gap-2">
+                  <Radio className="w-4 h-4 text-[#C47A1E] dark:text-[#E5B24C]" />
+                  <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
+                    News &amp; Catalysts for ${stock.symbol}
+                  </h2>
+                  <span className="font-mono text-[11.5px] tabular-nums text-[#647C6D] dark:text-[#8CB89C]">
+                    ({newsCounts.all})
                   </span>
                 </div>
 
-                {/* Filter Pills */}
+                {/* Soft Botanical Filter Chips */}
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {(
                     [
-                      { id: 'ALL', label: `ALL (${newsCounts.all})` },
-                      { id: 'BULLISH', label: `BULLISH (${newsCounts.bullish})` },
-                      { id: 'BEARISH', label: `BEARISH (${newsCounts.bearish})` },
-                      { id: 'DIRECT', label: `DIRECT ONLY (${newsCounts.direct})` },
+                      { id: 'ALL', label: `All (${newsCounts.all})` },
+                      { id: 'BULLISH', label: `Bullish (${newsCounts.bullish})` },
+                      { id: 'BEARISH', label: `Bearish (${newsCounts.bearish})` },
+                      { id: 'DIRECT', label: `Direct (${newsCounts.direct})` },
                     ] as const
                   ).map((f) => (
                     <button
                       key={f.id}
                       type="button"
                       onClick={() => setNewsFilter(f.id)}
-                      className={`px-2.5 py-1 border text-[10px] font-bold tracking-wider cursor-pointer transition-colors ${
+                      className={
                         newsFilter === f.id
-                          ? 'border-black bg-black text-[#faf9f6]'
-                          : 'border-black/25 bg-white text-black/70 hover:border-black'
-                      }`}
+                          ? 'veld-chip veld-chip-active !py-1 !text-[11.5px]'
+                          : 'veld-chip !py-1 !text-[11.5px]'
+                      }
                     >
                       {f.label}
                     </button>
@@ -851,10 +859,10 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
               </div>
 
               {filteredNews.length === 0 ? (
-                <div className="p-8 border border-dashed border-black/20 text-center font-sans text-xs text-black/60">
+                <div className="veld-well p-8 text-center text-[13px] text-[#647C6D] dark:text-[#8CB89C]">
                   {newsCounts.all === 0
                     ? INVESTING_UI_COPY.screenerEmptyStates.noCatalystsMessage
-                    : 'No headlines match the selected sentiment/directness filter.'}
+                    : 'No headlines match the selected sentiment or directness filter.'}
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -867,51 +875,55 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     return (
                       <article
                         key={`${art.articleId}-${idx}`}
-                        className="p-4 border border-black/20 bg-[#faf9f6]/40 hover:border-black transition-colors space-y-2"
+                        className="veld-well p-4 hover:border-[#2F6140]/28 dark:hover:border-[#8ED29E]/28 transition-colors space-y-2"
                       >
-                        <div className="flex items-center justify-between gap-2 flex-wrap text-[9px] font-bold uppercase">
+                        <div className="flex items-center justify-between gap-2 flex-wrap text-[10.5px] font-medium">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span
-                              className={`px-1.5 py-0.5 border ${
+                              className={`px-2 py-0.5 rounded-[7px] border font-semibold ${
                                 sentiment === 'BULLISH'
-                                  ? 'border-emerald-600/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                                  ? 'border-[#2C734B]/24 bg-[#E2F5E9]/85 text-[#1B5736] dark:border-[#5CC486]/30 dark:bg-[#1B422A]/75 dark:text-[#7CE0A1]'
                                   : sentiment === 'BEARISH'
-                                    ? 'border-rose-600/40 bg-rose-500/10 text-rose-800 dark:text-rose-300'
-                                    : 'border-black/20 bg-black/5 text-black/70'
+                                    ? 'border-[#C24B30]/24 bg-[#FDF1EC]/90 text-[#96341E] dark:border-[#E67658]/30 dark:bg-[#3A1D16]/75 dark:text-[#F09A82]'
+                                    : 'border-[#163E26]/[0.12] bg-white/75 text-[#4D6B59] dark:border-[#8ED29E]/[0.16] dark:bg-[#132B1F]/70 dark:text-[#9BC0A8]'
                               }`}
                             >
-                              {sentiment}
+                              {sentiment === 'BULLISH'
+                                ? 'Bullish'
+                                : sentiment === 'BEARISH'
+                                  ? 'Bearish'
+                                  : 'Neutral'}
                             </span>
-                            <span className="px-1.5 py-0.5 border border-black/20 bg-white text-black">
+                            <span className="px-2 py-0.5 rounded-[7px] border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.14] bg-white/80 dark:bg-[#132B1F]/75 text-[#14261B] dark:text-[#EAF6EC]">
                               {art.catalystType}
                             </span>
                             <span
-                              className={`px-1.5 py-0.5 border ${
+                              className={`px-2 py-0.5 rounded-[7px] border ${
                                 art.stream === 'MARKET_NEWS'
-                                  ? 'border-[#ff8000]/45 bg-[#ff8000]/10 text-[#b85a00] dark:text-[#ff9933]'
-                                  : 'border-blue-600/35 bg-blue-500/10 text-blue-800 dark:text-blue-300'
+                                  ? 'border-[#C47A1E]/24 bg-[#FDF5E5]/90 text-[#8E540E] dark:border-[#E5B24C]/30 dark:bg-[#362812]/75 dark:text-[#F0CA7B]'
+                                  : 'border-[#297B9F]/22 bg-[#E2F4FA]/85 text-[#1D5A76] dark:border-[#58B4D4]/30 dark:bg-[#163442]/75 dark:text-[#8CD2EC]'
                               }`}
                             >
-                              {art.stream === 'MARKET_NEWS' ? 'LIVE MARKET' : 'AI RESEARCH'}
+                              {art.stream === 'MARKET_NEWS' ? 'Live Market' : 'AI Research'}
                             </span>
                             {art.matchType && (
-                              <span className="px-1.5 py-0.5 border border-black/15 bg-black/5 text-black/65">
+                              <span className="px-2 py-0.5 rounded-[7px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] text-[#647C6D] dark:text-[#8CB89C]">
                                 {art.matchType}
                               </span>
                             )}
                           </div>
 
                           <span
-                            className={`font-black text-[10px] ${
+                            className={`font-mono font-semibold tabular-nums text-[11px] ${
                               pts > 0.05
-                                ? 'text-emerald-700 dark:text-emerald-400'
+                                ? 'text-[#2C734B] dark:text-[#5CC486]'
                                 : pts < -0.05
-                                  ? 'text-rose-700 dark:text-rose-400'
-                                  : 'text-black/60'
+                                  ? 'text-[#C24B30] dark:text-[#E67658]'
+                                  : 'text-[#647C6D] dark:text-[#8CB89C]'
                             }`}
                           >
-                            XGB IMPACT: {pts >= 0 ? '+' : ''}
-                            {pts.toFixed(1)}% PTS
+                            Model {pts >= 0 ? '+' : ''}
+                            {pts.toFixed(1)}% pts
                           </span>
                         </div>
 
@@ -921,38 +933,40 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                               href={safeUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-sans font-bold text-sm sm:text-base text-black hover:underline leading-snug"
+                              className="font-semibold text-[14.5px] text-[#14261B] dark:text-[#EAF6EC] hover:text-[#2F6140] dark:hover:text-[#7CE0A1] leading-snug transition-colors"
                             >
                               {art.title}
                             </a>
                           ) : (
-                            <h3 className="font-sans font-bold text-sm sm:text-base text-black leading-snug">
+                            <h3 className="font-semibold text-[14.5px] text-[#14261B] dark:text-[#EAF6EC] leading-snug">
                               {art.title}
                             </h3>
                           )}
                           {safeUrl && (
-                            <ExternalLink className="w-4 h-4 text-black/45 shrink-0 mt-0.5" />
+                            <ExternalLink className="w-4 h-4 text-[#647C6D] dark:text-[#8CB89C] shrink-0 mt-0.5" />
                           )}
                         </div>
 
                         {art.summarySnippet && art.summarySnippet !== art.title && (
-                          <p className="font-sans text-xs text-black/75 leading-relaxed line-clamp-2">
+                          <p className="text-[13px] text-[#4D6B59] dark:text-[#A4C2AF] leading-relaxed line-clamp-2">
                             {art.summarySnippet}
                           </p>
                         )}
 
-                        <div className="pt-2 border-t border-black/10 flex items-center justify-between gap-2 flex-wrap text-[10px]">
-                          <div className="flex items-center gap-2 text-black/65">
-                            <span className="font-bold text-black">{art.sourceName}</span>
+                        <div className="pt-2 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2 flex-wrap text-[11.5px]">
+                          <div className="flex items-center gap-2 text-[#647C6D] dark:text-[#8CB89C]">
+                            <span className="font-medium text-[#14261B] dark:text-[#EAF6EC]">
+                              {art.sourceName}
+                            </span>
                             {art.ageLabel && <span>· {art.ageLabel}</span>}
                           </div>
 
                           {art.sentimentDrivers && art.sentimentDrivers.length > 0 && (
-                            <div className="flex items-center gap-1 flex-wrap">
+                            <div className="flex items-center gap-1.5 flex-wrap">
                               {art.sentimentDrivers.slice(0, 4).map((drv, dIdx) => (
                                 <span
                                   key={dIdx}
-                                  className="px-1.5 py-0.5 border border-black/15 bg-white text-[9px] text-black/80"
+                                  className="px-2 py-0.5 rounded-[6px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-white/75 dark:bg-[#132B1F]/75 font-mono text-[10px] text-[#3D5546] dark:text-[#CBEAD3]"
                                 >
                                   {drv}
                                 </span>
