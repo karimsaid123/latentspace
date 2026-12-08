@@ -1,15 +1,19 @@
 import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  FLAGSHIP_LIVE_NEWS_SYMBOLS,
   TIMEFRAME_YAHOO_PARAMS,
+  TOP_20_FULL_OHLCV_SYMBOLS,
   VALID_CHART_TIMEFRAMES,
   clearStocksClientCaches,
+  getMarketOverview,
   getStockChart,
   getStockDetail,
   getYahooChartParamsForTimeframe,
   isValidChartTimeframe,
   mapWithConcurrency,
   normalizeAndValidateSymbol,
+  parseYahooSparkPayload,
   searchLocalTechUniverse,
   searchStocks,
 } from '../src/lib/stocks-client';
@@ -334,5 +338,149 @@ describe('Universal Stocks Client & API Contract Suite', () => {
 
     assert.ok(peak <= 4, `Expected peak concurrency <= 4, got ${peak}`);
     assert.deepEqual(out, items.map((n) => n * 2));
+  });
+
+  it('parses /v8/finance/spark payloads in both flat map and wrapped spark.result formats', () => {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const timestamps = Array.from({ length: 12 }, (_, i) => nowSec - (11 - i) * 86400);
+    const closes = [100, 102, 101, 104, 106, 105, 108, 109, 107, 110, 112, 115];
+
+    // Live Yahoo flat dictionary format
+    const flatPayload = {
+      INTC: {
+        symbol: 'INTC',
+        timestamp: timestamps,
+        close: closes,
+        fulldayPrice: 115,
+        fulldayChange: 3,
+        fulldayChangePercent: 2.68,
+        chartPreviousClose: 99,
+      },
+    };
+    const flatParsed = parseYahooSparkPayload(flatPayload);
+    const intc = flatParsed.get('INTC');
+    assert.ok(intc);
+    assert.equal(intc.price, 115);
+    assert.equal(intc.changeAmount, 3);
+    assert.equal(intc.changePercent, 2.68);
+    assert.equal(intc.bars.length, 12);
+    assert.ok(intc.bars.every((b) => b.h >= b.c && b.l <= b.c && b.l > 0));
+    assert.equal(intc.high52w, 115);
+    assert.equal(intc.low52w, 100);
+
+    // Wrapped spark.result[] format
+    const wrappedPayload = {
+      spark: {
+        result: [
+          {
+            symbol: 'MU',
+            response: [
+              {
+                meta: {
+                  symbol: 'MU',
+                  currency: 'USD',
+                  regularMarketPrice: 115,
+                  regularMarketChange: 3,
+                  regularMarketChangePercent: 2.68,
+                  fiftyTwoWeekHigh: 130,
+                  fiftyTwoWeekLow: 85,
+                },
+                timestamp: timestamps,
+                indicators: { quote: [{ close: closes }] },
+              },
+            ],
+          },
+        ],
+      },
+    };
+    const wrappedParsed = parseYahooSparkPayload(wrappedPayload);
+    const mu = wrappedParsed.get('MU');
+    assert.ok(mu);
+    assert.equal(mu.price, 115);
+    assert.equal(mu.bars.length, 12);
+    assert.equal(mu.high52w, 130);
+    assert.equal(mu.low52w, 85);
+  });
+
+  it('keeps cold getMarketOverview(true) strictly <= 35 outbound fetch() calls (Cloudflare Free safe)', async () => {
+    assert.equal(TOP_20_FULL_OHLCV_SYMBOLS.size, 20);
+    assert.equal(FLAGSHIP_LIVE_NEWS_SYMBOLS.size, 5);
+
+    let fetchCount = 0;
+    let sparkCalls = 0;
+    let chartCalls = 0;
+    let newsCalls = 0;
+
+    const nowSec = Math.floor(Date.now() / 1000);
+    const sparkTimestamps = Array.from({ length: 65 }, (_, i) => nowSec - (64 - i) * 86400);
+
+    const mockFetch: typeof fetch = async (input) => {
+      fetchCount++;
+      const url = String(input);
+
+      if (url.includes('/v8/finance/spark')) {
+        sparkCalls++;
+        const parsedUrl = new URL(url);
+        const symbolsParam = parsedUrl.searchParams.get('symbols') || '';
+        const syms = symbolsParam
+          .split(',')
+          .map((s) => decodeURIComponent(s).trim())
+          .filter(Boolean);
+
+        const body: Record<string, unknown> = {};
+        for (const sym of syms) {
+          const base = sym === '^VIX' ? 18 : 140;
+          const closes = sparkTimestamps.map((_, idx) =>
+            Math.round((base + Math.sin(idx * 0.25) * 4 + idx * 0.1) * 100) / 100
+          );
+          const last = closes[closes.length - 1];
+          const prev = closes[closes.length - 2];
+          body[sym] = {
+            symbol: sym,
+            timestamp: sparkTimestamps,
+            close: closes,
+            fulldayPrice: last,
+            fulldayChange: Math.round((last - prev) * 100) / 100,
+            fulldayChangePercent: Math.round(((last - prev) / prev) * 10000) / 100,
+            chartPreviousClose: closes[0],
+          };
+        }
+        return new Response(JSON.stringify(body), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+
+      if (url.includes('/v8/finance/chart/')) {
+        chartCalls++;
+        const symMatch = url.match(/\/v8\/finance\/chart\/([^?]+)/);
+        const sym = symMatch ? decodeURIComponent(symMatch[1]) : 'NVDA';
+        return new Response(JSON.stringify(buildMockYahooChartJson(sym, 70, 160)), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+
+      if (url.includes('/v1/finance/search')) {
+        newsCalls++;
+        return new Response(JSON.stringify({ news: [] }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+
+      return new Response('Unexpected URL', { status: 404 });
+    };
+
+    const overview = await getMarketOverview(true, { fetchImpl: mockFetch });
+    assert.equal(overview.stocks.length, 64);
+    assert.ok(overview.macroRegime && overview.macroRegime.vixLevel > 0);
+    assert.equal(chartCalls, 20, `Expected 20 full OHLCV /chart calls, got ${chartCalls}`);
+    assert.equal(sparkCalls, 4, `Expected 4 batched /spark calls (1 macro + 3 ticker batches), got ${sparkCalls}`);
+    assert.equal(newsCalls, 5, `Expected 5 flagship news calls, got ${newsCalls}`);
+    assert.ok(
+      fetchCount <= 35,
+      `Cold getMarketOverview(true) must stay <= 35 fetch() calls for Cloudflare safety, got ${fetchCount}`
+    );
   });
 });
