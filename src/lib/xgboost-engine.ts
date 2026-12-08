@@ -1,17 +1,19 @@
 import {
   TickerSymbol,
-  MarketCategory,
   NewsCatalyst,
   XGBoostPrediction,
   ModelTrajectory,
   RiskLevel,
   PriceChannel30d,
+  ForecastConePoint,
+  NewsFusionInput,
   DecisionTreeStep,
   FactorImpactItem,
   FeatureAttributionItem,
   ExplainableDecisionTree,
 } from '@/types/market';
 import {
+  CHANNEL_80_Z_MULTIPLIER,
   DIRECTION_FEATURE_KEYS,
   FEATURE_META,
   MacroContextInput,
@@ -23,21 +25,26 @@ import {
   predictEnsembleScore,
   sigmoid,
 } from './xgboost-gbdt';
+import {
+  CORE_30_TICKER_DEFINITIONS,
+  TECH_UNIVERSE,
+  TickerMapping,
+  buildDynamicTickerMapping,
+  getTickerDefinition,
+  normalizeTickerSymbol,
+} from './tech-universe';
 import rawTrainedModel from '../../data/xgboost-model.json';
+
+export type { TickerMapping } from './tech-universe';
+export { TECH_UNIVERSE, getTickerDefinition, buildDynamicTickerMapping } from './tech-universe';
 
 export const TRAINED_MODEL_ARTIFACT = rawTrainedModel as unknown as TrainedXGBoostArtifact;
 
-export interface TickerMapping {
-  symbol: TickerSymbol;
-  companyName: string;
-  keywords: string[];
-  labs: string[];
-  category: MarketCategory;
-  sectorLabel: string;
-  strictPatterns: RegExp[];
-  ecosystemPatterns?: RegExp[];
-  benchmarkLab?: string;
-}
+/**
+ * Legacy 30-ticker export preserved for backwards compatibility.
+ * Use TECH_UNIVERSE from '@/lib/tech-universe' for the full 64-ticker universe.
+ */
+export const TICKER_DEFINITIONS: TickerMapping[] = CORE_30_TICKER_DEFINITIONS;
 
 export interface QuantInferenceContext {
   ohlcvBars?: OHLCVBar[];
@@ -48,6 +55,8 @@ export interface QuantInferenceContext {
     intelligenceIndex: number;
   };
   todayVolume?: number;
+  newsFusion?: NewsFusionInput;
+  startDate?: string | Date;
 }
 
 /**
@@ -91,7 +100,8 @@ export function calculateVolatility(quotes: number[]): { dailyVol: number; annua
 }
 
 /**
- * Computes the calibrated 30-day directional price drift and 80% volatility channel.
+ * Computes the calibrated 30-day directional price drift and 80% volatility channel
+ * using the walk-forward validated fat-tail quantile multiplier (`CHANNEL_80_Z_MULTIPLIER`).
  */
 export function calculate30dChannel(
   currentPrice: number,
@@ -100,553 +110,91 @@ export function calculate30dChannel(
   forecastAnnualizedVol?: number,
   explicitReturn30dPct?: number
 ): PriceChannel30d {
+  const safePrice = currentPrice > 0 && Number.isFinite(currentPrice) ? currentPrice : 100;
   const effectiveDailyVol =
     forecastAnnualizedVol && forecastAnnualizedVol > 0
       ? forecastAnnualizedVol / 100 / Math.sqrt(252)
-      : dailyVol;
+      : Math.max(0.005, dailyVol);
   const drift =
     explicitReturn30dPct !== undefined
-      ? currentPrice * (explicitReturn30dPct / 100)
-      : currentPrice * (signalScore * 0.055);
+      ? safePrice * (explicitReturn30dPct / 100)
+      : safePrice * (signalScore * 0.055);
   const spread = Math.max(
-    currentPrice * 0.03,
-    currentPrice * (effectiveDailyVol * Math.sqrt(21) * 1.28)
+    safePrice * 0.03,
+    safePrice * (effectiveDailyVol * Math.sqrt(21) * CHANNEL_80_Z_MULTIPLIER)
   );
   return {
-    low: Math.max(1, Math.round((currentPrice + drift - spread) * 100) / 100),
-    base: Math.round((currentPrice + drift) * 100) / 100,
-    high: Math.round((currentPrice + drift + spread) * 100) / 100,
+    low: Math.max(0.01, Math.round((safePrice + drift - spread) * 100) / 100),
+    base: Math.max(0.01, Math.round((safePrice + drift) * 100) / 100),
+    high: Math.max(0.01, Math.round((safePrice + drift + spread) * 100) / 100),
   };
 }
 
-export const TICKER_DEFINITIONS: TickerMapping[] = [
-  // 1. CHIPS & SILICON HARDWARE
-  {
-    symbol: 'NVDA',
-    companyName: 'NVIDIA Corporation',
-    keywords: ['nvidia', 'blackwell', 'hopper', 'b200', 'h100', 'cuda', 'dgx', 'tensor core', 'jensen', 'geforce'],
-    labs: ['NVIDIA'],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'AI Compute & GPU Acceleration',
-    strictPatterns: [
-      /\bnvidia\b/i,
-      /\bnvda\b/i,
-      /\bjensen\s+huang\b/i,
-      /\bblackwell\b/i,
-      /\b(?:b100|b200|gb200|h100|h200)\b/i,
-      /\bcuda\b/i,
-      /\bgeforce\b/i,
-      /\bdgx\b/i,
-      /\bvera\s+rubin\b/i,
-      /\brubin\s+gpu\b/i,
-    ],
-    ecosystemPatterns: [/\bai\s+(?:chip|chips|gpu|gpus|accelerator)\b/i, /\bdata\s+center\s+gpu\b/i],
-  },
-  {
-    symbol: 'TSM',
-    companyName: 'Taiwan Semiconductor Mfg.',
-    keywords: ['tsmc', 'taiwan semi', 'foundry', 'n3', 'n2', 'cowos', 'advanced packaging', 'wafer', 'semiconductor'],
-    labs: [],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'Advanced Semiconductor Fabrication',
-    strictPatterns: [
-      /\btsmc\b/i,
-      /\btaiwan\s+semiconductor\b/i,
-      /\bcowos\b/i,
-      /\btsmc\s+(?:n2|n3|2nm|3nm|foundry)\b/i,
-      /\$tsm\b/i,
-    ],
-    ecosystemPatterns: [
-      /\bsemiconductor\s+foundry\b/i,
-      /\bchip\s+fabrication\b/i,
-      /\badvanced\s+packaging\b/i,
-      /\bsilicon\s+wafer\b/i,
-    ],
-  },
-  {
-    symbol: 'AMD',
-    companyName: 'Advanced Micro Devices',
-    keywords: ['amd', 'instinct', 'mi300', 'mi325', 'rocm', 'lisa su', 'epyc', 'ryzen'],
-    labs: [],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'GPU Acceleration & Server Silicon',
-    strictPatterns: [
-      /\bamd\b/i,
-      /\badvanced\s+micro\s+devices\b/i,
-      /\b(?:mi300x?|mi325x?|mi350x?|mi400)\b/i,
-      /\bamd\s+instinct\b/i,
-      /\brocm\b/i,
-      /\blisa\s+su\b/i,
-      /\bepyc\b/i,
-      /\bryzen\b/i,
-    ],
-    ecosystemPatterns: [/\bdata\s+center\s+gpu\b/i, /\bx86\s+server\b/i],
-  },
-  {
-    symbol: 'ASML',
-    companyName: 'ASML Holding N.V.',
-    keywords: ['asml', 'euv', 'lithography', 'high-na', 'veldhoven', 'duv', 'semiconductor equipment'],
-    labs: [],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'Extreme Ultraviolet Lithography',
-    strictPatterns: [
-      /\basml\b/i,
-      /\bhigh-na\s+euv\b/i,
-      /\beuv\s+lithography\b/i,
-      /\bveldhoven\b/i,
-    ],
-    ecosystemPatterns: [
-      /\blithography\b/i,
-      /\bsemiconductor\s+equipment\b/i,
-      /\bchipmaking\s+(?:tool|equipment|ban|export)\b/i,
-      /\btsmc\b/i,
-    ],
-  },
-  {
-    symbol: 'AVGO',
-    companyName: 'Broadcom Inc.',
-    keywords: ['broadcom', 'avgo', 'custom asic', 'tpu silicon', 'ethernet fabric', 'tomahawk', 'hock tan', 'vmware'],
-    labs: [],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'Custom AI ASICs & Networking Fabrics',
-    strictPatterns: [
-      /\bbroadcom\b/i,
-      /\bavgo\b/i,
-      /\bhock\s+tan\b/i,
-      /\bvmware\b/i,
-      /\btomahawk\s+(?:switch|ethernet|asic)\b/i,
-      /\bcustom\s+ai\s+asic\b/i,
-    ],
-    ecosystemPatterns: [/\bai\s+networking\b/i, /\bcustom\s+silicon\b/i],
-  },
-  {
-    symbol: 'ARM',
-    companyName: 'Arm Holdings plc',
-    keywords: ['arm', 'neoverse', 'armv9', 'cortex', 'rene haas', 'grace cpu', 'edge architecture'],
-    labs: [],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'Energy-Efficient Silicon Architecture',
-    strictPatterns: [
-      /\barm\s+holdings\b/i,
-      /\barm\s+(?:ltd|plc|stock|shares|neoverse|cortex|chips?|cpus?|architecture|ip|licensing)\b/i,
-      /\bArm(?:'s)?\s+(?:chip|CPU|revenue|earnings|design|architecture|holdings|stock)\b/,
-      /\bneoverse\b/i,
-      /\barmv9\b/i,
-      /\brene\s+haas\b/i,
-      /\bgrace\s+cpu\b/i,
-      /\$arm\b/i,
-    ],
-    ecosystemPatterns: [/\bmobile\s+processor\b/i, /\bedge\s+silicon\b/i],
-  },
-  {
-    symbol: 'QCOM',
-    companyName: 'Qualcomm Inc.',
-    keywords: ['qualcomm', 'snapdragon', 'npu', 'edge ai', 'oryon', 'mobile chip', '5g', 'cristiano amon'],
-    labs: [],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'Edge NPU & Mobile Compute',
-    strictPatterns: [
-      /\bqualcomm\b/i,
-      /\bqcom\b/i,
-      /\bsnapdragon\b/i,
-      /\boryon\b/i,
-      /\bcristiano\s+amon\b/i,
-    ],
-    ecosystemPatterns: [/\bmobile\s+(?:npu|chip|ai)\b/i, /\bsmartphone\s+chip\b/i],
-  },
-  {
-    symbol: 'INTC',
-    companyName: 'Intel Corporation',
-    keywords: ['intel', 'pat gelsinger', 'gaudi', 'xeon', 'intel foundry', '18a', 'x86', 'core ultra'],
-    labs: [],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'x86 Compute & Silicon Foundry',
-    strictPatterns: [
-      /\bintel\b/i,
-      /\bintc\b/i,
-      /\bgaudi\s*[23]?\b/i,
-      /\bxeon\b/i,
-      /\bintel\s+foundry\b/i,
-      /\bcore\s+ultra\b/i,
-      /\b18a\s+(?:node|process|foundry)\b/i,
-    ],
-    ecosystemPatterns: [/\bx86\s+(?:processor|server|cpu)\b/i, /\bchips\s+act\b/i],
-  },
-  {
-    symbol: 'MU',
-    companyName: 'Micron Technology',
-    keywords: ['micron', 'hbm', 'hbm3e', 'dram', 'nand', 'memory bandwidth', 'sanjay mehrotra'],
-    labs: [],
-    category: 'CHIPS_HARDWARE',
-    sectorLabel: 'High-Bandwidth Memory (HBM) & Storage',
-    strictPatterns: [
-      /\bmicron\b/i,
-      /\bhbm3e?\b/i,
-      /\bhbm4\b/i,
-      /\bsanjay\s+mehrotra\b/i,
-      /\$mu\b/i,
-    ],
-    ecosystemPatterns: [/\bhigh[- ]bandwidth\s+memory\b/i, /\b(?:dram|nand)\s+(?:pricing|demand|supply|memory)\b/i],
-  },
+const FORECAST_CONE_OFFSETS = [0, 5, 10, 15, 20, 25, 30] as const;
 
-  // 2. HYPERSCALERS & BIG TECH
-  {
-    symbol: 'MSFT',
-    companyName: 'Microsoft Corporation',
-    keywords: ['microsoft', 'azure', 'copilot', 'satya', 'nadella', 'azure ai', 'windows ai', 'openai partnership'],
-    labs: ['Microsoft', 'OpenAI'],
-    category: 'HYPERSCALERS',
-    sectorLabel: 'Cloud Platform & Enterprise AI',
-    benchmarkLab: 'OpenAI',
-    strictPatterns: [
-      /\bmicrosoft\b/i,
-      /\bmsft\b/i,
-      /\bazure\b/i,
-      /\bcopilot\b/i,
-      /\bsatya\s+nadella\b/i,
-      /\bopenai\b/i,
-      /\bchatgpt\b/i,
-      /\bgpt-[456o]/i,
-    ],
-    ecosystemPatterns: [/\bcloud\s+infrastructure\b/i, /\benterprise\s+ai\b/i],
-  },
-  {
-    symbol: 'GOOGL',
-    companyName: 'Alphabet Inc.',
-    keywords: ['google', 'deepmind', 'gemini', 'tpu', 'trillium', 'pichai', 'demis', 'hassabis', 'gemma', 'waymo'],
-    labs: ['Google DeepMind', 'Google AI'],
-    category: 'HYPERSCALERS',
-    sectorLabel: 'Frontier Models & Search Ecosystem',
-    benchmarkLab: 'Google DeepMind',
-    strictPatterns: [
-      /\bgoogle\b/i,
-      /\balphabet\b/i,
-      /\bgoogl?\b/i,
-      /\bdeepmind\b/i,
-      /\bgemini\b/i,
-      /\bpichai\b/i,
-      /\bhassabis\b/i,
-      /\bwaymo\b/i,
-      /\btrillium\b/i,
-      /\b(?:google|cloud)\s+tpu\b/i,
-    ],
-    ecosystemPatterns: [/\bsearch\s+ai\b/i, /\btpu\b/i],
-  },
-  {
-    symbol: 'META',
-    companyName: 'Meta Platforms Inc.',
-    keywords: ['meta', 'llama', 'zuckerberg', 'fair', 'pytorch', 'open source ai', 'llama 3', 'llama 4', 'reality labs'],
-    labs: ['Meta AI', 'FAIR'],
-    category: 'HYPERSCALERS',
-    sectorLabel: 'Open Foundation Models & Social Graph',
-    benchmarkLab: 'Meta AI',
-    strictPatterns: [
-      /\bmeta\s+platforms\b/i,
-      /\bmeta\s+(?:ai|stock|shares|earnings|warns|says|releases|launches|llama|fair)\b/i,
-      /\bMeta(?:'s)?\s+(?:AI|Llama|data\s+center|revenue|stock|ads)/,
-      /\bzuckerberg\b/i,
-      /\byann\s+lecun\b/i,
-      /\bllama\s*[345]\b/i,
-      /\breality\s+labs\b/i,
-      /\$meta\b/i,
-    ],
-    ecosystemPatterns: [/\bpytorch\b/i, /\bopen[- ]weights?\s+model\b/i],
-  },
-  {
-    symbol: 'AMZN',
-    companyName: 'Amazon.com Inc.',
-    keywords: ['amazon', 'aws', 'trainium', 'inferentia', 'bedrock', 'anthropic investment', 'andy jassy'],
-    labs: ['AWS'],
-    category: 'HYPERSCALERS',
-    sectorLabel: 'Cloud Infrastructure & Custom Silicon',
-    benchmarkLab: 'Anthropic',
-    strictPatterns: [
-      /\bamazon\b/i,
-      /\bamzn\b/i,
-      /\baws\b/i,
-      /\btrainium\b/i,
-      /\binferentia\b/i,
-      /\bamazon\s+bedrock\b/i,
-      /\bbedrock\s+agent/i,
-      /\bandy\s+jassy\b/i,
-      /\banthropic\b/i,
-    ],
-    ecosystemPatterns: [/\bcloud\s+capex\b/i, /\bhyperscaler\b/i],
-  },
-  {
-    symbol: 'ORCL',
-    companyName: 'Oracle Corporation',
-    keywords: ['oracle', 'larry ellison', 'oci', 'oracle cloud', 'exadata', 'database', 'gpu cluster', 'safra catz'],
-    labs: [],
-    category: 'HYPERSCALERS',
-    sectorLabel: 'Autonomous Cloud Database & GPU Clusters',
-    strictPatterns: [
-      /\boracle\b/i,
-      /\borcl\b/i,
-      /\blarry\s+ellison\b/i,
-      /\bsafra\s+catz\b/i,
-      /\bexadata\b/i,
-      /\boracle\s+cloud\b/i,
-      /\boci\b/i,
-    ],
-    ecosystemPatterns: [/\bgpu\s+cluster\b/i, /\bcloud\s+database\b/i],
-  },
+function formatIsoDateUtc(baseMs: number, addDays: number): string {
+  const d = new Date(baseMs + addDays * 86_400_000);
+  return d.toISOString().slice(0, 10);
+}
 
-  // 3. AUTONOMOUS & ROBOTICS
-  {
-    symbol: 'TSLA',
-    companyName: 'Tesla, Inc. / xAI Ecosystem',
-    keywords: ['tesla', 'elon musk', 'fsd', 'optimus', 'robotaxi', 'dojo', 'xai', 'grok', 'cybertruck', 'autonomous driving'],
-    labs: ['xAI', 'Tesla', 'SpaceX & xAI'],
-    category: 'AUTONOMOUS_ROBOTICS',
-    sectorLabel: 'Autonomous Mobility, Robotics & FSD',
-    benchmarkLab: 'SpaceX & xAI',
-    strictPatterns: [
-      /\btesla\b/i,
-      /\btsla\b/i,
-      /\belon\s+musk\b/i,
-      /\boptimus\b/i,
-      /\brobotaxi\b/i,
-      /\bcybertruck\b/i,
-      /\bfull\s+self[- ]driving\b/i,
-      /\bxai\b/i,
-      /\bgrok\b/i,
-    ],
-    ecosystemPatterns: [/\bhumanoid\s+robot/i, /\bautonomous\s+driving\b/i],
-  },
-  {
-    symbol: 'UBER',
-    companyName: 'Uber Technologies',
-    keywords: ['uber', 'dara khosrowshahi', 'autonomous vehicle', 'robotaxi', 'routing algorithm', 'mobility'],
-    labs: [],
-    category: 'AUTONOMOUS_ROBOTICS',
-    sectorLabel: 'Autonomous Fleet Network & Logistics',
-    strictPatterns: [
-      /\buber\b/i,
-      /\bdara\s+khosrowshahi\b/i,
-    ],
-    ecosystemPatterns: [/\brobotaxi\b/i, /\bautonomous\s+(?:vehicle|fleet|ride)\b/i],
-  },
+/**
+ * Generates smooth Trading212-style 30-day forecast cone projection points
+ * at day offsets [0, 5, 10, 15, 20, 25, 30], matching expectedReturn5dPct at day 5
+ * and the calibrated 80% 30-day channel bounds exactly at day 30.
+ */
+export function generateForecastConePoints(
+  currentPrice: number,
+  expectedReturn5dPct: number,
+  expectedReturn30dPct: number,
+  forecastVolAnnualized: number,
+  startDate?: string | Date
+): ForecastConePoint[] {
+  const safePrice = currentPrice > 0 && Number.isFinite(currentPrice) ? currentPrice : 100;
+  const safeVol =
+    Number.isFinite(forecastVolAnnualized) && forecastVolAnnualized > 0
+      ? Math.min(150, Math.max(8, forecastVolAnnualized))
+      : 32;
+  const effectiveDailyVol = safeVol / 100 / Math.sqrt(252);
 
-  // 4. CONSUMER TECH & PLATFORMS
-  {
-    symbol: 'AAPL',
-    companyName: 'Apple Inc.',
-    keywords: ['apple', 'apple intelligence', 'neural engine', 'm4', 'm5', 'private cloud compute', 'tim cook', 'iphone'],
-    labs: ['Apple'],
-    category: 'CONSUMER_PLATFORMS',
-    sectorLabel: 'Edge AI Silicon & Consumer Ecosystem',
-    strictPatterns: [
-      /\bapple\b/i,
-      /\baapl\b/i,
-      /\bapple\s+intelligence\b/i,
-      /\biphone\b/i,
-      /\btim\s+cook\b/i,
-      /\bmacbook\b/i,
-      /\bsiri\b/i,
-      /\bm[45]\s+(?:chip|silicon|mac|pro|max)\b/i,
-    ],
-    ecosystemPatterns: [/\bon-device\s+ai\b/i, /\bsmartphone\s+sales\b/i],
-  },
-  {
-    symbol: 'NFLX',
-    companyName: 'Netflix Inc.',
-    keywords: ['netflix', 'streaming', 'recommendation algorithm', 'content delivery', 'media platform'],
-    labs: [],
-    category: 'CONSUMER_PLATFORMS',
-    sectorLabel: 'Algorithmic Content & Streaming Infrastructure',
-    strictPatterns: [/\bnetflix\b/i, /\bnflx\b/i],
-    ecosystemPatterns: [/\bstreaming\s+(?:platform|subscribers|ad\s+tier)\b/i],
-  },
-  {
-    symbol: 'COIN',
-    companyName: 'Coinbase Global',
-    keywords: ['coinbase', 'brian armstrong', 'base l2', 'crypto', 'blockchain', 'ethereum', 'bitcoin', 'web3'],
-    labs: [],
-    category: 'CONSUMER_PLATFORMS',
-    sectorLabel: 'Decentralized Protocol & Crypto Infrastructure',
-    strictPatterns: [
-      /\bcoinbase\b/i,
-      /\bbrian\s+armstrong\b/i,
-      /\bbase\s+l2\b/i,
-      /\$coin\b/i,
-    ],
-    ecosystemPatterns: [/\bbitcoin\b/i, /\bethereum\b/i, /\bcrypto\s+(?:market|exchange|regulation)\b/i],
-  },
-  {
-    symbol: 'SHOP',
-    companyName: 'Shopify Inc.',
-    keywords: ['shopify', 'tobi lutke', 'e-commerce', 'merchant ai', 'shopify magic', 'checkout'],
-    labs: [],
-    category: 'CONSUMER_PLATFORMS',
-    sectorLabel: 'Global Merchant AI & Digital Commerce',
-    strictPatterns: [
-      /\bshopify\b/i,
-      /\btobi\s+lutke\b/i,
-      /\bshopify\s+magic\b/i,
-      /\$shop\b/i,
-    ],
-    ecosystemPatterns: [/\be-?commerce\s+(?:ai|agent|checkout)\b/i],
-  },
+  let baseMs = Date.now();
+  if (startDate instanceof Date && !Number.isNaN(startDate.getTime())) {
+    baseMs = startDate.getTime();
+  } else if (typeof startDate === 'string') {
+    const parsed = Date.parse(startDate);
+    if (!Number.isNaN(parsed)) baseMs = parsed;
+  }
 
-  // 5. ENTERPRISE SOFTWARE & AI AGENTS
-  {
-    symbol: 'PLTR',
-    companyName: 'Palantir Technologies',
-    keywords: ['palantir', 'aip', 'ontology', 'karp', 'defense ai', 'enterprise ontology', 'bootcamp', 'gotham'],
-    labs: [],
-    category: 'AI_ENTERPRISE',
-    sectorLabel: 'Enterprise AI & Defense Analytics',
-    strictPatterns: [
-      /\bpalantir\b/i,
-      /\bpltr\b/i,
-      /\balex\s+karp\b/i,
-      /\bpalantir\s+(?:aip|ontology|gotham|foundry)\b/i,
-    ],
-    ecosystemPatterns: [/\bdefense\s+ai\b/i, /\bpentagon\s+ai\b/i],
-  },
-  {
-    symbol: 'SNOW',
-    companyName: 'Snowflake Inc.',
-    keywords: ['snowflake', 'data cloud', 'cortex', 'data warehouse', 'sridhar ramaswamy', 'iceberg'],
-    labs: [],
-    category: 'AI_ENTERPRISE',
-    sectorLabel: 'Enterprise Data Cloud & Cortex AI',
-    strictPatterns: [
-      /\bsnowflake\b/i,
-      /\bsnow\s+(?:stock|shares|earnings|data\s+cloud|cortex)\b/i,
-      /\bsridhar\s+ramaswamy\b/i,
-      /\$snow\b/i,
-    ],
-    ecosystemPatterns: [/\bdata\s+warehouse\b/i, /\bapache\s+iceberg\b/i],
-  },
-  {
-    symbol: 'CRM',
-    companyName: 'Salesforce Inc.',
-    keywords: ['salesforce', 'marc benioff', 'agentforce', 'einstein', 'slack', 'crm'],
-    labs: [],
-    category: 'AI_ENTERPRISE',
-    sectorLabel: 'Autonomous Enterprise Agentforce & CRM',
-    strictPatterns: [
-      /\bsalesforce\b/i,
-      /\bmarc\s+benioff\b/i,
-      /\bagentforce\b/i,
-      /\$crm\b/i,
-    ],
-    ecosystemPatterns: [/\benterprise\s+crm\b/i, /\bslack\s+ai\b/i],
-  },
-  {
-    symbol: 'NOW',
-    companyName: 'ServiceNow Inc.',
-    keywords: ['servicenow', 'bill mcdermott', 'now platform', 'workflow', 'enterprise it'],
-    labs: [],
-    category: 'AI_ENTERPRISE',
-    sectorLabel: 'Enterprise Workflow Automation & Generative IT',
-    strictPatterns: [
-      /\bservicenow\b/i,
-      /\bbill\s+mcdermott\b/i,
-      /\bnow\s+platform\b/i,
-      /\$now\b/i,
-    ],
-    ecosystemPatterns: [/\benterprise\s+workflow\s+automation\b/i],
-  },
-  {
-    symbol: 'ADBE',
-    companyName: 'Adobe Inc.',
-    keywords: ['adobe', 'firefly', 'photoshop', 'creative cloud', 'generative fill', 'shantanu narayen'],
-    labs: [],
-    category: 'AI_ENTERPRISE',
-    sectorLabel: 'Creative Generative Models & Media Tools',
-    strictPatterns: [
-      /\badobe\b/i,
-      /\badbe\b/i,
-      /\badobe\s+firefly\b/i,
-      /\bphotoshop\b/i,
-      /\bcreative\s+cloud\b/i,
-      /\bshantanu\s+narayen\b/i,
-    ],
-    ecosystemPatterns: [/\bgenerative\s+(?:design|image|video\s+editing)\b/i],
-  },
-  {
-    symbol: 'IBM',
-    companyName: 'International Business Machines',
-    keywords: ['ibm', 'watsonx', 'quantum computing', 'granite', 'red hat', 'arvind krishna'],
-    labs: ['IBM Research'],
-    category: 'AI_ENTERPRISE',
-    sectorLabel: 'Enterprise Foundation Models & Quantum',
-    strictPatterns: [
-      /\bibm\b/i,
-      /\bwatsonx\b/i,
-      /\bred\s+hat\b/i,
-      /\barvind\s+krishna\b/i,
-      /\bibm\s+(?:granite|quantum)\b/i,
-    ],
-    ecosystemPatterns: [/\bquantum\s+computing\b/i, /\benterprise\s+mainframe\b/i],
-  },
+  return FORECAST_CONE_OFFSETS.map((dayOffset) => {
+    const date = formatIsoDateUtc(baseMs, dayOffset);
+    if (dayOffset === 0) {
+      const p = Math.round(safePrice * 100) / 100;
+      return { date, dayOffset: 0, base: p, low: p, high: p };
+    }
 
-  // 6. CLOUD & CYBERSECURITY
-  {
-    symbol: 'CRWD',
-    companyName: 'CrowdStrike Holdings',
-    keywords: ['crowdstrike', 'george kurtz', 'falcon', 'endpoint security', 'xdr', 'cyberattack', 'malware', 'threat intel'],
-    labs: [],
-    category: 'CLOUD_CYBER',
-    sectorLabel: 'AI Endpoint Defense & Threat Intelligence',
-    strictPatterns: [
-      /\bcrowdstrike\b/i,
-      /\bcrwd\b/i,
-      /\bgeorge\s+kurtz\b/i,
-      /\bfalcon\s+(?:platform|xdr|sensor|security)\b/i,
-    ],
-    ecosystemPatterns: [/\bendpoint\s+security\b/i, /\bai\s+cybersecurity\b/i],
-  },
-  {
-    symbol: 'PANW',
-    companyName: 'Palo Alto Networks',
-    keywords: ['palo alto networks', 'nikesh arora', 'prisma', 'strata', 'cortex xdr', 'firewall', 'zero trust'],
-    labs: [],
-    category: 'CLOUD_CYBER',
-    sectorLabel: 'Next-Generation Enterprise Cybersecurity',
-    strictPatterns: [
-      /\bpalo\s+alto\s+networks\b/i,
-      /\bpanw\b/i,
-      /\bnikesh\s+arora\b/i,
-      /\bprisma\s+(?:cloud|access|sase)\b/i,
-      /\bcortex\s+xdr\b/i,
-    ],
-    ecosystemPatterns: [/\bzero\s+trust\s+security\b/i, /\benterprise\s+cybersecurity\b/i],
-  },
-  {
-    symbol: 'NET',
-    companyName: 'Cloudflare Inc.',
-    keywords: ['cloudflare', 'matthew prince', 'workers', 'workers ai', 'edge compute', 'ddos', 'cdn'],
-    labs: [],
-    category: 'CLOUD_CYBER',
-    sectorLabel: 'Edge Cloud Compute & Workers AI',
-    strictPatterns: [
-      /\bcloudflare\b/i,
-      /\bmatthew\s+prince\b/i,
-      /\bworkers\s+ai\b/i,
-      /\bcloudflare\s+workers\b/i,
-      /\$net\b/i,
-    ],
-    ecosystemPatterns: [/\bedge\s+inference\b/i, /\bddos\b/i],
-  },
-  {
-    symbol: 'DDOG',
-    companyName: 'Datadog Inc.',
-    keywords: ['datadog', 'observability', 'apm', 'cloud monitoring', 'infrastructure metrics'],
-    labs: [],
-    category: 'CLOUD_CYBER',
-    sectorLabel: 'Cloud Infrastructure Observability & Telemetry',
-    strictPatterns: [
-      /\bdatadog\b/i,
-      /\bddog\b/i,
-      /\bolivier\s+pomel\b/i,
-    ],
-    ecosystemPatterns: [/\bcloud\s+observability\b/i, /\bllm\s+observability\b/i],
-  },
-];
+    let driftPct: number;
+    if (dayOffset <= 5) {
+      driftPct = expectedReturn5dPct * (dayOffset / 5);
+    } else {
+      const u = (dayOffset - 5) / 25;
+      driftPct =
+        expectedReturn5dPct +
+        (expectedReturn30dPct - expectedReturn5dPct) * Math.pow(u, 0.85);
+    }
+
+    const frac30 = dayOffset / 30;
+    const tradingDays = frac30 * 21;
+    const spread = Math.max(
+      safePrice * 0.03 * Math.sqrt(frac30),
+      safePrice * (effectiveDailyVol * Math.sqrt(tradingDays) * CHANNEL_80_Z_MULTIPLIER)
+    );
+    const drift = safePrice * (driftPct / 100);
+    const base = Math.max(0.01, Math.round((safePrice + drift) * 100) / 100);
+    const low = Math.max(0.01, Math.round((safePrice + drift - spread) * 100) / 100);
+    const high = Math.max(base, Math.round((safePrice + drift + spread) * 100) / 100);
+
+    return { date, dayOffset, base, low, high };
+  });
+}
 
 interface WeightedLexiconTerm {
   pattern: RegExp;
@@ -664,30 +212,31 @@ const BULLISH_TERMS: WeightedLexiconTerm[] = [
   { pattern: /\b(?:demand\s+surge|massive\s+(?:demand|deployment)|accelerates?|acceleration)\b/i, label: 'Demand acceleration', weight: 0.35 },
   { pattern: /\b(?:outperforms?|dominan\w*|market\s+leadership)\b/i, label: 'Competitive leadership', weight: 0.30 },
   { pattern: /\b(?:analyst\s+upgrade|upgraded?\s+(?:to|from)|buy\s+rating|overweight)\b/i, label: 'Analyst upgrade', weight: 0.35 },
+  { pattern: /\b(?:chip\s+supply|supply\s+expansion)\b/i, label: 'Supply expansion', weight: 0.22 },
   { pattern: /\b(?:expansion|expand\w*|growth|record)\b/i, label: 'Growth expansion', weight: 0.22 },
   { pattern: /\b(?:partners?|partnership|collaboration|contract|deal|taps)\b/i, label: 'Strategic deal / partnership', weight: 0.20 },
   { pattern: /\b(?:unveils?|launches?|introduces?|deployment|efficiency\s+gain|innovation|profit)\b/i, label: 'Product / efficiency launch', weight: 0.20 },
   { pattern: /\bupgrade\b/i, label: 'Product upgrade', weight: 0.14 },
-  { pattern: /\b(?:chip\s+supply|supply\s+expansion)\b/i, label: 'Supply expansion', weight: 0.22 },
 ];
 
 const BEARISH_TERMS: WeightedLexiconTerm[] = [
-  { pattern: /\b(?:sec|doj|ftc|regulatory)\s+(?:probe|investigation|lawsuit|subpoena|charges)\b/i, label: 'Regulatory probe', weight: 0.55 },
   { pattern: /\baccounting\s+(?:probe|investigation|irregularit\w*|scandal)\b/i, label: 'Accounting probe', weight: 0.60 },
-  { pattern: /\b(?:antitrust|monopoly\s+lawsuit)\b/i, label: 'Antitrust action', weight: 0.48 },
+  { pattern: /\b(?:sec|doj|ftc|regulatory)\s+(?:probe|investigation|lawsuit|subpoena|charges)\b/i, label: 'Regulatory probe', weight: 0.55 },
   { pattern: /\b(?:export\s+ban|export\s+curbs?|export\s+restrictions?|banned)\b/i, label: 'Export restrictions', weight: 0.50 },
+  { pattern: /\b(?:antitrust|monopoly\s+lawsuit)\b/i, label: 'Antitrust action', weight: 0.48 },
   { pattern: /\b(?:melts?\s+down|meltdown|rout|plummets?|crashes?|plunges?|tumbles?|collapses?)\b/i, label: 'Sharp selloff / rout', weight: 0.45 },
   { pattern: /\b(?:slashes?|cuts?|lowers?)\s+(?:guidance|forecast|outlook|spend|spending)\b/i, label: 'Guidance / spend cut', weight: 0.45 },
   { pattern: /\b(?:misses?|missed)\s+(?:estimates|expectations|revenue|earnings)\b/i, label: 'Earnings miss', weight: 0.45 },
   { pattern: /\b(?:downgraded?|underweight|sell\s+rating)\b/i, label: 'Analyst downgrade', weight: 0.35 },
-  { pattern: /\b(?:selloff|sell-off|sinks?|drops?|declines?|slumps?|unravels?|correction)\b/i, label: 'Downward market pressure', weight: 0.28 },
   { pattern: /\b(?:margin\s+pressure|shortage|delay(?:ed|s)?|halt(?:ed|s)?|cut\s+spend)\b/i, label: 'Margin / supply headwind', weight: 0.30 },
+  { pattern: /\b(?:selloff|sell-off|sinks?|drops?|declines?|slumps?|unravels?|correction)\b/i, label: 'Downward market pressure', weight: 0.28 },
   { pattern: /\b(?:threatens?|vulnerability|data\s+breach|infringement|backlash|downside|probe|curb)\b/i, label: 'Risk / vulnerability', weight: 0.28 },
   { pattern: /\b(?:rival|commodity|commoditiz\w*)\b/i, label: 'Competitive pressure', weight: 0.20 },
 ];
 
-const NEGATION_PREFIX_REGEX =
-  /\b(?:not|no|never|without|avoids?|avoided|resolves?|resolved|dismisses?|dismissed|denies|denied|clears?|cleared|despite|less)\s*$/i;
+// Matches clause-local negation up to 3 intervening words (e.g., "avoids major accounting probe")
+const NEGATION_CLAUSE_REGEX =
+  /\b(?:not|no|never|without|avoids?|avoided|resolves?|resolved|dismisses?|dismissed|denies|denied|clears?|cleared|fails?\s+to|no\s+sign\s+of)(?:\s+[a-z0-9'-]+){0,3}\s*$/i;
 
 function scoreLexiconHits(
   text: string,
@@ -697,11 +246,24 @@ function scoreLexiconHits(
 ): { sum: number; drivers: string[] } {
   let sum = 0;
   const drivers: string[] = [];
+  const usedSpans: [number, number][] = [];
+
   for (const term of terms) {
     const match = term.pattern.exec(text);
     if (!match) continue;
-    const prefix = text.slice(Math.max(0, match.index - 32), match.index);
-    const isNegated = NEGATION_PREFIX_REGEX.test(prefix);
+
+    const start = match.index;
+    const end = start + match[0].length;
+    const overlapsExisting = usedSpans.some(([s, e]) => start < e && end > s);
+    if (overlapsExisting) continue;
+    usedSpans.push([start, end]);
+
+    // Extract clause-local prefix up to 44 chars before match, stopping at punctuation/contrast clauses
+    const rawPrefix = text.slice(Math.max(0, start - 44), start);
+    const clauseParts = rawPrefix.split(/[,;:.!?]|\b(?:but|however|yet|while|although)\b/i);
+    const clausePrefix = clauseParts[clauseParts.length - 1] || '';
+
+    const isNegated = NEGATION_CLAUSE_REGEX.test(clausePrefix);
     const effectiveSign = isNegated ? -sign * 0.5 : sign;
     sum += effectiveSign * term.weight * multiplier;
     const tag = isNegated ? `Mitigated: ${term.label}` : term.label;
@@ -711,7 +273,7 @@ function scoreLexiconHits(
 }
 
 /**
- * Aspect-aware, negation-safe NLP financial & AI sentiment analyzer.
+ * Aspect-aware, clause-negation-safe, non-overlapping NLP financial & AI sentiment analyzer.
  */
 export function calculateArticleSentiment(
   text: string,
@@ -837,10 +399,11 @@ export function correlateArticlesForTicker(
     const labDirect =
       hasLabWordMatch(labStr, ticker.labs) &&
       (hasLabWordMatch(title, ticker.labs) || titleDirect || bodyDirect || !article?.__isMarketNews);
+    const firstCompanyWord = ticker.companyName.split(/[\s.,]/)[0].toLowerCase();
     const tickerTagDirect =
       Array.isArray(article?.relatedTickers) &&
       article.relatedTickers.includes(ticker.symbol) &&
-      (titleDirect || bodyDirect || title.toLowerCase().includes(ticker.companyName.split(/[\s.,]/)[0].toLowerCase()));
+      (titleDirect || bodyDirect || (firstCompanyWord.length >= 4 && title.toLowerCase().includes(firstCompanyWord)));
 
     const isDirect = titleDirect || bodyDirect || labDirect || tickerTagDirect;
     const leadWindow = `${title} ${summaryTldr.slice(0, 260)} ${snippet.slice(0, 200)}`;
@@ -938,9 +501,12 @@ function sentimentOfDelta(deltaPctPts: number): 'BULLISH' | 'BEARISH' | 'NEUTRAL
 }
 
 /**
- * Multi-Head Trained Histogram-XGBoost Quant Engine + Glass-Box Decision Tree Builder.
- * Combines walk-forward validated technical GBDT ensembles with time-decayed live financial
- * news and frontier AI research catalysts, returning transparent Tree-Path attributions.
+ * Multi-Head Trained Histogram-XGBoost v3 Quant Engine + Glass-Box Decision Tree Builder.
+ * Supports BOTH curated 64-ticker tech equities AND arbitrary on-demand tickers.
+ * Combines calibrated walk-forward validated technical GBDT ensembles (with historical
+ * SMA-20/50/200, 52W range, 63d momentum, and trendStrength structure) with time-decayed
+ * financial news & AI research catalysts, returning exact zero-drift Saabas Tree-Path
+ * attributions and a 30-day Trading212-style forecast cone.
  */
 export function runXGBoostQuantModel(
   symbol: TickerSymbol,
@@ -953,8 +519,10 @@ export function runXGBoostQuantModel(
   context?: QuantInferenceContext
 ): XGBoostPrediction {
   const now = Date.now();
-  const def = TICKER_DEFINITIONS.find((t) => t.symbol === symbol);
-  const isChipSector = def?.category === 'CHIPS_HARDWARE';
+  const normalizedSym = normalizeTickerSymbol(symbol) || String(symbol).toUpperCase();
+  const def = getTickerDefinition(normalizedSym) ?? buildDynamicTickerMapping(normalizedSym, companyName);
+  const resolvedCompanyName = companyName || def.companyName;
+  const isChipSector = def.category === 'CHIPS_HARDWARE';
 
   const hasFullHistory = Boolean(context?.ohlcvBars && context.ohlcvBars.length >= 30);
   const bars: OHLCVBar[] = hasFullHistory
@@ -975,13 +543,15 @@ export function runXGBoostQuantModel(
   const extracted = extractQuantFeatureVector(
     bars,
     macro,
-    Boolean(isChipSector),
-    priceChangePercent24h
+    isChipSector,
+    priceChangePercent24h,
+    undefined,
+    context?.todayVolume
   );
   const ind = extracted.indicators;
   const currentPrice = explicitCurrentPrice || bars[bars.length - 1]?.c || 100;
 
-  // Evaluate the 4 trained Histogram-XGBoost ensembles
+  // Evaluate the 4 trained Histogram-XGBoost v3 ensembles (with OOS Platt/temperature calibration)
   const dirEval = evaluateGBDTWithAttribution(
     TRAINED_MODEL_ARTIFACT.directionModel,
     extracted.directionVector,
@@ -1002,9 +572,9 @@ export function runXGBoostQuantModel(
     extracted.volVector
   );
 
-  // Calibrate Stage-1 technical log-odds (when full 1y OHLCV history is absent in minimal calls, zero out missing macro/multi-month splits and use clean neutral prior + short-term momentum)
-  let baseLogOdds = dirEval.baseScore;
-  const attr = [...dirEval.attributions]; // [zRet5, bbPctB, rsi5, distSma20, relSector5d, upVolRatio5d, zRet1, atr14Pct, realizedVol20d, vixLevel, vixZScore, rvol20]
+  // Stage-1 calibrated technical log-odds (zero-drift Saabas attribution vector of length 20)
+  let baseLogOdds = dirEval.calibratedBaseScore;
+  const attr = [...dirEval.calibratedAttributions];
   if (!hasFullHistory) {
     baseLogOdds = 0;
     for (let i = 0; i < attr.length; i++) attr[i] = 0;
@@ -1016,7 +586,7 @@ export function runXGBoostQuantModel(
     }
   }
 
-  // Stage 2: News & Research Catalyst Fusion (with per-article exact attribution)
+  // Stage 2: News & Research Catalyst Fusion (accepts optional structured NewsFusionInput hook)
   let totalEffWeight = 0;
   let weightedSentimentSum = 0;
   let arxivDispatchesCount = 0;
@@ -1050,28 +620,53 @@ export function runXGBoostQuantModel(
     articleImpacts.push({ idx: i, contribution: signedContribution });
   }
 
+  const externalFusion = context?.newsFusion;
   const avgSentiment =
-    totalEffWeight > 0
-      ? weightedSentimentSum / totalEffWeight
-      : correlatedCatalysts.length > 0
-        ? correlatedCatalysts.reduce((acc, c) => acc + c.sentiment, 0) / correlatedCatalysts.length
-        : 0;
+    externalFusion !== undefined
+      ? Math.max(-1, Math.min(1, externalFusion.weightedSentiment))
+      : totalEffWeight > 0
+        ? weightedSentimentSum / totalEffWeight
+        : correlatedCatalysts.length > 0
+          ? correlatedCatalysts.reduce((acc, c) => acc + c.sentiment, 0) / correlatedCatalysts.length
+          : 0;
   const paperVelocityScore = Math.min(1.0, Math.round((arxivDispatchesCount / 3) * 100) / 100);
 
+  // Calibrated news log-odds: bounded [-0.45, +0.45] with full history so news shifts odds
+  // meaningfully without overwhelming 5-year quantitative evidence
+  const newsCap = hasFullHistory ? 0.45 : 0.75;
   const newsLogOdds =
-    correlatedCatalysts.length > 0 ? Math.tanh(weightedSentimentSum * 0.42) * 0.75 : 0;
+    externalFusion !== undefined
+      ? Math.max(-0.45, Math.min(0.45, externalFusion.calibratedLogOddsDelta))
+      : correlatedCatalysts.length > 0
+        ? Math.tanh(weightedSentimentSum * 0.42) * newsCap
+        : 0;
 
   // Stage 5 benchmark lab leadership boost (mild tie-breaker)
   const benchmarkRank = context?.benchmarkRank;
   const benchmarkLogOdds =
     benchmarkRank && benchmarkRank.rank <= 3 ? 0.08 : benchmarkRank && benchmarkRank.rank <= 6 ? 0.04 : 0;
 
-  // Partition exact attributions into the 5 Glass-Box Steps
-  const deltaStep1 = attr[9] + attr[10]; // Macro Mood: vixLevel + vixZScore
-  const deltaStep2 = attr[3] + attr[4] + attr[5]; // Price Trend: distSma20 + relSector5d + upVolRatio5d
-  const deltaStep3 = attr[0] + attr[1] + attr[2] + attr[6]; // Stretch Check: zRet5 + bbPctB + rsi5 + zRet1
+  // Partition ALL 20 exact calibrated Saabas attributions into the 5 Glass-Box Steps (zero-drift!)
+  // Indices:
+  //   0:zRet5 1:bbPctB 2:rsi5 3:distSma20 4:relSector5d 5:upVolRatio5d 6:zRet1
+  //   7:atr14Pct 8:realizedVol20d 9:vixLevel 10:vixZScore 11:rvol20
+  //   12:distSma50 13:distSma200 14:sma20vs50 15:ret21d 16:ret63d 17:macdHistNorm 18:pos52w 19:trendStrength
+  const deltaStep1 = (attr[9] ?? 0) + (attr[10] ?? 0); // Macro Mood: vixLevel + vixZScore
+  const deltaStep2 =
+    (attr[3] ?? 0) +
+    (attr[4] ?? 0) +
+    (attr[5] ?? 0) +
+    (attr[12] ?? 0) +
+    (attr[13] ?? 0) +
+    (attr[14] ?? 0) +
+    (attr[15] ?? 0) +
+    (attr[16] ?? 0) +
+    (attr[17] ?? 0) +
+    (attr[18] ?? 0) +
+    (attr[19] ?? 0); // Historical Trend & Structure
+  const deltaStep3 = (attr[0] ?? 0) + (attr[1] ?? 0) + (attr[2] ?? 0) + (attr[6] ?? 0); // 5d Stretch Check
   const deltaStep4 = newsLogOdds; // Breaking News & AI Research
-  const deltaStep5 = attr[7] + attr[8] + attr[11] + benchmarkLogOdds; // Volatility, Volume & Lab Edge
+  const deltaStep5 = (attr[7] ?? 0) + (attr[8] ?? 0) + (attr[11] ?? 0) + benchmarkLogOdds; // Volatility, Volume & Lab Edge
 
   const L0 = baseLogOdds;
   const L1 = L0 + deltaStep1;
@@ -1093,18 +688,34 @@ export function runXGBoostQuantModel(
   const impactStep4 = Math.round((p4 - p3) * 10) / 10;
   const impactStep5 = Math.round((p5 - p4) * 10) / 10;
 
-  // Distribute exact percentage-point impact across each correlated article (sums to impactStep4)
-  const absContribSum = articleImpacts.reduce((acc, x) => acc + Math.abs(x.contribution), 0);
-  const netContribSum = articleImpacts.reduce((acc, x) => acc + x.contribution, 0);
+  // Bounded marginal per-article impact attribution (prevents near-zero denominator blow-up
+  // when opposing bullish & bearish headlines cancel out)
+  const probSlopeAtL3 = (p3 / 100) * (1 - p3 / 100) * 100; // d(pct)/d(logOdds)
+  const rawMarginalPcts = articleImpacts.map(({ contribution }) => {
+    const standaloneLogOdds = Math.tanh(contribution * 0.42) * newsCap;
+    return standaloneLogOdds * probSlopeAtL3;
+  });
+  const sumRawMarginal = rawMarginalPcts.reduce((acc, v) => acc + v, 0);
+  const absRawMarginal = rawMarginalPcts.reduce((acc, v) => acc + Math.abs(v), 0);
+
   const enrichedArticles: NewsCatalyst[] = correlatedCatalysts.map((cat, idx) => {
-    let artPct = 0;
-    if (Math.abs(impactStep4) > 0.01 && absContribSum > 1e-6) {
-      if (Math.abs(netContribSum) > 0.05) {
-        artPct = (articleImpacts[idx].contribution / netContribSum) * impactStep4;
-      } else {
-        artPct = (articleImpacts[idx].contribution / absContribSum) * Math.abs(deltaStep4) * 20;
-      }
+    const externalArtPct = externalFusion?.articleImpacts?.[cat.articleId];
+    if (typeof externalArtPct === 'number' && Number.isFinite(externalArtPct)) {
+      return { ...cat, modelImpactPctPts: Math.round(externalArtPct * 10) / 10 };
     }
+    let artPct = rawMarginalPcts[idx] ?? 0;
+    // Gently damp toward exact impactStep4 when all articles push the same direction
+    if (
+      Math.abs(sumRawMarginal) > 0.25 &&
+      Math.abs(impactStep4) > 0.05 &&
+      Math.sign(sumRawMarginal) === Math.sign(impactStep4) &&
+      Math.abs(sumRawMarginal) >= absRawMarginal * 0.6
+    ) {
+      const damp = Math.min(1.15, Math.abs(impactStep4) / Math.abs(sumRawMarginal));
+      artPct *= damp;
+    }
+    const maxSingleArticlePts = hasFullHistory ? 5.5 : 8.0;
+    artPct = Math.max(-maxSingleArticlePts, Math.min(maxSingleArticlePts, artPct));
     return {
       ...cat,
       modelImpactPctPts: Math.round(artPct * 10) / 10,
@@ -1112,9 +723,11 @@ export function runXGBoostQuantModel(
   });
 
   const upProbabilityPct = p5;
-  const peerOutperformProbPct = Math.round(sigmoid(alphaEval.rawScore + newsLogOdds * 0.5) * 1000) / 10;
+  const peerOutperformProbPct = hasFullHistory
+    ? Math.round(sigmoid(alphaEval.calibratedScore + newsLogOdds * 0.5) * 1000) / 10
+    : Math.round(sigmoid((priceChangePercent24h - techSectorMeanChange) * 0.08 + newsLogOdds * 0.5) * 1000) / 10;
   const highVolRegimeProbPct = hasFullHistory
-    ? Math.round(sigmoid(volRegEval.rawScore) * 1000) / 10
+    ? Math.round(volRegEval.calibratedProbability * 1000) / 10
     : Math.round(Math.min(95, Math.max(15, (ind.realizedVol20d / 60) * 100)) * 10) / 10;
 
   const forecastVolAnnualized = hasFullHistory
@@ -1142,12 +755,19 @@ export function runXGBoostQuantModel(
     forecastVolAnnualized,
     expectedReturn30dPct
   );
+  const forecastCone = generateForecastConePoints(
+    currentPrice,
+    expectedReturn5dPct,
+    expectedReturn30dPct,
+    forecastVolAnnualized,
+    context?.startDate
+  );
 
   // Dynamic per-stock feature importance (derived from actual Tree-Path + News + Vol contributions)
   const rawImpNews = Math.abs(deltaStep4) + Math.min(0.18, correlatedCatalysts.length * 0.025);
-  const rawImpVol = Math.abs(deltaStep1) + Math.abs(attr[7] + attr[8]) + (highVolRegimeProbPct / 100) * 0.14;
+  const rawImpVol = Math.abs(deltaStep1) + Math.abs((attr[7] ?? 0) + (attr[8] ?? 0)) + (highVolRegimeProbPct / 100) * 0.14;
   const rawImpMom = Math.abs(deltaStep2) + Math.abs(deltaStep3) + 0.08;
-  const rawImpDispatch = Math.min(0.25, correlatedCatalysts.length * 0.03) + Math.abs(attr[11]) + 0.04;
+  const rawImpDispatch = Math.min(0.25, correlatedCatalysts.length * 0.03) + Math.abs(attr[11] ?? 0) + 0.04;
   const rawImpOpen = (paperVelocityScore * 0.12) + Math.abs(benchmarkLogOdds) + 0.04;
   const impTotal = Math.max(0.01, rawImpNews + rawImpVol + rawImpMom + rawImpDispatch + rawImpOpen);
 
@@ -1157,13 +777,21 @@ export function runXGBoostQuantModel(
   const wDisp = Math.round((rawImpDispatch / impTotal) * 100) / 100;
   const wOpen = Math.max(0.01, Math.round((1 - (wNews + wMom + wVol + wDisp)) * 100) / 100);
 
-  // SMA trend classification
+  // SMA trend classification (incorporates multi-horizon SMA-20/50/200 when full history is present)
   const sma5 = ind.sma5;
   const sma15 = ind.sma15;
   let smaTrend: 'UPWARD_EXPANSION' | 'NEUTRAL_FLAT' | 'DOWNWARD_DRIFT' = 'NEUTRAL_FLAT';
-  if (hasFullHistory ? ind.distSma20Pct > 1.2 && sma5 >= ind.sma20 : sma5 > sma15 * 1.012) {
+  if (
+    hasFullHistory
+      ? (ind.distSma20Pct > 1.2 && sma5 >= ind.sma20) || ind.trendStrength >= 0.35
+      : sma5 > sma15 * 1.012
+  ) {
     smaTrend = 'UPWARD_EXPANSION';
-  } else if (hasFullHistory ? ind.distSma20Pct < -1.2 && sma5 <= ind.sma20 : sma5 < sma15 * 0.988) {
+  } else if (
+    hasFullHistory
+      ? (ind.distSma20Pct < -1.2 && sma5 <= ind.sma20) || ind.trendStrength <= -0.35
+      : sma5 < sma15 * 0.988
+  ) {
     smaTrend = 'DOWNWARD_DRIFT';
   }
 
@@ -1183,19 +811,19 @@ export function runXGBoostQuantModel(
   if (isHighVolatility) {
     trajectory = 'HIGH_VOLATILITY_CHURN';
     riskLevel = 'EXTREME';
-    thesis = `${companyName} is experiencing sharp turbulence (${momentum >= 0 ? '+' : ''}${momentum.toFixed(2)}% today, ${forecastVolAnnualized.toFixed(1)}% forecast annualized vol). The XGBoost ensemble estimates ${upProbabilityPct.toFixed(0)}% upside odds over 5 trading days, while flagging elevated swing risk.`;
+    thesis = `${resolvedCompanyName} is experiencing sharp turbulence (${momentum >= 0 ? '+' : ''}${momentum.toFixed(2)}% today, ${forecastVolAnnualized.toFixed(1)}% forecast annualized vol). The XGBoost v3 ensemble estimates ${upProbabilityPct.toFixed(0)}% upside odds over 5 trading days, while flagging elevated swing risk.`;
   } else if (upProbabilityPct >= 53.5 && normalizedSignal > 0.12) {
     trajectory = 'BULLISH_EXPANSION';
     riskLevel = forecastVolAnnualized > 48 || momentum > 3.0 ? 'HIGH' : 'MEDIUM';
-    thesis = `The trained XGBoost model tilts bullish for ${companyName} (${upProbabilityPct.toFixed(0)}% upside odds over 5 trading days). ${impactStep4 > 0.5 ? 'Positive news flow reinforces' : 'Technical structure and sector relative positioning support'} upward follow-through.`;
+    thesis = `The calibrated XGBoost v3 model tilts bullish for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% upside odds over 5 trading days). ${impactStep4 > 0.5 ? 'Positive news flow reinforces' : 'Multi-horizon trend structure and sector positioning support'} upward follow-through.`;
   } else if (upProbabilityPct <= 46.5 || (momentum < -2.0 && upProbabilityPct < 52)) {
     trajectory = 'BEARISH_CONTRACTION';
     riskLevel = momentum < -4.0 || forecastVolAnnualized > 55 ? 'EXTREME' : 'HIGH';
-    thesis = `The XGBoost model tilts cautious/bearish for ${companyName} (${upProbabilityPct.toFixed(0)}% upside odds vs ${(100 - upProbabilityPct).toFixed(0)}% downside odds). ${impactStep4 < -0.5 ? 'Negative news catalysts add downward pressure alongside' : 'Trend weakness and selling pressure weigh on'} near-term price action.`;
+    thesis = `The calibrated XGBoost v3 model tilts cautious/bearish for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% upside odds vs ${(100 - upProbabilityPct).toFixed(0)}% downside odds). ${impactStep4 < -0.5 ? 'Negative news catalysts add downward pressure alongside' : 'Trend weakness and selling pressure weigh on'} near-term price action.`;
   } else {
     trajectory = 'RANGE_BOUND_ACCUMULATION';
     riskLevel = forecastVolAnnualized < 38 && Math.abs(momentum) < 1.5 ? 'LOW' : 'MEDIUM';
-    thesis = `The XGBoost ensemble sees balanced, near-coin-flip odds for ${companyName} (${upProbabilityPct.toFixed(0)}% up / ${(100 - upProbabilityPct).toFixed(0)}% down). No strong directional edge outweighs normal market noise right now.`;
+    thesis = `The calibrated XGBoost v3 ensemble sees balanced, near-coin-flip odds for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% up / ${(100 - upProbabilityPct).toFixed(0)}% down). No strong directional edge outweighs normal market noise right now.`;
   }
 
   const volPenalty = forecastVolAnnualized > 55 ? 5 : forecastVolAnnualized < 26 ? -3 : 0;
@@ -1204,7 +832,7 @@ export function runXGBoostQuantModel(
     Math.max(50, Math.round(50 + Math.abs(upProbabilityPct - 50) * 1.45 - volPenalty))
   );
 
-  // Build Easy-to-Read 5-Stage Glass-Box Decision Tree
+  // Build Easy-to-Read 5-Stage Glass-Box Decision Tree (v3 with historical trend structure)
   const macroCalm = macro.vixLevel < 20 && ind.vixZScore <= 0.08;
   const macroStress = macro.vixLevel >= 26 || ind.vixZScore >= 0.18;
   const step1: DecisionTreeStep = {
@@ -1229,10 +857,10 @@ export function runXGBoostQuantModel(
           ? 'VIX < 20 and stable'
           : 'VIX 20–26',
       explanation: macroStress
-        ? `Fear is high across tech stocks. Historically, after VIX spikes, oversold tech names often see sharper bounce-back setups (impact ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts).`
+        ? `Fear is elevated across tech equities (VIX ${macro.vixLevel.toFixed(1)}), shifting macro odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`
         : macroCalm
-          ? `Broad market volatility is low and calm, keeping baseline odds close to neutral (${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts).`
-          : `Market mood is slightly cautious, gently nudging odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`,
+          ? `Broad market volatility is low and orderly, adjusting baseline odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`
+          : `Market mood is moderately cautious, adjusting odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`,
       isTaken: true,
       impactPctPts: impactStep1,
     },
@@ -1240,49 +868,59 @@ export function runXGBoostQuantModel(
       label: macroStress ? 'Calm Market (VIX < 20)' : 'High Fear Spike (VIX ≥ 26)',
       condition: macroStress ? 'VIX < 20' : 'VIX ≥ 26',
       explanation: macroStress
-        ? 'If market fear cooled below VIX 20, bounce pressure would fade toward normal baseline.'
-        : 'If VIX spiked sharply above 26, fear-driven snapback probability would carry more weight.',
+        ? 'If market fear cooled below VIX 20, macro regime pressure would revert toward neutral baseline.'
+        : 'If VIX spiked sharply above 26, elevated macro volatility would weigh more heavily on regime odds.',
       isTaken: false,
     },
   };
 
-  const trendUp = ind.distSma20Pct > 1.0 && ind.upVolRatio5d >= 0.5;
-  const trendDown = ind.distSma20Pct < -1.0 || ind.relSector5dPct < -2.0;
+  const trendUp =
+    ind.trendStrength >= 0.2 ||
+    (ind.distSma50Pct > 1.5 && ind.distSma200Pct > 0 && ind.upVolRatio5d >= 0.5);
+  const trendDown =
+    ind.trendStrength <= -0.2 ||
+    (ind.distSma50Pct < -2.0 && ind.distSma20Pct < -1.0) ||
+    ind.relSector5dPct < -3.0;
+  const pos52wPct = Math.round(ind.pos52w * 100);
+  const trendScore100 = Math.round(ind.trendStrength * 100);
+
   const step2: DecisionTreeStep = {
     id: 'PRICE_TREND',
     stepNumber: 2,
-    title: 'Price Trend & Buying Pressure',
-    question: 'Are buyers in control or is the stock lagging behind tech peers?',
-    measuredSummary: `Price is ${ind.distSma20Pct >= 0 ? '+' : ''}${ind.distSma20Pct.toFixed(1)}% vs 20-day avg · ${(ind.upVolRatio5d * 100).toFixed(0)}% green-day volume`,
-    technicalDetail: `distSMA20=${ind.distSma20Pct.toFixed(1)}%, relSector5d=${ind.relSector5dPct.toFixed(1)}%, upVol5d=${(ind.upVolRatio5d * 100).toFixed(0)}%`,
+    title: 'Historical Trend & Structure',
+    question: 'Does the multi-month trend (SMA 20/50/200 & 52W position) favor buyers?',
+    measuredSummary: hasFullHistory
+      ? `Trend score ${trendScore100 >= 0 ? '+' : ''}${trendScore100} · ${ind.distSma50Pct >= 0 ? '+' : ''}${ind.distSma50Pct.toFixed(1)}% vs SMA-50 · 63d: ${ind.return63dPct >= 0 ? '+' : ''}${ind.return63dPct.toFixed(1)}% · 52W pos: ${pos52wPct}%`
+      : `Price is ${ind.distSma20Pct >= 0 ? '+' : ''}${ind.distSma20Pct.toFixed(1)}% vs 20-day avg · ${(ind.upVolRatio5d * 100).toFixed(0)}% green-day volume`,
+    technicalDetail: `SMA20=${ind.distSma20Pct.toFixed(1)}%, SMA50=${ind.distSma50Pct.toFixed(1)}%, SMA200=${ind.distSma200Pct.toFixed(1)}%, 20/50=${ind.sma20vs50Pct.toFixed(1)}%, 63d=${ind.return63dPct.toFixed(1)}%, 52W=${pos52wPct}%, trend=${trendScore100}`,
     impactPctPts: impactStep2,
     runningProbabilityPct: p2,
     sentiment: sentimentOfDelta(impactStep2),
     chosenBranch: {
-      label: trendDown
-        ? 'Downtrend / Lagging Tech Peers'
-        : trendUp
-          ? 'Healthy Uptrend & Buyer Control'
-          : 'Sideways / Balanced Flow',
-      condition: trendDown
-        ? 'Below 20d avg or lagging peers'
-        : trendUp
-          ? 'Above 20d avg & buyers active'
-          : 'Near 20d average',
-      explanation: trendDown
-        ? `${symbol} is trading ${Math.abs(ind.distSma20Pct).toFixed(1)}% ${ind.distSma20Pct >= 0 ? 'above' : 'below'} its 20-day average and ${ind.relSector5dPct >= 0 ? 'outperforming' : 'trailing'} sector peers by ${Math.abs(ind.relSector5dPct).toFixed(1)}% (${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts).`
-        : trendUp
-          ? `Price holds above its 20-day average with ${(ind.upVolRatio5d * 100).toFixed(0)}% of volume on green days (${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts).`
-          : `Price and volume flow are roughly balanced near the 20-day average (${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts).`,
+      label: trendUp
+        ? 'Constructive Multi-Month Uptrend'
+        : trendDown
+          ? 'Structural Downtrend / Lagging Peers'
+          : 'Consolidating / Balanced Trend',
+      condition: trendUp
+        ? 'Positive SMA 20/50/200 alignment'
+        : trendDown
+          ? 'Below SMA 50/200 or lagging sector'
+          : 'Near key moving averages',
+      explanation: trendUp
+        ? `${normalizedSym} holds constructive multi-horizon structure (${ind.distSma50Pct >= 0 ? '+' : ''}${ind.distSma50Pct.toFixed(1)}% vs SMA-50, ${pos52wPct}% of 52W range, 63d ${ind.return63dPct >= 0 ? '+' : ''}${ind.return63dPct.toFixed(1)}%), contributing ${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts.`
+        : trendDown
+          ? `${normalizedSym} trades in weaker structural positioning (${ind.distSma50Pct >= 0 ? '+' : ''}${ind.distSma50Pct.toFixed(1)}% vs SMA-50, ${pos52wPct}% of 52W range, 63d ${ind.return63dPct >= 0 ? '+' : ''}${ind.return63dPct.toFixed(1)}%), adjusting odds by ${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts.`
+          : `Moving averages (20/50/200d) and 63-day momentum are balanced near equilibrium (${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts).`,
       isTaken: true,
       impactPctPts: impactStep2,
     },
     alternativeBranch: {
-      label: trendDown ? 'Healthy Uptrend Above 20d Avg' : 'Weakness Below 20d Avg',
-      condition: trendDown ? 'Above 20d avg' : 'Below 20d avg',
+      label: trendDown ? 'Constructive Uptrend Above SMA-50/200' : 'Structural Breakdown Below SMA-50',
+      condition: trendDown ? 'Above SMA-50 & rising 63d trend' : 'Below SMA-50 & weak 52W pos',
       explanation: trendDown
-        ? 'Climbing back above its 20-day average with strong green-day volume would improve trend support.'
-        : 'Falling below its 20-day average with heavy selling volume would shift this branch cautious.',
+        ? 'Reclaiming the 50-day and 200-day moving averages with positive 63-day momentum would strengthen trend support.'
+        : 'Losing the 50-day moving average alongside fading 63-day momentum would weaken structural odds.',
       isTaken: false,
     },
   };
@@ -1295,7 +933,7 @@ export function runXGBoostQuantModel(
     title: '5-Day Overbought / Oversold Check',
     question: 'Did the price drop or rally too fast in the last 5 days?',
     measuredSummary: `5-day move: ${ind.return5dPct >= 0 ? '+' : ''}${ind.return5dPct.toFixed(1)}% (${ind.zRet5 >= 0 ? '+' : ''}${ind.zRet5.toFixed(2)}σ) · 5-day RSI: ${ind.rsi5.toFixed(0)}`,
-    technicalDetail: `zRet5=${ind.zRet5.toFixed(2)}σ, BB%B=${(ind.bbPctB * 100).toFixed(0)}%, RSI5=${ind.rsi5.toFixed(1)}`,
+    technicalDetail: `zRet5=${ind.zRet5.toFixed(2)}σ, BB%B=${(ind.bbPctB * 100).toFixed(0)}%, RSI5=${ind.rsi5.toFixed(1)}, zRet1=${ind.zRet1.toFixed(2)}σ`,
     impactPctPts: impactStep3,
     runningProbabilityPct: p3,
     sentiment: sentimentOfDelta(impactStep3),
@@ -1311,10 +949,10 @@ export function runXGBoostQuantModel(
           ? '5d RSI ≥ 70 or jump > 1.2σ'
           : 'Within normal 5-day band',
       explanation: isOversold
-        ? `Because ${symbol} dropped sharply over the past 5 days (RSI-5: ${ind.rsi5.toFixed(0)}), the model recognizes classic short-term oversold stretch (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`
+        ? `Because ${normalizedSym} dropped sharply over the past 5 days (RSI-5: ${ind.rsi5.toFixed(0)}), the model recognizes short-term oversold stretch (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`
         : isOverbought
-          ? `After a rapid 5-day surge (RSI-5: ${ind.rsi5.toFixed(0)}), the model applies a cooling pullback penalty (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`
-          : `Recent 5-day movement is inside normal bands, so mean-reversion pressure is minimal (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`,
+          ? `After a rapid 5-day surge (RSI-5: ${ind.rsi5.toFixed(0)}), the model applies a short-term cooling adjustment (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`
+          : `Recent 5-day movement is inside normal bands, keeping mean-reversion pressure modest (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`,
       isTaken: true,
       impactPctPts: impactStep3,
     },
@@ -1323,21 +961,22 @@ export function runXGBoostQuantModel(
       condition: isOversold ? 'RSI-5 ≥ 70' : 'RSI-5 ≤ 32',
       explanation: isOversold
         ? 'If the stock had surged rapidly instead, short-term pullback pressure would subtract points.'
-        : 'A sharp multi-day selloff into oversold territory often triggers higher short-term bounce odds.',
+        : 'A sharp multi-day selloff into oversold territory historically raises short-term bounce odds.',
       isTaken: false,
     },
   };
 
-  const hasNews = enrichedArticles.length > 0;
+  const hasNews = enrichedArticles.length > 0 || externalFusion !== undefined;
+  const catalystTagSuffix = externalFusion?.dominantCatalyst ? ` · Focus: ${externalFusion.dominantCatalyst}` : '';
   const step4: DecisionTreeStep = {
     id: 'NEWS_CATALYSTS',
     stepNumber: 4,
     title: 'Breaking Financial & AI News',
     question: 'What are today’s financial headlines and AI papers saying?',
     measuredSummary: hasNews
-      ? `${enrichedArticles.length} linked ${enrichedArticles.length === 1 ? 'article' : 'articles'} · Avg tone: ${avgSentiment >= 0.12 ? 'Bullish' : avgSentiment <= -0.12 ? 'Bearish' : 'Mixed/Neutral'} (${avgSentiment >= 0 ? '+' : ''}${avgSentiment.toFixed(2)})`
+      ? `${enrichedArticles.length} linked ${enrichedArticles.length === 1 ? 'article' : 'articles'} · Avg tone: ${avgSentiment >= 0.12 ? 'Bullish' : avgSentiment <= -0.12 ? 'Bearish' : 'Mixed/Neutral'} (${avgSentiment >= 0 ? '+' : ''}${avgSentiment.toFixed(2)})${catalystTagSuffix}`
       : '0 direct company headlines matched right now',
-    technicalDetail: `n=${enrichedArticles.length}, decayedSentiment=${avgSentiment.toFixed(2)}, paperVel=${paperVelocityScore.toFixed(2)}`,
+    technicalDetail: `n=${enrichedArticles.length}, decayedSentiment=${avgSentiment.toFixed(2)}, newsLogOdds=${newsLogOdds.toFixed(3)}, paperVel=${paperVelocityScore.toFixed(2)}`,
     impactPctPts: impactStep4,
     runningProbabilityPct: p4,
     sentiment: sentimentOfDelta(impactStep4),
@@ -1357,7 +996,7 @@ export function runXGBoostQuantModel(
             ? 'Negative weighted sentiment'
             : 'Balanced headlines',
       explanation: !hasNews
-        ? `No recent breaking headlines or research papers directly matched ${companyName}, so news adds 0.0 percentage points.`
+        ? `No recent breaking headlines or research papers directly matched ${resolvedCompanyName}, so news adds 0.0 percentage points.`
         : impactStep4 >= 0.5
           ? `Recent coverage is predominantly constructive, lifting upside probability by +${impactStep4.toFixed(1)} pts.`
           : impactStep4 <= -0.5
@@ -1394,7 +1033,7 @@ export function runXGBoostQuantModel(
         : 'Steady Volume & Volatility',
       condition: highVolFlag ? 'High Vol Prob ≥ 55% or Vol ≥ 45%' : 'Normal Volatility Regime',
       explanation: highVolFlag
-        ? `${symbol} carries ${highVolRegimeProbPct.toFixed(0)}% probability of wide price swings (~${forecastVolAnnualized.toFixed(0)}% annualized), widening the 30-day target range (${impactStep5 >= 0 ? '+' : ''}${impactStep5.toFixed(1)} pts).`
+        ? `${normalizedSym} carries ${highVolRegimeProbPct.toFixed(0)}% probability of wide price swings (~${forecastVolAnnualized.toFixed(0)}% annualized), widening the 30-day target cone (${impactStep5 >= 0 ? '+' : ''}${impactStep5.toFixed(1)} pts).`
         : `Trading volume (${ind.rvol20.toFixed(2)}x normal) and volatility (~${forecastVolAnnualized.toFixed(0)}%/yr) remain orderly${benchmarkRank ? ` with ${benchmarkRank.modelName} ranked #${benchmarkRank.rank} on Artificial Analysis` : ''} (${impactStep5 >= 0 ? '+' : ''}${impactStep5.toFixed(1)} pts).`,
       isTaken: true,
       impactPctPts: impactStep5,
@@ -1403,7 +1042,7 @@ export function runXGBoostQuantModel(
       label: highVolFlag ? 'Calm Low-Volatility Regime' : 'High-Volatility Turbulence Spike',
       condition: highVolFlag ? 'Vol < 35%/yr' : 'Vol ≥ 45%/yr',
       explanation: highVolFlag
-        ? 'Quieter daily swings would tighten the expected 30-day price channel.'
+        ? 'Quieter daily swings would tighten the expected 30-day price cone.'
         : 'A volume spike alongside wide intraday swings would widen risk bounds.',
       isTaken: false,
     },
@@ -1425,7 +1064,9 @@ export function runXGBoostQuantModel(
       id: 'trend',
       label: step2.chosenBranch.label,
       plainExplanation: step2.measuredSummary,
-      valueText: `${ind.distSma20Pct >= 0 ? '+' : ''}${ind.distSma20Pct.toFixed(1)}% vs 20d`,
+      valueText: hasFullHistory
+        ? `Trend ${trendScore100 >= 0 ? '+' : ''}${trendScore100}`
+        : `${ind.distSma20Pct >= 0 ? '+' : ''}${ind.distSma20Pct.toFixed(1)}% vs 20d`,
       impactPctPts: impactStep2,
       category: 'TREND',
     },
@@ -1463,10 +1104,10 @@ export function runXGBoostQuantModel(
     .sort((a, b) => a.impactPctPts - b.impactPctPts);
 
   const featureAttributions: FeatureAttributionItem[] = DIRECTION_FEATURE_KEYS.map((key, idx) => {
-    const val = extracted.directionVector[idx];
+    const val = extracted.directionVector[idx] ?? 0;
     const meta = FEATURE_META[key];
-    const logOddsImpact = Math.round(attr[idx] * 10000) / 10000;
-    const pctPtsImpact = logOddsToPctDelta(baseLogOdds, attr[idx]);
+    const logOddsImpact = Math.round((attr[idx] ?? 0) * 10000) / 10000;
+    const pctPtsImpact = logOddsToPctDelta(baseLogOdds, attr[idx] ?? 0);
     return {
       key,
       label: meta?.label || key,
@@ -1476,7 +1117,7 @@ export function runXGBoostQuantModel(
     };
   });
 
-  if (Math.abs(newsLogOdds) > 0.0001 || enrichedArticles.length > 0) {
+  if (Math.abs(newsLogOdds) > 0.0001 || enrichedArticles.length > 0 || externalFusion !== undefined) {
     featureAttributions.push({
       key: 'newsAlpha',
       label: 'Time-Decayed News & Research Alpha',
@@ -1502,19 +1143,19 @@ export function runXGBoostQuantModel(
               : `Balanced Toss-Up (${upProbabilityPct.toFixed(0)}% Up / ${(100 - upProbabilityPct).toFixed(0)}% Down)`;
 
   const topDriver = [...allFactors].sort((a, b) => Math.abs(b.impactPctPts) - Math.abs(a.impactPctPts))[0];
-  const verdictSummary = `Starting from a ${p0.toFixed(0)}% market baseline, ${steps.length} decision checkpoints move ${symbol} to ${upProbabilityPct.toFixed(0)}% upside odds over the next 5 trading days. Biggest driver: ${topDriver.label} (${topDriver.impactPctPts >= 0 ? '+' : ''}${topDriver.impactPctPts.toFixed(1)} pts).`;
+  const verdictSummary = `Starting from a ${p0.toFixed(0)}% calibrated baseline, ${steps.length} decision checkpoints move ${normalizedSym} to ${upProbabilityPct.toFixed(0)}% upside odds over the next 5 trading days. Biggest driver: ${topDriver.label} (${topDriver.impactPctPts >= 0 ? '+' : ''}${topDriver.impactPctPts.toFixed(1)} pts).`;
 
   const decisionTree: ExplainableDecisionTree = {
     baseProbabilityPct: p0,
     finalProbabilityPct: upProbabilityPct,
-    horizonLabel: '5-Day Direction · 30-Day Channel',
+    horizonLabel: '5-Day Direction · 30-Day Forecast Cone',
     verdictHeadline,
     verdictSummary,
     steps,
     bullishFactors,
     bearishFactors,
     featureAttributions,
-    trainedTrees: dirEval.treeTraces,
+    trainedTrees: hasFullHistory ? dirEval.treeTraces : [],
   };
 
   const decisionPath = steps.map(
@@ -1560,7 +1201,14 @@ export function runXGBoostQuantModel(
     bbPctB: ind.bbPctB,
     return5dPct: ind.return5dPct,
     return21dPct: ind.return21dPct,
+    ret63d: ind.return63dPct,
+    distSma50: ind.distSma50Pct,
+    distSma200: ind.distSma200Pct,
+    sma20vs50: ind.sma20vs50Pct,
+    pos52w: ind.pos52w,
+    trendStrength: ind.trendStrength,
     macdHistNorm: ind.macdHistNorm,
+    forecastCone,
     decisionTree,
   };
 }
