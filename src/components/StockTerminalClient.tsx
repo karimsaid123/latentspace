@@ -713,7 +713,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     label: 'DIST SMA-50',
                     value:
                       pred.distSma50 !== undefined
-                        ? `${pred.distSma50 >= 0 ? '+' : ''}${(pred.distSma50 * 100).toFixed(1)}%`
+                        ? `${pred.distSma50 >= 0 ? '+' : ''}${pred.distSma50.toFixed(1)}%`
                         : '—',
                     sub: 'vs 50-day avg',
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['SMA 20/50/200'],
@@ -722,7 +722,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     label: 'DIST SMA-200',
                     value:
                       pred.distSma200 !== undefined
-                        ? `${pred.distSma200 >= 0 ? '+' : ''}${(pred.distSma200 * 100).toFixed(1)}%`
+                        ? `${pred.distSma200 >= 0 ? '+' : ''}${pred.distSma200.toFixed(1)}%`
                         : '—',
                     sub: `200D: $${pred.sma200?.toFixed(0) ?? '—'}`,
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['SMA 20/50/200'],
@@ -738,9 +738,9 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     label: 'MACD HIST',
                     value:
                       pred.macdHistNorm !== undefined
-                        ? `${pred.macdHistNorm >= 0 ? '+' : ''}${(pred.macdHistNorm * 100).toFixed(2)}%`
+                        ? `${pred.macdHistNorm >= 0 ? '+' : ''}${pred.macdHistNorm.toFixed(2)}σ`
                         : '—',
-                    sub: 'Normalized',
+                    sub: 'Vol-normalized',
                     tooltip: TECHNICAL_INDICATOR_GLOSSARY['MACD'],
                   },
                   {
@@ -769,7 +769,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                         : '—',
                     sub: `63D: ${
                       pred.ret63d !== undefined
-                        ? `${pred.ret63d >= 0 ? '+' : ''}${(pred.ret63d * 100).toFixed(1)}%`
+                        ? `${pred.ret63d >= 0 ? '+' : ''}${pred.ret63d.toFixed(1)}%`
                         : '—'
                     }`,
                     tooltip:

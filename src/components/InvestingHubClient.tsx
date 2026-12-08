@@ -817,7 +817,7 @@ export default function InvestingHubClient() {
           {/* Screener Toolbar: Sector Tabs + Sort + View Mode + Inline Filter */}
           <div className="space-y-3 pb-3 border-b border-black/15">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {CATEGORY_TABS.map((cat) => {
                   const active = selectedCategory === cat.id;
                   const count =
