@@ -398,31 +398,42 @@ async function fetchYahooChartRaw(
             ? meta.chartPreviousClose
             : price;
 
-    const changePercent =
-      typeof meta.regularMarketChangePercent === 'number' && Number.isFinite(meta.regularMarketChangePercent)
-        ? meta.regularMarketChangePercent
-        : prevDayClose > 0
-          ? ((price - prevDayClose) / prevDayClose) * 100
-          : 0;
+    const hasMetaChangePct =
+      typeof meta.regularMarketChangePercent === 'number' &&
+      Number.isFinite(meta.regularMarketChangePercent);
+    const hasMetaChangeAmt =
+      typeof meta.regularMarketChange === 'number' &&
+      Number.isFinite(meta.regularMarketChange);
 
-    const changeAmount =
-      typeof meta.regularMarketChange === 'number' && Number.isFinite(meta.regularMarketChange)
-        ? meta.regularMarketChange
+    const changePercent = hasMetaChangePct
+      ? meta.regularMarketChangePercent
+      : prevDayClose > 0
+        ? ((price - prevDayClose) / prevDayClose) * 100
+        : 0;
+
+    const changeAmount = hasMetaChangeAmt
+      ? meta.regularMarketChange
+      : hasMetaChangePct && changePercent > -99.9
+        ? price - price / (1 + changePercent / 100)
         : price - prevDayClose;
 
     const sparkline = closes.slice(-15).map((c) => roundPrice(c));
     const latestBar = bars[bars.length - 1];
 
+    const resolvedPrevClose =
+      typeof meta.previousClose === 'number' && Number.isFinite(meta.previousClose)
+        ? roundPrice(meta.previousClose)
+        : !isIntraday && closes.length >= 2
+          ? roundPrice(prevDayClose)
+          : typeof meta.chartPreviousClose === 'number' && Number.isFinite(meta.chartPreviousClose)
+            ? roundPrice(meta.chartPreviousClose)
+            : roundPrice(prevDayClose);
+
     return {
       price: roundPrice(price),
       changeAmount: roundPrice(changeAmount),
       changePercent: Math.round(changePercent * 100) / 100,
-      previousClose:
-        typeof meta.previousClose === 'number' && Number.isFinite(meta.previousClose)
-          ? roundPrice(meta.previousClose)
-          : typeof meta.chartPreviousClose === 'number' && Number.isFinite(meta.chartPreviousClose)
-            ? roundPrice(meta.chartPreviousClose)
-            : roundPrice(prevDayClose),
+      previousClose: resolvedPrevClose,
       chartPreviousClose:
         typeof meta.chartPreviousClose === 'number' && Number.isFinite(meta.chartPreviousClose)
           ? roundPrice(meta.chartPreviousClose)
