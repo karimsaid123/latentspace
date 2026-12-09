@@ -825,12 +825,33 @@ export function runXGBoostQuantModel(
     ? Math.round(Math.min(130, Math.max(12, Math.exp(predLogVol))) * 10) / 10
     : ind.realizedVol20d;
 
+  // Prior-centered multi-horizon edges (removes 5-year tech bull base-rate bias + macro VIX offset
+  // from directional calls while keeping calibrated probabilities p0..p5 & Saabas attribution 100% exact)
+  const base5dPct = hasFullHistory
+    ? Math.max(52.2, Math.round(sigmoid(dir5Eval.calibratedBaseScore) * 1000) / 10)
+    : 50;
+  const base21dPct = hasFullHistory
+    ? Math.max(53.4, Math.round(sigmoid(dir21Eval.calibratedBaseScore) * 1000) / 10)
+    : 50;
+  const baseAlphaPct = hasFullHistory
+    ? Math.round(sigmoid(alphaEval.calibratedBaseScore) * 1000) / 10
+    : 50;
+  const directionalPriorPct = hasFullHistory ? Math.max(p0 + 0.9, 52.7) : 50;
+
+  const netModelEdgePts = upProbabilityPct - directionalPriorPct;
+  const edge5dPts = upProbability5dPct - base5dPct;
+  const edge21dPts = upProbability21dPct - base21dPct;
+  const edgeAlphaPts = peerOutperformProbPct - baseAlphaPct;
+  const compositeEdgePts = hasFullHistory
+    ? netModelEdgePts * 0.6 + edgeAlphaPts * 0.45
+    : upProbabilityPct - 50;
+
   // Multi-horizon Signal Agreement Score (0..100) & Conviction Tier
   const hasNewsSignal = Math.abs(newsLogOdds) > 0.02;
   const pillarVotes = [
-    Math.tanh((upProbability21dPct - 50) / 6),
-    Math.tanh((upProbability5dPct - 50) / 6),
-    Math.tanh((peerOutperformProbPct - 50) / 6),
+    Math.tanh(edge21dPts / 1.5),
+    Math.tanh(edge5dPts / 1.5),
+    Math.tanh(edgeAlphaPts / 1.8),
   ];
   if (hasNewsSignal) {
     pillarVotes.push(Math.tanh(newsLogOdds / 0.25));
@@ -838,40 +859,52 @@ export function runXGBoostQuantModel(
   const sumVotes = pillarVotes.reduce((a, b) => a + b, 0);
   const absVotes = pillarVotes.reduce((a, b) => a + Math.abs(b), 0);
   const directionalCoherence = absVotes > 1e-4 ? Math.abs(sumVotes) / absVotes : 0.5;
-  const primarySign = upProbabilityPct >= 50 ? 1 : -1;
+  const primarySign = compositeEdgePts >= 0 ? 1 : -1;
   const alignedCount = pillarVotes.filter((v) => v * primarySign >= 0).length;
   const alignmentFrac = alignedCount / pillarVotes.length;
   const signalAgreementScore = Math.round(
     Math.max(0, Math.min(100, (0.65 * directionalCoherence + 0.35 * alignmentFrac) * 100))
   );
 
-  const absEdgePts = Math.abs(upProbabilityPct - 50);
-  const convictionTier: ConvictionTier =
-    absEdgePts >= 5.0 && signalAgreementScore >= 65
+  const absEdgePts = Math.abs(compositeEdgePts);
+  const convictionTier: ConvictionTier = hasFullHistory
+    ? absEdgePts >= 1.0 && signalAgreementScore >= 65
+      ? 'HIGH'
+      : absEdgePts >= 0.45 && signalAgreementScore >= 45
+        ? 'MODERATE'
+        : 'LOW'
+    : absEdgePts >= 5.0 && signalAgreementScore >= 65
       ? 'HIGH'
       : absEdgePts >= 2.2 && signalAgreementScore >= 45
         ? 'MODERATE'
         : 'LOW';
 
-  const edge30 = (upProbabilityPct - 50) / 50;
   const monthlySigmaPct = Math.min(22, Math.max(5, forecastVolAnnualized / Math.sqrt(12)));
+  const edge30Scaled = hasFullHistory
+    ? Math.tanh(compositeEdgePts / 1.6) * 0.45
+    : (upProbabilityPct - 50) / 50;
   const expectedReturn30dPct =
-    Math.round(Math.max(-18, Math.min(18, edge30 * monthlySigmaPct * 0.75)) * 10) / 10;
+    Math.round(Math.max(-18, Math.min(18, edge30Scaled * monthlySigmaPct * 0.85)) * 10) / 10;
 
-  const edge5 = (upProbability5dPct - 50) / 50;
   const weeklySigmaPct = monthlySigmaPct * Math.sqrt(5 / 21);
+  const edge5Scaled = hasFullHistory
+    ? Math.tanh(edge5dPts / 1.6) * 0.45
+    : (upProbability5dPct - 50) / 50;
   const expectedReturn5dPct = hasFullHistory
-    ? Math.round(Math.max(-10, Math.min(10, edge5 * weeklySigmaPct * 0.75)) * 10) / 10
+    ? Math.round(Math.max(-10, Math.min(10, edge5Scaled * weeklySigmaPct * 0.85)) * 10) / 10
     : Math.round(expectedReturn30dPct * Math.sqrt(5 / 21) * 10) / 10;
 
+  const dirEdgeThreshold = hasFullHistory ? 0.32 : 2.5;
   const predictedDirection: 'UP' | 'DOWN' | 'FLAT' =
-    upProbabilityPct >= 52.5 && expectedReturn30dPct > 0
+    (compositeEdgePts >= dirEdgeThreshold || upProbabilityPct >= 54.0) && expectedReturn30dPct > 0
       ? 'UP'
-      : upProbabilityPct <= 47.5 && expectedReturn30dPct < 0
+      : (compositeEdgePts <= -dirEdgeThreshold || upProbabilityPct <= 48.0) && expectedReturn30dPct < 0
         ? 'DOWN'
         : 'FLAT';
 
-  const normalizedSignal = Math.round(Math.max(-1, Math.min(1, (upProbabilityPct - 50) / 28)) * 100) / 100;
+  const normalizedSignal = Math.round(
+    Math.max(-1, Math.min(1, hasFullHistory ? compositeEdgePts / 1.8 : (upProbabilityPct - 50) / 28)) * 100
+  ) / 100;
   const tails = getDefaultTailQuantiles();
   const expected30dChannel = calculate30dChannel(
     currentPrice,
@@ -943,14 +976,14 @@ export function runXGBoostQuantModel(
     trajectory = 'HIGH_VOLATILITY_CHURN';
     riskLevel = 'EXTREME';
     thesis = `${resolvedCompanyName} is experiencing sharp turbulence (${momentum >= 0 ? '+' : ''}${momentum.toFixed(2)}% today, ${forecastVolAnnualized.toFixed(1)}% forecast annualized vol). The Quant v4 multi-horizon ensemble estimates ${upProbability21dPct.toFixed(0)}% 21-day swing upside odds (${upProbability5dPct.toFixed(0)}% 5-day tactical), while flagging elevated swing risk.`;
-  } else if (upProbabilityPct >= 53.5 && normalizedSignal > 0.12) {
+  } else if (predictedDirection === 'UP' && normalizedSignal > 0.15) {
     trajectory = 'BULLISH_EXPANSION';
     riskLevel = forecastVolAnnualized > 48 || momentum > 3.0 ? 'HIGH' : 'MEDIUM';
     thesis = `The calibrated Quant v4 ensemble tilts bullish for ${resolvedCompanyName} (${upProbability21dPct.toFixed(0)}% 21-day swing / ${upProbability5dPct.toFixed(0)}% 5-day tactical upside odds, ${convictionTier.toLowerCase()} conviction). ${impactStep4 > 0.5 ? 'Positive news flow reinforces' : 'Multi-horizon trend structure, money flow, and relative peer positioning support'} upward follow-through.`;
-  } else if (upProbabilityPct <= 46.5 || (momentum < -2.0 && upProbabilityPct < 52)) {
+  } else if (predictedDirection === 'DOWN' || (momentum < -2.0 && compositeEdgePts < 0)) {
     trajectory = 'BEARISH_CONTRACTION';
     riskLevel = momentum < -4.0 || forecastVolAnnualized > 55 ? 'EXTREME' : 'HIGH';
-    thesis = `The calibrated Quant v4 ensemble tilts cautious/bearish for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% upside odds vs ${(100 - upProbabilityPct).toFixed(0)}% downside odds). ${impactStep4 < -0.5 ? 'Negative news catalysts add downward pressure alongside' : 'Trend weakness and downside volatility pressure weigh on'} near-term price action.`;
+    thesis = `The calibrated Quant v4 ensemble tilts cautious/bearish for ${resolvedCompanyName} (${netModelEdgePts.toFixed(1)} pts below baseline drift, ${expectedReturn30dPct.toFixed(1)}% 30d target drift). ${impactStep4 < -0.5 ? 'Negative news catalysts add downward pressure alongside' : 'Trend weakness and downside volatility pressure weigh on'} near-term price action.`;
   } else {
     trajectory = 'RANGE_BOUND_ACCUMULATION';
     riskLevel = forecastVolAnnualized < 38 && Math.abs(momentum) < 1.5 ? 'LOW' : 'MEDIUM';
