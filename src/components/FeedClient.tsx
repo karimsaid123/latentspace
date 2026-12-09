@@ -109,7 +109,6 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
 
         const data = await res.json();
 
-        // Guard against out-of-order responses overwriting newer filter selections
         if (mySeq !== requestSeqRef.current) {
           return;
         }
@@ -171,7 +170,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     (lab: string) => {
       setSelectedLab(lab);
       selectedLabRef.current = lab;
-      triggerWindGust({ xNorm: 0.2, yNorm: 0.92, strength: 0.45, direction: 1, tint: 'emerald' });
+      triggerWindGust({ xNorm: 0.25, yNorm: 0.92, strength: 0.45, direction: 1, tint: 'emerald' });
       if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
         if (lab === 'All') {
@@ -192,7 +191,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     (nextType: 'ALL' | 'DISPATCH' | 'RESEARCH_PAPER') => {
       setSelectedType(nextType);
       selectedTypeRef.current = nextType;
-      triggerWindGust({ xNorm: 0.72, yNorm: 0.92, strength: 0.45, direction: 1, tint: 'emerald' });
+      triggerWindGust({ xNorm: 0.2, yNorm: 0.92, strength: 0.45, direction: 1, tint: 'emerald' });
       if (selectedLabRef.current !== 'SAVED') {
         fetchArticles(
           searchQueryRef.current,
@@ -212,7 +211,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
       const normalized = isValidVectorId(nextVectorId) ? nextVectorId : null;
       setSelectedVector(normalized);
       selectedVectorRef.current = normalized;
-      triggerWindGust({ xNorm: 0.85, yNorm: 0.92, strength: 0.55, direction: -1, tint: 'alpine' });
+      triggerWindGust({ xNorm: 0.8, yNorm: 0.92, strength: 0.5, direction: -1, tint: 'alpine' });
 
       if (typeof window !== 'undefined') {
         const url = new URL(window.location.href);
@@ -238,7 +237,6 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     [fetchArticles]
   );
 
-  // Hydrate warm session cache & read ?lab= / ?vector= params once on mount
   useEffect(() => {
     queueMicrotask(() => {
       setLastSyncedTime(Date.now());
@@ -294,7 +292,6 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     };
   }, [fetchArticles]);
 
-  // Initial deep-link check (?article=...)
   const initialDeepLinkChecked = useRef(false);
   useEffect(() => {
     if (initialDeepLinkChecked.current || articles.length === 0) return;
@@ -355,7 +352,6 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     [isSaved, save]
   );
 
-  // Browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
       if (typeof window === 'undefined') return;
@@ -412,7 +408,6 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     [toggleSave]
   );
 
-  // Track window scroll for Back-To-Top button (rAF throttled)
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
@@ -428,7 +423,6 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Global Keyboard Shortcuts ('/' to search, 'Esc' to close)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
@@ -452,7 +446,6 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleCloseArticle]);
 
-  // Debounced search
   const isSearchMounted = useRef(false);
   useEffect(() => {
     if (!isSearchMounted.current) {
@@ -465,7 +458,6 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     return () => clearTimeout(timer);
   }, [searchQuery, fetchArticles]);
 
-  // Rolling batch sync & background polling every 60s (only when document is visible)
   useEffect(() => {
     const pollInterval = setInterval(async () => {
       if (typeof document !== 'undefined' && document.visibilityState !== 'visible') {
@@ -505,7 +497,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
 
   const handleSync = useCallback(async () => {
     setIsSyncing(true);
-    triggerWindGust({ xNorm: 0.5, yNorm: 0.85, strength: 0.9, direction: 1, tint: 'alpine' });
+    triggerWindGust({ xNorm: 0.5, yNorm: 0.85, strength: 0.8, direction: 1, tint: 'alpine' });
     try {
       await fetch('/api/sync?force=1', {
         method: 'POST',
@@ -531,7 +523,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
     if (incomingArticles) {
       setArticles(incomingArticles);
       setIncomingArticles(null);
-      triggerWindGust({ xNorm: 0.5, yNorm: 0.9, strength: 0.7, direction: 1, tint: 'emerald' });
+      triggerWindGust({ xNorm: 0.5, yNorm: 0.9, strength: 0.65, direction: 1, tint: 'emerald' });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [incomingArticles]);
@@ -558,11 +550,12 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
       {incomingArticles && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 animate-fade-in select-none">
           <button
+            type="button"
             onClick={applyIncomingArticles}
             className="veld-btn-primary shadow-dew-lg px-5"
           >
             <span className="w-2 h-2 rounded-full bg-[#B5D175] animate-pulse" />
-            <span>New dispatches arrived — View latest</span>
+            <span>New stories available — Show latest</span>
           </button>
         </div>
       )}
@@ -588,31 +581,27 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
 
       <main className="flex-1 w-full pb-24">
         {isLoading ? (
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-24">
-            <div className="veld-glass p-12 flex flex-col items-center justify-center gap-3 text-center">
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20">
+            <div className="veld-glass p-10 flex flex-col items-center justify-center gap-3 text-center">
               <RefreshCw className="w-5 h-5 animate-spin text-[#2F6140] dark:text-[#72C8A4]" />
-              <span className="veld-eyebrow">Syncing feeds &amp; research papers</span>
+              <span className="text-[13px] text-[#3D5546] dark:text-[#A4C2AF]">
+                Loading latest stories…
+              </span>
             </div>
           </div>
         ) : displayedArticles.length === 0 ? (
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-16">
-            <div className="veld-glass p-12 sm:p-16 text-center max-w-xl mx-auto space-y-3">
-              <span className="veld-eyebrow block">
-                {selectedLab === 'SAVED' ? 'Saved Reading List' : 'No Matching Stories'}
-              </span>
-              <h2 className="text-xl font-semibold tracking-[-0.024em] text-[#14261B] dark:text-[#EAF6EC]">
-                {selectedLab === 'SAVED'
-                  ? 'No saved entries yet'
-                  : 'No dispatches match your filters'}
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-14">
+            <div className="veld-glass p-10 sm:p-14 text-center max-w-md mx-auto space-y-3">
+              <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
+                No stories found
               </h2>
-              <p className="text-sm text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed">
-                {selectedLab === 'SAVED'
-                  ? 'Bookmark any article or research paper while reading to collect it here.'
-                  : 'Try adjusting your lab sector, research vector, publication type, or search query.'}
+              <p className="text-[13.5px] text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed">
+                Try clearing a filter or searching for a different topic.
               </p>
               {(searchQuery || selectedLab !== 'All' || selectedType !== 'ALL' || selectedVector) && (
                 <div className="pt-2">
                   <button
+                    type="button"
                     onClick={() => {
                       setSearchQuery('');
                       setSelectedType('ALL');
@@ -626,9 +615,9 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
                       }
                       handleSelectLab('All');
                     }}
-                    className="veld-btn"
+                    className="veld-btn veld-btn-sm"
                   >
-                    Reset all filters
+                    Reset filters
                   </button>
                 </div>
               )}
@@ -651,6 +640,7 @@ export default function FeedClient({ initialArticles, initialVectorPulse }: Feed
 
       {showBackToTop && (
         <button
+          type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="fixed bottom-6 right-6 z-40 veld-btn veld-btn-sm shadow-dew-lg animate-fade-in"
           title="Back to top"
