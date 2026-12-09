@@ -24,6 +24,7 @@ import GlobalHeader from '@/components/GlobalHeader';
 import NFADisclaimerBanner from '@/components/NFADisclaimerBanner';
 import Footer from '@/components/Footer';
 import InteractiveStockChart, { ChartHoverState } from '@/components/InteractiveStockChart';
+import OrderFlowDepthCard from '@/components/OrderFlowDepthCard';
 import DecisionTreeVisualizer from '@/components/DecisionTreeVisualizer';
 
 const WATCHLIST_STORAGE_KEY = 'latentspace_stock_watchlist_v1';
@@ -643,7 +644,10 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
               </div>
             </section>
 
-            {/* 3. COMPANY NEWS RIGHT BELOW THE CHART */}
+            {/* 3. ORDER FLOW & VOLUME DEPTH (Webull-style) */}
+            <OrderFlowDepthCard symbol={stock.symbol} />
+
+            {/* 4. COMPANY NEWS RIGHT BELOW DEPTH */}
             <section className="veld-glass p-4 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
                 <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
