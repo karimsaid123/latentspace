@@ -199,6 +199,16 @@ export default function InteractiveStockChart({
     Math.max(0, initialCandles.length - 1),
   ]);
   const [isPanning, setIsPanning] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsCompactViewport(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const plotContainerRef = useRef<HTMLDivElement | null>(null);
@@ -208,9 +218,19 @@ export default function InteractiveStockChart({
     active: boolean;
     didDrag: boolean;
     startX: number;
+    startY: number;
+    lockAxis: 'none' | 'x' | 'y';
     startViewStart: number;
     startViewEnd: number;
-  }>({ active: false, didDrag: false, startX: 0, startViewStart: 0, startViewEnd: 0 });
+  }>({
+    active: false,
+    didDrag: false,
+    startX: 0,
+    startY: 0,
+    lockAxis: 'none',
+    startViewStart: 0,
+    startViewEnd: 0,
+  });
   const pinchRef = useRef<{
     active: boolean;
     lastDist: number;
@@ -407,14 +427,14 @@ export default function InteractiveStockChart({
       }));
   }, [showNewsPins, candles, correlatedArticles, viewStart, viewEnd]);
 
-  const SVG_W = 900;
-  const SVG_H = showVolume ? 410 : 340;
-  const PAD_LEFT = 14;
-  const PAD_RIGHT = 68;
+  const SVG_W = isCompactViewport ? 540 : 900;
+  const SVG_H = isCompactViewport ? (showVolume ? 380 : 320) : showVolume ? 410 : 340;
+  const PAD_LEFT = isCompactViewport ? 10 : 14;
+  const PAD_RIGHT = isCompactViewport ? 58 : 68;
   const PAD_TOP = 20;
-  const PRICE_H = showVolume ? 275 : 285;
+  const PRICE_H = isCompactViewport ? (showVolume ? 245 : 265) : showVolume ? 275 : 285;
   const VOL_GAP = 16;
-  const VOL_H = showVolume ? 64 : 0;
+  const VOL_H = showVolume ? (isCompactViewport ? 56 : 64) : 0;
   const PLOT_W = SVG_W - PAD_LEFT - PAD_RIGHT;
 
   const coneGapPx = activeCone.length > 0 ? 58 : 0;
@@ -498,7 +518,7 @@ export default function InteractiveStockChart({
       if (visibleCount <= 1) return PAD_LEFT + candleAreaW / 2;
       return PAD_LEFT + ((idx - viewStart) / (visibleCount - 1)) * candleAreaW;
     },
-    [visibleCount, viewStart, candleAreaW]
+    [visibleCount, viewStart, candleAreaW, PAD_LEFT]
   );
 
   const yForPrice = useCallback(
@@ -615,7 +635,7 @@ export default function InteractiveStockChart({
       const clampedX = Math.max(PAD_LEFT, Math.min(PAD_LEFT + candleAreaW, relSvgX));
       return candleAreaW > 0 ? (clampedX - PAD_LEFT) / candleAreaW : 0.5;
     },
-    [candleAreaW]
+    [candleAreaW, SVG_W, PAD_LEFT]
   );
 
   // Non-passive wheel listener for smooth cursor-anchored zoom (prevents page scroll)
@@ -700,6 +720,8 @@ export default function InteractiveStockChart({
           active: true,
           didDrag: false,
           startX: e.clientX,
+          startY: e.clientY,
+          lockAxis: 'x',
           startViewStart: viewStart,
           startViewEnd: viewEnd,
         };
@@ -735,7 +757,7 @@ export default function InteractiveStockChart({
       }
       handlePointerScrub(e.clientX);
     },
-    [candleAreaW, maxIdx, handlePointerScrub]
+    [candleAreaW, SVG_W, maxIdx, handlePointerScrub]
   );
 
   const handleSvgPointerUp = useCallback(
@@ -758,7 +780,7 @@ export default function InteractiveStockChart({
     [handlePointerScrub]
   );
 
-  // Touch support: 2-finger pinch-to-zoom + 1-finger pan (when zoomed) or scrub
+  // Touch support: 2-finger pinch-to-zoom + 1-finger pan (when zoomed) or horizontal scrub (letting vertical scroll pass through smoothly)
   const handleTouchStart = useCallback(
     (e: React.TouchEvent<SVGSVGElement>) => {
       if (e.touches.length === 2) {
@@ -768,20 +790,18 @@ export default function InteractiveStockChart({
         dragRef.current.active = false;
       } else if (e.touches.length === 1) {
         pinchRef.current.active = false;
-        if (isZoomed) {
-          dragRef.current = {
-            active: true,
-            didDrag: false,
-            startX: e.touches[0].clientX,
-            startViewStart: viewStart,
-            startViewEnd: viewEnd,
-          };
-        } else {
-          handlePointerScrub(e.touches[0].clientX);
-        }
+        dragRef.current = {
+          active: true,
+          didDrag: false,
+          startX: e.touches[0].clientX,
+          startY: e.touches[0].clientY,
+          lockAxis: isZoomed ? 'x' : 'none',
+          startViewStart: viewStart,
+          startViewEnd: viewEnd,
+        };
       }
     },
-    [isZoomed, viewStart, viewEnd, handlePointerScrub]
+    [isZoomed, viewStart, viewEnd]
   );
 
   const handleTouchMove = useCallback(
@@ -797,9 +817,22 @@ export default function InteractiveStockChart({
           applyZoom(scaleFactor, anchorRatio);
           pinchRef.current.lastDist = dist;
         }
-      } else if (e.touches.length === 1) {
-        if (dragRef.current.active && svgRef.current) {
-          const dx = e.touches[0].clientX - dragRef.current.startX;
+      } else if (e.touches.length === 1 && dragRef.current.active) {
+        const dx = e.touches[0].clientX - dragRef.current.startX;
+        const dy = e.touches[0].clientY - dragRef.current.startY;
+
+        if (dragRef.current.lockAxis === 'none') {
+          if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+            dragRef.current.lockAxis = 'y';
+            return;
+          }
+          if (Math.abs(dx) > 6) {
+            dragRef.current.lockAxis = 'x';
+          }
+        }
+        if (dragRef.current.lockAxis === 'y') return;
+
+        if (isZoomed && svgRef.current) {
           if (!dragRef.current.didDrag && Math.abs(dx) > 4) {
             dragRef.current.didDrag = true;
             setIsPanning(true);
@@ -815,20 +848,32 @@ export default function InteractiveStockChart({
               setViewRange([nextStart, nextStart + span]);
             }
           }
-        } else {
+        } else if (dragRef.current.lockAxis === 'x') {
           handlePointerScrub(e.touches[0].clientX);
         }
       }
     },
-    [applyZoom, getAnchorRatioFromClientX, candleAreaW, maxIdx, handlePointerScrub]
+    [applyZoom, getAnchorRatioFromClientX, isZoomed, candleAreaW, SVG_W, maxIdx, handlePointerScrub]
   );
 
-  const handleTouchEnd = useCallback(() => {
-    pinchRef.current.active = false;
-    dragRef.current.active = false;
-    dragRef.current.didDrag = false;
-    setIsPanning(false);
-  }, []);
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent<SVGSVGElement>) => {
+      if (
+        dragRef.current.active &&
+        !dragRef.current.didDrag &&
+        dragRef.current.lockAxis !== 'y' &&
+        e.changedTouches.length === 1
+      ) {
+        handlePointerScrub(e.changedTouches[0].clientX);
+      }
+      pinchRef.current.active = false;
+      dragRef.current.active = false;
+      dragRef.current.didDrag = false;
+      dragRef.current.lockAxis = 'none';
+      setIsPanning(false);
+    },
+    [handlePointerScrub]
+  );
 
   const activeCandle =
     hoverIdx !== null && candles[hoverIdx] ? candles[hoverIdx] : candles[candles.length - 1];
@@ -865,11 +910,11 @@ export default function InteractiveStockChart({
   return (
     <div className="veld-instrument overflow-hidden h-full flex flex-col">
       {/* Top Bar: Timeframes + Chart Mode + Zoom Controls + Overlays + Live OHLCV HUD */}
-      <div className="p-4 sm:p-5 border-b border-[#8ED29E]/[0.14] space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          {/* Timeframe Selector Pills */}
+      <div className="p-3.5 sm:p-5 border-b border-[#8ED29E]/[0.14] space-y-2.5 sm:space-y-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5">
+          {/* Timeframe Selector Pills (horizontally scrollable on small phones) */}
           <div
-            className="inline-flex items-center gap-1 rounded-[11px] bg-[#08150E]/70 p-1 border border-[#8ED29E]/[0.14]"
+            className="flex items-center gap-1 rounded-[11px] bg-[#08150E]/70 p-1 border border-[#8ED29E]/[0.14] overflow-x-auto no-scrollbar max-w-full"
             role="tablist"
             aria-label="Chart timeframe"
           >
@@ -882,7 +927,7 @@ export default function InteractiveStockChart({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelectTimeframe(tf)}
-                  className={`px-2.5 py-1 rounded-[8px] font-mono text-[11.5px] font-semibold tabular-nums transition-all cursor-pointer ${
+                  className={`shrink-0 min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-[8px] font-mono text-[11.5px] font-semibold tabular-nums transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-[#2C6B46] text-[#F2FAF4] shadow-[inset_0_1px_0_rgba(206,244,214,0.28)] ring-1 ring-[#8ED29E]/30'
                       : 'text-[#96BCA4] hover:text-[#EAF6EC] hover:bg-[#1A3929]/60'
@@ -895,73 +940,77 @@ export default function InteractiveStockChart({
           </div>
 
           {/* Chart Mode Switch + Zoom Controls */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <button
-              type="button"
-              onClick={() => setChartMode('line')}
-              className={`veld-btn-pine !h-8 !px-2.5 text-[11.5px] ${
-                chartMode === 'line'
-                  ? '!border-[#72C8A4]/45 !bg-[#285E3E]/90 !text-[#F7FDF7]'
-                  : 'opacity-65 hover:opacity-100'
-              }`}
-              title="Trading212 Area Line Chart"
-            >
-              <TrendingUp className="w-3.5 h-3.5 text-[#5CC486]" />
-              <span>Area</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setChartMode('candles')}
-              className={`veld-btn-pine !h-8 !px-2.5 text-[11.5px] ${
-                chartMode === 'candles'
-                  ? '!border-[#72C8A4]/45 !bg-[#285E3E]/90 !text-[#F7FDF7]'
-                  : 'opacity-65 hover:opacity-100'
-              }`}
-              title="OHLC Candlestick Chart"
-            >
-              <BarChart2 className="w-3.5 h-3.5 text-[#58B4D4]" />
-              <span>Candles</span>
-            </button>
+          <div className="flex items-center justify-between sm:justify-end gap-1.5 flex-wrap">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setChartMode('line')}
+                className={`veld-btn-pine !h-8 !px-2.5 text-[11.5px] ${
+                  chartMode === 'line'
+                    ? '!border-[#72C8A4]/45 !bg-[#285E3E]/90 !text-[#F7FDF7]'
+                    : 'opacity-65 hover:opacity-100'
+                }`}
+                title="Trading212 Area Line Chart"
+              >
+                <TrendingUp className="w-3.5 h-3.5 text-[#5CC486]" />
+                <span>Area</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setChartMode('candles')}
+                className={`veld-btn-pine !h-8 !px-2.5 text-[11.5px] ${
+                  chartMode === 'candles'
+                    ? '!border-[#72C8A4]/45 !bg-[#285E3E]/90 !text-[#F7FDF7]'
+                    : 'opacity-65 hover:opacity-100'
+                }`}
+                title="OHLC Candlestick Chart"
+              >
+                <BarChart2 className="w-3.5 h-3.5 text-[#58B4D4]" />
+                <span>Candles</span>
+              </button>
+            </div>
 
             <div className="h-4 w-px bg-[#8ED29E]/15 mx-0.5 hidden sm:block" />
 
-            <button
-              type="button"
-              onClick={() => applyZoom(1.25, 0.5)}
-              disabled={!isZoomed}
-              className="veld-btn-pine !h-8 !px-2 text-[11.5px] disabled:opacity-35 disabled:cursor-not-allowed"
-              title="Zoom out"
-              aria-label="Zoom out"
-            >
-              <ZoomOut className="w-3.5 h-3.5 text-[#96BCA4]" />
-            </button>
-            <button
-              type="button"
-              onClick={() => applyZoom(0.75, 0.5)}
-              disabled={visibleCount <= minWindow}
-              className="veld-btn-pine !h-8 !px-2 text-[11.5px] disabled:opacity-35 disabled:cursor-not-allowed"
-              title="Zoom in"
-              aria-label="Zoom in"
-            >
-              <ZoomIn className="w-3.5 h-3.5 text-[#96BCA4]" />
-            </button>
-            {isZoomed && (
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={resetZoom}
-                className="veld-btn-pine !h-8 !px-2.5 text-[11px] !border-[#E5B24C]/40 !text-[#F7DF9F]"
-                title="Reset zoom (or double-click chart)"
+                onClick={() => applyZoom(1.25, 0.5)}
+                disabled={!isZoomed}
+                className="veld-btn-pine !h-8 !px-2 text-[11.5px] disabled:opacity-35 disabled:cursor-not-allowed"
+                title="Zoom out"
+                aria-label="Zoom out"
               >
-                <RotateCcw className="w-3 h-3 text-[#E5B24C]" />
-                <span>Reset</span>
+                <ZoomOut className="w-3.5 h-3.5 text-[#96BCA4]" />
               </button>
-            )}
+              <button
+                type="button"
+                onClick={() => applyZoom(0.75, 0.5)}
+                disabled={visibleCount <= minWindow}
+                className="veld-btn-pine !h-8 !px-2 text-[11.5px] disabled:opacity-35 disabled:cursor-not-allowed"
+                title="Zoom in"
+                aria-label="Zoom in"
+              >
+                <ZoomIn className="w-3.5 h-3.5 text-[#96BCA4]" />
+              </button>
+              {isZoomed && (
+                <button
+                  type="button"
+                  onClick={resetZoom}
+                  className="veld-btn-pine !h-8 !px-2.5 text-[11px] !border-[#E5B24C]/40 !text-[#F7DF9F]"
+                  title="Reset zoom (or double-click chart)"
+                >
+                  <RotateCcw className="w-3 h-3 text-[#E5B24C]" />
+                  <span>Reset</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Overlay Toggles Row */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span className="veld-eyebrow !text-[#8CB89C] mr-1">Overlays</span>
+        {/* Overlay Toggles Row (Single clean horizontally scrollable row on mobile) */}
+        <div className="flex items-center gap-1.5 text-[11px] overflow-x-auto no-scrollbar flex-nowrap sm:flex-wrap -mx-1 px-1">
+          <span className="veld-eyebrow !text-[#8CB89C] mr-1 shrink-0">Overlays</span>
           {[
             { label: 'SMA 20', active: showSma20, toggle: () => setShowSma20((v) => !v), dot: '#E5B24C' },
             { label: 'SMA 50', active: showSma50, toggle: () => setShowSma50((v) => !v), dot: '#58B4D4' },
@@ -973,14 +1022,14 @@ export default function InteractiveStockChart({
               key={ov.label}
               type="button"
               onClick={ov.toggle}
-              className={`px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`shrink-0 px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap ${
                 ov.active
                   ? 'border-[#8ED29E]/30 bg-[#1B422C]/75 text-[#EAF6EC]'
                   : 'border-[#8ED29E]/12 bg-[#0B1B13]/40 text-[#7EA38D] hover:text-[#CFE5D6] hover:border-[#8ED29E]/24'
               }`}
             >
               <span
-                className="w-2 h-2 rounded-full inline-block"
+                className="w-2 h-2 rounded-full inline-block shrink-0"
                 style={{ backgroundColor: ov.active ? ov.dot : 'rgba(142, 210, 158, 0.28)' }}
               />
               <span>{ov.label}</span>
@@ -999,7 +1048,7 @@ export default function InteractiveStockChart({
                   ? 'Toggle 30D ML Forecast Cone'
                   : '30D cone available on 1M–5Y'
               }
-              className={`px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 transition-all ${
+              className={`shrink-0 px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 transition-all whitespace-nowrap ${
                 !coneAllowedTimeframe
                   ? 'border-[#8ED29E]/10 bg-[#0B1B13]/30 text-[#668574] opacity-50 cursor-not-allowed'
                   : showForecastCone
@@ -1016,7 +1065,7 @@ export default function InteractiveStockChart({
             <button
               type="button"
               onClick={() => setShowNewsPins((v) => !v)}
-              className={`px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`shrink-0 px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap ${
                 showNewsPins
                   ? 'border-[#8ED29E]/30 bg-[#1B422C]/75 text-[#EAF6EC]'
                   : 'border-[#8ED29E]/12 bg-[#0B1B13]/40 text-[#7EA38D] hover:text-[#CFE5D6]'
@@ -1030,13 +1079,25 @@ export default function InteractiveStockChart({
 
         {/* Live OHLCV Crosshair HUD */}
         {activeCandle && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#8ED29E]/[0.12] font-mono text-[11px] tabular-nums">
-            <div className="flex items-center gap-3 flex-wrap text-[#9AC0A8]">
+          <div className="pt-2.5 border-t border-[#8ED29E]/[0.12] font-mono text-[11px] tabular-nums space-y-1.5 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
+            <div className="flex items-center justify-between gap-2 sm:contents">
               <span className="font-semibold text-[#CBEAD3]">
                 {hoverIdx !== null
                   ? formatFullDate(activeCandle, displayedTimeframe)
                   : `${displayedTimeframe} Latest`}
               </span>
+              <span
+                className={`font-semibold sm:order-last ${
+                  activeDelta >= 0 ? 'text-[#5CC486]' : 'text-[#E67658]'
+                }`}
+              >
+                {activeDelta >= 0 ? '+' : ''}
+                {activeDelta.toFixed(2)} ({activeDeltaPct >= 0 ? '+' : ''}
+                {activeDeltaPct.toFixed(2)}%)
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 sm:flex sm:items-center gap-x-3 gap-y-1 text-[#9AC0A8]">
               <span>
                 O <strong className="text-[#EAF6EC]">${activeCandle.open.toFixed(2)}</strong>
               </span>
@@ -1049,26 +1110,16 @@ export default function InteractiveStockChart({
               <span>
                 C <strong className="text-[#EAF6EC]">${activeCandle.close.toFixed(2)}</strong>
               </span>
-              <span>
+              <span className="col-span-2 sm:col-span-1">
                 Vol <strong className="text-[#EAF6EC]">{formatVolumeCompact(activeCandle.volume)}</strong>
               </span>
-            </div>
-
-            <div
-              className={`font-semibold ${
-                activeDelta >= 0 ? 'text-[#5CC486]' : 'text-[#E67658]'
-              }`}
-            >
-              {activeDelta >= 0 ? '+' : ''}
-              {activeDelta.toFixed(2)} ({activeDeltaPct >= 0 ? '+' : ''}
-              {activeDeltaPct.toFixed(2)}% {displayedTimeframe})
             </div>
           </div>
         )}
       </div>
 
       {/* Main SVG Interactive Plot on Deep Velvet Pine */}
-      <div className="relative p-3 sm:p-4 bg-[#0B1912]/70 flex-1 flex flex-col justify-between">
+      <div className="relative p-2.5 sm:p-4 bg-[#0B1912]/70 flex-1 flex flex-col justify-between">
         {tfError && (
           <div className="mb-3 px-3 py-2 rounded-[10px] border border-[#E67658]/35 bg-[#E67658]/15 text-[#FAD4C8] text-[12px] flex items-center justify-between">
             <span>{tfError}</span>
@@ -1083,11 +1134,14 @@ export default function InteractiveStockChart({
         )}
 
         {candles.length === 0 ? (
-          <div className="h-[320px] flex items-center justify-center text-xs font-mono text-[#8CB89C]">
+          <div className="h-[260px] sm:h-[320px] flex items-center justify-center text-xs font-mono text-[#8CB89C]">
             No historical price candles available for {displayedTimeframe}
           </div>
         ) : (
-          <div ref={plotContainerRef} className="relative select-none touch-none">
+          <div
+            ref={plotContainerRef}
+            className={`relative select-none ${isZoomed ? 'touch-none' : 'touch-pan-y'}`}
+          >
             {/* Subtle Zero-Flash Corner Loading Badge */}
             {loadingTimeframe && (
               <div className="absolute top-2 left-2 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#0B1B13]/90 border border-[#58B4D4]/35 font-mono text-[10.5px] font-semibold text-[#CBEAD3] shadow-md pointer-events-none">

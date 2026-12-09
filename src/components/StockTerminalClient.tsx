@@ -239,26 +239,26 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
     <div className="min-h-screen bg-transparent text-[#14261B] dark:text-[#EAF6EC] flex flex-col">
       <GlobalHeader active="investing" isSyncing={isRefreshing} />
 
-      <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 pb-20 space-y-6 veld-view-enter">
+      <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-28 md:pb-24 space-y-5 sm:space-y-6 veld-view-enter">
         {/* Top Row: Back Link + Quick Ticker Jump */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <Link href="/" className="veld-btn-ghost self-start">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Tech Markets</span>
           </Link>
 
-          <form onSubmit={handleQuickJump} className="flex items-center gap-2">
-            <div className="flex items-center rounded-[11px] border border-[#163E26]/[0.12] dark:border-[#8ED29E]/[0.16] bg-white/80 dark:bg-[#11271C]/80 backdrop-blur-md px-3 py-1.5">
+          <form onSubmit={handleQuickJump} className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="flex items-center flex-1 sm:flex-initial rounded-[11px] border border-[#163E26]/[0.12] dark:border-[#8ED29E]/[0.16] bg-white/80 dark:bg-[#11271C]/80 backdrop-blur-md px-3 h-10 sm:h-9">
               <Search className="w-3.5 h-3.5 text-[#647C6D] dark:text-[#8CB89C] mr-2 shrink-0" />
               <input
                 type="text"
                 value={jumpInput}
                 onChange={(e) => setJumpInput(e.target.value)}
                 placeholder="Jump to ticker (NVDA, SAP)…"
-                className="w-44 sm:w-52 bg-transparent font-mono text-[12.5px] text-[#14261B] dark:text-[#EAF6EC] placeholder-[#647C6D] dark:placeholder-[#8CB89C]/70 focus:outline-none uppercase"
+                className="w-full sm:w-48 bg-transparent font-mono text-base sm:text-[12.5px] text-[#14261B] dark:text-[#EAF6EC] placeholder-[#647C6D] dark:placeholder-[#8CB89C]/70 focus:outline-none uppercase"
               />
             </div>
-            <button type="submit" className="veld-btn-primary veld-btn-sm">
+            <button type="submit" className="veld-btn-primary !h-10 sm:!h-9 !px-3.5 shrink-0">
               Go
             </button>
           </form>
@@ -320,18 +320,18 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
         {!isLoading && detail && stock && pred && (
           <>
             {/* 1. CLEAN HERO CARD */}
-            <section className="veld-glass-strong p-5 sm:p-6 space-y-5">
+            <section className="veld-glass-strong p-4 sm:p-6 space-y-4 sm:space-y-5">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-baseline gap-3 flex-wrap">
-                    <h1 className="font-mono text-[30px] sm:text-[38px] font-semibold tracking-[-0.03em] text-[#14261B] dark:text-[#EAF6EC] leading-none">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-baseline gap-2.5 sm:gap-3 flex-wrap">
+                    <h1 className="font-mono text-[28px] sm:text-[38px] font-semibold tracking-[-0.03em] text-[#14261B] dark:text-[#EAF6EC] leading-none">
                       ${stock.symbol}
                     </h1>
-                    <span className="text-[17px] sm:text-[20px] font-medium text-[#3D5546] dark:text-[#B7D3BF]">
+                    <span className="text-[16px] sm:text-[20px] font-medium text-[#3D5546] dark:text-[#B7D3BF] truncate">
                       {stock.companyName}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-[12.5px] text-[#5B7465] dark:text-[#8CB89C]">
+                  <div className="flex items-center gap-2 text-[12.5px] text-[#5B7465] dark:text-[#8CB89C] flex-wrap">
                     <span>{stock.sectorLabel}</span>
                     {detail.exchange && (
                       <>
@@ -342,8 +342,8 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                   </div>
                 </div>
 
-                {/* Live Price + Actions */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-4">
+                {/* Live Price + Actions (full-width 2-button row on mobile) */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3.5 sm:gap-4">
                   <div className="lg:text-right font-mono tabular-nums">
                     <div className="text-[30px] sm:text-[36px] font-semibold tracking-[-0.025em] text-[#14261B] dark:text-[#EAF6EC] leading-none">
                       ${displayPrice.toFixed(2)}
@@ -352,16 +352,16 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                       </span>
                     </div>
                     <div
-                      className={`mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold ${
+                      className={`mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold flex-wrap ${
                         isDisplayUp
                           ? 'text-[#2C734B] dark:text-[#5CC486]'
                           : 'text-[#C24B30] dark:text-[#E67658]'
                       }`}
                     >
                       {isDisplayUp ? (
-                        <TrendingUp className="w-4 h-4" />
+                        <TrendingUp className="w-4 h-4 shrink-0" />
                       ) : (
-                        <TrendingDown className="w-4 h-4" />
+                        <TrendingDown className="w-4 h-4 shrink-0" />
                       )}
                       <span>
                         {isDisplayUp ? '+' : ''}
@@ -374,11 +374,11 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="grid grid-cols-2 sm:flex items-center gap-2">
                     <button
                       type="button"
                       onClick={toggleWatchlist}
-                      className="veld-btn veld-btn-sm"
+                      className="veld-btn !h-10 sm:!h-8 sm:!px-3 text-[13px] sm:text-[12.5px]"
                     >
                       <Star
                         className={`w-3.5 h-3.5 ${
@@ -393,7 +393,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                       type="button"
                       onClick={() => fetchDetail(true)}
                       disabled={isRefreshing}
-                      className="veld-btn veld-btn-sm !px-2.5"
+                      className="veld-btn !h-10 sm:!h-8 sm:!px-2.5 text-[13px] sm:text-[12.5px]"
                       title="Refresh stock data"
                       aria-label="Refresh stock data"
                     >
@@ -402,13 +402,14 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                           isRefreshing ? 'animate-spin' : ''
                         }`}
                       />
+                      <span className="sm:hidden">Refresh</span>
                     </button>
                   </div>
                 </div>
               </div>
 
-              {/* Clean 4-Stat Strip */}
-              <div className="pt-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-[13px] tabular-nums">
+              {/* Clean 2x2 Mobile / 4-Col Desktop Key Stats Strip */}
+              <div className="pt-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 font-mono text-[13px] tabular-nums">
                 <div>
                   <span className="font-sans text-[11.5px] text-[#5B7465] dark:text-[#8CB89C] block mb-0.5">
                     Open
@@ -627,7 +628,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
             </section>
 
             {/* 3. COMPANY NEWS RIGHT BELOW THE CHART */}
-            <section className="veld-glass p-5 sm:p-6 space-y-4">
+            <section className="veld-glass p-4 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
                 <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
                   Latest News for ${stock.symbol}
@@ -736,7 +737,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                 type="button"
                 onClick={() => setShowAdvanced((v) => !v)}
                 aria-expanded={showAdvanced}
-                className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#E7F4EB]/45 dark:hover:bg-[#173626]/45 transition-colors cursor-pointer"
+                className="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-[#E7F4EB]/45 dark:hover:bg-[#173626]/45 transition-colors cursor-pointer"
               >
                 <div className="space-y-0.5">
                   <div className="text-[15px] font-semibold tracking-[-0.015em] text-[#14261B] dark:text-[#EAF6EC]">
@@ -755,7 +756,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
               </button>
 
               {showAdvanced && (
-                <div className="px-5 sm:px-6 pb-6 pt-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] space-y-6">
+                <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] space-y-6 min-w-0">
                   {/* Model Confidence & Quant Stats */}
                   <div>
                     <h3 className="text-[13px] font-semibold text-[#14261B] dark:text-[#EAF6EC] mb-3">

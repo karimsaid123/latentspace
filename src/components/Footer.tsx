@@ -2,7 +2,6 @@
 
 import React, { memo } from 'react';
 import Link from 'next/link';
-import LiveClock from './LiveClock';
 import { triggerWindGust } from '@/lib/meadow-world';
 
 const Footer = memo(function Footer() {
@@ -17,9 +16,9 @@ const Footer = memo(function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-[#18442A]/[0.10] dark:border-[#8ED29E]/[0.14] bg-[#EDF6F0]/[0.52] dark:bg-[#0B1B13]/[0.58] backdrop-blur-md pt-8 pb-20 select-none">
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-[12px] text-[#4D6B59] dark:text-[#8CB89C]">
-        <div className="flex items-center flex-wrap justify-center gap-x-4 gap-y-1.5">
+    <footer className="w-full border-t border-[#18442A]/[0.10] dark:border-[#8ED29E]/[0.14] bg-[#EDF6F0]/[0.52] dark:bg-[#0B1B13]/[0.58] backdrop-blur-md pt-6 pb-28 md:pb-12 select-none">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[12px] text-[#4D6B59] dark:text-[#8CB89C]">
+        <div className="flex items-center flex-wrap justify-center gap-x-3.5 gap-y-1.5">
           <Link
             href="/"
             onClick={handleNav}
@@ -33,7 +32,7 @@ const Footer = memo(function Footer() {
             onClick={handleNav}
             className="font-medium text-[#2F6140] dark:text-[#6EA456] hover:underline"
           >
-            Tech Markets
+            Investing
           </Link>
           <span className="text-[#18442A]/20 dark:text-[#8ED29E]/25">·</span>
           <Link
@@ -41,7 +40,7 @@ const Footer = memo(function Footer() {
             onClick={handleNav}
             className="hover:text-[#14261B] dark:hover:text-[#EAF6EC] transition-colors"
           >
-            AI News
+            News
           </Link>
           <span className="text-[#18442A]/20 dark:text-[#8ED29E]/25">·</span>
           <Link
@@ -61,13 +60,9 @@ const Footer = memo(function Footer() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-4 font-mono text-[11px] tabular-nums">
-          <span className="flex items-center gap-2 text-[#2F6140] dark:text-[#9AD8AC] font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#4A824C] dark:bg-[#5CC486] animate-pulse" />
-            <LiveClock prefix="LOCAL " useLocaleDefault />
-          </span>
-          <span className="text-[#647C6D] dark:text-[#8CB89C]">2026</span>
-        </div>
+        <span className="font-mono text-[11px] tabular-nums text-[#647C6D] dark:text-[#8CB89C]">
+          © 2026 Latent Space
+        </span>
       </div>
     </footer>
   );
