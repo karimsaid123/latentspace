@@ -21,6 +21,14 @@ interface CodexDetailModalProps {
   onSelectRelated: (id: string) => void;
 }
 
+const CATEGORY_LABELS: Record<string, string> = {
+  FOUNDATIONS: 'Foundations',
+  ARCHITECTURES: 'Architectures',
+  TRAINING_ALIGNMENT: 'Training & Alignment',
+  INFERENCE_SYSTEMS: 'Inference & Systems',
+  FRONTIER_REASONING: 'Frontier Reasoning',
+};
+
 export default function CodexDetailModal({
   entry,
   onClose,
@@ -53,23 +61,25 @@ export default function CodexDetailModal({
       'bg-[#FDF5E5] dark:bg-[#3A2B14]/80 text-[#8E540E] dark:text-[#E5B24C] border-[#C47A1E]/25',
   }[entry.level];
 
-  const categoryLabel = entry.category
-    .toLowerCase()
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+  const categoryLabel =
+    CATEGORY_LABELS[entry.category] ||
+    entry.category
+      .toLowerCase()
+      .replace(/_/g, ' ')
+      .replace(/\b\w/g, (c) => c.toUpperCase());
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0B1B13]/45 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#0B1B13]/45 backdrop-blur-md animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col veld-glass-strong rounded-[22px] text-[#14261B] dark:text-[#EAF6EC] select-text animate-modal-in"
+        className="relative w-full max-w-4xl max-h-[94dvh] sm:max-h-[92vh] overflow-hidden flex flex-col veld-glass-strong rounded-t-[24px] rounded-b-none sm:rounded-[22px] text-[#14261B] dark:text-[#EAF6EC] select-text animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Control Bar (fixed inside rounded frame — zero corner clipping artifact) */}
-        <div className="shrink-0 flex items-center justify-between px-6 sm:px-8 pt-5 pb-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] gap-3">
-          <div className="flex items-center gap-2 flex-wrap">
+        <div className="shrink-0 flex items-center justify-between px-4 sm:px-8 pt-4 sm:pt-5 pb-3.5 sm:pb-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
             <span className="veld-chip py-0.5 px-2.5 text-[11px] pointer-events-none">
               {categoryLabel}
             </span>
@@ -88,35 +98,35 @@ export default function CodexDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="veld-btn veld-btn-sm shrink-0"
+            className="veld-btn veld-btn-sm min-h-[40px] sm:min-h-[32px] px-3 shrink-0"
             aria-label="Close specification"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             <span>Close</span>
           </button>
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="flex-1 overflow-y-auto veld-scroll px-6 sm:px-8 pb-7">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden veld-scroll px-4 sm:px-8 pb-7 break-words">
 
         {/* Title & Summary */}
-        <div className="pt-6 pb-2">
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC] leading-tight">
+        <div className="pt-5 sm:pt-6 pb-2">
+          <h1 className="text-xl sm:text-3xl font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC] leading-tight break-words">
             {entry.title}
           </h1>
-          <p className="mt-3 text-[15px] text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed max-w-3xl">
+          <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[15px] text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed max-w-3xl">
             {entry.summary}
           </p>
         </div>
 
         {/* Mathematical Blueprint (Deep Velvet Pine Instrument Surface) */}
         {entry.mathematics && (
-          <div className="veld-instrument my-6 p-5 sm:p-6">
+          <div className="veld-instrument my-5 sm:my-6 p-4 sm:p-6 min-w-0 max-w-full overflow-hidden">
             <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8CB89C] pb-3 mb-3 border-b border-[#8ED29E]/[0.14]">
-              <Cpu className="w-3.5 h-3.5 text-[#5CC486]" />
+              <Cpu className="w-3.5 h-3.5 text-[#5CC486] shrink-0" />
               <span>Mathematical Formulation</span>
             </div>
-            <div className="py-3 text-center overflow-x-auto text-base sm:text-lg text-[#EAF6EC] [&_.katex]:text-[#EAF6EC]">
+            <div className="py-2.5 text-center overflow-x-auto max-w-full veld-scroll text-[14px] sm:text-lg text-[#EAF6EC] [&_.katex]:text-[#EAF6EC] [&_.katex-display]:my-1">
               <MathFormula formula={entry.mathematics.formula} />
             </div>
             <p className="mt-3 pt-3 border-t border-[#8ED29E]/[0.12] text-[13px] text-[#B7D3BF] leading-relaxed">

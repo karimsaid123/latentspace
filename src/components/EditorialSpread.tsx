@@ -60,14 +60,14 @@ const EditorialSpread = memo(function EditorialSpread({
   const isLeadSaved = savedIdSet.has(lead.id);
 
   return (
-    <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8 pt-4 pb-6 select-none space-y-6">
+    <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-8 pt-3.5 sm:pt-4 pb-28 md:pb-12 select-none space-y-5 sm:space-y-6">
       {/* Lead Story Card */}
       <article
         onClick={() => onSelectArticle(lead)}
-        className="veld-glass-strong veld-cloud-glow p-6 sm:p-8 cursor-pointer group transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-dew-lg"
+        className="veld-glass-strong veld-cloud-glow p-4 sm:p-8 cursor-pointer group transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-dew-lg"
       >
-        <div className="flex items-center justify-between gap-3 mb-3">
-          <div className="flex items-center gap-2 text-[12.5px] text-[#647C6D] dark:text-[#8CB89C] min-w-0">
+        <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+          <div className="flex items-center gap-1.5 text-[12px] sm:text-[12.5px] text-[#647C6D] dark:text-[#8CB89C] min-w-0">
             <span className="font-semibold text-[#1F5134] dark:text-[#72C8A4] truncate">
               {lead.source.name}
             </span>
@@ -91,7 +91,7 @@ const EditorialSpread = memo(function EditorialSpread({
             <button
               type="button"
               onClick={(e) => onToggleBookmark(lead.id, e)}
-              className="veld-btn-ghost h-8 w-8 p-0 shrink-0"
+              className="min-w-[36px] min-h-[36px] -mr-1.5 flex items-center justify-center rounded-[9px] text-[#647C6D] hover:text-[#14261B] dark:text-[#8CB89C] dark:hover:text-[#EAF6EC] hover:bg-[#E2F2E3]/70 dark:hover:bg-[#1B422A]/60 transition-colors cursor-pointer shrink-0"
               aria-label={isLeadSaved ? 'Remove bookmark' : 'Bookmark story'}
               title={isLeadSaved ? 'Saved' : 'Save story'}
             >
@@ -104,20 +104,20 @@ const EditorialSpread = memo(function EditorialSpread({
           )}
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.028em] leading-[1.2] text-[#14261B] dark:text-[#EAF6EC] group-hover:text-[#1F5134] dark:group-hover:text-[#CBEAD3] transition-colors max-w-4xl break-words [overflow-wrap:anywhere]">
+        <h2 className="text-xl sm:text-3xl font-semibold tracking-[-0.028em] leading-[1.22] text-[#14261B] dark:text-[#EAF6EC] group-hover:text-[#1F5134] dark:group-hover:text-[#CBEAD3] transition-colors max-w-4xl break-words [overflow-wrap:anywhere]">
           {lead.title}
         </h2>
 
         {leadExcerpt && (
-          <p className="mt-3 text-[15px] text-[#3D5546] dark:text-[#A4C2AF] max-w-3xl leading-[1.65] line-clamp-2">
+          <p className="mt-2.5 sm:mt-3 text-[14px] sm:text-[15px] text-[#3D5546] dark:text-[#A4C2AF] max-w-3xl leading-[1.65] line-clamp-3 sm:line-clamp-2 break-words">
             {leadExcerpt}
           </p>
         )}
       </article>
 
-      {/* Clean 2/3-Column Article Grid */}
+      {/* Clean 1-Col Mobile / 2-3 Col Desktop Article Grid */}
       {visibleRest.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {visibleRest.map((article) => {
             const isSaved = savedIdSet.has(article.id);
             const excerpt = getExcerpt(article);
@@ -127,10 +127,10 @@ const EditorialSpread = memo(function EditorialSpread({
               <article
                 key={article.id}
                 onClick={() => onSelectArticle(article)}
-                className="veld-glass p-5 sm:p-6 flex flex-col justify-between cursor-pointer group transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-dew"
+                className="veld-glass p-4 sm:p-6 flex flex-col justify-between cursor-pointer group transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-dew"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-1.5 text-[12px] text-[#647C6D] dark:text-[#8CB89C] min-w-0">
                       <span className="font-medium text-[#2B4736] dark:text-[#CBEAD3] truncate">
                         {article.source.name}
@@ -158,14 +158,14 @@ const EditorialSpread = memo(function EditorialSpread({
                           e.stopPropagation();
                           onToggleBookmark(article.id, e);
                         }}
-                        className="p-1.5 -mr-1.5 rounded-[8px] text-[#647C6D] hover:text-[#14261B] dark:text-[#8CB89C] dark:hover:text-[#EAF6EC] hover:bg-[#E2F2E3]/70 dark:hover:bg-[#1B422A]/60 transition-colors cursor-pointer shrink-0"
+                        className="min-w-[36px] min-h-[36px] -mr-1.5 flex items-center justify-center rounded-[9px] text-[#647C6D] hover:text-[#14261B] dark:text-[#8CB89C] dark:hover:text-[#EAF6EC] hover:bg-[#E2F2E3]/70 dark:hover:bg-[#1B422A]/60 transition-colors cursor-pointer shrink-0"
                         aria-label={isSaved ? 'Remove bookmark' : 'Bookmark story'}
                         title={isSaved ? 'Saved' : 'Save story'}
                       >
                         {isSaved ? (
-                          <BookmarkCheck className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#72C8A4]" />
+                          <BookmarkCheck className="w-4 h-4 text-[#2F6140] dark:text-[#72C8A4]" />
                         ) : (
-                          <Bookmark className="w-3.5 h-3.5" />
+                          <Bookmark className="w-4 h-4" />
                         )}
                       </button>
                     )}
@@ -176,7 +176,7 @@ const EditorialSpread = memo(function EditorialSpread({
                   </h3>
 
                   {excerpt && (
-                    <p className="mt-2.5 text-[13.5px] text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed line-clamp-2">
+                    <p className="mt-2 text-[13.5px] text-[#3D5546] dark:text-[#A4C2AF] leading-relaxed line-clamp-2 break-words">
                       {excerpt}
                     </p>
                   )}

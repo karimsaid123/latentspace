@@ -182,9 +182,9 @@ export default function BenchmarksPage() {
     <div className="min-h-screen flex flex-col bg-transparent text-[#14261B] dark:text-[#EAF6EC]">
       <GlobalHeader active="benchmarks" />
 
-      <main className="flex-1 w-full max-w-[1280px] mx-auto px-5 sm:px-8 pt-7 pb-24 select-none veld-view-enter space-y-6">
+      <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-8 pt-5 sm:pt-7 pb-28 md:pb-24 select-none veld-view-enter space-y-5 sm:space-y-6">
         {/* Compact Header + 3-Tab Segmented Switch */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3.5 sm:gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC]">
               AI Model Benchmarks
@@ -194,7 +194,11 @@ export default function BenchmarksPage() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-0.5 rounded-[11px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.16] bg-[#D9EAE0]/[0.55] dark:bg-[#0D2117]/[0.70] p-[3px] self-start sm:self-auto shrink-0">
+          <div
+            role="tablist"
+            aria-label="Benchmark views"
+            className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex items-center gap-0.5 rounded-[11px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.16] bg-[#D9EAE0]/[0.55] dark:bg-[#0D2117]/[0.70] p-[3px] shrink-0"
+          >
             {(
               [
                 { id: 'leaderboard', label: 'Leaderboard' },
@@ -207,8 +211,10 @@ export default function BenchmarksPage() {
                 <button
                   key={tab.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isSelected}
                   onClick={() => handleTabChange(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-[8px] text-[12.5px] font-medium transition-all cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[36px] sm:min-h-0 px-2.5 sm:px-3.5 py-1.5 rounded-[8px] text-[12.5px] font-medium transition-all cursor-pointer whitespace-nowrap text-center ${
                     isSelected
                       ? 'bg-white/95 dark:bg-[#1B422A] text-[#14261B] dark:text-[#EAF6EC] shadow-xs font-semibold'
                       : 'text-[#3D5546] dark:text-[#A4C2AF] hover:text-[#14261B] dark:hover:text-[#EAF6EC]'
@@ -283,15 +289,17 @@ export default function BenchmarksPage() {
               </div>
             </div>
 
-            {/* Clean Category Filter Row */}
-            <div className="flex items-center gap-1.5 flex-wrap">
+            {/* Clean Category Filter Row (horizontally scrollable on phones) */}
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap sm:flex-wrap -mx-1 px-1 pb-0.5">
               {(['ALL', 'Frontier', 'Open Weights', 'Specialized'] as CategoryFilter[]).map(
                 (cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setCategoryFilter(cat)}
-                    className={categoryFilter === cat ? 'veld-chip veld-chip-active' : 'veld-chip'}
+                    className={`shrink-0 ${
+                      categoryFilter === cat ? 'veld-chip veld-chip-active' : 'veld-chip'
+                    }`}
                   >
                     {cat === 'ALL' ? 'All Models' : cat}
                   </button>
@@ -299,8 +307,69 @@ export default function BenchmarksPage() {
               )}
             </div>
 
-            {/* Clean 5-Column Scannable Comparison Table */}
-            <div className="veld-glass overflow-x-auto veld-scroll">
+            {/* Dedicated Mobile Card List (< md — zero horizontal table scroll!) */}
+            <div className="md:hidden space-y-3">
+              {tableSortedModels.map((m) => {
+                const brand = getCompanyBrand(m.creator.lab || m.creator.name);
+                const iqPct = Math.min(
+                  100,
+                  Math.round((m.evaluations.intelligenceIndex / chartScales.maxIq) * 100)
+                );
+                return (
+                  <div key={m.id} className="veld-glass p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="inline-flex items-center justify-center min-w-[26px] h-6 px-1.5 rounded-[7px] bg-[#DFF0E4] dark:bg-[#1B422A] text-[#154027] dark:text-[#72C8A4] font-mono tabular-nums text-[11px] font-semibold shrink-0">
+                          #{m.metrics.rank}
+                        </span>
+                        <div
+                          className="w-7 h-7 rounded-[8px] border flex items-center justify-center p-1 shrink-0 bg-white dark:bg-[#132B1F]"
+                          style={{ borderColor: brand.borderColor }}
+                        >
+                          <CompanyLogo brandId={brand.id} className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[14.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC] truncate">
+                            {m.name}
+                          </div>
+                          <div className="text-[12px] text-[#647C6D] dark:text-[#8CB89C] truncate">
+                            {m.creator.name}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <span className="font-mono tabular-nums text-[17px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                          {m.evaluations.intelligenceIndex}
+                        </span>
+                        <span className="block text-[10.5px] text-[#647C6D] dark:text-[#8CB89C]">
+                          IQ / 100
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="w-full h-2 rounded-full bg-[#163E26]/[0.08] dark:bg-[#8ED29E]/[0.14] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#2F6140] dark:bg-[#5CC486]"
+                        style={{ width: `${iqPct}%` }}
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2 flex-wrap pt-0.5 text-[12px] font-mono tabular-nums">
+                      <span className="veld-well px-2.5 py-1 text-[#2B4736] dark:text-[#CBEAD3]">
+                        Speed: {m.evaluations.speedTokensPerSecond} tok/s
+                      </span>
+                      <span className="veld-well px-2.5 py-1 text-[#2B4736] dark:text-[#CBEAD3]">
+                        Price: ${m.evaluations.blendedPricePer1M?.toFixed(2)}/1M
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Clean 5-Column Scannable Comparison Table (md+ desktop) */}
+            <div className="hidden md:block veld-glass overflow-x-auto veld-scroll">
               <table className="w-full text-left text-[13.5px]">
                 <thead>
                   <tr className="border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] text-[11.5px] font-medium text-[#4D6B59] dark:text-[#8CB89C]">
@@ -419,19 +488,19 @@ export default function BenchmarksPage() {
         {activeTab === 'charts' && (
           <div className="space-y-6 veld-view-enter">
             {/* Deep Velvet Pine Speed vs. Intelligence Pareto Frontier */}
-            <div className="veld-instrument p-5 sm:p-7">
+            <div className="veld-instrument p-4 sm:p-7 min-w-0 overflow-hidden">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-[#EAF6EC]">
                     Speed vs. Intelligence
                   </h2>
                   <p className="text-[12.5px] text-[#8CB89C]">
-                    Top-right models deliver both high reasoning scores and fast output. Click any node to inspect.
+                    Top-right models deliver both high reasoning scores and fast output. Tap any node to inspect.
                   </p>
                 </div>
               </div>
 
-              <div className="relative w-full h-[390px] rounded-[14px] border border-[#8ED29E]/[0.14] bg-[#0B1912]/70 p-4 overflow-hidden">
+              <div className="relative w-full h-[320px] sm:h-[390px] rounded-[14px] border border-[#8ED29E]/[0.14] bg-[#0B1912]/70 p-3 sm:p-4 overflow-hidden">
                 <div className="absolute top-0 bottom-0 left-1/2 w-px border-r border-dashed border-[#8ED29E]/[0.18]" />
                 <div className="absolute left-0 right-0 top-1/2 h-px border-b border-dashed border-[#8ED29E]/[0.18]" />
 
@@ -703,45 +772,37 @@ export default function BenchmarksPage() {
             TAB 3: HUMAN ARENA (LMSYS Chatbot Arena)
         ───────────────────────────────────────────────────────────── */}
         {activeTab === 'arena' && (
-          <div className="veld-glass p-6 sm:p-7 veld-view-enter">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] gap-4 mb-5">
-              <div>
-                <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
-                  LMSYS Chatbot Arena
-                </h2>
-                <p className="text-[13px] text-[#3D5546] dark:text-[#A4C2AF] mt-0.5">
-                  Blind side-by-side chat rankings voted on by over 1 million people.
-                </p>
+          <div className="space-y-4 veld-view-enter">
+            <div className="veld-glass p-4 sm:p-7">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between sm:pb-5 sm:border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] gap-3.5 sm:mb-5">
+                <div>
+                  <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
+                    LMSYS Chatbot Arena
+                  </h2>
+                  <p className="text-[13px] text-[#3D5546] dark:text-[#A4C2AF] mt-0.5">
+                    Blind side-by-side chat rankings voted on by over 1 million people.
+                  </p>
+                </div>
+
+                <a
+                  href="https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="veld-btn veld-btn-sm min-h-[36px] shrink-0 self-start sm:self-auto"
+                >
+                  <span>View on Hugging Face</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
 
-              <a
-                href="https://huggingface.co/spaces/lmarena-ai/chatbot-arena-leaderboard"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="veld-btn veld-btn-sm shrink-0 self-start sm:self-auto"
-              >
-                <span>View on Hugging Face</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            {arenaLoading ? (
-              <div className="py-12 text-center text-[13px] text-[#647C6D] dark:text-[#8CB89C]">
-                Loading human preference rankings…
-              </div>
-            ) : (
-              <div className="overflow-x-auto veld-scroll">
-                <table className="w-full text-left text-[13.5px]">
-                  <thead>
-                    <tr className="border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] text-[11.5px] font-medium text-[#4D6B59] dark:text-[#8CB89C]">
-                      <th className="py-3 px-4 w-16">Rank</th>
-                      <th className="py-3 px-4">Model</th>
-                      <th className="py-3 px-4">Organization</th>
-                      <th className="py-3 px-4 w-52">Arena Elo</th>
-                      <th className="py-3 px-4 text-right">Votes</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.11]">
+              {arenaLoading ? (
+                <div className="py-12 text-center text-[13px] text-[#647C6D] dark:text-[#8CB89C]">
+                  Loading human preference rankings…
+                </div>
+              ) : (
+                <>
+                  {/* Dedicated Mobile Card List (< md) */}
+                  <div className="md:hidden space-y-3 mt-4 pt-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
                     {arenaModels.slice(0, 15).map((model) => {
                       const maxElo = arenaModels[0]?.elo || 1550;
                       const minElo = 1350;
@@ -749,52 +810,122 @@ export default function BenchmarksPage() {
                         10,
                         Math.min(100, ((model.elo - minElo) / (maxElo - minElo)) * 100)
                       );
-
                       return (
-                        <tr
-                          key={model.modelName}
-                          className="hover:bg-[#E2F2E3]/45 dark:hover:bg-[#1B422A]/35 transition-colors"
-                        >
-                          <td className="py-3.5 px-4 font-mono tabular-nums">
-                            {model.rank <= 3 ? (
-                              <span className="inline-flex items-center justify-center w-6 h-6 rounded-[7px] bg-[#DFF0E4] dark:bg-[#1B422A] text-[#154027] dark:text-[#72C8A4] border border-[#2F6140]/25 font-semibold text-[11px]">
-                                {model.rank}
+                        <div key={model.modelName} className="veld-well p-3.5 space-y-2.5">
+                          <div className="flex items-start justify-between gap-2.5">
+                            <div className="flex items-start gap-2.5 min-w-0">
+                              <span
+                                className={`inline-flex items-center justify-center min-w-[26px] h-6 px-1.5 rounded-[7px] font-mono tabular-nums text-[11px] font-semibold shrink-0 ${
+                                  model.rank <= 3
+                                    ? 'bg-[#DFF0E4] dark:bg-[#1B422A] text-[#154027] dark:text-[#72C8A4] border border-[#2F6140]/25'
+                                    : 'bg-white/70 dark:bg-[#132B1F] text-[#647C6D] dark:text-[#8CB89C]'
+                                }`}
+                              >
+                                #{model.rank}
                               </span>
-                            ) : (
-                              <span className="font-medium text-[#647C6D] dark:text-[#8CB89C]">
-                                {model.rank}
-                              </span>
-                            )}
-                          </td>
-                          <td className="py-3.5 px-4 font-semibold text-[#14261B] dark:text-[#EAF6EC]">
-                            {model.modelName}
-                          </td>
-                          <td className="py-3.5 px-4 text-[#3D5546] dark:text-[#A4C2AF]">
-                            {model.organization}
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <div className="flex items-center gap-2.5">
-                              <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC] w-11">
-                                {model.elo}
-                              </span>
-                              <div className="flex-1 rounded-full bg-[#163E26]/[0.08] dark:bg-[#8ED29E]/[0.14] h-1.5 overflow-hidden">
-                                <div
-                                  className="bg-[#2F6140] dark:bg-[#5CC486] h-full rounded-full"
-                                  style={{ width: `${pct}%` }}
-                                />
+                              <div className="min-w-0">
+                                <div className="text-[14px] font-semibold text-[#14261B] dark:text-[#EAF6EC] break-words">
+                                  {model.modelName}
+                                </div>
+                                <div className="text-[12px] text-[#647C6D] dark:text-[#8CB89C]">
+                                  {model.organization}
+                                </div>
                               </div>
                             </div>
-                          </td>
-                          <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#647C6D] dark:text-[#8CB89C]">
-                            {model.votes.toLocaleString()}
-                          </td>
-                        </tr>
+
+                            <div className="text-right shrink-0 font-mono tabular-nums">
+                              <span className="text-[15.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                                {model.elo}
+                              </span>
+                              <span className="block text-[10.5px] text-[#647C6D] dark:text-[#8CB89C]">
+                                Elo
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="w-full rounded-full bg-[#163E26]/[0.08] dark:bg-[#8ED29E]/[0.14] h-1.5 overflow-hidden">
+                            <div
+                              className="bg-[#2F6140] dark:bg-[#5CC486] h-full rounded-full"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+
+                          <div className="text-[11.5px] font-mono tabular-nums text-[#647C6D] dark:text-[#8CB89C]">
+                            {model.votes.toLocaleString()} human votes
+                          </div>
+                        </div>
                       );
                     })}
-                  </tbody>
-                </table>
-              </div>
-            )}
+                  </div>
+
+                  {/* Desktop Table (md+) */}
+                  <div className="hidden md:block overflow-x-auto veld-scroll">
+                    <table className="w-full text-left text-[13.5px]">
+                      <thead>
+                        <tr className="border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.15] text-[11.5px] font-medium text-[#4D6B59] dark:text-[#8CB89C]">
+                          <th className="py-3 px-4 w-16">Rank</th>
+                          <th className="py-3 px-4">Model</th>
+                          <th className="py-3 px-4">Organization</th>
+                          <th className="py-3 px-4 w-52">Arena Elo</th>
+                          <th className="py-3 px-4 text-right">Votes</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.11]">
+                        {arenaModels.slice(0, 15).map((model) => {
+                          const maxElo = arenaModels[0]?.elo || 1550;
+                          const minElo = 1350;
+                          const pct = Math.max(
+                            10,
+                            Math.min(100, ((model.elo - minElo) / (maxElo - minElo)) * 100)
+                          );
+
+                          return (
+                            <tr
+                              key={model.modelName}
+                              className="hover:bg-[#E2F2E3]/45 dark:hover:bg-[#1B422A]/35 transition-colors"
+                            >
+                              <td className="py-3.5 px-4 font-mono tabular-nums">
+                                {model.rank <= 3 ? (
+                                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-[7px] bg-[#DFF0E4] dark:bg-[#1B422A] text-[#154027] dark:text-[#72C8A4] border border-[#2F6140]/25 font-semibold text-[11px]">
+                                    {model.rank}
+                                  </span>
+                                ) : (
+                                  <span className="font-medium text-[#647C6D] dark:text-[#8CB89C]">
+                                    {model.rank}
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-3.5 px-4 font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                                {model.modelName}
+                              </td>
+                              <td className="py-3.5 px-4 text-[#3D5546] dark:text-[#A4C2AF]">
+                                {model.organization}
+                              </td>
+                              <td className="py-3.5 px-4">
+                                <div className="flex items-center gap-2.5">
+                                  <span className="font-mono tabular-nums font-semibold text-[#14261B] dark:text-[#EAF6EC] w-11">
+                                    {model.elo}
+                                  </span>
+                                  <div className="flex-1 rounded-full bg-[#163E26]/[0.08] dark:bg-[#8ED29E]/[0.14] h-1.5 overflow-hidden">
+                                    <div
+                                      className="bg-[#2F6140] dark:bg-[#5CC486] h-full rounded-full"
+                                      style={{ width: `${pct}%` }}
+                                    />
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="py-3.5 px-4 text-right font-mono tabular-nums text-[#647C6D] dark:text-[#8CB89C]">
+                                {model.votes.toLocaleString()}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         )}
 
