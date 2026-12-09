@@ -19,6 +19,7 @@ import type {
   StockSearchResult,
 } from '@/types/market';
 import { TECH_UNIVERSE } from '@/lib/tech-universe';
+import { classifyArticleSignalTier } from '@/lib/stock-sentiment-nlp';
 import { triggerWindGust } from '@/lib/meadow-world';
 import GlobalHeader from '@/components/GlobalHeader';
 import NFADisclaimerBanner from '@/components/NFADisclaimerBanner';
@@ -334,7 +335,7 @@ export default function InvestingHubClient() {
     const marketsUrl = forceFresh
       ? `/api/markets?v=${MARKETS_API_VERSION}&fresh=1&t=${Date.now()}`
       : `/api/markets?v=${MARKETS_API_VERSION}`;
-    const newsUrl = forceFresh ? `/api/news?limit=10&_v=${Date.now()}` : '/api/news?limit=10';
+    const newsUrl = forceFresh ? `/api/news?limit=16&_v=${Date.now()}` : '/api/news?limit=16';
 
     try {
       const [marketsRes, newsRes] = await Promise.all([
@@ -590,9 +591,20 @@ export default function InvestingHubClient() {
       });
     }
 
+    const tierRank = (item: UnifiedHeadline): number => {
+      const tier = classifyArticleSignalTier(item.title, item.sourceName);
+      if (tier === 'HARD_CATALYST') return 0;
+      if (tier === 'ANALYST_OR_SECTOR') return 1;
+      return 2;
+    };
+
     return Array.from(map.values())
-      .sort((a, b) => b.publishedAtMs - a.publishedAtMs)
-      .slice(0, 8);
+      .sort((a, b) => {
+        const diffTier = tierRank(a) - tierRank(b);
+        if (diffTier !== 0) return diffTier;
+        return b.publishedAtMs - a.publishedAtMs;
+      })
+      .slice(0, 16);
   }, [stocks, feedHeadlines]);
 
   const macro = marketData?.macroRegime;
@@ -725,9 +737,12 @@ export default function InvestingHubClient() {
           )}
         </section>
 
-        {/* 2. SINGLE GLOBAL SEARCH BAR (16px on mobile to prevent iOS auto-zoom) */}
-        <section ref={searchBoxRef} className="relative z-20">
-          <div className="veld-glass-strong !rounded-[15px] h-11 sm:h-12 flex items-center px-3.5 sm:px-4 focus-within:ring-2 focus-within:ring-[#2F6140]/30 dark:focus-within:ring-[#6EA456]/35 transition-shadow">
+        {/* 2. STICKY GLOBAL SEARCH BAR (pinned right under sticky TopBar; 16px on mobile to prevent iOS auto-zoom) */}
+        <section
+          ref={searchBoxRef}
+          className="sticky top-[57px] md:top-[64px] z-25 -mx-1 px-1 py-1.5"
+        >
+          <div className="veld-glass-strong !rounded-[15px] backdrop-blur-xl shadow-dew h-11 sm:h-12 flex items-center px-3.5 sm:px-4 focus-within:ring-2 focus-within:ring-[#2F6140]/30 dark:focus-within:ring-[#6EA456]/35 transition-shadow">
             <Search className="w-4 h-4 text-[#5B7465] dark:text-[#8CB89C] mr-2.5 sm:mr-3 shrink-0" />
             <input
               ref={searchInputRef}
@@ -1254,13 +1269,13 @@ export default function InvestingHubClient() {
             )}
           </div>
 
-          {/* RIGHT: Sticky Top Headlines Card */}
+          {/* RIGHT: Sticky Scrollable Top Headlines Card */}
           <aside
             className={`${
-              mobileTab === 'headlines' ? 'block' : 'hidden lg:block'
-            } lg:col-span-4 lg:sticky lg:top-20 veld-glass overflow-hidden min-w-0`}
+              mobileTab === 'headlines' ? 'flex' : 'hidden lg:flex'
+            } lg:col-span-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-160px)] flex-col veld-glass overflow-hidden min-w-0`}
           >
-            <div className="px-4 sm:px-5 py-3.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2">
+            <div className="shrink-0 px-4 sm:px-5 py-3.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2">
               <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
                 Top Headlines
               </h2>
@@ -1291,50 +1306,56 @@ export default function InvestingHubClient() {
                 for the latest tech stories.
               </div>
             ) : (
-              <div className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.10]">
-                {topHeadlines.map((item) => (
-                  <article
-                    key={item.id}
-                    className="px-4 sm:px-5 py-3.5 hover:bg-[#E7F4EB]/45 dark:hover:bg-[#173626]/45 transition-colors space-y-1.5"
-                  >
-                    {item.url ? (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-start justify-between gap-2 text-[13.5px] font-medium leading-snug text-[#14261B] dark:text-[#EAF6EC] hover:text-[#2C734B] dark:hover:text-[#7CE0A1] transition-colors"
-                      >
-                        <span className="line-clamp-2 break-words">{item.title}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-[#7A9485] opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0 mt-0.5" />
-                      </a>
-                    ) : (
-                      <h3 className="text-[13.5px] font-medium leading-snug text-[#14261B] dark:text-[#EAF6EC] line-clamp-2 break-words">
-                        {item.title}
-                      </h3>
-                    )}
-
-                    <div className="flex items-center justify-between gap-2 flex-wrap text-[11.5px] text-[#5B7465] dark:text-[#8CB89C]">
-                      <span className="truncate">
-                        {item.sourceName}
-                        {item.ageLabel ? ` · ${item.ageLabel}` : ''}
-                      </span>
-
-                      {item.symbols.length > 0 && (
-                        <div className="flex items-center gap-1 shrink-0">
-                          {item.symbols.slice(0, 2).map((sym) => (
-                            <Link
-                              key={sym}
-                              href={`/stocks/${encodeURIComponent(sym)}`}
-                              className="px-1.5 py-0.5 rounded-[6px] border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.16] bg-white/75 dark:bg-[#132B1F]/80 font-mono text-[10.5px] font-semibold text-[#1B5736] dark:text-[#7CE0A1] hover:border-[#2C734B]/40 transition-colors"
-                            >
-                              ${sym}
-                            </Link>
-                          ))}
-                        </div>
+              <div className="relative flex-1 min-h-0 overflow-y-auto veld-scroll overscroll-contain">
+                <div className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.10]">
+                  {topHeadlines.map((item) => (
+                    <article
+                      key={item.id}
+                      className="px-4 sm:px-5 py-3.5 hover:bg-[#E7F4EB]/45 dark:hover:bg-[#173626]/45 transition-colors space-y-1.5"
+                    >
+                      {item.url ? (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-start justify-between gap-2 text-[13.5px] font-medium leading-snug text-[#14261B] dark:text-[#EAF6EC] hover:text-[#2C734B] dark:hover:text-[#7CE0A1] transition-colors"
+                        >
+                          <span className="line-clamp-2 break-words">{item.title}</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-[#7A9485] opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0 mt-0.5" />
+                        </a>
+                      ) : (
+                        <h3 className="text-[13.5px] font-medium leading-snug text-[#14261B] dark:text-[#EAF6EC] line-clamp-2 break-words">
+                          {item.title}
+                        </h3>
                       )}
-                    </div>
-                  </article>
-                ))}
+
+                      <div className="flex items-center justify-between gap-2 flex-wrap text-[11.5px] text-[#5B7465] dark:text-[#8CB89C]">
+                        <span className="truncate">
+                          {item.sourceName}
+                          {item.ageLabel ? ` · ${item.ageLabel}` : ''}
+                        </span>
+
+                        {item.symbols.length > 0 && (
+                          <div className="flex items-center gap-1 shrink-0">
+                            {item.symbols.slice(0, 2).map((sym) => (
+                              <Link
+                                key={sym}
+                                href={`/stocks/${encodeURIComponent(sym)}`}
+                                className="px-1.5 py-0.5 rounded-[6px] border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.16] bg-white/75 dark:bg-[#132B1F]/80 font-mono text-[10.5px] font-semibold text-[#1B5736] dark:text-[#7CE0A1] hover:border-[#2C734B]/40 transition-colors"
+                              >
+                                ${sym}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden lg:block sticky bottom-0 h-7 bg-gradient-to-t from-[#F4FAF5]/95 dark:from-[#0E2218]/95 to-transparent"
+                />
               </div>
             )}
           </aside>
