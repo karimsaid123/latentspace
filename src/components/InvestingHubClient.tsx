@@ -613,12 +613,14 @@ export default function InvestingHubClient() {
   const semisPct = macro?.smhChange1dPct ?? 0;
 
   return (
-    <div className="min-h-screen bg-transparent text-[#14261B] dark:text-[#EAF6EC] flex flex-col">
-      <GlobalHeader active="investing" isSyncing={isRefreshing} />
+    <div className="min-h-screen lg:h-dvh lg:overflow-hidden bg-transparent text-[#14261B] dark:text-[#EAF6EC] flex flex-col">
+      <div className="shrink-0">
+        <GlobalHeader active="investing" isSyncing={isRefreshing} />
+      </div>
 
-      <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-24 space-y-4 sm:space-y-5 veld-view-enter">
+      <main className="flex-1 lg:min-h-0 lg:overflow-hidden flex flex-col max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5 pb-28 lg:pb-4 gap-3.5 sm:gap-4 veld-view-enter">
         {/* 1. COMPACT TOP BAR: Heading + Slim Market Mood Strip + Refresh */}
-        <section className="space-y-3">
+        <section className="shrink-0 space-y-3">
           <div className="flex items-center justify-between gap-3">
             <h1 className="text-[24px] sm:text-3xl font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC] leading-none">
               Tech Markets
@@ -737,10 +739,10 @@ export default function InvestingHubClient() {
           )}
         </section>
 
-        {/* 2. STICKY GLOBAL SEARCH BAR (pinned right under sticky TopBar; 16px on mobile to prevent iOS auto-zoom) */}
+        {/* 2. STATIC GLOBAL SEARCH BAR (sticky on mobile, fixed-viewport static on desktop) */}
         <section
           ref={searchBoxRef}
-          className="sticky top-[57px] md:top-[64px] z-25 -mx-1 px-1 py-1.5"
+          className="shrink-0 sticky top-[57px] md:top-[64px] lg:static z-30 relative -mx-1 px-1 py-0.5 lg:py-0"
         >
           <div className="veld-glass-strong !rounded-[15px] backdrop-blur-xl shadow-dew h-11 sm:h-12 flex items-center px-3.5 sm:px-4 focus-within:ring-2 focus-within:ring-[#2F6140]/30 dark:focus-within:ring-[#6EA456]/35 transition-shadow">
             <Search className="w-4 h-4 text-[#5B7465] dark:text-[#8CB89C] mr-2.5 sm:mr-3 shrink-0" />
@@ -917,7 +919,7 @@ export default function InvestingHubClient() {
 
         {/* Error Banner */}
         {loadError && (
-          <div className="p-4 rounded-[14px] border border-[#C24B30]/30 bg-[#FDF1EC]/90 dark:bg-[#371C15]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="shrink-0 p-4 rounded-[14px] border border-[#C24B30]/30 bg-[#FDF1EC]/90 dark:bg-[#371C15]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="text-[13px] font-medium text-[#96341E] dark:text-[#F4A58E]">
               {loadError}
             </div>
@@ -931,16 +933,16 @@ export default function InvestingHubClient() {
           </div>
         )}
 
-        {/* 3. MAIN 2-COLUMN WORKSPACE: Stocks (8/12) + Top Headlines (4/12) */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT: Clean Stocks Card (Dedicated Trading212 Mobile List + 5-Col Desktop Table) */}
+        {/* 3. MAIN 2-COLUMN WORKSPACE: Locked-Viewport Independent Scroll Boxes on Desktop */}
+        <section className="flex-1 lg:min-h-0 lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start lg:items-stretch">
+          {/* LEFT: Clean Stocks Card (Internally Scrollable on Desktop, Dedicated Mobile List on < md) */}
           <div
             className={`${
-              mobileTab === 'stocks' ? 'block' : 'hidden lg:block'
-            } lg:col-span-8 veld-glass overflow-hidden min-w-0`}
+              mobileTab === 'stocks' ? 'flex' : 'hidden lg:flex'
+            } flex-col lg:col-span-8 lg:min-h-0 lg:h-full veld-glass overflow-hidden min-w-0`}
           >
             {/* Single-Row Toolbar: Horizontally Scrollable Sector Pills + Centered Sort Select */}
-            <div className="px-3.5 sm:px-5 py-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2.5">
+            <div className="shrink-0 px-3.5 sm:px-5 py-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap -mx-1 px-1 min-w-0 flex-1">
                 {SECTOR_PILLS.map((pill) => {
                   const isActive = sectorFilter === pill.id;
@@ -1124,10 +1126,10 @@ export default function InvestingHubClient() {
                   })}
                 </div>
 
-                {/* CLEAN 5-COLUMN DESKTOP TABLE (md+) */}
-                <div className="hidden md:block overflow-x-auto">
+                {/* CLEAN 5-COLUMN DESKTOP TABLE (md+, independently scrollable inside box on lg+) */}
+                <div className="hidden md:block flex-1 lg:min-h-0 lg:overflow-y-auto veld-scroll overscroll-contain overflow-x-auto">
                   <table className="w-full text-left border-collapse">
-                    <thead>
+                    <thead className="sticky top-0 z-10 bg-[#F4FAF5]/95 dark:bg-[#0E2218]/95 backdrop-blur-md">
                       <tr className="border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] text-[11.5px] font-medium text-[#5B7465] dark:text-[#8CB89C]">
                         <th className="py-2.5 pl-5 pr-3 font-medium">Stock</th>
                         <th className="py-2.5 px-3 text-right font-medium">Price</th>
@@ -1253,7 +1255,7 @@ export default function InvestingHubClient() {
 
                 {/* Top 15 / Show All Toggle */}
                 {sectorFilter === 'ALL' && filteredStocks.length > DEFAULT_VISIBLE_ROWS && (
-                  <div className="px-4 sm:px-5 py-3.5 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex justify-center">
+                  <div className="shrink-0 px-4 sm:px-5 py-2.5 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex justify-center">
                     <button
                       type="button"
                       onClick={() => setShowAllStocks((prev) => !prev)}
@@ -1269,11 +1271,11 @@ export default function InvestingHubClient() {
             )}
           </div>
 
-          {/* RIGHT: Sticky Scrollable Top Headlines Card */}
+          {/* RIGHT: Independently Scrollable Top Headlines Card (Matches Left Box Height) */}
           <aside
             className={`${
               mobileTab === 'headlines' ? 'flex' : 'hidden lg:flex'
-            } lg:col-span-4 lg:sticky lg:top-[136px] lg:max-h-[calc(100vh-160px)] flex-col veld-glass overflow-hidden min-w-0`}
+            } flex-col lg:col-span-4 lg:min-h-0 lg:h-full veld-glass overflow-hidden min-w-0`}
           >
             <div className="shrink-0 px-4 sm:px-5 py-3.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2">
               <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
@@ -1362,10 +1364,14 @@ export default function InvestingHubClient() {
         </section>
 
         {/* Slim 1-Line Disclaimer Note */}
-        <NFADisclaimerBanner />
+        <div className="shrink-0">
+          <NFADisclaimerBanner />
+        </div>
       </main>
 
-      <Footer />
+      <div className="lg:hidden">
+        <Footer />
+      </div>
     </div>
   );
 }
