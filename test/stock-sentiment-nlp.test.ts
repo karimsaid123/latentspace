@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import {
   MAX_IMPACT_PCT_PTS,
   MAX_LOG_ODDS_DELTA,
+  MAX_REGIME_LOG_ODDS_DELTA,
   analyzeFinancialTechHeadline,
+  classifyArticleSignalTier,
   computeRecencyWeight,
+  computeRegimeAwareNewsDelta,
   computeStockNewsFusionSignal,
   type NewsArticleInput,
 } from '../src/lib/stock-sentiment-nlp';
@@ -220,5 +223,260 @@ describe('Institutional Financial & Tech Sentiment NLP Engine', () => {
     assert.equal(empty.newsVelocityScore, 0);
     assert.equal(empty.scoredArticles.length, 0);
     assert.equal(empty.dominantCatalyst, 'Macro & Sector Flow');
+    assert.equal(empty.consensusScore, 0);
+    assert.equal(empty.hardCatalystCount, 0);
+    assert.equal(empty.noiseFilteredCount, 0);
+  });
+
+  it('classifies clickbait, listicles, and retail opinion publishers as OPINION_NOISE and heavily damps their model impact', () => {
+    const clickbaitCases: Array<[string, string]> = [
+      ['Your $300,000 in VGT Holds Massive Nvidia Exposure — What to Do Now', 'Yahoo Finance'],
+      ['Should You Buy NVDA Stock Right Now?', 'MarketWatch'],
+      ['3 AI Stocks to Buy and Hold Forever', 'CNBC'],
+      ['If You Invested $1,000 in Nvidia 5 Years Ago, Here Is How Much You Would Have', 'Yahoo Finance'],
+      ['Why Wall Street Loves This Unstoppable AI Chip Leader', 'Forbes'],
+      ['Is It Too Late to Buy Palantir Stock in 2026?', 'Yahoo Finance'],
+      ['NVIDIA beats estimates and raises guidance on record revenue', 'The Motley Fool'],
+      ['AMD launches next-gen AI chip with strong demand', '24/7 Wall St.'],
+      ['Microsoft expands cloud margins in Q3', 'InvestorPlace'],
+      ['Broadcom upgraded to Buy on hyperscaler demand', 'Zacks'],
+    ];
+
+    for (const [title, source] of clickbaitCases) {
+      assert.equal(
+        classifyArticleSignalTier(title, source),
+        'OPINION_NOISE',
+        `Expected OPINION_NOISE for "${title}" (${source})`
+      );
+    }
+
+    assert.equal(
+      classifyArticleSignalTier('NVIDIA beats estimates and raises guidance on record revenue', 'Reuters'),
+      'HARD_CATALYST'
+    );
+    assert.equal(
+      classifyArticleSignalTier('Morgan Stanley upgraded to Overweight with price target raised to $180', 'Bloomberg'),
+      'ANALYST_OR_SECTOR'
+    );
+
+    const now = Date.parse('2026-12-09T12:00:00Z');
+    const clickbaitFlood: NewsArticleInput[] = [
+      {
+        id: 'cb-1',
+        title: '3 AI Stocks to Buy and Hold Forever After Blowout Quarter',
+        sourceName: 'Motley Fool',
+        publishedAt: '2026-12-09T11:00:00Z',
+        authorityWeight: 1.0,
+        matchType: 'DIRECT',
+      },
+      {
+        id: 'cb-2',
+        title: 'Should You Buy NVDA Stock Right Now? Record Revenue Signals Surge',
+        sourceName: 'InvestorPlace',
+        publishedAt: '2026-12-09T10:30:00Z',
+        authorityWeight: 1.0,
+        matchType: 'DIRECT',
+      },
+      {
+        id: 'cb-3',
+        title: 'Your $300,000 in VGT Holds This Blowout AI Winner',
+        sourceName: '24/7 Wall St.',
+        publishedAt: '2026-12-09T10:00:00Z',
+        authorityWeight: 1.0,
+        matchType: 'DIRECT',
+      },
+    ];
+
+    const hardCatalyst: NewsArticleInput[] = [
+      {
+        id: 'hc-1',
+        title: 'NVIDIA beats estimates and raises guidance on surging AI chip demand and record revenue',
+        sourceName: 'Reuters',
+        publishedAt: '2026-12-09T11:00:00Z',
+        authorityWeight: 1.2,
+        matchType: 'DIRECT',
+      },
+    ];
+
+    const noiseFusion = computeStockNewsFusionSignal(clickbaitFlood, now);
+    const hardFusion = computeStockNewsFusionSignal(hardCatalyst, now);
+
+    assert.equal(noiseFusion.noiseFilteredCount, 3);
+    assert.equal(noiseFusion.hardCatalystCount, 0);
+    assert.equal(noiseFusion.consensusScore, 0);
+    assert.equal(noiseFusion.scoredArticles[0].signalTier, 'OPINION_NOISE');
+    assert.ok(
+      Math.abs(noiseFusion.calibratedLogOddsDelta) < 0.1,
+      `Clickbait flood must remain heavily damped (<0.10 log-odds), got ${noiseFusion.calibratedLogOddsDelta}`
+    );
+    assert.ok(
+      hardFusion.calibratedLogOddsDelta > noiseFusion.calibratedLogOddsDelta * 2,
+      `Single hard catalyst (${hardFusion.calibratedLogOddsDelta}) should far outweigh 3 clickbait posts (${noiseFusion.calibratedLogOddsDelta})`
+    );
+  });
+
+  it('boosts consensusScore and confidence when multiple distinct high-authority outlets confirm within 48h vs single-outlet repeats', () => {
+    const now = Date.parse('2026-12-09T12:00:00Z');
+
+    const singleOutletRepeated: NewsArticleInput[] = [
+      {
+        id: 's1',
+        title: 'NVIDIA beats estimates and raises Q4 guidance on record revenue',
+        sourceName: 'Reuters',
+        publishedAt: '2026-12-09T11:00:00Z',
+        authorityWeight: 1.2,
+        matchType: 'DIRECT',
+      },
+      {
+        id: 's2',
+        title: 'NVIDIA posts blowout quarter as AI chip demand accelerates',
+        sourceName: 'Reuters Finance',
+        publishedAt: '2026-12-09T09:00:00Z',
+        authorityWeight: 1.2,
+        matchType: 'DIRECT',
+      },
+      {
+        id: 's3',
+        title: 'NVIDIA announces share repurchase after earnings beat',
+        sourceName: 'Reuters',
+        publishedAt: '2026-12-09T07:00:00Z',
+        authorityWeight: 1.2,
+        matchType: 'DIRECT',
+      },
+    ];
+
+    const multiOutletConfirmed: NewsArticleInput[] = [
+      {
+        id: 'm1',
+        title: 'NVIDIA beats estimates and raises Q4 guidance on record revenue',
+        sourceName: 'Reuters',
+        publishedAt: '2026-12-09T11:00:00Z',
+        authorityWeight: 1.2,
+        matchType: 'DIRECT',
+      },
+      {
+        id: 'm2',
+        title: 'NVIDIA posts blowout quarter as AI chip demand accelerates',
+        sourceName: 'Bloomberg',
+        publishedAt: '2026-12-09T09:00:00Z',
+        authorityWeight: 1.2,
+        matchType: 'DIRECT',
+      },
+      {
+        id: 'm3',
+        title: 'NVIDIA announces share repurchase after earnings beat',
+        sourceName: 'CNBC',
+        publishedAt: '2026-12-09T07:00:00Z',
+        authorityWeight: 1.2,
+        matchType: 'DIRECT',
+      },
+    ];
+
+    const singleFusion = computeStockNewsFusionSignal(singleOutletRepeated, now);
+    const multiFusion = computeStockNewsFusionSignal(multiOutletConfirmed, now);
+
+    assert.ok(
+      (singleFusion.consensusScore ?? 0) <= 0.2,
+      `Single outlet repeated should have low consensusScore, got ${singleFusion.consensusScore}`
+    );
+    assert.ok(
+      (multiFusion.consensusScore ?? 0) >= 0.7,
+      `3 distinct Tier-1 outlets confirming within 48h should yield high consensusScore (>=0.7), got ${multiFusion.consensusScore}`
+    );
+    assert.ok(
+      multiFusion.calibratedLogOddsDelta > singleFusion.calibratedLogOddsDelta,
+      `Multi-outlet consensus (${multiFusion.calibratedLogOddsDelta}) should boost delta over single-outlet repeat (${singleFusion.calibratedLogOddsDelta})`
+    );
+  });
+
+  it('applies breakout confirmation (1.15x) and sell-the-news / capitulation damping (0.55x) bounded within [-0.50, +0.50]', () => {
+    const now = Date.parse('2026-12-09T12:00:00Z');
+    const bullishFusion = computeStockNewsFusionSignal(
+      [
+        {
+          id: 'b1',
+          title: 'NVIDIA beats estimates and raises guidance on hyperscaler demand',
+          sourceName: 'Reuters',
+          publishedAt: '2026-12-09T10:00:00Z',
+          authorityWeight: 1.25,
+          matchType: 'DIRECT',
+        },
+        {
+          id: 'b2',
+          title: 'NVIDIA reports blowout quarter and record revenue',
+          sourceName: 'Bloomberg',
+          publishedAt: '2026-12-09T09:00:00Z',
+          authorityWeight: 1.25,
+          matchType: 'DIRECT',
+        },
+      ],
+      now
+    );
+
+    // 1. Breakout confirmation during volatility compression
+    const breakout = computeRegimeAwareNewsDelta(bullishFusion, {
+      volCompression: 0.72,
+      zRet5: 0.4,
+      bbPctB: 0.55,
+      rsi14: 54,
+    });
+    assert.equal(breakout.regimeEffect, 'BREAKOUT_CONFIRMATION');
+    assert.equal(breakout.multiplier, 1.15);
+    assert.ok(breakout.adjustedLogOddsDelta > bullishFusion.calibratedLogOddsDelta);
+    assert.ok(breakout.adjustedLogOddsDelta <= MAX_REGIME_LOG_ODDS_DELTA);
+
+    // 2. Sell-the-news damping when stretched
+    const sellTheNews = computeRegimeAwareNewsDelta(bullishFusion, {
+      volCompression: 0.75, // Even with low vol compression, overbought stretch takes priority!
+      zRet5: 2.4,
+      bbPctB: 0.98,
+      rsi14: 79,
+    });
+    assert.equal(sellTheNews.regimeEffect, 'SELL_THE_NEWS_DAMPED');
+    assert.equal(sellTheNews.multiplier, 0.55);
+    assert.ok(sellTheNews.adjustedLogOddsDelta < bullishFusion.calibratedLogOddsDelta * 0.6);
+
+    // 3. Capitulation washout damping for bearish news after extreme flush
+    const bearishFusion = computeStockNewsFusionSignal(
+      [
+        {
+          id: 'r1',
+          title: 'Chipmaker misses estimates and cuts guidance amid export ban',
+          sourceName: 'Reuters',
+          publishedAt: '2026-12-09T10:00:00Z',
+          authorityWeight: 1.25,
+          matchType: 'DIRECT',
+        },
+        {
+          id: 'r2',
+          title: 'DOJ probe and margin compression weigh on chipmaker outlook',
+          sourceName: 'Wall Street Journal',
+          publishedAt: '2026-12-09T09:00:00Z',
+          authorityWeight: 1.25,
+          matchType: 'DIRECT',
+        },
+      ],
+      now
+    );
+
+    const capitulation = computeRegimeAwareNewsDelta(bearishFusion, {
+      zRet5: -2.8,
+      bbPctB: 0.02,
+      rsi14: 22,
+    });
+    assert.equal(capitulation.regimeEffect, 'CAPITULATION_DAMPED');
+    assert.equal(capitulation.multiplier, 0.55);
+    assert.ok(
+      Math.abs(capitulation.adjustedLogOddsDelta) < Math.abs(bearishFusion.calibratedLogOddsDelta) * 0.6
+    );
+    assert.ok(capitulation.adjustedLogOddsDelta >= -MAX_REGIME_LOG_ODDS_DELTA);
+
+    // 4. Hard upper bound check at +-0.50 even with saturated fusion + 1.15x breakout boost
+    const saturatedBullish = {
+      ...bullishFusion,
+      calibratedLogOddsDelta: MAX_LOG_ODDS_DELTA,
+    };
+    const capped = computeRegimeAwareNewsDelta(saturatedBullish, { volCompression: 0.6 });
+    assert.equal(capped.adjustedLogOddsDelta, MAX_REGIME_LOG_ODDS_DELTA);
   });
 });

@@ -1,14 +1,16 @@
 /**
  * Institutional Financial & Tech News Sentiment + Catalyst Intelligence Engine.
  *
- * Designed for LatentSpace's Investing-First Tech Stock Platform:
+ * Designed for LatentSpace's Investing-First Tech Stock Platform (xgb-quant-v4.0):
+ * - Aggressive clickbait / listicle / retail-opinion noise filtering (HARD_CATALYST / ANALYST_OR_SECTOR / OPINION_NOISE)
  * - Multi-word financial & tech phrase lexicon (span-masked to prevent double-counting)
  * - Negation & relief polarity-flip handling (with "not only" guard)
  * - Asymmetric contrast-clause weighting ("but/however" vs leading/medial "despite/although")
  * - Speculative / hedged language attenuation
  * - 8-category institutional catalyst taxonomy
+ * - Multi-outlet high-authority consensus & confirmation scoring within 48h
  * - Exponential recency decay (~36h half-life), authority weighting, and DIRECT vs ECOSYSTEM weighting
- * - Calibrated, bounded log-odds delta [-0.45, +0.45] with exact zero-drift per-article attribution
+ * - Calibrated, bounded log-odds delta [-0.45, +0.45] + price-regime interaction [-0.50, +0.50]
  */
 
 export type CatalystCategory =
@@ -24,6 +26,13 @@ export type CatalystCategory =
 export type SentimentLabel = 'BULLISH' | 'BEARISH' | 'NEUTRAL';
 export type SentimentMagnitude = 'HIGH' | 'MEDIUM' | 'LOW';
 export type NewsMatchType = 'DIRECT' | 'ECOSYSTEM';
+export type ArticleSignalTier = 'HARD_CATALYST' | 'ANALYST_OR_SECTOR' | 'OPINION_NOISE';
+
+export const SIGNAL_TIER_WEIGHTS: Readonly<Record<ArticleSignalTier, number>> = {
+  HARD_CATALYST: 1.0,
+  ANALYST_OR_SECTOR: 0.75,
+  OPINION_NOISE: 0.15,
+};
 
 export interface NewsArticleInput {
   id?: string;
@@ -61,6 +70,7 @@ export interface ScoredNewsCatalyst {
   publishedAt: string;
   url: string;
   matchType: NewsMatchType;
+  signalTier?: ArticleSignalTier;
   authorityWeight: number;
   recencyWeight: number;
   effectiveWeight: number;
@@ -86,7 +96,31 @@ export interface StockNewsFusionSignal {
   calibratedLogOddsDelta: number; // bounded [-0.45, +0.45]
   estimatedImpactPctPts: number; // bounded [-8.0, +8.0]
   dominantCatalyst: CatalystCategory;
+  consensusScore?: number; // 0.0 to 1.0 multi-outlet independent confirmation
+  hardCatalystCount?: number;
+  noiseFilteredCount?: number;
   scoredArticles: ScoredNewsCatalyst[];
+}
+
+export interface MarketRegimeState {
+  zRet5?: number;
+  bbPctB?: number;
+  volCompression?: number;
+  rsi14?: number;
+}
+
+export type RegimeInteractionEffect =
+  | 'BREAKOUT_CONFIRMATION'
+  | 'SELL_THE_NEWS_DAMPED'
+  | 'CAPITULATION_DAMPED'
+  | 'NEUTRAL';
+
+export interface RegimeAwareNewsDelta {
+  adjustedLogOddsDelta: number; // bounded [-0.50, +0.50]
+  estimatedImpactPctPts: number;
+  multiplier: number;
+  regimeEffect: RegimeInteractionEffect;
+  interactionNote: string;
 }
 
 interface LexiconRule {
@@ -211,6 +245,120 @@ const STRONG_HEDGE_RE =
   /\b(?:rumored|rumoured|rumors?|rumours?|speculation|speculated|unconfirmed|allegedly|chatter|hearsay)\b/i;
 const MILD_HEDGE_RE =
   /\b(?:could|may|might|reportedly|sources\s+say|considering|exploring|weighs?|weighing|potentially|potential|possibly|possible|expected\s+to|likely\s+to)\b/i;
+
+// ---------------------------------------------------------------------------
+// 1b. Clickbait / Listicle / Opinion Noise Tiering & Outlet Normalization
+// ---------------------------------------------------------------------------
+
+const OPINION_NOISE_PUBLISHERS_RE =
+  /\b(?:motley\s+fool|24\/7\s*wall\s*st\.?|24\/7\s*wall\s*street|investorplace|zacks|simply\s+wall\s*st\.?|insider\s+monkey|gobankingrates|smartasset|seeking\s+alpha|benzinga\s+insights|tipranks|gurufocus|fool\.com)\b/i;
+
+const OPINION_NOISE_HEADLINE_PATTERNS: readonly RegExp[] = [
+  // Personal portfolio & hypothetical investment clickbait
+  /\byour\s+\$[\d,.]+[kmb]?\b/i,
+  /\bif\s+you(?:'d|\s+had)?\s+invested\s+\$?[\d,.]+/i,
+  /\bhow\s+much\s+(?:would|could)\s+\$?[\d,.]+/i,
+  /\bturn\s+\$[\d,.]+\s+into\b/i,
+  /\b(?:millionaire[- ]maker|make\s+you\s+a\s+millionaire|retire\s+(?:early|rich|a\s+millionaire))\b/i,
+  // Retail buy/sell/hold advice questions
+  /\bshould\s+you\s+(?:buy|sell|hold|invest\s+in)\b/i,
+  /\bis\s+(?:it\s+)?too\s+late\s+to\s+(?:buy|invest)\b/i,
+  /\bis\s+[a-z0-9.&'\-\s]{1,28}\s+(?:stock\s+)?a\s+(?:buy|sell|good\s+buy|screaming\s+buy|no-brainer)\b/i,
+  /\b(?:buy|sell|hold)\s+[a-z0-9.&'\-\s]{1,24}\s+stock\s+(?:now|right\s+now|today|before\s+\d{4})\b/i,
+  /\btime\s+to\s+(?:buy|sell|dump|load\s+up\s+on)\b/i,
+  /\bbetter\s+(?:ai\s+|tech\s+|growth\s+)?(?:buy|stock)\s*:/i,
+  // Listicles & retail superlatives
+  /^\s*(?:top\s+)?\d+\s+(?:[a-z]+\s+){0,3}(?:stocks?|etfs?|picks?|reasons?|things?)\s+to\s+(?:buy|sell|hold|watch|avoid|own|know)\b/i,
+  /\b\d+\s+(?:ai|tech|growth|chip|semiconductor|magnificent|dividend)\s+stocks?\s+to\s+(?:buy|hold|watch|own|avoid)\b/i,
+  /\b(?:buy\s+and\s+hold\s+forever|hold\s+forever|no-brainer\s+(?:ai\s+|tech\s+)?stocks?|unstoppable\s+stocks?|screaming\s+buy|dirt[- ]cheap\s+stocks?)\b/i,
+  /\bwhy\s+(?:wall\s+street|billionaires?|cathie\s+wood|warren\s+buffett|hedge\s+funds?)\s+(?:loves?|hates?|is\s+buying|are\s+buying|is\s+dumping|are\s+dumping)\b/i,
+  /\bprediction\s*:\s*(?:this|these|\d+)\b/i,
+  /\bwhere\s+will\s+.{1,40}\s+stock\s+be\s+in\s+\d+\s+years?\b/i,
+  /\b(?:here'?s\s+why|here\s+is\s+why)\s+.{1,40}\s+(?:is\s+a\s+buy|you\s+should|i'?m\s+buying)\b/i,
+  /\b(?:best\s+ai\s+stocks?|stocks?\s+to\s+buy\s+(?:now|right\s+now|in\s+\d{4}|and\s+hold)|stocks?\s+to\s+avoid)\b/i,
+];
+
+const HARD_CATALYST_PATTERNS: readonly RegExp[] = [
+  // Earnings, results & official guidance
+  /\b(?:beats?|missed|misses|tops|exceeds|crushes|smashes|falls?\s+short\s+of)\s+(?:[a-z0-9-]+\s+){0,2}(?:estimates?|expectations?|forecasts?|consensus|wall\s+street|revenue|earnings|eps|profit)\b/i,
+  /\b(?:earnings|revenue|eps|profit)\s+(?:beat|miss|warning)\b/i,
+  /\b(?:raises?|raised|hikes?|boosts?|lifts?|cuts?|cut|lowers?|lowered|slashes?|slashed|trims?)\s+(?:[a-z0-9-]+\s+){0,3}(?:guidance|outlook|forecast|forecasts)\b/i,
+  /\b(?:guidance|outlook)\s+(?:disappoints?|misses?|lags?|surprises?)\b/i,
+  /\b(?:blowout\s+(?:quarter|earnings|results)|record\s+(?:revenue|earnings|sales|profit|orders)|quarterly\s+results|reports?\s+(?:q[1-4]|quarterly|fiscal)\s+(?:earnings|results))\b/i,
+  /\b(?:stock\s+buyback|share\s+buyback|share\s+repurchase|dividend\s+(?:hike|increase|boost|cut))\b/i,
+  // Regulatory, legal, tariffs & export controls
+  /\b(?:export\s+(?:ban|restrictions?|controls?)|chip\s+ban|trade\s+ban|new\s+tariffs?|tariff\s+(?:hike|threat|impact))\b/i,
+  /\b(?:antitrust\s+(?:lawsuit|breakup|suit|case|probe|investigation|crackdown|charges)|doj\s+(?:probe|lawsuit|investigation)|ftc\s+(?:probe|lawsuit|investigation)|sec\s+(?:investigation|probe|filing)|accounting\s+probe|fraud\s+investigation)\b/i,
+  /\b(?:fda\s+approval|case\s+dismissed|lawsuit\s+dismissed|settlement\s+reached|subpoena|fined\s+\$?[\d,.]+|sued\s+by)\b/i,
+  // M&A, major contracts, operational incidents & product/silicon milestones
+  /\b(?:acquires?|acquired|acquisition\s+of|merger\s+with|merges?\s+with|buyout|takeover\s+bid)\b/i,
+  /\b(?:major\s+contract|multi-?billion(?:-dollar)?\s+(?:contract|deal|order|agreement)|wins?\s+(?:major\s+)?contract|strategic\s+partnership|design\s+wins?)\b/i,
+  /\b(?:data\s+breach|cyberattack|ransomware\s+attack|massive\s+outage|global\s+outage|service\s+outage|mass\s+layoffs?|layoffs?|job\s+cuts?)\b/i,
+  /\b(?:production\s+delay|shipment\s+delay|launch\s+delay|chip\s+delay|product\s+recall|safety\s+recall|order\s+cuts?|cancels?\s+orders?|sold\s+out)\b/i,
+  /\b(?:launches?|unveils?|introduces?|ramps?\s+(?:production|2nm|3nm|wafer|capacity)|breakthrough|margin\s+(?:expansion|compression))\b/i,
+];
+
+const OFFICIAL_WIRE_SOURCE_RE =
+  /\b(?:sec\b|official\s+ir|investor\s+relations|pr\s+newswire|business\s+wire|globenewswire)\b/i;
+
+const CREDIBLE_CONSENSUS_OUTLET_RE =
+  /\b(?:reuters|bloomberg|financial\s+times|^ft$|wall\s+street\s+journal|^wsj$|cnbc|barron|semianalysis|the\s+information|techcrunch|ars\s+technica|stratechery|ieee|sec\b|official\s+ir|associated\s+press|^ap$|nikkei|the\s+verge|wired|fortune|forbes|marketwatch|axios)\b/i;
+
+/**
+ * Classifies an article into an institutional signal tier so retail clickbait,
+ * listicles, and opinion columns are aggressively down-weighted (0.15x) and
+ * never distort quantitative model probabilities.
+ */
+export function classifyArticleSignalTier(title: string, sourceName = ''): ArticleSignalTier {
+  const cleanTitle = cleanText(title);
+  const cleanSource = cleanText(sourceName);
+
+  // 1. Retail clickbait / listicle / opinion publishers & headline patterns always damped
+  if (cleanSource && OPINION_NOISE_PUBLISHERS_RE.test(cleanSource)) {
+    return 'OPINION_NOISE';
+  }
+  for (const re of OPINION_NOISE_HEADLINE_PATTERNS) {
+    if (re.test(cleanTitle)) {
+      return 'OPINION_NOISE';
+    }
+  }
+
+  // 2. Hard corporate, regulatory, earnings, M&A, operational or product catalysts
+  if (cleanSource && OFFICIAL_WIRE_SOURCE_RE.test(cleanSource)) {
+    return 'HARD_CATALYST';
+  }
+  for (const re of HARD_CATALYST_PATTERNS) {
+    if (re.test(cleanTitle)) {
+      return 'HARD_CATALYST';
+    }
+  }
+
+  // 3. Analyst ratings, price targets, and sector/macro commentary
+  return 'ANALYST_OR_SECTOR';
+}
+
+function normalizeOutletKey(sourceName: string): string {
+  const cleaned = cleanText(sourceName)
+    .toLowerCase()
+    .replace(/\b(?:finance|markets|news|business|tech|technology|online|digital|wire|com|org|net)\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
+  if (cleaned.startsWith('wall street journal') || cleaned === 'wsj') return 'wsj';
+  if (cleaned.startsWith('financial times') || cleaned === 'ft') return 'ft';
+  if (cleaned.startsWith('associated press') || cleaned === 'ap') return 'ap';
+  if (cleaned.startsWith('reuters')) return 'reuters';
+  if (cleaned.startsWith('bloomberg')) return 'bloomberg';
+  if (cleaned.startsWith('cnbc')) return 'cnbc';
+  if (cleaned.startsWith('barron')) return 'barrons';
+  return cleaned;
+}
+
+function isHighAuthorityOutlet(sourceName: string, authorityWeight: number): boolean {
+  if (OPINION_NOISE_PUBLISHERS_RE.test(sourceName)) return false;
+  if (authorityWeight >= 1.05) return true;
+  return CREDIBLE_CONSENSUS_OUTLET_RE.test(sourceName) && authorityWeight >= 0.85;
+}
 
 // ---------------------------------------------------------------------------
 // 2. Catalyst Category Classifier
@@ -583,7 +731,9 @@ export function analyzeFinancialTechHeadline(
 // ---------------------------------------------------------------------------
 
 export const RECENCY_HALF_LIFE_HOURS = 36;
+export const CONSENSUS_WINDOW_HOURS = 48;
 export const MAX_LOG_ODDS_DELTA = 0.45;
+export const MAX_REGIME_LOG_ODDS_DELTA = 0.5;
 export const MAX_IMPACT_PCT_PTS = 8.0;
 
 function parseTimestampMs(raw?: string | number): number | null {
@@ -627,6 +777,9 @@ export function computeStockNewsFusionSignal(
       calibratedLogOddsDelta: 0,
       estimatedImpactPctPts: 0,
       dominantCatalyst: 'Macro & Sector Flow',
+      consensusScore: 0,
+      hardCatalystCount: 0,
+      noiseFilteredCount: 0,
       scoredArticles: [],
     };
   }
@@ -636,6 +789,8 @@ export function computeStockNewsFusionSignal(
   let neutralCount = 0;
   let directCount = 0;
   let ecosystemCount = 0;
+  let hardCatalystCount = 0;
+  let noiseFilteredCount = 0;
 
   let velocitySum = 0;
   let totalSentimentWeight = 0;
@@ -643,6 +798,10 @@ export function computeStockNewsFusionSignal(
   let evidenceMass = 0;
 
   const categoryWeights = new Map<CatalystCategory, number>();
+  const bullishConsensusOutlets = new Set<string>();
+  const bearishConsensusOutlets = new Set<string>();
+  const bullishCatOutlets = new Map<CatalystCategory, Set<string>>();
+  const bearishCatOutlets = new Map<CatalystCategory, Set<string>>();
 
   interface PendingScored {
     article: Omit<ScoredNewsCatalyst, 'modelImpactPctPts'>;
@@ -653,6 +812,13 @@ export function computeStockNewsFusionSignal(
   for (let i = 0; i < articles.length; i++) {
     const raw = articles[i];
     if (!raw || typeof raw.title !== 'string' || !raw.title.trim()) continue;
+
+    const sourceName = raw.sourceName?.trim() || 'Market Wire';
+    const signalTier = classifyArticleSignalTier(raw.title, sourceName);
+    const tierMultiplier = SIGNAL_TIER_WEIGHTS[signalTier];
+
+    if (signalTier === 'HARD_CATALYST') hardCatalystCount++;
+    else if (signalTier === 'OPINION_NOISE') noiseFilteredCount++;
 
     const matchType: NewsMatchType = raw.matchType === 'ECOSYSTEM' ? 'ECOSYSTEM' : 'DIRECT';
     const matchMultiplier = matchType === 'DIRECT' ? 1.0 : 0.45;
@@ -665,10 +831,11 @@ export function computeStockNewsFusionSignal(
     const impactBoost =
       raw.impactLevel === 'Breakthrough' ? 1.2 : raw.impactLevel === 'High' ? 1.1 : 1.0;
 
-    const effectiveWeight = recencyWeight * authorityWeight * matchMultiplier * impactBoost;
+    const effectiveWeight =
+      recencyWeight * authorityWeight * matchMultiplier * impactBoost * tierMultiplier;
 
     const analysis = analyzeFinancialTechHeadline(raw.title, raw.snippet || '', {
-      sourceName: raw.sourceName,
+      sourceName,
       authorityWeight,
       matchType,
     });
@@ -680,7 +847,7 @@ export function computeStockNewsFusionSignal(
     if (matchType === 'DIRECT') directCount++;
     else ecosystemCount++;
 
-    velocitySum += recencyWeight * matchMultiplier * authorityWeight;
+    velocitySum += recencyWeight * matchMultiplier * authorityWeight * tierMultiplier;
 
     const sentWeight = effectiveWeight * (0.5 + 0.5 * analysis.confidence);
     totalSentimentWeight += sentWeight;
@@ -694,18 +861,44 @@ export function computeStockNewsFusionSignal(
     );
 
     const pubMs = parseTimestampMs(raw.publishedAt);
+    const ageHours = pubMs !== null ? Math.max(0, (nowMs - pubMs) / 3_600_000) : null;
     const publishedIso =
       pubMs !== null ? new Date(pubMs).toISOString() : new Date(nowMs).toISOString();
+
+    // Multi-outlet independent confirmation within 48h (excluding opinion/clickbait noise)
+    if (
+      signalTier !== 'OPINION_NOISE' &&
+      analysis.label !== 'NEUTRAL' &&
+      ageHours !== null &&
+      ageHours <= CONSENSUS_WINDOW_HOURS &&
+      isHighAuthorityOutlet(sourceName, authorityWeight)
+    ) {
+      const outletKey = normalizeOutletKey(sourceName);
+      if (outletKey) {
+        if (analysis.label === 'BULLISH') {
+          bullishConsensusOutlets.add(outletKey);
+          const catSet = bullishCatOutlets.get(analysis.catalystCategory) ?? new Set<string>();
+          catSet.add(outletKey);
+          bullishCatOutlets.set(analysis.catalystCategory, catSet);
+        } else {
+          bearishConsensusOutlets.add(outletKey);
+          const catSet = bearishCatOutlets.get(analysis.catalystCategory) ?? new Set<string>();
+          catSet.add(outletKey);
+          bearishCatOutlets.set(analysis.catalystCategory, catSet);
+        }
+      }
+    }
 
     pending.push({
       article: {
         id: raw.id || `news-${i + 1}`,
         title: cleanText(raw.title),
         snippet: cleanText(raw.snippet || ''),
-        sourceName: raw.sourceName?.trim() || 'Market Wire',
+        sourceName,
         publishedAt: publishedIso,
         url: raw.url || '#',
         matchType,
+        signalTier,
         authorityWeight: roundTo(authorityWeight, 2),
         recencyWeight: roundTo(recencyWeight, 4),
         effectiveWeight: roundTo(effectiveWeight, 4),
@@ -734,6 +927,9 @@ export function computeStockNewsFusionSignal(
       calibratedLogOddsDelta: 0,
       estimatedImpactPctPts: 0,
       dominantCatalyst: 'Macro & Sector Flow',
+      consensusScore: 0,
+      hardCatalystCount: 0,
+      noiseFilteredCount: 0,
       scoredArticles: [],
     };
   }
@@ -742,8 +938,36 @@ export function computeStockNewsFusionSignal(
     totalSentimentWeight > 0 ? clamp(weightedSentimentNum / totalSentimentWeight, -1, 1) : 0;
   const weightedSentiment = roundTo(rawWeightedSentiment, 3);
 
-  // Smooth evidence shrinkage ensures a single stale/ecosystem mention cannot saturate the full bound
-  const shrinkage = 1 - Math.exp(-evidenceMass / 1.8);
+  // Multi-outlet independent confirmation score (0..1)
+  const dominantIsBullish = rawWeightedSentiment >= 0;
+  const confirmingCount = dominantIsBullish
+    ? bullishConsensusOutlets.size
+    : bearishConsensusOutlets.size;
+  const opposingCount = dominantIsBullish
+    ? bearishConsensusOutlets.size
+    : bullishConsensusOutlets.size;
+  const catMap = dominantIsBullish ? bullishCatOutlets : bearishCatOutlets;
+  let maxSameCategoryOutlets = 0;
+  for (const s of catMap.values()) {
+    if (s.size > maxSameCategoryOutlets) maxSameCategoryOutlets = s.size;
+  }
+
+  let consensusScore = 0;
+  if (confirmingCount === 1 && opposingCount === 0) {
+    consensusScore = 0.15;
+  } else if (confirmingCount >= 2) {
+    const agreement = confirmingCount / (confirmingCount + opposingCount);
+    const breadth = 1 - Math.exp(-(confirmingCount - 1) / 1.4);
+    const sameCatBoost = maxSameCategoryOutlets >= 2 ? 1.12 : 1.0;
+    consensusScore = roundTo(clamp(breadth * agreement * sameCatBoost, 0, 1), 3);
+  }
+
+  // Consensus confirmation boosts effective evidence confidence while single-source noise stays shrunk
+  const consensusBoost = consensusScore >= 0.4 ? 1 + 0.4 * consensusScore : 1.0;
+  const effectiveEvidence = evidenceMass * consensusBoost;
+
+  // Smooth evidence shrinkage ensures a single stale/ecosystem/opinion mention cannot saturate the full bound
+  const shrinkage = 1 - Math.exp(-effectiveEvidence / 1.8);
   const rawLogOddsDelta = clamp(
     rawWeightedSentiment * MAX_LOG_ODDS_DELTA * shrinkage,
     -MAX_LOG_ODDS_DELTA,
@@ -798,6 +1022,152 @@ export function computeStockNewsFusionSignal(
     calibratedLogOddsDelta,
     estimatedImpactPctPts,
     dominantCatalyst,
+    consensusScore,
+    hardCatalystCount,
+    noiseFilteredCount,
     scoredArticles,
+  };
+}
+
+/**
+ * Computes price-regime-aware interaction on top of a StockNewsFusionSignal:
+ * - Breakout confirmation (1.15x): fresh hard catalyst during volatility compression (volCompression < 0.85)
+ * - Sell-the-news damping (0.55x): bullish news arriving into stretched/overbought price action
+ * - Capitulation damping (0.55x): bearish news arriving after extreme oversold washout
+ * Always bounded within [-0.50, +0.50] log-odds so news never overrides 5-year quant structure.
+ */
+export function computeRegimeAwareNewsDelta(
+  fusion: StockNewsFusionSignal,
+  marketState: MarketRegimeState = {}
+): RegimeAwareNewsDelta {
+  const baseDelta = Number.isFinite(fusion?.calibratedLogOddsDelta)
+    ? fusion.calibratedLogOddsDelta
+    : 0;
+
+  if (Math.abs(baseDelta) < 1e-6) {
+    return {
+      adjustedLogOddsDelta: 0,
+      estimatedImpactPctPts: 0,
+      multiplier: 1.0,
+      regimeEffect: 'NEUTRAL',
+      interactionNote: 'No directional news catalyst to adjust against current price regime.',
+    };
+  }
+
+  const zRet5 =
+    typeof marketState.zRet5 === 'number' && Number.isFinite(marketState.zRet5)
+      ? marketState.zRet5
+      : undefined;
+  const bbPctB =
+    typeof marketState.bbPctB === 'number' && Number.isFinite(marketState.bbPctB)
+      ? marketState.bbPctB
+      : undefined;
+  const volCompression =
+    typeof marketState.volCompression === 'number' && Number.isFinite(marketState.volCompression)
+      ? marketState.volCompression
+      : undefined;
+  const rsi14 =
+    typeof marketState.rsi14 === 'number' && Number.isFinite(marketState.rsi14)
+      ? marketState.rsi14
+      : undefined;
+
+  const isBullish = baseDelta > 0;
+  const isBearish = baseDelta < 0;
+
+  const hasFreshHardCatalyst =
+    (fusion.hardCatalystCount ?? 0) > 0 &&
+    fusion.scoredArticles.some(
+      (a) =>
+        (a.signalTier === 'HARD_CATALYST' ||
+          classifyArticleSignalTier(a.title, a.sourceName) === 'HARD_CATALYST') &&
+        a.recencyWeight >= 0.35 &&
+        a.label !== 'NEUTRAL'
+    );
+
+  // 1. Sell-the-news exhaustion damping (bullish catalyst into stretched rally)
+  const bullStretchTriggers: string[] = [];
+  if (zRet5 !== undefined && zRet5 > 2.0) bullStretchTriggers.push(`zRet5=${zRet5.toFixed(1)}σ`);
+  if (bbPctB !== undefined && bbPctB > 0.95) bullStretchTriggers.push(`BB%B=${bbPctB.toFixed(2)}`);
+  if (rsi14 !== undefined && rsi14 > 75) bullStretchTriggers.push(`RSI=${Math.round(rsi14)}`);
+
+  if (isBullish && bullStretchTriggers.length > 0) {
+    const multiplier = 0.55;
+    const adjusted = roundTo(
+      clamp(baseDelta * multiplier, -MAX_REGIME_LOG_ODDS_DELTA, MAX_REGIME_LOG_ODDS_DELTA),
+      4
+    );
+    const impact = roundTo(
+      clamp((adjusted / MAX_LOG_ODDS_DELTA) * MAX_IMPACT_PCT_PTS, -8.9, 8.9),
+      2
+    );
+    return {
+      adjustedLogOddsDelta: adjusted,
+      estimatedImpactPctPts: impact,
+      multiplier,
+      regimeEffect: 'SELL_THE_NEWS_DAMPED',
+      interactionNote: `Sell-the-news damping (0.55x): bullish catalyst arrives into stretched rally (${bullStretchTriggers.join(', ')}).`,
+    };
+  }
+
+  // 2. Capitulation washout damping (bearish catalyst after extreme oversold flush)
+  const bearStretchTriggers: string[] = [];
+  if (zRet5 !== undefined && zRet5 < -2.5) bearStretchTriggers.push(`zRet5=${zRet5.toFixed(1)}σ`);
+  if (bbPctB !== undefined && bbPctB < 0.05) bearStretchTriggers.push(`BB%B=${bbPctB.toFixed(2)}`);
+  if (rsi14 !== undefined && rsi14 < 25) bearStretchTriggers.push(`RSI=${Math.round(rsi14)}`);
+
+  if (isBearish && bearStretchTriggers.length > 0) {
+    const multiplier = 0.55;
+    const adjusted = roundTo(
+      clamp(baseDelta * multiplier, -MAX_REGIME_LOG_ODDS_DELTA, MAX_REGIME_LOG_ODDS_DELTA),
+      4
+    );
+    const impact = roundTo(
+      clamp((adjusted / MAX_LOG_ODDS_DELTA) * MAX_IMPACT_PCT_PTS, -8.9, 8.9),
+      2
+    );
+    return {
+      adjustedLogOddsDelta: adjusted,
+      estimatedImpactPctPts: impact,
+      multiplier,
+      regimeEffect: 'CAPITULATION_DAMPED',
+      interactionNote: `Capitulation washout damping (0.55x): bearish catalyst arrives after extreme oversold selloff (${bearStretchTriggers.join(', ')}).`,
+    };
+  }
+
+  // 3. Breakout confirmation (fresh hard catalyst during volatility compression)
+  if (volCompression !== undefined && volCompression < 0.85 && hasFreshHardCatalyst) {
+    const multiplier = 1.15;
+    const adjusted = roundTo(
+      clamp(baseDelta * multiplier, -MAX_REGIME_LOG_ODDS_DELTA, MAX_REGIME_LOG_ODDS_DELTA),
+      4
+    );
+    const impact = roundTo(
+      clamp((adjusted / MAX_LOG_ODDS_DELTA) * MAX_IMPACT_PCT_PTS, -8.9, 8.9),
+      2
+    );
+    return {
+      adjustedLogOddsDelta: adjusted,
+      estimatedImpactPctPts: impact,
+      multiplier,
+      regimeEffect: 'BREAKOUT_CONFIRMATION',
+      interactionNote: `Breakout confirmation (1.15x): fresh hard catalyst arriving during volatility compression (volCompression=${volCompression.toFixed(2)}).`,
+    };
+  }
+
+  // 4. Neutral regime — preserve calibrated delta within [-0.50, +0.50]
+  const adjusted = roundTo(
+    clamp(baseDelta, -MAX_REGIME_LOG_ODDS_DELTA, MAX_REGIME_LOG_ODDS_DELTA),
+    4
+  );
+  const impact = roundTo(
+    clamp((adjusted / MAX_LOG_ODDS_DELTA) * MAX_IMPACT_PCT_PTS, -8.9, 8.9),
+    2
+  );
+  return {
+    adjustedLogOddsDelta: adjusted,
+    estimatedImpactPctPts: impact,
+    multiplier: 1.0,
+    regimeEffect: 'NEUTRAL',
+    interactionNote: 'Standard regime weight (1.0x): price action is within normal range.',
   };
 }
