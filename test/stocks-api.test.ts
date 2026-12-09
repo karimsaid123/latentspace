@@ -5,7 +5,9 @@ import {
   TIMEFRAME_YAHOO_PARAMS,
   TOP_20_FULL_OHLCV_SYMBOLS,
   VALID_CHART_TIMEFRAMES,
+  applyRegimeAwareNewsFusion,
   clearStocksClientCaches,
+  computeLiveCrossSectionalRanks,
   getMarketOverview,
   getStockChart,
   getStockDetail,
@@ -14,9 +16,11 @@ import {
   mapWithConcurrency,
   normalizeAndValidateSymbol,
   parseYahooSparkPayload,
+  rankAgainstPeerDistribution,
   searchLocalTechUniverse,
   searchStocks,
 } from '../src/lib/stocks-client';
+import { computeStockNewsFusionSignal } from '../src/lib/stock-sentiment-nlp';
 import type { ChartTimeframe } from '../src/types/market';
 
 function buildMockYahooChartJson(symbol: string, count = 70, startPrice = 120) {
@@ -482,5 +486,156 @@ describe('Universal Stocks Client & API Contract Suite', () => {
       fetchCount <= 35,
       `Cold getMarketOverview(true) must stay <= 35 fetch() calls for Cloudflare safety, got ${fetchCount}`
     );
+  });
+
+  it('wires xgb-quant-v4.0 live macro leadership, cross-sectional peer ranks, and regime-aware news fusion', async () => {
+    // 1. Cross-sectional live peer ranking & quantile reference lookup
+    const peers = [
+      { symbol: 'LAGGARD', mom5: -6.0, mom21: -12.0, mom63: -20.0, vol20: 55, rvol20: 0.7 },
+      { symbol: 'MEDIAN', mom5: 1.0, mom21: 3.0, mom63: 8.0, vol20: 32, rvol20: 1.1 },
+      { symbol: 'LEADER', mom5: 9.5, mom21: 22.0, mom63: 45.0, vol20: 24, rvol20: 2.3 },
+    ];
+    const { ranksBySymbol, peerRef } = computeLiveCrossSectionalRanks(peers);
+    assert.ok((ranksBySymbol.get('LEADER')!.csMom21Rank ?? 0) > 0.75);
+    assert.ok((ranksBySymbol.get('LAGGARD')!.csMom21Rank ?? 1) < 0.25);
+
+    const dynamicStrong = rankAgainstPeerDistribution(
+      { mom5: 12.0, mom21: 30.0, mom63: 55.0, vol20: 20, rvol20: 2.8 },
+      peerRef
+    );
+    const dynamicWeak = rankAgainstPeerDistribution(
+      { mom5: -10.0, mom21: -20.0, mom63: -30.0, vol20: 70, rvol20: 0.4 },
+      peerRef
+    );
+    assert.ok((dynamicStrong.csMom21Rank ?? 0) > (dynamicWeak.csMom21Rank ?? 1));
+
+    // 2. Regime-aware news fusion (sell-the-news damping 0.55x vs breakout confirmation 1.15x)
+    const nowIso = new Date().toISOString();
+    const bullFusion = computeStockNewsFusionSignal([
+      {
+        id: 'hard-1',
+        title: 'NVIDIA beats estimates and raises guidance on record Blackwell AI chip demand',
+        snippet: 'Q4 revenue beat consensus with strong hyperscaler orders.',
+        sourceName: 'Reuters',
+        publishedAt: nowIso,
+        authorityWeight: 1.25,
+        matchType: 'DIRECT',
+      },
+      {
+        id: 'hard-2',
+        title: 'NVIDIA tops expectations as data center revenue surges',
+        snippet: 'Management raised full-year outlook.',
+        sourceName: 'Bloomberg',
+        publishedAt: nowIso,
+        authorityWeight: 1.25,
+        matchType: 'DIRECT',
+      },
+    ]);
+    assert.ok(bullFusion.calibratedLogOddsDelta > 0);
+
+    const damped = applyRegimeAwareNewsFusion(bullFusion, {
+      zRet5: 2.6,
+      bbPctB: 1.05,
+      volCompression: 1.1,
+      rsi14: 79,
+    });
+    assert.equal(damped.regimeDelta.regimeEffect, 'SELL_THE_NEWS_DAMPED');
+    assert.equal(damped.regimeDelta.multiplier, 0.55);
+    assert.ok(damped.newsFusion.calibratedLogOddsDelta < bullFusion.calibratedLogOddsDelta);
+
+    const breakout = applyRegimeAwareNewsFusion(bullFusion, {
+      zRet5: 0.4,
+      bbPctB: 0.58,
+      volCompression: 0.62,
+      rsi14: 54,
+    });
+    assert.equal(breakout.regimeDelta.regimeEffect, 'BREAKOUT_CONFIRMATION');
+    assert.equal(breakout.regimeDelta.multiplier, 1.15);
+    assert.ok(breakout.newsFusion.calibratedLogOddsDelta > bullFusion.calibratedLogOddsDelta);
+
+    // 3. End-to-end getMarketOverview -> caches live peer distribution -> getStockDetail uses v4 + live peers + macro
+    const nowSec = Math.floor(Date.now() / 1000);
+    const sparkTimestamps = Array.from({ length: 85 }, (_, i) => nowSec - (84 - i) * 86400);
+
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url.includes('/v8/finance/spark')) {
+        const parsedUrl = new URL(url);
+        const syms = (parsedUrl.searchParams.get('symbols') || '')
+          .split(',')
+          .map((s) => decodeURIComponent(s).trim())
+          .filter(Boolean);
+        const body: Record<string, unknown> = {};
+        for (const sym of syms) {
+          const slope = sym === 'SMH' ? 0.45 : sym === 'QQQ' ? 0.25 : sym === '^VIX' ? -0.02 : 0.15;
+          const base = sym === '^VIX' ? 18 : 200;
+          const closes = sparkTimestamps.map((_, idx) =>
+            Math.round((base + idx * slope + Math.sin(idx * 0.2) * 2) * 100) / 100
+          );
+          const last = closes[closes.length - 1];
+          const prev = closes[closes.length - 2];
+          body[sym] = {
+            symbol: sym,
+            timestamp: sparkTimestamps,
+            close: closes,
+            fulldayPrice: last,
+            fulldayChange: Math.round((last - prev) * 100) / 100,
+            fulldayChangePercent: Math.round(((last - prev) / prev) * 10000) / 100,
+            chartPreviousClose: closes[0],
+          };
+        }
+        return new Response(JSON.stringify(body), { status: 200 });
+      }
+      if (url.includes('/v8/finance/chart/')) {
+        const symMatch = url.match(/\/v8\/finance\/chart\/([^?]+)/);
+        const sym = symMatch ? decodeURIComponent(symMatch[1]) : 'NVDA';
+        return new Response(JSON.stringify(buildMockYahooChartJson(sym, 90, 150)), { status: 200 });
+      }
+      if (url.includes('/v1/finance/search')) {
+        return new Response(
+          JSON.stringify({
+            quotes: [
+              {
+                symbol: 'ACME',
+                longname: 'Acme Robotics Corp.',
+                exchDisp: 'NYSE',
+                quoteType: 'EQUITY',
+                sector: 'Technology',
+              },
+            ],
+            news: [
+              {
+                uuid: 'acme-1',
+                title: 'Acme Robotics beats estimates and raises guidance on strong AI demand',
+                publisher: 'Reuters',
+                link: 'https://www.reuters.com/tech/acme-beats',
+                providerPublishTime: Math.floor(Date.now() / 1000) - 1800,
+                relatedTickers: ['ACME'],
+              },
+            ],
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response('<rss><channel></channel></rss>', { status: 200 });
+    };
+
+    const overview = await getMarketOverview(true, { fetchImpl: mockFetch });
+    assert.equal(overview.modelValidation?.modelVersion, 'xgb-quant-v4.0');
+    const nvda = overview.stocks.find((s) => s.symbol === 'NVDA')!;
+    assert.ok(typeof nvda.prediction.upProbability5dPct === 'number');
+    assert.ok(typeof nvda.prediction.upProbability21dPct === 'number');
+    assert.ok(nvda.prediction.convictionTier === 'HIGH' || nvda.prediction.convictionTier === 'MODERATE' || nvda.prediction.convictionTier === 'LOW');
+    assert.ok(typeof nvda.prediction.betaAdjAlpha21d === 'number');
+    assert.ok(typeof nvda.prediction.ibs === 'number');
+
+    const detail = await getStockDetail('ACME', '1Y', true, { fetchImpl: mockFetch });
+    assert.ok(detail);
+    assert.equal(detail.modelValidation?.modelVersion, 'xgb-quant-v4.0');
+    assert.ok(typeof detail.stock.prediction.upProbability5dPct === 'number');
+    assert.ok(typeof detail.stock.prediction.upProbability21dPct === 'number');
+    assert.ok(typeof detail.stock.prediction.signalAgreementScore === 'number');
+    assert.ok(typeof detail.stock.prediction.betaAdjAlpha21d === 'number');
+    assert.ok(detail.stock.correlatedArticles.length >= 1);
   });
 });

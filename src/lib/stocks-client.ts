@@ -31,9 +31,14 @@ import {
   runXGBoostQuantModel,
 } from './xgboost-engine';
 import {
+  CrossSectionalQuantileReference,
+  CrossSectionalRankInput,
   MacroContextInput,
   OHLCVBar,
+  buildQuantileReference,
   calculateSMAValue,
+  extractQuantFeatureVector,
+  lookupQuantileRank,
 } from './xgboost-gbdt';
 import {
   LocalArticleLike,
@@ -42,7 +47,11 @@ import {
   getSourceAuthorityWeight,
 } from './stock-news-fetcher';
 import {
+  MarketRegimeState,
   NewsArticleInput,
+  RegimeAwareNewsDelta,
+  StockNewsFusionSignal,
+  computeRegimeAwareNewsDelta,
   computeStockNewsFusionSignal,
 } from './stock-sentiment-nlp';
 import {
@@ -188,8 +197,14 @@ class BoundedTtlCache<T> {
   }
 }
 
+interface CachedPeerDistribution {
+  ref: CrossSectionalQuantileReference;
+  marketBreadthPct: number;
+}
+
 const overviewCache = new BoundedTtlCache<MarketOverviewResponse>(2);
 const macroCache = new BoundedTtlCache<MacroContextInput>(2);
+const peerDistributionCache = new BoundedTtlCache<CachedPeerDistribution>(2);
 const chartCache = new BoundedTtlCache<StockChartResponse>(128);
 const detailCache = new BoundedTtlCache<StockDetailResponse>(64);
 const searchCache = new BoundedTtlCache<StockSearchResult[]>(128);
@@ -205,9 +220,129 @@ const detailSingleFlight = new SingleFlight();
 export function clearStocksClientCaches(): void {
   overviewCache.clear();
   macroCache.clear();
+  peerDistributionCache.clear();
   chartCache.clear();
   detailCache.clear();
   searchCache.clear();
+}
+
+export interface RawPeerMetrics {
+  symbol: string;
+  mom5: number;
+  mom21: number;
+  mom63: number;
+  vol20: number;
+  rvol20: number;
+}
+
+function clampRank(val: number): number {
+  return Math.max(0.01, Math.min(0.99, Math.round(val * 10000) / 10000));
+}
+
+function computeEmpiricalPercentileRank(value: number, sortedAsc: readonly number[]): number {
+  const n = sortedAsc.length;
+  if (n === 0 || !Number.isFinite(value)) return 0.5;
+  if (n === 1) return 0.5;
+  let below = 0;
+  let equal = 0;
+  for (let i = 0; i < n; i++) {
+    if (sortedAsc[i] < value) below++;
+    else if (sortedAsc[i] === value) equal++;
+    else break;
+  }
+  return clampRank((below + 0.5 * equal) / n);
+}
+
+/**
+ * Computes real-time cross-sectional percentile ranks (0..1) across a universe of stocks
+ * and builds a compact quantile reference table for single-ticker on-demand ranking.
+ */
+export function computeLiveCrossSectionalRanks(
+  snapshots: readonly RawPeerMetrics[]
+): {
+  ranksBySymbol: Map<string, CrossSectionalRankInput>;
+  peerRef: CrossSectionalQuantileReference;
+} {
+  const mom5Vals = snapshots.map((s) => s.mom5).filter(Number.isFinite).sort((a, b) => a - b);
+  const mom21Vals = snapshots.map((s) => s.mom21).filter(Number.isFinite).sort((a, b) => a - b);
+  const mom63Vals = snapshots.map((s) => s.mom63).filter(Number.isFinite).sort((a, b) => a - b);
+  const vol20Vals = snapshots.map((s) => s.vol20).filter(Number.isFinite).sort((a, b) => a - b);
+  const rvol20Vals = snapshots.map((s) => s.rvol20).filter(Number.isFinite).sort((a, b) => a - b);
+
+  const peerRef: CrossSectionalQuantileReference = {
+    mom5: buildQuantileReference(mom5Vals),
+    mom21: buildQuantileReference(mom21Vals),
+    mom63: buildQuantileReference(mom63Vals),
+    vol20: buildQuantileReference(vol20Vals),
+    rvol20: buildQuantileReference(rvol20Vals),
+  };
+
+  const ranksBySymbol = new Map<string, CrossSectionalRankInput>();
+  for (const s of snapshots) {
+    ranksBySymbol.set(s.symbol, {
+      csMom5Rank: computeEmpiricalPercentileRank(s.mom5, mom5Vals),
+      csMom21Rank: computeEmpiricalPercentileRank(s.mom21, mom21Vals),
+      csMom63Rank: computeEmpiricalPercentileRank(s.mom63, mom63Vals),
+      csVolRank: computeEmpiricalPercentileRank(s.vol20, vol20Vals),
+      csRvolRank: computeEmpiricalPercentileRank(s.rvol20, rvol20Vals),
+    });
+  }
+
+  return { ranksBySymbol, peerRef };
+}
+
+/**
+ * Ranks a single stock's metrics against a cached live cross-sectional peer distribution.
+ */
+export function rankAgainstPeerDistribution(
+  metrics: Omit<RawPeerMetrics, 'symbol'>,
+  peerRef: CrossSectionalQuantileReference
+): CrossSectionalRankInput {
+  return {
+    csMom5Rank: clampRank(lookupQuantileRank(metrics.mom5, peerRef.mom5)),
+    csMom21Rank: clampRank(lookupQuantileRank(metrics.mom21, peerRef.mom21)),
+    csMom63Rank: clampRank(lookupQuantileRank(metrics.mom63, peerRef.mom63)),
+    csVolRank: clampRank(lookupQuantileRank(metrics.vol20, peerRef.vol20)),
+    csRvolRank: clampRank(lookupQuantileRank(metrics.rvol20, peerRef.rvol20)),
+  };
+}
+
+/**
+ * Applies price-regime-aware scaling (`computeRegimeAwareNewsDelta`) onto a
+ * `StockNewsFusionSignal` so breakout confirmation (1.15x) and sell-the-news /
+ * capitulation damping (0.55x) flow directly into XGBoost v4 log-odds and per-article impacts.
+ */
+export function applyRegimeAwareNewsFusion(
+  fusion: StockNewsFusionSignal,
+  marketState?: MarketRegimeState
+): {
+  newsFusion: NewsFusionInput;
+  regimeDelta: RegimeAwareNewsDelta;
+  scaledArticleImpacts: Record<string, number>;
+} {
+  const regimeDelta = computeRegimeAwareNewsDelta(fusion, marketState);
+  const multiplier = Number.isFinite(regimeDelta.multiplier) ? regimeDelta.multiplier : 1.0;
+
+  const scaledArticleImpacts: Record<string, number> = {};
+  for (const scored of fusion.scoredArticles) {
+    const scaled = Math.max(-8.9, Math.min(8.9, Math.round(scored.modelImpactPctPts * multiplier * 100) / 100));
+    scaledArticleImpacts[scored.id] = scaled;
+  }
+
+  const newsFusion: NewsFusionInput = {
+    weightedSentiment: fusion.weightedSentiment,
+    calibratedLogOddsDelta: regimeDelta.adjustedLogOddsDelta,
+    estimatedImpactPctPts: regimeDelta.estimatedImpactPctPts,
+    bullishCount: fusion.bullishCount,
+    bearishCount: fusion.bearishCount,
+    neutralCount: fusion.neutralCount,
+    directCount: fusion.directCount,
+    newsVelocityScore: fusion.newsVelocityScore,
+    dominantCatalyst: fusion.dominantCatalyst,
+    articleImpacts: scaledArticleImpacts,
+  };
+
+  return { newsFusion, regimeDelta, scaledArticleImpacts };
 }
 
 /**
@@ -715,7 +850,7 @@ export function parseYahooSparkPayload(payload: unknown): Map<string, ParsedSpar
 
 async function fetchYahooSparkBatch(
   symbols: readonly string[],
-  range: '3mo' | '1y' = '1y',
+  range: '3mo' | '6mo' | '1y' = '1y',
   timeoutMs = 3000,
   fetchImpl: typeof fetch = globalThis.fetch
 ): Promise<Map<string, ParsedSparkQuote>> {
@@ -970,9 +1105,10 @@ async function fetchMacroBenchmarks(
       if (doubleCheck) return doubleCheck;
     }
 
-    // Batch ^VIX, QQQ, SMH into 1 Cloudflare-safe /v8/finance/spark fetch,
+    // Batch ^VIX, QQQ, SMH into 1 Cloudflare-safe /v8/finance/spark fetch (6mo gives ~125 bars
+    // for rolling 60d OLS beta, 21d leadership returns, and QQQ SMA-20 vs SMA-50 trend),
     // falling back to individual /chart fetches only if the spark batch is empty.
-    const sparkMacro = await fetchYahooSparkBatch(['^VIX', 'QQQ', 'SMH'], '3mo', 2400, fetchImpl);
+    const sparkMacro = await fetchYahooSparkBatch(['^VIX', 'QQQ', 'SMH'], '6mo', 2400, fetchImpl);
     let vix: { price: number; changePercent: number; bars: OHLCVBar[] } | null =
       sparkMacro.get('^VIX') ?? null;
     let qqq: { price: number; changePercent: number; bars: OHLCVBar[] } | null =
@@ -982,35 +1118,54 @@ async function fetchMacroBenchmarks(
 
     if (!vix && !qqq && !smh) {
       const [vixChart, qqqChart, smhChart] = await Promise.all([
-        fetchYahooChartRaw('^VIX', '3mo', '1d', false, 2400, fetchImpl),
-        fetchYahooChartRaw('QQQ', '3mo', '1d', false, 2400, fetchImpl),
-        fetchYahooChartRaw('SMH', '3mo', '1d', false, 2400, fetchImpl),
+        fetchYahooChartRaw('^VIX', '6mo', '1d', false, 2400, fetchImpl),
+        fetchYahooChartRaw('QQQ', '6mo', '1d', false, 2400, fetchImpl),
+        fetchYahooChartRaw('SMH', '6mo', '1d', false, 2400, fetchImpl),
       ]);
       vix = vixChart;
       qqq = qqqChart;
       smh = smhChart;
     }
 
-    const computeRet5 = (bars: OHLCVBar[] | undefined, fallback: number) => {
-      if (!bars || bars.length < 6) return fallback;
+    const computeRet = (bars: OHLCVBar[] | undefined, lookback: number, fallback: number): number => {
+      if (!bars || bars.length <= lookback) return fallback;
       const last = bars[bars.length - 1].c;
-      const prev5 = bars[bars.length - 6].c;
-      return prev5 > 0 ? Math.round(((last / prev5) - 1) * 10000) / 100 : fallback;
+      const prev = bars[bars.length - 1 - lookback].c;
+      return prev > 0 ? Math.round(((last / prev) - 1) * 10000) / 100 : fallback;
     };
 
     const vixLevel = vix?.price ?? 20.0;
     const vixCloses = vix?.bars.map((b) => b.c) ?? [vixLevel];
     const vixSma20 = calculateSMAValue(vixCloses, 20) || vixLevel;
-    const vixChange5dPct = computeRet5(vix?.bars, 0);
+    const vixChange5dPct = computeRet(vix?.bars, 5, 0);
+
+    const qqqChange5dPct = computeRet(qqq?.bars, 5, 0);
+    const smhChange5dPct = computeRet(smh?.bars, 5, 0);
+    const qqqChange21dPct = qqq?.bars && qqq.bars.length > 21 ? computeRet(qqq.bars, 21, 0) : undefined;
+    const smhChange21dPct = smh?.bars && smh.bars.length > 21 ? computeRet(smh.bars, 21, 0) : undefined;
+
+    let qqqTrend20vs50: number | undefined;
+    if (qqq?.bars && qqq.bars.length >= 20) {
+      const qqqCloses = qqq.bars.map((b) => b.c);
+      const qqqSma20 = calculateSMAValue(qqqCloses, 20);
+      const qqqSma50 = calculateSMAValue(qqqCloses, Math.min(50, qqqCloses.length));
+      if (qqqSma50 > 0) {
+        qqqTrend20vs50 = Math.round(((qqqSma20 - qqqSma50) / qqqSma50) * 10000) / 100;
+      }
+    }
 
     const macro: MacroContextInput = {
       vixLevel,
       vixSma20,
       vixChange5dPct,
-      qqqChange5dPct: computeRet5(qqq?.bars, 0),
-      smhChange5dPct: computeRet5(smh?.bars, 0),
+      qqqChange5dPct,
+      smhChange5dPct,
       qqqChange1dPct: qqq?.changePercent ?? 0,
       smhChange1dPct: smh?.changePercent ?? 0,
+      qqqChange21dPct,
+      smhChange21dPct,
+      qqqTrend20vs50,
+      qqqBars: qqq?.bars && qqq.bars.length >= 10 ? qqq.bars : undefined,
     };
 
     const isHealthy = Boolean(vix || qqq || smh);
@@ -1077,6 +1232,7 @@ function toLocalArticleLikeList(articles: readonly RawMarketArticle[]): LocalArt
 
 function buildNewsFusionFromCatalysts(
   catalysts: readonly NewsCatalyst[],
+  marketState?: MarketRegimeState,
   nowMs = Date.now()
 ): { newsFusion?: NewsFusionInput; enrichedCatalysts: NewsCatalyst[]; weightedSentiment: number; directCount: number } {
   if (!catalysts || catalysts.length === 0) {
@@ -1097,36 +1253,23 @@ function buildNewsFusionFromCatalysts(
   }));
 
   const fusion = computeStockNewsFusionSignal(inputs, nowMs);
+  const { newsFusion, scaledArticleImpacts } = applyRegimeAwareNewsFusion(fusion, marketState);
   const scoredById = new Map(fusion.scoredArticles.map((s) => [s.id, s]));
-  const articleImpacts: Record<string, number> = {};
 
   const enrichedCatalysts: NewsCatalyst[] = catalysts.map((cat) => {
     const scored = scoredById.get(cat.articleId);
     if (!scored) return cat;
-    articleImpacts[cat.articleId] = scored.modelImpactPctPts;
+    const adjustedImpact = scaledArticleImpacts[cat.articleId] ?? scored.modelImpactPctPts;
     return {
       ...cat,
       sentiment: scored.sentiment,
       catalystType: scored.catalystCategory,
       sentimentLabel: scored.label,
       sentimentDrivers: scored.drivers.length > 0 ? scored.drivers : cat.sentimentDrivers,
-      modelImpactPctPts: scored.modelImpactPctPts,
+      modelImpactPctPts: adjustedImpact,
       ageLabel: cat.ageLabel || formatRelativeAgeLabel(cat.publishedAt, nowMs),
     };
   });
-
-  const newsFusion: NewsFusionInput = {
-    weightedSentiment: fusion.weightedSentiment,
-    calibratedLogOddsDelta: fusion.calibratedLogOddsDelta,
-    estimatedImpactPctPts: fusion.estimatedImpactPctPts,
-    bullishCount: fusion.bullishCount,
-    bearishCount: fusion.bearishCount,
-    neutralCount: fusion.neutralCount,
-    directCount: fusion.directCount,
-    newsVelocityScore: fusion.newsVelocityScore,
-    dominantCatalyst: fusion.dominantCatalyst,
-    articleImpacts,
-  };
 
   return {
     newsFusion,
@@ -1138,6 +1281,7 @@ function buildNewsFusionFromCatalysts(
 
 function buildNewsFusionFromFetchedItems(
   items: readonly RawFetchedStockNewsItem[],
+  marketState?: MarketRegimeState,
   nowMs = Date.now()
 ): { newsFusion?: NewsFusionInput; catalysts: NewsCatalyst[]; weightedSentiment: number; directCount: number } {
   if (!items || items.length === 0) {
@@ -1157,10 +1301,10 @@ function buildNewsFusionFromFetchedItems(
   }));
 
   const fusion = computeStockNewsFusionSignal(inputs, nowMs);
-  const articleImpacts: Record<string, number> = {};
+  const { newsFusion, scaledArticleImpacts } = applyRegimeAwareNewsFusion(fusion, marketState);
 
   const catalysts: NewsCatalyst[] = fusion.scoredArticles.map((scored) => {
-    articleImpacts[scored.id] = scored.modelImpactPctPts;
+    const adjustedImpact = scaledArticleImpacts[scored.id] ?? scored.modelImpactPctPts;
     return {
       articleId: scored.id,
       title: scored.title,
@@ -1176,23 +1320,10 @@ function buildNewsFusionFromFetchedItems(
       sentimentLabel: scored.label,
       sentimentDrivers: scored.drivers,
       impactLevel: scored.magnitude === 'HIGH' ? 'High' : 'Notable',
-      modelImpactPctPts: scored.modelImpactPctPts,
+      modelImpactPctPts: adjustedImpact,
       ageLabel: formatRelativeAgeLabel(scored.publishedAt, nowMs),
     };
   });
-
-  const newsFusion: NewsFusionInput = {
-    weightedSentiment: fusion.weightedSentiment,
-    calibratedLogOddsDelta: fusion.calibratedLogOddsDelta,
-    estimatedImpactPctPts: fusion.estimatedImpactPctPts,
-    bullishCount: fusion.bullishCount,
-    bearishCount: fusion.bearishCount,
-    neutralCount: fusion.neutralCount,
-    directCount: fusion.directCount,
-    newsVelocityScore: fusion.newsVelocityScore,
-    dominantCatalyst: fusion.dominantCatalyst,
-    articleImpacts,
-  };
 
   return {
     newsFusion,
@@ -1668,16 +1799,52 @@ export async function getStockDetail(
       nowMs,
     });
 
-    const { newsFusion, catalysts, weightedSentiment, directCount } =
-      buildNewsFusionFromFetchedItems(newsFetch.items, nowMs);
-
-    // Derive macro breadth from cached overview if available, otherwise neutral 50%
+    // Derive live macro breadth & peer distribution from cached overview if warm
+    const cachedPeers = peerDistributionCache.get('peers');
     const cachedOverview = overviewCache.get('overview');
-    const marketBreadthPct = cachedOverview?.macroRegime?.marketBreadthPct ?? 50;
+    const marketBreadthPct =
+      cachedPeers?.marketBreadthPct ?? cachedOverview?.macroRegime?.marketBreadthPct ?? 50;
     const macro: MacroContextInput = {
       ...macroBase,
       marketBreadthPct,
+      sectorBreadth20d: marketBreadthPct / 100,
     };
+
+    // Extract pre-inference market state & live cross-sectional peer ranks for v4 regime-aware news fusion
+    let marketState: MarketRegimeState | undefined;
+    let crossSectionalStats: CrossSectionalRankInput | undefined;
+    if (bars1y.length >= 5) {
+      const preExtracted = extractQuantFeatureVector(
+        bars1y,
+        macro,
+        def.category === 'CHIPS_HARDWARE',
+        changePercent,
+        undefined,
+        live1y?.volume
+      );
+      const ind = preExtracted.indicators;
+      marketState = {
+        zRet5: ind.zRet5,
+        bbPctB: ind.bbPctB,
+        volCompression: ind.volCompression,
+        rsi14: ind.rsi14,
+      };
+      if (cachedPeers?.ref) {
+        crossSectionalStats = rankAgainstPeerDistribution(
+          {
+            mom5: ind.return5dPct,
+            mom21: ind.return21dPct,
+            mom63: ind.return63dPct,
+            vol20: ind.realizedVol20d,
+            rvol20: ind.rvol20,
+          },
+          cachedPeers.ref
+        );
+      }
+    }
+
+    const { newsFusion, catalysts, weightedSentiment, directCount } =
+      buildNewsFusionFromFetchedItems(newsFetch.items, marketState, nowMs);
 
     const prediction = runXGBoostQuantModel(
       def.symbol,
@@ -1693,6 +1860,7 @@ export async function getStockDetail(
         todayVolume: live1y?.volume,
         benchmarkRank: getBenchmarkRankForTicker(def),
         newsFusion,
+        crossSectionalStats,
       }
     );
 
@@ -1865,8 +2033,48 @@ export async function getMarketOverview(
     const macro: MacroContextInput = {
       ...macroBase,
       marketBreadthPct,
+      sectorBreadth20d: marketBreadthPct / 100,
     };
     const techSectorMeanChange = quoteItems.length > 0 ? totalChange / quoteItems.length : 0;
+
+    // Pass 1: Extract live raw peer metrics & pre-inference market states across all 64 stocks
+    // so every stock receives true real-time cross-sectional percentile ranks and regime-aware news fusion.
+    const peerSnapshots: RawPeerMetrics[] = [];
+    const marketStateBySymbol = new Map<string, MarketRegimeState>();
+
+    for (const item of quoteItems) {
+      const preExtracted = extractQuantFeatureVector(
+        item.quoteData.bars,
+        macro,
+        item.def.category === 'CHIPS_HARDWARE',
+        item.quoteData.changePercent,
+        undefined,
+        item.quoteData.todayVolume
+      );
+      const ind = preExtracted.indicators;
+      peerSnapshots.push({
+        symbol: item.def.symbol,
+        mom5: ind.return5dPct,
+        mom21: ind.return21dPct,
+        mom63: ind.return63dPct,
+        vol20: ind.realizedVol20d,
+        rvol20: ind.rvol20,
+      });
+      marketStateBySymbol.set(item.def.symbol, {
+        zRet5: ind.zRet5,
+        bbPctB: ind.bbPctB,
+        volCompression: ind.volCompression,
+        rsi14: ind.rsi14,
+      });
+    }
+
+    const { ranksBySymbol, peerRef } = computeLiveCrossSectionalRanks(peerSnapshots);
+    const isHealthy = liveFetchSuccessCount >= Math.ceil(TECH_UNIVERSE.length / 2);
+    peerDistributionCache.set(
+      'peers',
+      { ref: peerRef, marketBreadthPct },
+      isHealthy ? OVERVIEW_CACHE_TTL_MS : DEGRADED_CACHE_TTL_MS
+    );
 
     const nowMs = Date.now();
     const nowIso = new Date(nowMs).toISOString();
@@ -1874,13 +2082,15 @@ export async function getMarketOverview(
     let aggregateSentiment = 0;
     let totalLiveNewsCount = 0;
 
+    // Pass 2: Regime-aware news fusion + v4 multi-head XGBoost inference with live peer ranks
     for (const item of quoteItems) {
       const liveNews = flagshipNewsMap.get(item.def.symbol) ?? [];
       totalLiveNewsCount += liveNews.length;
 
       const rawCorrelated = correlateArticlesForTicker(articles, item.def, liveNews);
+      const marketState = marketStateBySymbol.get(item.def.symbol);
       const { newsFusion, enrichedCatalysts, weightedSentiment, directCount } =
-        buildNewsFusionFromCatalysts(rawCorrelated, nowMs);
+        buildNewsFusionFromCatalysts(rawCorrelated, marketState, nowMs);
 
       const prediction = runXGBoostQuantModel(
         item.def.symbol,
@@ -1896,6 +2106,7 @@ export async function getMarketOverview(
           todayVolume: item.quoteData.todayVolume,
           benchmarkRank: getBenchmarkRankForTicker(item.def),
           newsFusion,
+          crossSectionalStats: ranksBySymbol.get(item.def.symbol),
         }
       );
 
@@ -1953,7 +2164,6 @@ export async function getMarketOverview(
       liveNewsCount: totalLiveNewsCount,
     };
 
-    const isHealthy = liveFetchSuccessCount >= Math.ceil(TECH_UNIVERSE.length / 2);
     if (!options?.fetchImpl) {
       overviewCache.set(
         'overview',
