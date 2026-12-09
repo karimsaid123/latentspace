@@ -4,6 +4,7 @@ import {
   XGBoostPrediction,
   ModelTrajectory,
   RiskLevel,
+  ConvictionTier,
   PriceChannel30d,
   ForecastConePoint,
   NewsFusionInput,
@@ -13,7 +14,9 @@ import {
   ExplainableDecisionTree,
 } from '@/types/market';
 import {
+  AsymmetricTailQuantiles,
   CHANNEL_80_Z_MULTIPLIER,
+  CrossSectionalRankInput,
   DIRECTION_FEATURE_KEYS,
   FEATURE_META,
   MacroContextInput,
@@ -57,6 +60,7 @@ export interface QuantInferenceContext {
   todayVolume?: number;
   newsFusion?: NewsFusionInput;
   startDate?: string | Date;
+  crossSectionalStats?: CrossSectionalRankInput;
 }
 
 /**
@@ -99,35 +103,56 @@ export function calculateVolatility(quotes: number[]): { dailyVol: number; annua
   return { dailyVol, annualizedVol };
 }
 
+function getDefaultTailQuantiles(): AsymmetricTailQuantiles {
+  const tq = TRAINED_MODEL_ARTIFACT.tailQuantiles;
+  if (
+    tq &&
+    typeof tq.downsideZ === 'number' &&
+    typeof tq.upsideZ === 'number' &&
+    Number.isFinite(tq.downsideZ) &&
+    Number.isFinite(tq.upsideZ) &&
+    tq.downsideZ > 0 &&
+    tq.upsideZ > 0
+  ) {
+    return tq;
+  }
+  return { downsideZ: CHANNEL_80_Z_MULTIPLIER, upsideZ: CHANNEL_80_Z_MULTIPLIER };
+}
+
 /**
- * Computes the calibrated 30-day directional price drift and 80% volatility channel
- * using the walk-forward validated fat-tail quantile multiplier (`CHANNEL_80_Z_MULTIPLIER`).
+ * Computes the calibrated 30-day directional price drift and asymmetric 80% Bear/Bull
+ * volatility channel using OOS-calibrated left/right tail multipliers (`downsideZ`, `upsideZ`).
  */
 export function calculate30dChannel(
   currentPrice: number,
   dailyVol: number,
   signalScore: number,
   forecastAnnualizedVol?: number,
-  explicitReturn30dPct?: number
+  explicitReturn30dPct?: number,
+  tailQuantiles?: AsymmetricTailQuantiles
 ): PriceChannel30d {
   const safePrice = currentPrice > 0 && Number.isFinite(currentPrice) ? currentPrice : 100;
   const effectiveDailyVol =
     forecastAnnualizedVol && forecastAnnualizedVol > 0
       ? forecastAnnualizedVol / 100 / Math.sqrt(252)
       : Math.max(0.005, dailyVol);
+  const tails = tailQuantiles ?? getDefaultTailQuantiles();
   const drift =
     explicitReturn30dPct !== undefined
       ? safePrice * (explicitReturn30dPct / 100)
       : safePrice * (signalScore * 0.055);
-  const spread = Math.max(
+  const spreadDown = Math.max(
     safePrice * 0.03,
-    safePrice * (effectiveDailyVol * Math.sqrt(21) * CHANNEL_80_Z_MULTIPLIER)
+    safePrice * (effectiveDailyVol * Math.sqrt(21) * tails.downsideZ)
   );
-  return {
-    low: Math.max(0.01, Math.round((safePrice + drift - spread) * 100) / 100),
-    base: Math.max(0.01, Math.round((safePrice + drift) * 100) / 100),
-    high: Math.max(0.01, Math.round((safePrice + drift + spread) * 100) / 100),
-  };
+  const spreadUp = Math.max(
+    safePrice * 0.03,
+    safePrice * (effectiveDailyVol * Math.sqrt(21) * tails.upsideZ)
+  );
+  const base = Math.max(0.01, Math.round((safePrice + drift) * 100) / 100);
+  const low = Math.max(0.01, Math.round((safePrice + drift - spreadDown) * 100) / 100);
+  const high = Math.max(base, Math.round((safePrice + drift + spreadUp) * 100) / 100);
+  return { low, base, high };
 }
 
 const FORECAST_CONE_OFFSETS = [0, 5, 10, 15, 20, 25, 30] as const;
@@ -138,16 +163,17 @@ function formatIsoDateUtc(baseMs: number, addDays: number): string {
 }
 
 /**
- * Generates smooth Trading212-style 30-day forecast cone projection points
+ * Generates smooth Trading212-style 30-day asymmetric forecast cone projection points
  * at day offsets [0, 5, 10, 15, 20, 25, 30], matching expectedReturn5dPct at day 5
- * and the calibrated 80% 30-day channel bounds exactly at day 30.
+ * and the calibrated asymmetric 80% 30-day Bear/Bull channel bounds exactly at day 30.
  */
 export function generateForecastConePoints(
   currentPrice: number,
   expectedReturn5dPct: number,
   expectedReturn30dPct: number,
   forecastVolAnnualized: number,
-  startDate?: string | Date
+  startDate?: string | Date,
+  tailQuantiles?: AsymmetricTailQuantiles
 ): ForecastConePoint[] {
   const safePrice = currentPrice > 0 && Number.isFinite(currentPrice) ? currentPrice : 100;
   const safeVol =
@@ -155,6 +181,7 @@ export function generateForecastConePoints(
       ? Math.min(150, Math.max(8, forecastVolAnnualized))
       : 32;
   const effectiveDailyVol = safeVol / 100 / Math.sqrt(252);
+  const tails = tailQuantiles ?? getDefaultTailQuantiles();
 
   let baseMs = Date.now();
   if (startDate instanceof Date && !Number.isNaN(startDate.getTime())) {
@@ -183,14 +210,18 @@ export function generateForecastConePoints(
 
     const frac30 = dayOffset / 30;
     const tradingDays = frac30 * 21;
-    const spread = Math.max(
+    const spreadDown = Math.max(
       safePrice * 0.03 * Math.sqrt(frac30),
-      safePrice * (effectiveDailyVol * Math.sqrt(tradingDays) * CHANNEL_80_Z_MULTIPLIER)
+      safePrice * (effectiveDailyVol * Math.sqrt(tradingDays) * tails.downsideZ)
+    );
+    const spreadUp = Math.max(
+      safePrice * 0.03 * Math.sqrt(frac30),
+      safePrice * (effectiveDailyVol * Math.sqrt(tradingDays) * tails.upsideZ)
     );
     const drift = safePrice * (driftPct / 100);
     const base = Math.max(0.01, Math.round((safePrice + drift) * 100) / 100);
-    const low = Math.max(0.01, Math.round((safePrice + drift - spread) * 100) / 100);
-    const high = Math.max(base, Math.round((safePrice + drift + spread) * 100) / 100);
+    const low = Math.max(0.01, Math.round((safePrice + drift - spreadDown) * 100) / 100);
+    const high = Math.max(base, Math.round((safePrice + drift + spreadUp) * 100) / 100);
 
     return { date, dayOffset, base, low, high };
   });
@@ -258,7 +289,6 @@ function scoreLexiconHits(
     if (overlapsExisting) continue;
     usedSpans.push([start, end]);
 
-    // Extract clause-local prefix up to 44 chars before match, stopping at punctuation/contrast clauses
     const rawPrefix = text.slice(Math.max(0, start - 44), start);
     const clauseParts = rawPrefix.split(/[,;:.!?]|\b(?:but|however|yet|while|although)\b/i);
     const clausePrefix = clauseParts[clauseParts.length - 1] || '';
@@ -500,13 +530,19 @@ function sentimentOfDelta(deltaPctPts: number): 'BULLISH' | 'BEARISH' | 'NEUTRAL
   return 'NEUTRAL';
 }
 
+const SYNTH_WEIGHT_21D = 0.55;
+const SYNTH_WEIGHT_5D = 0.35;
+const SYNTH_WEIGHT_ALPHA = 0.10;
+
 /**
- * Multi-Head Trained Histogram-XGBoost v3 Quant Engine + Glass-Box Decision Tree Builder.
+ * Multi-Head Institutional Quant Engine v4 (`xgb-quant-v4.0`) + Zero-Drift Glass-Box Decision Tree.
  * Supports BOTH curated 64-ticker tech equities AND arbitrary on-demand tickers.
- * Combines calibrated walk-forward validated technical GBDT ensembles (with historical
- * SMA-20/50/200, 52W range, 63d momentum, and trendStrength structure) with time-decayed
- * financial news & AI research catalysts, returning exact zero-drift Saabas Tree-Path
- * attributions and a 30-day Trading212-style forecast cone.
+ * Combines:
+ *  - Calibrated 21-day Swing/Trend GBDT + L2-Linear Meta-Stacker (`direction21dModel`)
+ *  - Calibrated 5-day Tactical GBDT + L2-Linear Meta-Stacker (`directionModel`)
+ *  - Cross-Sectional Peer Alpha Head (`alphaModel`)
+ *  - HAR-style Volatility Regressor + High-Vol Regime Classifier + Asymmetric Tail Bounds
+ *  - Structured time-decayed financial news & AI research fusion
  */
 export function runXGBoostQuantModel(
   symbol: TickerSymbol,
@@ -546,14 +582,23 @@ export function runXGBoostQuantModel(
     isChipSector,
     priceChangePercent24h,
     undefined,
-    context?.todayVolume
+    context?.todayVolume,
+    context?.crossSectionalStats,
+    TRAINED_MODEL_ARTIFACT.crossSectionalReference
   );
   const ind = extracted.indicators;
   const currentPrice = explicitCurrentPrice || bars[bars.length - 1]?.c || 100;
 
-  // Evaluate the 4 trained Histogram-XGBoost v3 ensembles (with OOS Platt/temperature calibration)
-  const dirEval = evaluateGBDTWithAttribution(
+  // Evaluate all 5 trained v4 heads (GBDT + L2-Linear meta-stacking + OOS calibration)
+  const dir5Eval = evaluateGBDTWithAttribution(
     TRAINED_MODEL_ARTIFACT.directionModel,
+    extracted.directionVector,
+    6
+  );
+  const dir21Model =
+    TRAINED_MODEL_ARTIFACT.direction21dModel ?? TRAINED_MODEL_ARTIFACT.directionModel;
+  const dir21Eval = evaluateGBDTWithAttribution(
+    dir21Model,
     extracted.directionVector,
     6
   );
@@ -572,12 +617,22 @@ export function runXGBoostQuantModel(
     extracted.volVector
   );
 
-  // Stage-1 calibrated technical log-odds (zero-drift Saabas attribution vector of length 20)
-  let baseLogOdds = dirEval.calibratedBaseScore;
-  const attr = [...dirEval.calibratedAttributions];
-  if (!hasFullHistory) {
+  // Stage-1 Multi-Horizon Synthesized Log-Odds (exact zero-drift convex combination in log-odds space!)
+  const numDirFeats = DIRECTION_FEATURE_KEYS.length;
+  let baseLogOdds =
+    SYNTH_WEIGHT_21D * dir21Eval.calibratedBaseScore +
+    SYNTH_WEIGHT_5D * dir5Eval.calibratedBaseScore +
+    SYNTH_WEIGHT_ALPHA * alphaEval.calibratedBaseScore;
+  const attr = new Array<number>(numDirFeats).fill(0);
+  if (hasFullHistory) {
+    for (let i = 0; i < numDirFeats; i++) {
+      attr[i] =
+        SYNTH_WEIGHT_21D * (dir21Eval.calibratedAttributions[i] ?? 0) +
+        SYNTH_WEIGHT_5D * (dir5Eval.calibratedAttributions[i] ?? 0) +
+        SYNTH_WEIGHT_ALPHA * (alphaEval.calibratedAttributions[i] ?? 0);
+    }
+  } else {
     baseLogOdds = 0;
-    for (let i = 0; i < attr.length; i++) attr[i] = 0;
     const relMom = priceChangePercent24h - techSectorMeanChange;
     attr[4] = Math.max(-0.55, Math.min(0.55, priceChangePercent24h * 0.11 + relMom * 0.03));
     if (sparkline.length >= 5) {
@@ -631,8 +686,6 @@ export function runXGBoostQuantModel(
           : 0;
   const paperVelocityScore = Math.min(1.0, Math.round((arxivDispatchesCount / 3) * 100) / 100);
 
-  // Calibrated news log-odds: bounded [-0.45, +0.45] with full history so news shifts odds
-  // meaningfully without overwhelming 5-year quantitative evidence
   const newsCap = hasFullHistory ? 0.45 : 0.75;
   const newsLogOdds =
     externalFusion !== undefined
@@ -646,27 +699,60 @@ export function runXGBoostQuantModel(
   const benchmarkLogOdds =
     benchmarkRank && benchmarkRank.rank <= 3 ? 0.08 : benchmarkRank && benchmarkRank.rank <= 6 ? 0.04 : 0;
 
-  // Partition ALL 20 exact calibrated Saabas attributions into the 5 Glass-Box Steps (zero-drift!)
-  // Indices:
-  //   0:zRet5 1:bbPctB 2:rsi5 3:distSma20 4:relSector5d 5:upVolRatio5d 6:zRet1
-  //   7:atr14Pct 8:realizedVol20d 9:vixLevel 10:vixZScore 11:rvol20
-  //   12:distSma50 13:distSma200 14:sma20vs50 15:ret21d 16:ret63d 17:macdHistNorm 18:pos52w 19:trendStrength
-  const deltaStep1 = (attr[9] ?? 0) + (attr[10] ?? 0); // Macro Mood: vixLevel + vixZScore
+  // Partition ALL 38 exact calibrated attributions into the 5 Glass-Box Steps (exact zero-drift!)
+  // Step 1 (Macro & Market Leadership - 6): vixLevel(9), vixZScore(10), smhVsQqq21d(29), qqqTrend20vs50(30), sectorBreadth20d(31), vixChange5d(32)
+  const deltaStep1 =
+    attr[9] + attr[10] + attr[29] + attr[30] + attr[31] + attr[32];
+
+  // Step 2 (Historical Trend, Money Flow & Peer Leadership - 16):
+  // distSma20(3), relSector5d(4), upVolRatio5d(5), distSma50(12), distSma200(13), sma20vs50(14),
+  // ret21d(15), ret63d(16), macdHistNorm(17), pos52w(18), trendStrength(19), cmf20(24),
+  // drawdown63d(27), betaAdjAlpha21d(28), csMom21Rank(34), csMom63Rank(35)
   const deltaStep2 =
-    (attr[3] ?? 0) +
-    (attr[4] ?? 0) +
-    (attr[5] ?? 0) +
-    (attr[12] ?? 0) +
-    (attr[13] ?? 0) +
-    (attr[14] ?? 0) +
-    (attr[15] ?? 0) +
-    (attr[16] ?? 0) +
-    (attr[17] ?? 0) +
-    (attr[18] ?? 0) +
-    (attr[19] ?? 0); // Historical Trend & Structure
-  const deltaStep3 = (attr[0] ?? 0) + (attr[1] ?? 0) + (attr[2] ?? 0) + (attr[6] ?? 0); // 5d Stretch Check
-  const deltaStep4 = newsLogOdds; // Breaking News & AI Research
-  const deltaStep5 = (attr[7] ?? 0) + (attr[8] ?? 0) + (attr[11] ?? 0) + benchmarkLogOdds; // Volatility, Volume & Lab Edge
+    attr[3] +
+    attr[4] +
+    attr[5] +
+    attr[12] +
+    attr[13] +
+    attr[14] +
+    attr[15] +
+    attr[16] +
+    attr[17] +
+    attr[18] +
+    attr[19] +
+    attr[24] +
+    attr[27] +
+    attr[28] +
+    attr[34] +
+    attr[35];
+
+  // Step 3 (Short-Term Stretch & Microstructure IBS - 9):
+  // zRet5(0), bbPctB(1), rsi5(2), zRet1(6), ibs(20), ibs3d(21), overnightGap(22), intradayRet(23), csMom5Rank(33)
+  const deltaStep3 =
+    attr[0] +
+    attr[1] +
+    attr[2] +
+    attr[6] +
+    attr[20] +
+    attr[21] +
+    attr[22] +
+    attr[23] +
+    attr[33];
+
+  // Step 4 (Breaking News & AI Research Catalysts)
+  const deltaStep4 = newsLogOdds;
+
+  // Step 5 (Volatility Compression, Tail Risk, Volume & Lab Edge - 7 + benchmark):
+  // atr14Pct(7), realizedVol20d(8), rvol20(11), volCompression(25), downsideVolRatio(26), csVolRank(36), csRvolRank(37)
+  const deltaStep5 =
+    attr[7] +
+    attr[8] +
+    attr[11] +
+    attr[25] +
+    attr[26] +
+    attr[36] +
+    attr[37] +
+    benchmarkLogOdds;
 
   const L0 = baseLogOdds;
   const L1 = L0 + deltaStep1;
@@ -688,9 +774,8 @@ export function runXGBoostQuantModel(
   const impactStep4 = Math.round((p4 - p3) * 10) / 10;
   const impactStep5 = Math.round((p5 - p4) * 10) / 10;
 
-  // Bounded marginal per-article impact attribution (prevents near-zero denominator blow-up
-  // when opposing bullish & bearish headlines cancel out)
-  const probSlopeAtL3 = (p3 / 100) * (1 - p3 / 100) * 100; // d(pct)/d(logOdds)
+  // Bounded marginal per-article impact attribution (never blows up when opposing articles cancel)
+  const probSlopeAtL3 = (p3 / 100) * (1 - p3 / 100) * 100;
   const rawMarginalPcts = articleImpacts.map(({ contribution }) => {
     const standaloneLogOdds = Math.tanh(contribution * 0.42) * newsCap;
     return standaloneLogOdds * probSlopeAtL3;
@@ -704,7 +789,6 @@ export function runXGBoostQuantModel(
       return { ...cat, modelImpactPctPts: Math.round(externalArtPct * 10) / 10 };
     }
     let artPct = rawMarginalPcts[idx] ?? 0;
-    // Gently damp toward exact impactStep4 when all articles push the same direction
     if (
       Math.abs(sumRawMarginal) > 0.25 &&
       Math.abs(impactStep4) > 0.05 &&
@@ -722,7 +806,14 @@ export function runXGBoostQuantModel(
     };
   });
 
+  // Horizon-specific probabilities + synthesized primary outlook
   const upProbabilityPct = p5;
+  const upProbability5dPct = hasFullHistory
+    ? Math.round(sigmoid(dir5Eval.calibratedScore + newsLogOdds + benchmarkLogOdds) * 1000) / 10
+    : upProbabilityPct;
+  const upProbability21dPct = hasFullHistory
+    ? Math.round(sigmoid(dir21Eval.calibratedScore + newsLogOdds * 0.65 + benchmarkLogOdds) * 1000) / 10
+    : upProbabilityPct;
   const peerOutperformProbPct = hasFullHistory
     ? Math.round(sigmoid(alphaEval.calibratedScore + newsLogOdds * 0.5) * 1000) / 10
     : Math.round(sigmoid((priceChangePercent24h - techSectorMeanChange) * 0.08 + newsLogOdds * 0.5) * 1000) / 10;
@@ -734,12 +825,45 @@ export function runXGBoostQuantModel(
     ? Math.round(Math.min(130, Math.max(12, Math.exp(predLogVol))) * 10) / 10
     : ind.realizedVol20d;
 
-  const edge = (upProbabilityPct - 50) / 50;
+  // Multi-horizon Signal Agreement Score (0..100) & Conviction Tier
+  const hasNewsSignal = Math.abs(newsLogOdds) > 0.02;
+  const pillarVotes = [
+    Math.tanh((upProbability21dPct - 50) / 6),
+    Math.tanh((upProbability5dPct - 50) / 6),
+    Math.tanh((peerOutperformProbPct - 50) / 6),
+  ];
+  if (hasNewsSignal) {
+    pillarVotes.push(Math.tanh(newsLogOdds / 0.25));
+  }
+  const sumVotes = pillarVotes.reduce((a, b) => a + b, 0);
+  const absVotes = pillarVotes.reduce((a, b) => a + Math.abs(b), 0);
+  const directionalCoherence = absVotes > 1e-4 ? Math.abs(sumVotes) / absVotes : 0.5;
+  const primarySign = upProbabilityPct >= 50 ? 1 : -1;
+  const alignedCount = pillarVotes.filter((v) => v * primarySign >= 0).length;
+  const alignmentFrac = alignedCount / pillarVotes.length;
+  const signalAgreementScore = Math.round(
+    Math.max(0, Math.min(100, (0.65 * directionalCoherence + 0.35 * alignmentFrac) * 100))
+  );
+
+  const absEdgePts = Math.abs(upProbabilityPct - 50);
+  const convictionTier: ConvictionTier =
+    absEdgePts >= 5.0 && signalAgreementScore >= 65
+      ? 'HIGH'
+      : absEdgePts >= 2.2 && signalAgreementScore >= 45
+        ? 'MODERATE'
+        : 'LOW';
+
+  const edge30 = (upProbabilityPct - 50) / 50;
   const monthlySigmaPct = Math.min(22, Math.max(5, forecastVolAnnualized / Math.sqrt(12)));
   const expectedReturn30dPct =
-    Math.round(Math.max(-18, Math.min(18, edge * monthlySigmaPct * 0.75)) * 10) / 10;
-  const expectedReturn5dPct =
-    Math.round(expectedReturn30dPct * Math.sqrt(5 / 21) * 10) / 10;
+    Math.round(Math.max(-18, Math.min(18, edge30 * monthlySigmaPct * 0.75)) * 10) / 10;
+
+  const edge5 = (upProbability5dPct - 50) / 50;
+  const weeklySigmaPct = monthlySigmaPct * Math.sqrt(5 / 21);
+  const expectedReturn5dPct = hasFullHistory
+    ? Math.round(Math.max(-10, Math.min(10, edge5 * weeklySigmaPct * 0.75)) * 10) / 10
+    : Math.round(expectedReturn30dPct * Math.sqrt(5 / 21) * 10) / 10;
+
   const predictedDirection: 'UP' | 'DOWN' | 'FLAT' =
     upProbabilityPct >= 52.5 && expectedReturn30dPct > 0
       ? 'UP'
@@ -748,27 +872,34 @@ export function runXGBoostQuantModel(
         : 'FLAT';
 
   const normalizedSignal = Math.round(Math.max(-1, Math.min(1, (upProbabilityPct - 50) / 28)) * 100) / 100;
+  const tails = getDefaultTailQuantiles();
   const expected30dChannel = calculate30dChannel(
     currentPrice,
     ind.dailyVol,
     normalizedSignal,
     forecastVolAnnualized,
-    expectedReturn30dPct
+    expectedReturn30dPct,
+    tails
   );
   const forecastCone = generateForecastConePoints(
     currentPrice,
     expectedReturn5dPct,
     expectedReturn30dPct,
     forecastVolAnnualized,
-    context?.startDate
+    context?.startDate,
+    tails
   );
 
-  // Dynamic per-stock feature importance (derived from actual Tree-Path + News + Vol contributions)
+  // Dynamic per-stock feature importance (derived from actual Tree-Path + Linear + News + Vol contributions)
   const rawImpNews = Math.abs(deltaStep4) + Math.min(0.18, correlatedCatalysts.length * 0.025);
-  const rawImpVol = Math.abs(deltaStep1) + Math.abs((attr[7] ?? 0) + (attr[8] ?? 0)) + (highVolRegimeProbPct / 100) * 0.14;
+  const rawImpVol =
+    Math.abs(deltaStep1) +
+    Math.abs(attr[7] + attr[8] + attr[25] + attr[26]) +
+    (highVolRegimeProbPct / 100) * 0.14;
   const rawImpMom = Math.abs(deltaStep2) + Math.abs(deltaStep3) + 0.08;
-  const rawImpDispatch = Math.min(0.25, correlatedCatalysts.length * 0.03) + Math.abs(attr[11] ?? 0) + 0.04;
-  const rawImpOpen = (paperVelocityScore * 0.12) + Math.abs(benchmarkLogOdds) + 0.04;
+  const rawImpDispatch =
+    Math.min(0.25, correlatedCatalysts.length * 0.03) + Math.abs(attr[11] + attr[37]) + 0.04;
+  const rawImpOpen = paperVelocityScore * 0.12 + Math.abs(benchmarkLogOdds) + 0.04;
   const impTotal = Math.max(0.01, rawImpNews + rawImpVol + rawImpMom + rawImpDispatch + rawImpOpen);
 
   const wNews = Math.round((rawImpNews / impTotal) * 100) / 100;
@@ -777,7 +908,7 @@ export function runXGBoostQuantModel(
   const wDisp = Math.round((rawImpDispatch / impTotal) * 100) / 100;
   const wOpen = Math.max(0.01, Math.round((1 - (wNews + wMom + wVol + wDisp)) * 100) / 100);
 
-  // SMA trend classification (incorporates multi-horizon SMA-20/50/200 when full history is present)
+  // SMA trend classification
   const sma5 = ind.sma5;
   const sma15 = ind.sma15;
   let smaTrend: 'UPWARD_EXPANSION' | 'NEUTRAL_FLAT' | 'DOWNWARD_DRIFT' = 'NEUTRAL_FLAT';
@@ -811,37 +942,38 @@ export function runXGBoostQuantModel(
   if (isHighVolatility) {
     trajectory = 'HIGH_VOLATILITY_CHURN';
     riskLevel = 'EXTREME';
-    thesis = `${resolvedCompanyName} is experiencing sharp turbulence (${momentum >= 0 ? '+' : ''}${momentum.toFixed(2)}% today, ${forecastVolAnnualized.toFixed(1)}% forecast annualized vol). The XGBoost v3 ensemble estimates ${upProbabilityPct.toFixed(0)}% upside odds over 5 trading days, while flagging elevated swing risk.`;
+    thesis = `${resolvedCompanyName} is experiencing sharp turbulence (${momentum >= 0 ? '+' : ''}${momentum.toFixed(2)}% today, ${forecastVolAnnualized.toFixed(1)}% forecast annualized vol). The Quant v4 multi-horizon ensemble estimates ${upProbability21dPct.toFixed(0)}% 21-day swing upside odds (${upProbability5dPct.toFixed(0)}% 5-day tactical), while flagging elevated swing risk.`;
   } else if (upProbabilityPct >= 53.5 && normalizedSignal > 0.12) {
     trajectory = 'BULLISH_EXPANSION';
     riskLevel = forecastVolAnnualized > 48 || momentum > 3.0 ? 'HIGH' : 'MEDIUM';
-    thesis = `The calibrated XGBoost v3 model tilts bullish for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% upside odds over 5 trading days). ${impactStep4 > 0.5 ? 'Positive news flow reinforces' : 'Multi-horizon trend structure and sector positioning support'} upward follow-through.`;
+    thesis = `The calibrated Quant v4 ensemble tilts bullish for ${resolvedCompanyName} (${upProbability21dPct.toFixed(0)}% 21-day swing / ${upProbability5dPct.toFixed(0)}% 5-day tactical upside odds, ${convictionTier.toLowerCase()} conviction). ${impactStep4 > 0.5 ? 'Positive news flow reinforces' : 'Multi-horizon trend structure, money flow, and relative peer positioning support'} upward follow-through.`;
   } else if (upProbabilityPct <= 46.5 || (momentum < -2.0 && upProbabilityPct < 52)) {
     trajectory = 'BEARISH_CONTRACTION';
     riskLevel = momentum < -4.0 || forecastVolAnnualized > 55 ? 'EXTREME' : 'HIGH';
-    thesis = `The calibrated XGBoost v3 model tilts cautious/bearish for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% upside odds vs ${(100 - upProbabilityPct).toFixed(0)}% downside odds). ${impactStep4 < -0.5 ? 'Negative news catalysts add downward pressure alongside' : 'Trend weakness and selling pressure weigh on'} near-term price action.`;
+    thesis = `The calibrated Quant v4 ensemble tilts cautious/bearish for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% upside odds vs ${(100 - upProbabilityPct).toFixed(0)}% downside odds). ${impactStep4 < -0.5 ? 'Negative news catalysts add downward pressure alongside' : 'Trend weakness and downside volatility pressure weigh on'} near-term price action.`;
   } else {
     trajectory = 'RANGE_BOUND_ACCUMULATION';
     riskLevel = forecastVolAnnualized < 38 && Math.abs(momentum) < 1.5 ? 'LOW' : 'MEDIUM';
-    thesis = `The calibrated XGBoost v3 ensemble sees balanced, near-coin-flip odds for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% up / ${(100 - upProbabilityPct).toFixed(0)}% down). No strong directional edge outweighs normal market noise right now.`;
+    thesis = `The calibrated Quant v4 ensemble sees balanced, near-coin-flip odds for ${resolvedCompanyName} (${upProbabilityPct.toFixed(0)}% up / ${(100 - upProbabilityPct).toFixed(0)}% down across 5d & 21d heads). No strong directional edge outweighs normal market noise right now.`;
   }
 
   const volPenalty = forecastVolAnnualized > 55 ? 5 : forecastVolAnnualized < 26 ? -3 : 0;
+  const agreeBoost = signalAgreementScore >= 75 ? 3 : signalAgreementScore <= 40 ? -3 : 0;
   const confidencePercent = Math.min(
     94,
-    Math.max(50, Math.round(50 + Math.abs(upProbabilityPct - 50) * 1.45 - volPenalty))
+    Math.max(50, Math.round(50 + Math.abs(upProbabilityPct - 50) * 1.45 - volPenalty + agreeBoost))
   );
 
-  // Build Easy-to-Read 5-Stage Glass-Box Decision Tree (v3 with historical trend structure)
+  // Build Easy-to-Read 5-Stage Glass-Box Decision Tree (v4 multi-horizon + microstructure + peer ranks)
   const macroCalm = macro.vixLevel < 20 && ind.vixZScore <= 0.08;
   const macroStress = macro.vixLevel >= 26 || ind.vixZScore >= 0.18;
   const step1: DecisionTreeStep = {
     id: 'MARKET_MOOD',
     stepNumber: 1,
-    title: 'Market Mood & Fear Gauge',
-    question: 'Is Wall Street calm or panicking right now?',
-    measuredSummary: `Fear Index (VIX) is ${macro.vixLevel.toFixed(1)} (${ind.vixZScore >= 0 ? '+' : ''}${(ind.vixZScore * 100).toFixed(0)}% vs 20-day avg)`,
-    technicalDetail: `VIX=${macro.vixLevel.toFixed(2)}, VIX Z=${(ind.vixZScore * 100).toFixed(1)}%, QQQ 5d=${macro.qqqChange5dPct.toFixed(1)}%`,
+    title: 'Market Mood & Sector Regime',
+    question: 'Is Wall Street calm or panicking, and are semis leading tech?',
+    measuredSummary: `VIX ${macro.vixLevel.toFixed(1)} (${ind.vixZScore >= 0 ? '+' : ''}${(ind.vixZScore * 100).toFixed(0)}% vs 20d) · Breadth ${Math.round(ind.sectorBreadth20d * 100)}% · SMH/QQQ 21d ${ind.smhVsQqq21dPct >= 0 ? '+' : ''}${ind.smhVsQqq21dPct.toFixed(1)}%`,
+    technicalDetail: `VIX=${macro.vixLevel.toFixed(2)}, VIX5d=${ind.vixChange5dPct.toFixed(1)}%, QQQ20/50=${ind.qqqTrend20vs50Pct.toFixed(1)}%, SMH-QQQ=${ind.smhVsQqq21dPct.toFixed(1)}%, breadth=${Math.round(ind.sectorBreadth20d * 100)}%`,
     impactPctPts: impactStep1,
     runningProbabilityPct: p1,
     sentiment: sentimentOfDelta(impactStep1),
@@ -849,50 +981,50 @@ export function runXGBoostQuantModel(
       label: macroStress
         ? 'High Market Fear (VIX Elevated)'
         : macroCalm
-          ? 'Calm Market Environment'
-          : 'Mixed / Cautious Market',
+          ? 'Calm Risk-On Regime'
+          : 'Mixed / Cautious Macro Regime',
       condition: macroStress
         ? 'VIX ≥ 26 or surging'
         : macroCalm
           ? 'VIX < 20 and stable'
           : 'VIX 20–26',
       explanation: macroStress
-        ? `Fear is elevated across tech equities (VIX ${macro.vixLevel.toFixed(1)}), shifting macro odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`
+        ? `Fear is elevated across tech equities (VIX ${macro.vixLevel.toFixed(1)}, breadth ${Math.round(ind.sectorBreadth20d * 100)}%), shifting regime odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`
         : macroCalm
-          ? `Broad market volatility is low and orderly, adjusting baseline odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`
-          : `Market mood is moderately cautious, adjusting odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`,
+          ? `Broad market volatility is calm with ${Math.round(ind.sectorBreadth20d * 100)}% of tech peers above their 20-day average, adjusting baseline odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`
+          : `Macro conditions are moderately cautious (VIX ${macro.vixLevel.toFixed(1)}), adjusting odds by ${impactStep1 >= 0 ? '+' : ''}${impactStep1.toFixed(1)} pts.`,
       isTaken: true,
       impactPctPts: impactStep1,
     },
     alternativeBranch: {
-      label: macroStress ? 'Calm Market (VIX < 20)' : 'High Fear Spike (VIX ≥ 26)',
+      label: macroStress ? 'Calm Risk-On Market (VIX < 20)' : 'High Fear Spike (VIX ≥ 26)',
       condition: macroStress ? 'VIX < 20' : 'VIX ≥ 26',
       explanation: macroStress
-        ? 'If market fear cooled below VIX 20, macro regime pressure would revert toward neutral baseline.'
-        : 'If VIX spiked sharply above 26, elevated macro volatility would weigh more heavily on regime odds.',
+        ? 'If market fear cooled below VIX 20 and tech breadth recovered, macro regime pressure would ease.'
+        : 'If VIX spiked sharply above 26 alongside deteriorating breadth, macro volatility would weigh heavier.',
       isTaken: false,
     },
   };
 
   const trendUp =
     ind.trendStrength >= 0.2 ||
-    (ind.distSma50Pct > 1.5 && ind.distSma200Pct > 0 && ind.upVolRatio5d >= 0.5);
+    (ind.distSma50Pct > 1.5 && ind.distSma200Pct > 0 && ind.cmf20 >= 0);
   const trendDown =
     ind.trendStrength <= -0.2 ||
     (ind.distSma50Pct < -2.0 && ind.distSma20Pct < -1.0) ||
-    ind.relSector5dPct < -3.0;
+    ind.drawdown63dPct <= -15;
   const pos52wPct = Math.round(ind.pos52w * 100);
   const trendScore100 = Math.round(ind.trendStrength * 100);
 
   const step2: DecisionTreeStep = {
     id: 'PRICE_TREND',
     stepNumber: 2,
-    title: 'Historical Trend & Structure',
-    question: 'Does the multi-month trend (SMA 20/50/200 & 52W position) favor buyers?',
+    title: 'Multi-Horizon Trend & Money Flow',
+    question: 'Do SMA 20/50/200 alignment, beta-adjusted alpha, and money flow favor buyers?',
     measuredSummary: hasFullHistory
-      ? `Trend score ${trendScore100 >= 0 ? '+' : ''}${trendScore100} · ${ind.distSma50Pct >= 0 ? '+' : ''}${ind.distSma50Pct.toFixed(1)}% vs SMA-50 · 63d: ${ind.return63dPct >= 0 ? '+' : ''}${ind.return63dPct.toFixed(1)}% · 52W pos: ${pos52wPct}%`
+      ? `Trend ${trendScore100 >= 0 ? '+' : ''}${trendScore100} · 21d β-Alpha ${ind.betaAdjAlpha21dPct >= 0 ? '+' : ''}${ind.betaAdjAlpha21dPct.toFixed(1)}% · CMF-20 ${ind.cmf20 >= 0 ? '+' : ''}${ind.cmf20.toFixed(2)} · 52W pos ${pos52wPct}%`
       : `Price is ${ind.distSma20Pct >= 0 ? '+' : ''}${ind.distSma20Pct.toFixed(1)}% vs 20-day avg · ${(ind.upVolRatio5d * 100).toFixed(0)}% green-day volume`,
-    technicalDetail: `SMA20=${ind.distSma20Pct.toFixed(1)}%, SMA50=${ind.distSma50Pct.toFixed(1)}%, SMA200=${ind.distSma200Pct.toFixed(1)}%, 20/50=${ind.sma20vs50Pct.toFixed(1)}%, 63d=${ind.return63dPct.toFixed(1)}%, 52W=${pos52wPct}%, trend=${trendScore100}`,
+    technicalDetail: `SMA50=${ind.distSma50Pct.toFixed(1)}%, SMA200=${ind.distSma200Pct.toFixed(1)}%, βAlpha21=${ind.betaAdjAlpha21dPct.toFixed(1)}%, CMF20=${ind.cmf20.toFixed(2)}, DD63=${ind.drawdown63dPct.toFixed(1)}%, csMom21=${Math.round(ind.csMom21Rank * 100)}p`,
     impactPctPts: impactStep2,
     runningProbabilityPct: p2,
     sentiment: sentimentOfDelta(impactStep2),
@@ -900,68 +1032,68 @@ export function runXGBoostQuantModel(
       label: trendUp
         ? 'Constructive Multi-Month Uptrend'
         : trendDown
-          ? 'Structural Downtrend / Lagging Peers'
+          ? 'Structural Downtrend / Drawdown'
           : 'Consolidating / Balanced Trend',
       condition: trendUp
-        ? 'Positive SMA 20/50/200 alignment'
+        ? 'Positive SMA 20/50/200 & accumulation'
         : trendDown
-          ? 'Below SMA 50/200 or lagging sector'
+          ? 'Below SMA 50/200 or deep 63d drawdown'
           : 'Near key moving averages',
       explanation: trendUp
-        ? `${normalizedSym} holds constructive multi-horizon structure (${ind.distSma50Pct >= 0 ? '+' : ''}${ind.distSma50Pct.toFixed(1)}% vs SMA-50, ${pos52wPct}% of 52W range, 63d ${ind.return63dPct >= 0 ? '+' : ''}${ind.return63dPct.toFixed(1)}%), contributing ${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts.`
+        ? `${normalizedSym} holds constructive structural trend (${ind.distSma50Pct >= 0 ? '+' : ''}${ind.distSma50Pct.toFixed(1)}% vs SMA-50, 21d β-adjusted alpha ${ind.betaAdjAlpha21dPct >= 0 ? '+' : ''}${ind.betaAdjAlpha21dPct.toFixed(1)}%, CMF ${ind.cmf20 >= 0 ? '+' : ''}${ind.cmf20.toFixed(2)}), contributing ${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts.`
         : trendDown
-          ? `${normalizedSym} trades in weaker structural positioning (${ind.distSma50Pct >= 0 ? '+' : ''}${ind.distSma50Pct.toFixed(1)}% vs SMA-50, ${pos52wPct}% of 52W range, 63d ${ind.return63dPct >= 0 ? '+' : ''}${ind.return63dPct.toFixed(1)}%), adjusting odds by ${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts.`
-          : `Moving averages (20/50/200d) and 63-day momentum are balanced near equilibrium (${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts).`,
+          ? `${normalizedSym} sits in weaker structural territory (${ind.distSma50Pct >= 0 ? '+' : ''}${ind.distSma50Pct.toFixed(1)}% vs SMA-50, 63d drawdown ${ind.drawdown63dPct.toFixed(1)}%, ${pos52wPct}% of 52W range), adjusting odds by ${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts.`
+          : `Moving averages (20/50/200d), money flow (CMF ${ind.cmf20 >= 0 ? '+' : ''}${ind.cmf20.toFixed(2)}), and peer ranks are near neutral (${impactStep2 >= 0 ? '+' : ''}${impactStep2.toFixed(1)} pts).`,
       isTaken: true,
       impactPctPts: impactStep2,
     },
     alternativeBranch: {
       label: trendDown ? 'Constructive Uptrend Above SMA-50/200' : 'Structural Breakdown Below SMA-50',
-      condition: trendDown ? 'Above SMA-50 & rising 63d trend' : 'Below SMA-50 & weak 52W pos',
+      condition: trendDown ? 'Above SMA-50 & positive CMF-20' : 'Below SMA-50 & negative money flow',
       explanation: trendDown
-        ? 'Reclaiming the 50-day and 200-day moving averages with positive 63-day momentum would strengthen trend support.'
-        : 'Losing the 50-day moving average alongside fading 63-day momentum would weaken structural odds.',
+        ? 'Reclaiming the 50-day and 200-day moving averages with positive Chaikin Money Flow would strengthen structural odds.'
+        : 'Losing the 50-day moving average alongside persistent distribution would weaken trend support.',
       isTaken: false,
     },
   };
 
-  const isOversold = ind.rsi5 <= 32 || ind.zRet5 <= -1.2;
-  const isOverbought = ind.rsi5 >= 70 || ind.zRet5 >= 1.2;
+  const isOversold = ind.rsi5 <= 32 || ind.zRet5 <= -1.2 || ind.ibs <= 0.2;
+  const isOverbought = ind.rsi5 >= 70 || ind.zRet5 >= 1.2 || (ind.ibs >= 0.85 && ind.rsi5 >= 62);
   const step3: DecisionTreeStep = {
     id: 'STRETCH_CHECK',
     stepNumber: 3,
-    title: '5-Day Overbought / Oversold Check',
-    question: 'Did the price drop or rally too fast in the last 5 days?',
-    measuredSummary: `5-day move: ${ind.return5dPct >= 0 ? '+' : ''}${ind.return5dPct.toFixed(1)}% (${ind.zRet5 >= 0 ? '+' : ''}${ind.zRet5.toFixed(2)}σ) · 5-day RSI: ${ind.rsi5.toFixed(0)}`,
-    technicalDetail: `zRet5=${ind.zRet5.toFixed(2)}σ, BB%B=${(ind.bbPctB * 100).toFixed(0)}%, RSI5=${ind.rsi5.toFixed(1)}, zRet1=${ind.zRet1.toFixed(2)}σ`,
+    title: 'Short-Term Stretch & Microstructure (IBS)',
+    question: 'Did price stretch too far over 1–5 days or close at an intraday extreme?',
+    measuredSummary: `5d move ${ind.return5dPct >= 0 ? '+' : ''}${ind.return5dPct.toFixed(1)}% (${ind.zRet5 >= 0 ? '+' : ''}${ind.zRet5.toFixed(2)}σ) · RSI-5 ${ind.rsi5.toFixed(0)} · IBS ${Math.round(ind.ibs * 100)}%`,
+    technicalDetail: `zRet5=${ind.zRet5.toFixed(2)}σ, RSI5=${ind.rsi5.toFixed(1)}, IBS=${Math.round(ind.ibs * 100)}%, IBS3d=${Math.round(ind.ibs3d * 100)}%, gap=${ind.overnightGapPct.toFixed(1)}%, csMom5=${Math.round(ind.csMom5Rank * 100)}p`,
     impactPctPts: impactStep3,
     runningProbabilityPct: p3,
     sentiment: sentimentOfDelta(impactStep3),
     chosenBranch: {
       label: isOversold
-        ? 'Oversold Stretch (Snapback Zone)'
+        ? 'Oversold / Low-IBS Snapback Zone'
         : isOverbought
-          ? 'Overheated Rally (Pullback Risk)'
-          : 'Normal Price Range',
+          ? 'Overheated Rally / High-IBS Pullback Risk'
+          : 'Normal Short-Term Range',
       condition: isOversold
-        ? '5d RSI ≤ 32 or drop > 1.2σ'
+        ? 'RSI-5 ≤ 32, drop > 1.2σ, or IBS ≤ 20%'
         : isOverbought
-          ? '5d RSI ≥ 70 or jump > 1.2σ'
+          ? 'RSI-5 ≥ 70, jump > 1.2σ, or IBS ≥ 85%'
           : 'Within normal 5-day band',
       explanation: isOversold
-        ? `Because ${normalizedSym} dropped sharply over the past 5 days (RSI-5: ${ind.rsi5.toFixed(0)}), the model recognizes short-term oversold stretch (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`
+        ? `Short-term selling pushed ${normalizedSym} into oversold microstructure territory (RSI-5: ${ind.rsi5.toFixed(0)}, IBS: ${Math.round(ind.ibs * 100)}%), shifting tactical odds by ${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts.`
         : isOverbought
-          ? `After a rapid 5-day surge (RSI-5: ${ind.rsi5.toFixed(0)}), the model applies a short-term cooling adjustment (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`
-          : `Recent 5-day movement is inside normal bands, keeping mean-reversion pressure modest (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`,
+          ? `After a rapid stretch (RSI-5: ${ind.rsi5.toFixed(0)}, IBS: ${Math.round(ind.ibs * 100)}%), short-term mean-reversion adjusts odds by ${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts.`
+          : `Short-term price action and daily bar strength (IBS ${Math.round(ind.ibs * 100)}%) remain inside normal bands (${impactStep3 >= 0 ? '+' : ''}${impactStep3.toFixed(1)} pts).`,
       isTaken: true,
       impactPctPts: impactStep3,
     },
     alternativeBranch: {
-      label: isOversold ? 'Overheated Rally (RSI-5 ≥ 70)' : 'Deep Oversold Dip (RSI-5 ≤ 32)',
-      condition: isOversold ? 'RSI-5 ≥ 70' : 'RSI-5 ≤ 32',
+      label: isOversold ? 'Overheated Rally (RSI-5 ≥ 70)' : 'Deep Oversold Dip (IBS ≤ 20%)',
+      condition: isOversold ? 'RSI-5 ≥ 70' : 'RSI-5 ≤ 32 or IBS ≤ 20%',
       explanation: isOversold
-        ? 'If the stock had surged rapidly instead, short-term pullback pressure would subtract points.'
-        : 'A sharp multi-day selloff into oversold territory historically raises short-term bounce odds.',
+        ? 'If the stock had surged near session highs instead, short-term pullback pressure would subtract points.'
+        : 'A sharp multi-day selloff closing near intraday lows historically raises short-term bounce odds.',
       isTaken: false,
     },
   };
@@ -1017,24 +1149,33 @@ export function runXGBoostQuantModel(
   };
 
   const highVolFlag = highVolRegimeProbPct >= 55 || forecastVolAnnualized >= 45;
+  const volSqueezeFlag = ind.volCompression <= 0.72 && !highVolFlag;
   const step5: DecisionTreeStep = {
     id: 'SECTOR_RISK',
     stepNumber: 5,
-    title: 'Volatility, Volume & AI Lab Edge',
-    question: 'Are price swings stable or choppy, and is there an AI lab edge?',
-    measuredSummary: `Forecast swing: ${forecastVolAnnualized.toFixed(0)}%/yr · Volume today: ${ind.rvol20.toFixed(2)}x avg${benchmarkRank ? ` · #${benchmarkRank.rank} AI Model` : ''}`,
-    technicalDetail: `ATR=${ind.atr14Pct.toFixed(2)}%, vol20=${ind.realizedVol20d.toFixed(1)}%, rvol=${ind.rvol20.toFixed(2)}x, pHiVol=${highVolRegimeProbPct.toFixed(0)}%`,
+    title: 'Volatility Squeeze, Tail Risk & Volume',
+    question: 'Are swings compressing for a breakout or showing downside panic?',
+    measuredSummary: `Forecast vol ${forecastVolAnnualized.toFixed(0)}%/yr · Vol squeeze ${ind.volCompression.toFixed(2)}x · Downside vol ${ind.downsideVolRatio.toFixed(2)}x · RVOL ${ind.rvol20.toFixed(2)}x${benchmarkRank ? ` · #${benchmarkRank.rank} AI Model` : ''}`,
+    technicalDetail: `ATR=${ind.atr14Pct.toFixed(2)}%, vol20=${ind.realizedVol20d.toFixed(1)}%, comp=${ind.volCompression.toFixed(2)}x, dnVol=${ind.downsideVolRatio.toFixed(2)}x, rvol=${ind.rvol20.toFixed(2)}x, pHiVol=${highVolRegimeProbPct.toFixed(0)}%`,
     impactPctPts: impactStep5,
     runningProbabilityPct: p5,
     sentiment: sentimentOfDelta(impactStep5),
     chosenBranch: {
       label: highVolFlag
         ? 'Elevated Volatility Regime'
-        : 'Steady Volume & Volatility',
-      condition: highVolFlag ? 'High Vol Prob ≥ 55% or Vol ≥ 45%' : 'Normal Volatility Regime',
+        : volSqueezeFlag
+          ? 'Volatility Compression (Squeeze)'
+          : 'Steady Volume & Volatility',
+      condition: highVolFlag
+        ? 'High Vol Prob ≥ 55% or Vol ≥ 45%'
+        : volSqueezeFlag
+          ? '5d/60d Vol Ratio ≤ 0.72x'
+          : 'Normal Volatility Regime',
       explanation: highVolFlag
-        ? `${normalizedSym} carries ${highVolRegimeProbPct.toFixed(0)}% probability of wide price swings (~${forecastVolAnnualized.toFixed(0)}% annualized), widening the 30-day target cone (${impactStep5 >= 0 ? '+' : ''}${impactStep5.toFixed(1)} pts).`
-        : `Trading volume (${ind.rvol20.toFixed(2)}x normal) and volatility (~${forecastVolAnnualized.toFixed(0)}%/yr) remain orderly${benchmarkRank ? ` with ${benchmarkRank.modelName} ranked #${benchmarkRank.rank} on Artificial Analysis` : ''} (${impactStep5 >= 0 ? '+' : ''}${impactStep5.toFixed(1)} pts).`,
+        ? `${normalizedSym} carries ${highVolRegimeProbPct.toFixed(0)}% probability of wide swings (~${forecastVolAnnualized.toFixed(0)}% annualized, downside vol ratio ${ind.downsideVolRatio.toFixed(2)}x), widening asymmetric 30-day risk bounds (${impactStep5 >= 0 ? '+' : ''}${impactStep5.toFixed(1)} pts).`
+        : volSqueezeFlag
+          ? `5-day volatility has compressed to ${ind.volCompression.toFixed(2)}x its 60-day baseline with orderly volume (${ind.rvol20.toFixed(2)}x), signaling coiled breakout potential (${impactStep5 >= 0 ? '+' : ''}${impactStep5.toFixed(1)} pts).`
+          : `Trading volume (${ind.rvol20.toFixed(2)}x normal) and volatility (~${forecastVolAnnualized.toFixed(0)}%/yr) remain orderly${benchmarkRank ? ` with ${benchmarkRank.modelName} ranked #${benchmarkRank.rank} on Artificial Analysis` : ''} (${impactStep5 >= 0 ? '+' : ''}${impactStep5.toFixed(1)} pts).`,
       isTaken: true,
       impactPctPts: impactStep5,
     },
@@ -1042,8 +1183,8 @@ export function runXGBoostQuantModel(
       label: highVolFlag ? 'Calm Low-Volatility Regime' : 'High-Volatility Turbulence Spike',
       condition: highVolFlag ? 'Vol < 35%/yr' : 'Vol ≥ 45%/yr',
       explanation: highVolFlag
-        ? 'Quieter daily swings would tighten the expected 30-day price cone.'
-        : 'A volume spike alongside wide intraday swings would widen risk bounds.',
+        ? 'Quieter daily swings and lower downside semivolatility would tighten the expected 30-day cone.'
+        : 'A volume spike alongside wide downside swings would widen left-tail risk bounds.',
       isTaken: false,
     },
   };
@@ -1074,7 +1215,7 @@ export function runXGBoostQuantModel(
       id: 'stretch',
       label: step3.chosenBranch.label,
       plainExplanation: step3.measuredSummary,
-      valueText: `${ind.return5dPct >= 0 ? '+' : ''}${ind.return5dPct.toFixed(1)}% (5d)`,
+      valueText: `IBS ${Math.round(ind.ibs * 100)}% · ${ind.return5dPct >= 0 ? '+' : ''}${ind.return5dPct.toFixed(1)}%`,
       impactPctPts: impactStep3,
       category: 'STRETCH',
     },
@@ -1133,29 +1274,29 @@ export function runXGBoostQuantModel(
     trajectory === 'HIGH_VOLATILITY_CHURN'
       ? `Turbulent Swing Regime — ${upProbabilityPct.toFixed(0)}% Upside Odds`
       : upProbabilityPct >= 56
-        ? `Moderately Bullish Setup (${upProbabilityPct.toFixed(0)}% Upside Odds)`
+        ? `High-Conviction Bullish Setup (${upProbabilityPct.toFixed(0)}% Upside Odds)`
         : upProbabilityPct >= 53
           ? `Slight Bullish Lean (${upProbabilityPct.toFixed(0)}% Upside Odds)`
           : upProbabilityPct <= 44
-            ? `Moderately Bearish Setup (${(100 - upProbabilityPct).toFixed(0)}% Downside Odds)`
+            ? `Bearish Risk Setup (${(100 - upProbabilityPct).toFixed(0)}% Downside Odds)`
             : upProbabilityPct <= 47
               ? `Slight Bearish Lean (${(100 - upProbabilityPct).toFixed(0)}% Downside Odds)`
               : `Balanced Toss-Up (${upProbabilityPct.toFixed(0)}% Up / ${(100 - upProbabilityPct).toFixed(0)}% Down)`;
 
   const topDriver = [...allFactors].sort((a, b) => Math.abs(b.impactPctPts) - Math.abs(a.impactPctPts))[0];
-  const verdictSummary = `Starting from a ${p0.toFixed(0)}% calibrated baseline, ${steps.length} decision checkpoints move ${normalizedSym} to ${upProbabilityPct.toFixed(0)}% upside odds over the next 5 trading days. Biggest driver: ${topDriver.label} (${topDriver.impactPctPts >= 0 ? '+' : ''}${topDriver.impactPctPts.toFixed(1)} pts).`;
+  const verdictSummary = `Starting from a ${p0.toFixed(0)}% multi-horizon calibrated baseline, ${steps.length} quant checkpoints move ${normalizedSym} to ${upProbabilityPct.toFixed(0)}% synthesized upside odds (21d swing ${upProbability21dPct.toFixed(0)}% · 5d tactical ${upProbability5dPct.toFixed(0)}% · ${signalAgreementScore}% signal agreement). Biggest driver: ${topDriver.label} (${topDriver.impactPctPts >= 0 ? '+' : ''}${topDriver.impactPctPts.toFixed(1)} pts).`;
 
   const decisionTree: ExplainableDecisionTree = {
     baseProbabilityPct: p0,
     finalProbabilityPct: upProbabilityPct,
-    horizonLabel: '5-Day Direction · 30-Day Forecast Cone',
+    horizonLabel: '5D Tactical · 21D Swing · 30D Asymmetric Cone',
     verdictHeadline,
     verdictSummary,
     steps,
     bullishFactors,
     bearishFactors,
     featureAttributions,
-    trainedTrees: hasFullHistory ? dirEval.treeTraces : [],
+    trainedTrees: hasFullHistory ? dir21Eval.treeTraces : [],
   };
 
   const decisionPath = steps.map(
@@ -1186,6 +1327,10 @@ export function runXGBoostQuantModel(
     expected30dChannel,
     paperVelocityScore,
     upProbabilityPct,
+    upProbability5dPct,
+    upProbability21dPct,
+    convictionTier,
+    signalAgreementScore,
     predictedDirection,
     expectedReturn5dPct,
     expectedReturn30dPct,
@@ -1208,6 +1353,12 @@ export function runXGBoostQuantModel(
     pos52w: ind.pos52w,
     trendStrength: ind.trendStrength,
     macdHistNorm: ind.macdHistNorm,
+    ibs: ind.ibs,
+    cmf20: ind.cmf20,
+    volCompression: ind.volCompression,
+    betaAdjAlpha21d: ind.betaAdjAlpha21dPct,
+    downsideVolRatio: ind.downsideVolRatio,
+    drawdown63d: ind.drawdown63dPct,
     forecastCone,
     decisionTree,
   };
