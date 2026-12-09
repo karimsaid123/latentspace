@@ -4,7 +4,6 @@ import React, { useRef, useEffect, useLayoutEffect, useState } from 'react';
 import Link from 'next/link';
 import { Search, Bookmark, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
-import LiveClock from './LiveClock';
 import { GuardianSpirit } from './GuardianSpirit';
 import { useSavedArticles } from '@/lib/saved-storage';
 import { LastSyncedIndicator } from './LastSyncedIndicator';
@@ -22,7 +21,7 @@ export type ActiveSection =
 
 interface GlobalHeaderProps {
   active: ActiveSection;
-  /** Optional search toggle (for feed / search-enabled views) */
+  /** Optional search toggle (only shown on pages that wire it, e.g. /news) */
   onToggleSearch?: () => void;
   isSearchOpen?: boolean;
   searchQuery?: string;
@@ -71,9 +70,9 @@ export const PRIMARY_TABS: {
 ];
 
 /**
- * Sticky frosted morning-dew GlobalHeader modeled on Veld v2.1 TopBar.
- * Hosts the interactive mini GuardianSpirit medallion, spring-sliding
- * segmented navigation capsule, and ceramic dew-stone utilities.
+ * Calm, minimal sticky frosted GlobalHeader.
+ * Hosts the GuardianSpirit medallion + brand, spring-sliding segmented nav,
+ * and compact Saved + ThemeToggle utilities.
  */
 export default function GlobalHeader({
   active,
@@ -100,7 +99,6 @@ export default function GlobalHeader({
     ready: false,
   });
 
-  // Measure active tab for silky spring-sliding porcelain thumb
   useLayoutEffect(() => {
     const measure = () => {
       const el = tabRefs.current[normalizedActive];
@@ -124,7 +122,6 @@ export default function GlobalHeader({
     return () => ro.disconnect();
   }, [normalizedActive]);
 
-  // Focus search input when toggled open
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
       searchInputRef.current.focus();
@@ -172,24 +169,21 @@ export default function GlobalHeader({
 
   return (
     <header className="sticky top-0 z-30 w-full border-b border-[#18442A]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#EDF6F0]/[0.78] dark:bg-[#0B1B13]/[0.82] backdrop-blur-2xl select-none transition-colors">
-      {/* Subtle botanical progress scanline when syncing */}
       {isSyncing && (
         <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#2F6140]/15 dark:bg-[#5CC486]/15 overflow-hidden">
           <div className="h-full w-1/3 animate-scanline" />
         </div>
       )}
 
-      <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-10 py-2.5">
-        {/* ─────────────────────────────────────────────────────────────
-            1. DESKTOP / TABLET UNIFIED BAR (md and up: 768px+)
-        ───────────────────────────────────────────────────────────── */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        {/* 1. DESKTOP / TABLET UNIFIED BAR */}
         <div className="hidden md:flex items-center justify-between gap-4">
-          {/* Split Interactive Brand Lockup: Clickable Mini Spirit + Wordmark */}
+          {/* Left: Brand Lockup */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="flex h-[34px] w-[34px] items-center justify-center rounded-[11px] bg-gradient-to-b from-[#4BA5C2] via-[#3A8EA8] to-[#2F6D56] shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_4px_10px_-3px_rgba(28,84,68,0.44)] ring-1 ring-[#18442A]/[0.12] dark:ring-[#8ED29E]/[0.20]">
+            <div className="flex h-[32px] w-[32px] items-center justify-center rounded-[10px] bg-gradient-to-b from-[#4BA5C2] via-[#3A8EA8] to-[#2F6D56] shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_4px_10px_-3px_rgba(28,84,68,0.44)] ring-1 ring-[#18442A]/[0.12] dark:ring-[#8ED29E]/[0.20]">
               <GuardianSpirit
                 mood={isSyncing ? 'scanning' : 'idle'}
-                size={26}
+                size={24}
                 variant="mini"
                 interactive
               />
@@ -198,20 +192,19 @@ export default function GlobalHeader({
             <Link
               href="/"
               onClick={emitNavBreeze}
-              className="rounded-[9px] px-1 py-0.5 text-[16px] font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC] hover:opacity-80 transition-opacity whitespace-nowrap"
-              title="Latent Space — Tech Markets & Frontier AI Intelligence"
+              className="rounded-[9px] px-1 py-0.5 text-[15.5px] font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC] hover:opacity-80 transition-opacity whitespace-nowrap"
+              title="Latent Space — Tech Markets & AI Intelligence"
             >
               Latent Space
             </Link>
           </div>
 
-          {/* Center: Silky Spring-Animated Frosted Sage-Glass Segmented Rail */}
+          {/* Center: Clean Segmented Nav */}
           <nav aria-label="Primary Destinations" className="flex justify-center">
             <div
               ref={trackRef}
               className="relative inline-flex items-center rounded-[12px] border border-[#1A4B2E]/[0.08] dark:border-[#8ED29E]/[0.14] bg-[#D9EAE0]/[0.58] dark:bg-[#132B1F]/[0.82] p-[3px] shadow-[inset_0_1px_2px_rgba(18,52,32,0.04)]"
             >
-              {/* Spring-sliding luminous porcelain active thumb */}
               <div
                 aria-hidden="true"
                 style={{
@@ -234,7 +227,7 @@ export default function GlobalHeader({
                     onClick={emitNavBreeze}
                     aria-current={isActive ? 'page' : undefined}
                     title={tab.title}
-                    className={`relative z-10 inline-flex h-[30px] items-center rounded-[9px] px-3 lg:px-3.5 text-[13px] font-medium tracking-[-0.012em] transition-colors duration-200 whitespace-nowrap ${
+                    className={`relative z-10 inline-flex h-[30px] items-center rounded-[9px] px-3.5 text-[13px] font-medium tracking-[-0.012em] transition-colors duration-200 whitespace-nowrap ${
                       isActive
                         ? 'text-[#14261B] dark:text-[#F2FAF4]'
                         : 'text-[#486253] dark:text-[#9BC0A8] hover:text-[#14261B] dark:hover:text-[#EAF6EC]'
@@ -247,7 +240,7 @@ export default function GlobalHeader({
             </div>
           </nav>
 
-          {/* Right Utilities: Ceramic Dew-Stone Controls & Tabular Clock */}
+          {/* Right: Compact Saved + ThemeToggle (+ optional Search/Sync when explicitly passed) */}
           <div className="flex items-center gap-2 shrink-0">
             {onSync && (
               <div className="hidden xl:block shrink-0">
@@ -259,7 +252,7 @@ export default function GlobalHeader({
               </div>
             )}
 
-            {onToggleSearch ? (
+            {onToggleSearch && (
               <button
                 type="button"
                 onClick={onToggleSearch}
@@ -278,15 +271,6 @@ export default function GlobalHeader({
                   </>
                 )}
               </button>
-            ) : (
-              <Link
-                href="/?search=1"
-                className="veld-btn veld-btn-sm"
-                title="Search any stock ticker or company"
-              >
-                <Search className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#6EA456]" />
-                <span>Search</span>
-              </Link>
             )}
 
             <Link
@@ -298,7 +282,7 @@ export default function GlobalHeader({
                   ? 'veld-btn-primary veld-btn-sm'
                   : 'veld-btn veld-btn-sm'
               }
-              title="Open saved reading dossier"
+              title="Open saved articles"
             >
               <Bookmark
                 className={`w-3.5 h-3.5 ${
@@ -308,28 +292,24 @@ export default function GlobalHeader({
                 }`}
               />
               <span>Saved</span>
-              <span
-                className={`font-mono text-[11px] tabular-nums ${
-                  normalizedActive === 'saved'
-                    ? 'text-[#CBEAD3]'
-                    : 'text-[#4D6B59] dark:text-[#8CB89C]'
-                }`}
-              >
-                {savedCount}
-              </span>
+              {savedCount > 0 && (
+                <span
+                  className={`font-mono text-[11px] tabular-nums ${
+                    normalizedActive === 'saved'
+                      ? 'text-[#CBEAD3]'
+                      : 'text-[#4D6B59] dark:text-[#8CB89C]'
+                  }`}
+                >
+                  {savedCount}
+                </span>
+              )}
             </Link>
 
             <ThemeToggle />
-
-            <div className="hidden xl:flex items-center pl-2.5 ml-0.5 border-l border-[#18442A]/[0.12] dark:border-[#8ED29E]/[0.16] font-mono text-[12px] font-medium tabular-nums text-[#3D5546] dark:text-[#A7C8B2] shrink-0">
-              <LiveClock />
-            </div>
           </div>
         </div>
 
-        {/* ─────────────────────────────────────────────────────────────
-            2. MOBILE UNIFIED BAR (< md: under 768px)
-        ───────────────────────────────────────────────────────────── */}
+        {/* 2. MOBILE UNIFIED BAR */}
         <div className="md:hidden">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 shrink-0">
@@ -351,7 +331,7 @@ export default function GlobalHeader({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              {onToggleSearch ? (
+              {onToggleSearch && (
                 <button
                   type="button"
                   onClick={onToggleSearch}
@@ -364,14 +344,6 @@ export default function GlobalHeader({
                 >
                   {isSearchOpen ? <X className="w-3.5 h-3.5" /> : <Search className="w-3.5 h-3.5" />}
                 </button>
-              ) : (
-                <Link
-                  href="/?search=1"
-                  className="veld-btn veld-btn-sm !px-2.5"
-                  aria-label="Search tickers"
-                >
-                  <Search className="w-3.5 h-3.5" />
-                </Link>
               )}
 
               <Link
@@ -383,10 +355,12 @@ export default function GlobalHeader({
                     ? 'veld-btn-primary veld-btn-sm !px-2.5'
                     : 'veld-btn veld-btn-sm !px-2.5'
                 }
-                title="Saved dossier"
+                title="Saved articles"
               >
                 <Bookmark className="w-3.5 h-3.5 text-[#C47A1E] dark:text-[#E5B24C]" />
-                <span className="font-mono text-[11px] tabular-nums">{savedCount}</span>
+                {savedCount > 0 && (
+                  <span className="font-mono text-[11px] tabular-nums">{savedCount}</span>
+                )}
               </Link>
 
               <ThemeToggle />
@@ -419,9 +393,7 @@ export default function GlobalHeader({
           </nav>
         </div>
 
-        {/* ─────────────────────────────────────────────────────────────
-            3. OPTIONAL INLINE SEARCH BAR (Frosted Dew Glass)
-        ───────────────────────────────────────────────────────────── */}
+        {/* 3. OPTIONAL INLINE SEARCH BAR */}
         {isSearchOpen && onSearch && (
           <div className="mt-2.5 flex items-center justify-between gap-3 rounded-[12px] border border-[#18442A]/[0.12] dark:border-[#8ED29E]/[0.18] bg-white/[0.85] dark:bg-[#11271C]/[0.88] px-3.5 py-2 shadow-xs veld-view-enter">
             <Search className="w-4 h-4 text-[#4D6B59] dark:text-[#8CB89C] shrink-0" />
@@ -446,9 +418,7 @@ export default function GlobalHeader({
           </div>
         )}
 
-        {/* ─────────────────────────────────────────────────────────────
-            4. SUB-NAVIGATION CHILDREN (e.g. News Lab / Type Filters)
-        ───────────────────────────────────────────────────────────── */}
+        {/* 4. SUB-NAVIGATION CHILDREN */}
         {children}
       </div>
     </header>
