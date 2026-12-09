@@ -487,33 +487,33 @@ export default function BenchmarksPage() {
         ───────────────────────────────────────────────────────────── */}
         {activeTab === 'charts' && (
           <div className="space-y-6 veld-view-enter">
-            {/* Deep Velvet Pine Speed vs. Intelligence Pareto Frontier */}
+            {/* Speed vs. Intelligence Pareto Frontier */}
             <div className="veld-instrument p-4 sm:p-7 min-w-0 overflow-hidden">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
-                  <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-[#EAF6EC]">
+                  <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
                     Speed vs. Intelligence
                   </h2>
-                  <p className="text-[12.5px] text-[#8CB89C]">
+                  <p className="text-[12.5px] text-[#4D6B59] dark:text-[#8CB89C]">
                     Top-right models deliver both high reasoning scores and fast output. Tap any node to inspect.
                   </p>
                 </div>
               </div>
 
-              <div className="relative w-full h-[320px] sm:h-[390px] rounded-[14px] border border-[#8ED29E]/[0.14] bg-[#0B1912]/70 p-3 sm:p-4 overflow-hidden">
-                <div className="absolute top-0 bottom-0 left-1/2 w-px border-r border-dashed border-[#8ED29E]/[0.18]" />
-                <div className="absolute left-0 right-0 top-1/2 h-px border-b border-dashed border-[#8ED29E]/[0.18]" />
+              <div className="relative w-full h-[320px] sm:h-[390px] rounded-[14px] border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.14] bg-[#F7FBF8] dark:bg-[#0B1912]/70 p-3 sm:p-4 overflow-hidden">
+                <div className="absolute top-0 bottom-0 left-1/2 w-px border-r border-dashed border-[#163E26]/[0.13] dark:border-[#8ED29E]/[0.18]" />
+                <div className="absolute left-0 right-0 top-1/2 h-px border-b border-dashed border-[#163E26]/[0.13] dark:border-[#8ED29E]/[0.18]" />
 
-                <div className="absolute top-3 left-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#8CB89C]/75">
+                <div className="absolute top-3 left-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#5C7566]/85 dark:text-[#8CB89C]/75">
                   High Intelligence
                 </div>
-                <div className="absolute top-3 right-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#72C8A4] text-right">
+                <div className="absolute top-3 right-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#1E7A48] dark:text-[#72C8A4] text-right font-semibold">
                   Smart &amp; Fast
                 </div>
-                <div className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#8CB89C]/65">
+                <div className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#5C7566]/75 dark:text-[#8CB89C]/65">
                   Specialized
                 </div>
-                <div className="absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#8CB89C]/75 text-right">
+                <div className="absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.06em] text-[#5C7566]/85 dark:text-[#8CB89C]/75 text-right">
                   Fast &amp; Lightweight
                 </div>
 
@@ -592,10 +592,10 @@ export default function BenchmarksPage() {
                         }`}
                       >
                         <div
-                          className={`w-7 h-7 rounded-[9px] border flex items-center justify-center p-1 bg-[#F7FCF8] shadow-md transition-all ${
+                          className={`w-7 h-7 rounded-[9px] border flex items-center justify-center p-1 bg-white dark:bg-[#F7FCF8] shadow-sm transition-all ${
                             isSelected
-                              ? 'ring-2 ring-[#6EA456] border-[#6EA456]'
-                              : 'border-[#8ED29E]/40'
+                              ? 'ring-2 ring-[#2C734B] dark:ring-[#6EA456] border-[#2C734B] dark:border-[#6EA456]'
+                              : 'border-[#163E26]/16 dark:border-[#8ED29E]/40'
                           }`}
                         >
                           <CompanyLogo brandId={brand.id} className="w-4 h-4" />
@@ -606,9 +606,9 @@ export default function BenchmarksPage() {
                             isSelected ? 'flex' : 'hidden group-hover:flex'
                           } flex-col items-center pointer-events-none z-50 whitespace-nowrap animate-fade-in`}
                         >
-                          <div className="rounded-[10px] bg-[#132B1F] text-[#EAF6EC] border border-[#8ED29E]/30 px-3 py-1.5 shadow-canopy flex flex-col gap-0.5">
+                          <div className="rounded-[10px] bg-white dark:bg-[#132B1F] text-[#14261B] dark:text-[#EAF6EC] border border-[#163E26]/16 dark:border-[#8ED29E]/30 px-3 py-1.5 shadow-lg flex flex-col gap-0.5">
                             <span className="text-[11.5px] font-semibold">{m.name}</span>
-                            <div className="flex items-center gap-2 font-mono tabular-nums text-[10.5px] text-[#B7D3BF]">
+                            <div className="flex items-center gap-2 font-mono tabular-nums text-[10.5px] text-[#4D6B59] dark:text-[#B7D3BF]">
                               <span>IQ {m.evaluations.intelligenceIndex}</span>
                               <span>·</span>
                               <span>{m.evaluations.speedTokensPerSecond} tok/s</span>
@@ -619,7 +619,7 @@ export default function BenchmarksPage() {
                         </div>
 
                         <span
-                          className={`absolute ${labelClass} font-mono text-[9.5px] text-[#CBEAD3]/90 whitespace-nowrap bg-[#0B1912]/80 px-1.5 rounded-[4px] pointer-events-none`}
+                          className={`absolute ${labelClass} font-mono text-[9.5px] text-[#284031] dark:text-[#CBEAD3]/90 whitespace-nowrap bg-white/90 dark:bg-[#0B1912]/80 border border-[#163E26]/10 dark:border-transparent px-1.5 rounded-[4px] pointer-events-none`}
                         >
                           {m.slug.split('-')[0]}
                         </span>
@@ -629,7 +629,7 @@ export default function BenchmarksPage() {
                 })()}
               </div>
 
-              <div className="flex flex-wrap justify-between items-center pt-3.5 gap-3 font-mono text-[11px] text-[#8CB89C]">
+              <div className="flex flex-wrap justify-between items-center pt-3.5 gap-3 font-mono text-[11px] text-[#4D6B59] dark:text-[#8CB89C]">
                 <span>X-Axis: Output speed (tok/s) →</span>
                 <span>↑ Y-Axis: Intelligence score</span>
               </div>

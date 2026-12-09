@@ -50,18 +50,21 @@ function formatRiskBadge(riskLevel: string): {
   if (upper.includes('LOW')) {
     return {
       label: 'Low Risk',
-      classes: 'border-[#5CC486]/35 bg-[#1B422A]/80 text-[#7CE0A1]',
+      classes:
+        'border-[#2C734B]/24 bg-[#E2F5E9]/85 text-[#1B5736] dark:border-[#5CC486]/35 dark:bg-[#1B422A]/80 dark:text-[#7CE0A1]',
     };
   }
   if (upper.includes('HIGH') || upper.includes('ELEVATED')) {
     return {
       label: 'High Risk',
-      classes: 'border-[#E67658]/35 bg-[#3B1E17]/80 text-[#F4A58E]',
+      classes:
+        'border-[#C24B30]/24 bg-[#FDF1EC]/90 text-[#96341E] dark:border-[#E67658]/35 dark:bg-[#3B1E17]/80 dark:text-[#F4A58E]',
     };
   }
   return {
     label: 'Moderate Risk',
-    classes: 'border-[#E5B24C]/35 bg-[#362812]/80 text-[#F7DF9F]',
+    classes:
+      'border-[#C47A1E]/25 bg-[#FDF5E5]/90 text-[#8E540E] dark:border-[#E5B24C]/35 dark:bg-[#362812]/80 dark:text-[#F7DF9F]',
   };
 }
 
@@ -503,14 +506,14 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                     <>
                       <div className="space-y-4">
                         {/* Header + Conviction & Risk Pills */}
-                        <div className="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-[#8ED29E]/[0.14]">
-                          <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#EAF6EC]">
+                        <div className="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
+                          <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#14261B] dark:text-[#EAF6EC]">
                             AI Outlook
                           </h2>
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {pred.convictionTier === 'HIGH' && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] border border-[#72C8A4]/40 bg-[#1B4930]/85 text-[#A4F0C0] text-[11px] font-semibold">
-                                <Sparkles className="w-3 h-3 text-[#E5B24C]" />
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] border border-[#2C734B]/26 bg-[#E2F5E9]/85 text-[#1B5736] dark:border-[#72C8A4]/40 dark:bg-[#1B4930]/85 dark:text-[#A4F0C0] text-[11px] font-semibold">
+                                <Sparkles className="w-3 h-3 text-[#C47A1E] dark:text-[#E5B24C]" />
                                 <span>High Conviction</span>
                               </span>
                             )}
@@ -527,10 +530,10 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                         <div
                           className={`p-4 rounded-[14px] border ${
                             dir === 'UP'
-                              ? 'border-[#5CC486]/35 bg-[#1B422A]/75 text-[#7CE0A1]'
+                              ? 'border-[#2C734B]/22 bg-[#E9F7EE]/85 text-[#1B5736] dark:border-[#5CC486]/35 dark:bg-[#1B422A]/75 dark:text-[#7CE0A1]'
                               : dir === 'DOWN'
-                                ? 'border-[#E67658]/35 bg-[#3B1E17]/75 text-[#F4A58E]'
-                                : 'border-[#58B4D4]/35 bg-[#163442]/75 text-[#9DD7EC]'
+                                ? 'border-[#C24B30]/22 bg-[#FDF2EE]/90 text-[#96341E] dark:border-[#E67658]/35 dark:bg-[#3B1E17]/75 dark:text-[#F4A58E]'
+                                : 'border-[#297B9F]/22 bg-[#EAF5FA]/85 text-[#1D5A76] dark:border-[#58B4D4]/35 dark:bg-[#163442]/75 dark:text-[#9DD7EC]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -546,7 +549,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                                 <div className="text-[19px] font-semibold leading-none tracking-[-0.02em]">
                                   {verdictLabel}
                                 </div>
-                                <div className="font-mono text-[12px] tabular-nums text-[#CBEAD3]/85 mt-1">
+                                <div className="font-mono text-[12px] tabular-nums text-[#3D5546] dark:text-[#CBEAD3]/85 mt-1">
                                   {exp30d >= 0 ? '+' : ''}
                                   {exp30d.toFixed(1)}% expected in 30 days
                                 </div>
@@ -556,29 +559,29 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
 
                           {/* Simple Probability Bar */}
                           <div className="mt-3.5 space-y-1.5">
-                            <div className="relative h-2 w-full rounded-full bg-[#08150E]/85 overflow-hidden">
+                            <div className="relative h-2 w-full rounded-full bg-[#163E26]/[0.11] dark:bg-[#08150E]/85 overflow-hidden">
                               <div
                                 className={`h-full rounded-full ${
                                   dir === 'UP'
-                                    ? 'bg-[#5CC486]'
+                                    ? 'bg-[#2C734B] dark:bg-[#5CC486]'
                                     : dir === 'DOWN'
-                                      ? 'bg-[#E67658]'
-                                      : 'bg-[#58B4D4]'
+                                      ? 'bg-[#C24B30] dark:bg-[#E67658]'
+                                      : 'bg-[#297B9F] dark:bg-[#58B4D4]'
                                 }`}
                                 style={{ width: `${Math.min(98, Math.max(2, upProb))}%` }}
                               />
                               <div
-                                className="absolute top-0 bottom-0 w-0.5 bg-[#EAF6EC]/50"
+                                className="absolute top-0 bottom-0 w-0.5 bg-[#14261B]/30 dark:bg-[#EAF6EC]/50"
                                 style={{ left: '50%' }}
                               />
                             </div>
-                            <div className="flex justify-between font-mono text-[11px] tabular-nums text-[#CBEAD3]/85">
+                            <div className="flex justify-between font-mono text-[11px] tabular-nums text-[#3D5546] dark:text-[#CBEAD3]/85">
                               <span>{Math.round(upProb)}% up chance</span>
                               <span>{Math.round(100 - upProb)}% down</span>
                             </div>
                             {pred.upProbability5dPct !== undefined &&
                               pred.upProbability21dPct !== undefined && (
-                                <div className="pt-1 text-[11px] text-[#B5D6C0]/80 font-mono tabular-nums">
+                                <div className="pt-1 text-[11px] text-[#4D6B59] dark:text-[#B5D6C0]/80 font-mono tabular-nums">
                                   Short-term (5d): {Math.round(pred.upProbability5dPct)}% up ·
                                   1-Month (21d): {Math.round(pred.upProbability21dPct)}% up
                                 </div>
@@ -588,39 +591,43 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
 
                         {/* 30-Day Price Target */}
                         {ch && (
-                          <div className="p-4 rounded-[14px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 space-y-2.5">
+                          <div className="p-4 rounded-[14px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7]/90 dark:bg-[#0B1B13]/65 space-y-2.5">
                             <div className="flex items-baseline justify-between gap-2">
-                              <span className="text-[12px] text-[#9BC0A8]">
+                              <span className="text-[12px] text-[#4D6B59] dark:text-[#9BC0A8]">
                                 30-Day Price Target
                               </span>
-                              <span className="font-mono text-[22px] font-semibold tabular-nums text-[#E5B24C]">
+                              <span className="font-mono text-[22px] font-semibold tabular-nums text-[#B86D14] dark:text-[#E5B24C]">
                                 ${ch.base.toFixed(2)}
                               </span>
                             </div>
 
-                            <div className="relative h-2 rounded-full bg-[#1C3B2B]">
+                            <div className="relative h-2 rounded-full bg-[#DCEAE1] dark:bg-[#1C3B2B]">
                               <div
-                                className="absolute top-1/2 -translate-y-1/2 w-2.5 h-3.5 rounded-sm bg-[#E5B24C] border border-[#0B1B13]"
+                                className="absolute top-1/2 -translate-y-1/2 w-2.5 h-3.5 rounded-sm bg-[#C47A1E] dark:bg-[#E5B24C] border border-white dark:border-[#0B1B13]"
                                 style={{ left: `calc(${curPos}% - 5px)` }}
                               />
                             </div>
 
                             <div className="flex justify-between font-mono text-[11.5px] tabular-nums">
-                              <span className="text-[#E67658]">Low ${ch.low.toFixed(0)}</span>
-                              <span className="text-[#EAF6EC]">
+                              <span className="text-[#C24B30] dark:text-[#E67658]">
+                                Low ${ch.low.toFixed(0)}
+                              </span>
+                              <span className="text-[#14261B] dark:text-[#EAF6EC]">
                                 Now ${stock.currentPrice.toFixed(0)}
                               </span>
-                              <span className="text-[#5CC486]">High ${ch.high.toFixed(0)}</span>
+                              <span className="text-[#2C734B] dark:text-[#5CC486]">
+                                High ${ch.high.toFixed(0)}
+                              </span>
                             </div>
                           </div>
                         )}
 
                         {/* Plain-English Summary */}
                         <div className="pt-1">
-                          <span className="text-[12px] font-medium text-[#9BC0A8] block mb-1.5">
+                          <span className="text-[12px] font-medium text-[#4D6B59] dark:text-[#9BC0A8] block mb-1.5">
                             Summary
                           </span>
-                          <p className="text-[13px] text-[#D7ECDC] leading-relaxed">
+                          <p className="text-[13px] text-[#284031] dark:text-[#D7ECDC] leading-relaxed">
                             {pred.thesis}
                           </p>
                         </div>
@@ -634,7 +641,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                             .getElementById('advanced-model-details')
                             ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }}
-                        className="w-full text-center text-[12px] font-medium text-[#8CB89C] hover:text-[#EAF6EC] pt-3 border-t border-[#8ED29E]/[0.12] transition-colors cursor-pointer"
+                        className="w-full text-center text-[12px] font-medium text-[#4D6B59] hover:text-[#14261B] dark:text-[#8CB89C] dark:hover:text-[#EAF6EC] pt-3 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.12] transition-colors cursor-pointer"
                       >
                         See how the AI calculated this ↓
                       </button>

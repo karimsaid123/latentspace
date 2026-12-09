@@ -56,8 +56,8 @@ function BinaryTreeNodeView({
       <div
         className={`p-2.5 rounded-[11px] border text-center font-mono text-[10.5px] tabular-nums transition-all ${
           onActivePath
-            ? 'border-[#E5B24C]/60 bg-[#E5B24C]/18 text-[#F8E7B4] font-semibold ring-1 ring-[#E5B24C]/30'
-            : 'border-[#8ED29E]/14 bg-[#0B1B13]/60 text-[#7EA38D] opacity-60'
+            ? 'border-[#C47A1E]/45 bg-[#FDF5E5] text-[#8E540E] font-semibold ring-1 ring-[#C47A1E]/25 dark:border-[#E5B24C]/60 dark:bg-[#E5B24C]/18 dark:text-[#F8E7B4] dark:ring-[#E5B24C]/30'
+            : 'border-[#163E26]/12 bg-[#F5FAF7] text-[#647C6D] opacity-65 dark:border-[#8ED29E]/14 dark:bg-[#0B1B13]/60 dark:text-[#7EA38D]'
         }`}
       >
         <div className="text-[9px] uppercase tracking-wider">
@@ -79,22 +79,22 @@ function BinaryTreeNodeView({
       <div
         className={`w-full max-w-[260px] p-2.5 rounded-[12px] border text-center font-mono text-[10.5px] tabular-nums ${
           onActivePath
-            ? 'border-[#8ED29E]/35 bg-[#163626]/90 text-[#EAF6EC] shadow-xs'
-            : 'border-[#8ED29E]/12 bg-[#0B1B13]/60 text-[#7EA38D] opacity-60'
+            ? 'border-[#2C734B]/28 bg-white text-[#14261B] shadow-xs dark:border-[#8ED29E]/35 dark:bg-[#163626]/90 dark:text-[#EAF6EC]'
+            : 'border-[#163E26]/10 bg-[#F5FAF7] text-[#647C6D] opacity-65 dark:border-[#8ED29E]/12 dark:bg-[#0B1B13]/60 dark:text-[#7EA38D]'
         }`}
       >
         {isRoot && (
-          <span className="text-[8.5px] uppercase tracking-widest text-[#E5B24C] font-semibold block mb-0.5">
+          <span className="text-[8.5px] uppercase tracking-widest text-[#B86D14] dark:text-[#E5B24C] font-semibold block mb-0.5">
             Root Split
           </span>
         )}
         <div className="font-sans font-semibold text-[11.5px] truncate">
           {node.humanLabel || node.featureKey}
         </div>
-        <div className="text-[10px] text-[#9BC0A8] mt-0.5">
+        <div className="text-[10px] text-[#4D6B59] dark:text-[#9BC0A8] mt-0.5">
           Split ≤ {formatThresholdVal(node.featureKey, node.threshold)}
           {onActivePath && node.actualValue !== undefined && (
-            <span className="block text-[9.5px] font-semibold text-[#E5B24C] mt-0.5">
+            <span className="block text-[9.5px] font-semibold text-[#B86D14] dark:text-[#E5B24C] mt-0.5">
               Actual: {formatThresholdVal(node.featureKey, node.actualValue)}
             </span>
           )}
@@ -102,16 +102,16 @@ function BinaryTreeNodeView({
       </div>
 
       {/* Connector lines */}
-      <div className="w-px h-3 bg-[#8ED29E]/25" />
-      <div className="w-3/4 h-px bg-[#8ED29E]/25" />
+      <div className="w-px h-3 bg-[#163E26]/20 dark:bg-[#8ED29E]/25" />
+      <div className="w-3/4 h-px bg-[#163E26]/20 dark:bg-[#8ED29E]/25" />
 
       <div className="grid grid-cols-2 gap-2.5 w-full pt-2">
         <div className="flex flex-col items-center">
           <span
             className={`text-[8.5px] font-mono font-semibold px-2 py-0.5 mb-1.5 rounded-[6px] border ${
               onActivePath && wentLeft
-                ? 'border-[#E5B24C]/55 bg-[#E5B24C]/18 text-[#F8E7B4]'
-                : 'border-[#8ED29E]/15 text-[#7EA38D]'
+                ? 'border-[#C47A1E]/45 bg-[#FDF5E5] text-[#8E540E] dark:border-[#E5B24C]/55 dark:bg-[#E5B24C]/18 dark:text-[#F8E7B4]'
+                : 'border-[#163E26]/14 text-[#647C6D] dark:border-[#8ED29E]/15 dark:text-[#7EA38D]'
             }`}
           >
             YES (≤)
@@ -123,8 +123,8 @@ function BinaryTreeNodeView({
           <span
             className={`text-[8.5px] font-mono font-semibold px-2 py-0.5 mb-1.5 rounded-[6px] border ${
               onActivePath && wentRight
-                ? 'border-[#E5B24C]/55 bg-[#E5B24C]/18 text-[#F8E7B4]'
-                : 'border-[#8ED29E]/15 text-[#7EA38D]'
+                ? 'border-[#C47A1E]/45 bg-[#FDF5E5] text-[#8E540E] dark:border-[#E5B24C]/55 dark:bg-[#E5B24C]/18 dark:text-[#F8E7B4]'
+                : 'border-[#163E26]/14 text-[#647C6D] dark:border-[#8ED29E]/15 dark:text-[#7EA38D]'
             }`}
           >
             NO (&gt;)
@@ -641,35 +641,35 @@ export default function DecisionTreeVisualizer({
           </div>
         </div>
       ) : (
-        /* TECHNICAL VIEW: Deep Velvet Pine Instrument Panels */
+        /* TECHNICAL VIEW: Clean Frosted White Instrument Panels (Dark Pine in Dark Mode) */
         <div className="pt-5 space-y-5 veld-view-enter">
           {/* 1. Out-of-Sample Walk-Forward Scorecard */}
           {modelValidation && (
             <div className="veld-instrument p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#8ED29E]/[0.14] flex-wrap">
-                <span className="flex items-center gap-2 text-[13px] font-semibold text-[#EAF6EC]">
-                  <ShieldCheck className="w-4 h-4 text-[#5CC486]" />
+              <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] flex-wrap">
+                <span className="flex items-center gap-2 text-[13px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                  <ShieldCheck className="w-4 h-4 text-[#2C734B] dark:text-[#5CC486]" />
                   <span>4-Fold Purged Walk-Forward Validation ({modelValidation.modelVersion})</span>
                 </span>
-                <span className="font-mono text-[11px] tabular-nums text-[#8CB89C]">
+                <span className="font-mono text-[11px] tabular-nums text-[#4D6B59] dark:text-[#8CB89C]">
                   {modelValidation.trainingSamples.toLocaleString()} train ·{' '}
                   {modelValidation.validationSamples.toLocaleString()} OOS rows
                 </span>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 font-mono tabular-nums">
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                <div className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7] dark:bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#4D6B59] dark:text-[#8CB89C] uppercase block truncate">
                     21D ROC-AUC
                   </span>
-                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {modelValidation.direction21dRocAuc !== undefined
                       ? modelValidation.direction21dRocAuc.toFixed(3)
                       : modelValidation.oosRocAuc !== undefined
                         ? modelValidation.oosRocAuc.toFixed(3)
                         : `${modelValidation.directionOosAccuracyPct.toFixed(1)}%`}
                   </span>
-                  <span className="text-[10px] text-[#5CC486] block truncate">
+                  <span className="text-[10px] text-[#1E7A48] dark:text-[#5CC486] block truncate">
                     {modelValidation.direction21dOosAccuracyPct !== undefined
                       ? `21D Acc ${modelValidation.direction21dOosAccuracyPct.toFixed(1)}%`
                       : `vs ${modelValidation.oldHeuristicOosAccuracyPct.toFixed(1)}% legacy`}
@@ -677,20 +677,20 @@ export default function DecisionTreeVisualizer({
                 </div>
 
                 <div
-                  className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0"
+                  className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7] dark:bg-[#0B1B13]/65 min-w-0"
                   title={TECHNICAL_INDICATOR_GLOSSARY['Brier Score']}
                 >
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                  <span className="text-[9.5px] text-[#4D6B59] dark:text-[#8CB89C] uppercase block truncate">
                     21D Brier
                   </span>
-                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {(
                       modelValidation.direction21dBrierScore ??
                       modelValidation.calibratedBrierScore ??
                       modelValidation.brierScore
                     ).toFixed(4)}
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                  <span className="text-[10px] text-[#4D6B59] dark:text-[#8CB89C] block truncate">
                     base{' '}
                     {(
                       modelValidation.direction21dBaselineBrierScore ??
@@ -699,26 +699,26 @@ export default function DecisionTreeVisualizer({
                   </span>
                 </div>
 
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                <div className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7] dark:bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#4D6B59] dark:text-[#8CB89C] uppercase block truncate">
                     5D Calib. Error
                   </span>
-                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {modelValidation.calibrationEce !== undefined
                       ? `ECE ${(modelValidation.calibrationEce * 100).toFixed(1)}%`
                       : `${modelValidation.directionOosAccuracyPct.toFixed(1)}%`}
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                  <span className="text-[10px] text-[#4D6B59] dark:text-[#8CB89C] block truncate">
                     5D Brier{' '}
                     {(modelValidation.calibratedBrierScore ?? modelValidation.brierScore).toFixed(4)}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                <div className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7] dark:bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#4D6B59] dark:text-[#8CB89C] uppercase block truncate">
                     Rank IC
                   </span>
-                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {(() => {
                       const ic =
                         modelValidation.oosInformationCoefficient21d ??
@@ -728,60 +728,60 @@ export default function DecisionTreeVisualizer({
                         : `${modelValidation.alphaOosAccuracyPct.toFixed(1)}%`;
                     })()}
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                  <span className="text-[10px] text-[#4D6B59] dark:text-[#8CB89C] block truncate">
                     Alpha {modelValidation.alphaOosAccuracyPct.toFixed(1)}%
                   </span>
                 </div>
 
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                <div className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7] dark:bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#4D6B59] dark:text-[#8CB89C] uppercase block truncate">
                     Net L/S Sharpe
                   </span>
-                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {modelValidation.oosSharpeLongShort !== undefined
                       ? `${modelValidation.oosSharpeLongShort >= 0 ? '+' : ''}${modelValidation.oosSharpeLongShort.toFixed(2)}`
                       : '—'}
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                  <span className="text-[10px] text-[#4D6B59] dark:text-[#8CB89C] block truncate">
                     Net of 5 bps cost
                   </span>
                 </div>
 
                 <div
-                  className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0"
+                  className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7] dark:bg-[#0B1B13]/65 min-w-0"
                   title={TECHNICAL_INDICATOR_GLOSSARY['Forecast Cone (80%)']}
                 >
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                  <span className="text-[9.5px] text-[#4D6B59] dark:text-[#8CB89C] uppercase block truncate">
                     80% Target Hit
                   </span>
-                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {modelValidation.channel80CoveragePct.toFixed(1)}%
                   </span>
-                  <span className="text-[10px] text-[#5CC486] block truncate">
+                  <span className="text-[10px] text-[#1E7A48] dark:text-[#5CC486] block truncate">
                     vs {modelValidation.oldChannelCoveragePct.toFixed(1)}% legacy
                   </span>
                 </div>
 
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                <div className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7] dark:bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#4D6B59] dark:text-[#8CB89C] uppercase block truncate">
                     Vol Regime OOS
                   </span>
-                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {modelValidation.volRegimeOosAccuracyPct.toFixed(1)}%
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                  <span className="text-[10px] text-[#4D6B59] dark:text-[#8CB89C] block truncate">
                     R² = {modelValidation.volRegressorOosR2.toFixed(3)}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                <div className="p-3 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#F5FAF7] dark:bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#4D6B59] dark:text-[#8CB89C] uppercase block truncate">
                     Architecture
                   </span>
-                  <span className="text-[15px] sm:text-[16px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[15px] sm:text-[16px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
                     {modelValidation.featureCount ?? 38}α / 5 heads
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                  <span className="text-[10px] text-[#4D6B59] dark:text-[#8CB89C] block truncate">
                     {modelValidation.universeTickerCount ?? 64}-ticker universe
                   </span>
                 </div>
@@ -792,14 +792,14 @@ export default function DecisionTreeVisualizer({
           {/* 2. Exact Calibrated Saabas Attribution Table */}
           <div className="veld-instrument p-4 sm:p-5">
             <div
-              className="flex items-center justify-between pb-3 mb-3 border-b border-[#8ED29E]/[0.14] flex-wrap gap-2"
+              className="flex items-center justify-between pb-3 mb-3 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] flex-wrap gap-2"
               title={TECHNICAL_INDICATOR_GLOSSARY['Saabas Attribution']}
             >
-              <span className="flex items-center gap-2 text-[13px] font-semibold text-[#EAF6EC]">
-                <BarChart2 className="w-4 h-4 text-[#E5B24C]" />
+              <span className="flex items-center gap-2 text-[13px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                <BarChart2 className="w-4 h-4 text-[#C47A1E] dark:text-[#E5B24C]" />
                 <span>Calibrated Saabas Tree-Path Attributions</span>
               </span>
-              <span className="font-mono text-[10.5px] text-[#8CB89C]">
+              <span className="font-mono text-[10.5px] text-[#4D6B59] dark:text-[#8CB89C]">
                 Zero-drift sum matches final probability
               </span>
             </div>
@@ -807,29 +807,36 @@ export default function DecisionTreeVisualizer({
             <div className="overflow-x-auto veld-scroll">
               <table className="w-full text-left text-[12px] font-mono tabular-nums border-collapse">
                 <thead>
-                  <tr className="border-b border-[#8ED29E]/[0.14] text-[10px] text-[#8CB89C] uppercase">
+                  <tr className="border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] text-[10px] text-[#5C7566] dark:text-[#8CB89C] uppercase">
                     <th className="py-2 pr-3 font-medium">Feature</th>
                     <th className="py-2 pr-3 font-medium">Measured</th>
                     <th className="py-2 pr-3 text-right font-medium">Log-Odds Δ</th>
                     <th className="py-2 text-right font-medium">Odds Shift</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#8ED29E]/[0.10]">
+                <tbody className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.10]">
                   {tree.featureAttributions.map((fa) => (
-                    <tr key={fa.key} className="hover:bg-[#1B422A]/35 transition-colors">
-                      <td className="py-2 pr-3 font-sans font-medium text-[#EAF6EC]">{fa.label}</td>
-                      <td className="py-2 pr-3 text-[#B7D3BF]">{fa.valueFormatted}</td>
-                      <td className="py-2 pr-3 text-right text-[#CBEAD3]">
+                    <tr
+                      key={fa.key}
+                      className="hover:bg-[#EDF6F0]/70 dark:hover:bg-[#1B422A]/35 transition-colors"
+                    >
+                      <td className="py-2 pr-3 font-sans font-medium text-[#14261B] dark:text-[#EAF6EC]">
+                        {fa.label}
+                      </td>
+                      <td className="py-2 pr-3 text-[#4D6B59] dark:text-[#B7D3BF]">
+                        {fa.valueFormatted}
+                      </td>
+                      <td className="py-2 pr-3 text-right text-[#284031] dark:text-[#CBEAD3]">
                         {fa.logOddsImpact >= 0 ? '+' : ''}
                         {fa.logOddsImpact.toFixed(4)}
                       </td>
                       <td
                         className={`py-2 text-right font-semibold ${
                           fa.pctPtsImpact > 0.05
-                            ? 'text-[#5CC486]'
+                            ? 'text-[#1E7A48] dark:text-[#5CC486]'
                             : fa.pctPtsImpact < -0.05
-                              ? 'text-[#E67658]'
-                              : 'text-[#8CB89C]'
+                              ? 'text-[#C24B30] dark:text-[#E67658]'
+                              : 'text-[#5C7566] dark:text-[#8CB89C]'
                         }`}
                       >
                         {formatImpactPts(fa.pctPtsImpact)}
@@ -844,9 +851,9 @@ export default function DecisionTreeVisualizer({
           {/* 3. Interactive Trained Binary XGBoost Tree Diagrams */}
           {tree.trainedTrees.length > 0 ? (
             <div className="veld-instrument p-4 sm:p-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 mb-4 border-b border-[#8ED29E]/[0.14]">
-                <div className="flex items-center gap-2 text-[13px] font-semibold text-[#EAF6EC]">
-                  <Cpu className="w-4 h-4 text-[#58B4D4]" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 mb-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
+                <div className="flex items-center gap-2 text-[13px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                  <Cpu className="w-4 h-4 text-[#297B9F] dark:text-[#58B4D4]" />
                   <span>Top Contributing Trained XGBoost Trees (Depth 2)</span>
                 </div>
 
@@ -864,8 +871,8 @@ export default function DecisionTreeVisualizer({
                       onClick={() => setSelectedTreeIdx(idx)}
                       className={`shrink-0 veld-btn-pine !h-8 sm:!h-7 !px-2.5 font-mono text-[10.5px] tabular-nums ${
                         selectedTreeIdx === idx
-                          ? '!border-[#E5B24C]/55 !bg-[#285E3E] !text-[#F8E7B4]'
-                          : 'opacity-70 hover:opacity-100'
+                          ? '!border-[#C47A1E]/45 !bg-[#FDF5E5] !text-[#8E540E] dark:!border-[#E5B24C]/55 dark:!bg-[#285E3E] dark:!text-[#F8E7B4]'
+                          : 'opacity-75 hover:opacity-100'
                       }`}
                     >
                       Tree #{tr.treeIndex} ({tr.contributionLogOdds >= 0 ? '+' : ''}
@@ -877,12 +884,14 @@ export default function DecisionTreeVisualizer({
 
               {selectedTree && (
                 <div>
-                  <div className="mb-4 text-[11.5px] text-[#9BC0A8] flex items-center justify-between flex-wrap gap-2">
+                  <div className="mb-4 text-[11.5px] text-[#4D6B59] dark:text-[#9BC0A8] flex items-center justify-between flex-wrap gap-2">
                     <span>
                       Split thresholds learned over 5-year training for{' '}
-                      <strong className="text-[#EAF6EC]">Tree #{selectedTree.treeIndex}</strong>
+                      <strong className="text-[#14261B] dark:text-[#EAF6EC]">
+                        Tree #{selectedTree.treeIndex}
+                      </strong>
                     </span>
-                    <span className="font-mono tabular-nums text-[#EAF6EC]">
+                    <span className="font-mono tabular-nums text-[#14261B] dark:text-[#EAF6EC]">
                       Leaf {selectedTree.leafValue >= 0 ? '+' : ''}
                       {selectedTree.leafValue.toFixed(4)} →{' '}
                       {selectedTree.contributionLogOdds >= 0 ? '+' : ''}
@@ -900,7 +909,7 @@ export default function DecisionTreeVisualizer({
               )}
             </div>
           ) : (
-            <div className="veld-instrument p-4 text-[12.5px] text-[#9BC0A8]">
+            <div className="veld-instrument p-4 text-[12.5px] text-[#4D6B59] dark:text-[#9BC0A8]">
               Trained binary decision tree traces require full 1-year OHLCV trading history. This ticker currently has limited history, so the model ran in lightweight fallback mode.
             </div>
           )}

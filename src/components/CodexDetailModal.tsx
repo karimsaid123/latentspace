@@ -119,17 +119,17 @@ export default function CodexDetailModal({
           </p>
         </div>
 
-        {/* Mathematical Blueprint (Deep Velvet Pine Instrument Surface) */}
+        {/* Mathematical Blueprint (Clean Frosted White in Light Mode) */}
         {entry.mathematics && (
           <div className="veld-instrument my-5 sm:my-6 p-4 sm:p-6 min-w-0 max-w-full overflow-hidden">
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8CB89C] pb-3 mb-3 border-b border-[#8ED29E]/[0.14]">
-              <Cpu className="w-3.5 h-3.5 text-[#5CC486] shrink-0" />
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4D6B59] dark:text-[#8CB89C] pb-3 mb-3 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
+              <Cpu className="w-3.5 h-3.5 text-[#2C734B] dark:text-[#5CC486] shrink-0" />
               <span>Mathematical Formulation</span>
             </div>
-            <div className="py-2.5 text-center overflow-x-auto max-w-full veld-scroll text-[14px] sm:text-lg text-[#EAF6EC] [&_.katex]:text-[#EAF6EC] [&_.katex-display]:my-1">
+            <div className="py-2.5 text-center overflow-x-auto max-w-full veld-scroll text-[14px] sm:text-lg text-[#14261B] dark:text-[#EAF6EC] [&_.katex]:text-[#14261B] dark:[&_.katex]:text-[#EAF6EC] [&_.katex-display]:my-1">
               <MathFormula formula={entry.mathematics.formula} />
             </div>
-            <p className="mt-3 pt-3 border-t border-[#8ED29E]/[0.12] text-[13px] text-[#B7D3BF] leading-relaxed">
+            <p className="mt-3 pt-3 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.12] text-[13px] text-[#3D5546] dark:text-[#B7D3BF] leading-relaxed">
               {entry.mathematics.explanation}
             </p>
           </div>

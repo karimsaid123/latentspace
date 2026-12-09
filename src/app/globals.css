@@ -402,7 +402,7 @@ html.dark .veld-btn-ghost:hover:not(:disabled) {
   color: #EAF6EC;
 }
 
-/* 5. Deep Velvet Pine Keycap (For Dark Canopy / Instrument Panels) */
+/* 5. Tactile Instrument Keycap (Clean White in Light Mode, Deep Velvet Pine in Dark Mode) */
 .veld-btn-pine {
   display: inline-flex;
   align-items: center;
@@ -414,29 +414,44 @@ html.dark .veld-btn-ghost:hover:not(:disabled) {
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: #E7F5EA;
-  background: linear-gradient(180deg, rgba(44, 92, 63, 0.68) 0%, rgba(28, 62, 42, 0.82) 100%);
-  border: 1px solid rgba(162, 224, 174, 0.20);
+  color: #1E3A29;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 246, 0.92) 100%);
+  border: 1px solid rgba(22, 62, 38, 0.13);
   box-shadow:
-    inset 0 1px 0 rgba(208, 246, 216, 0.16),
-    0 2px 6px rgba(4, 16, 10, 0.36);
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 1px 3px rgba(18, 52, 32, 0.06);
   transition:
     transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
     background 150ms ease,
-    border-color 150ms ease;
+    border-color 150ms ease,
+    color 150ms ease;
   cursor: pointer;
   white-space: nowrap;
 }
 .veld-btn-pine:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgba(54, 110, 76, 0.80) 0%, rgba(34, 76, 52, 0.90) 100%);
-  border-color: rgba(182, 236, 192, 0.32);
+  background: #FFFFFF;
+  border-color: rgba(22, 62, 38, 0.24);
+  color: #14261B;
 }
 .veld-btn-pine:active:not(:disabled) {
   transform: translateY(0.5px) scale(0.985);
 }
 .veld-btn-pine:disabled {
   cursor: default;
-  opacity: 0.62;
+  opacity: 0.50;
+}
+html.dark .veld-btn-pine {
+  color: #E7F5EA;
+  background: linear-gradient(180deg, rgba(44, 92, 63, 0.68) 0%, rgba(28, 62, 42, 0.82) 100%);
+  border-color: rgba(162, 224, 174, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(208, 246, 216, 0.16),
+    0 2px 6px rgba(4, 16, 10, 0.36);
+}
+html.dark .veld-btn-pine:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(54, 110, 76, 0.80) 0%, rgba(34, 76, 52, 0.90) 100%);
+  border-color: rgba(182, 236, 192, 0.32);
+  color: #F4FCF6;
 }
 
 .veld-btn-sm {
@@ -503,11 +518,24 @@ html.dark .veld-cloud-glow {
     rgba(15, 35, 25, 0.84);
 }
 
-/* Deep Velvet Pine instrument card (for interactive charts, decision trees & code) */
+/* Instrument card (Uniform Frosted White in Light Mode, Deep Velvet Pine in Dark Mode) */
 .veld-instrument {
-  background: linear-gradient(135deg, #132B1F 0%, #0F2319 52%, #0B1912 100%);
-  border: 1px solid rgba(142, 210, 158, 0.16);
+  background: rgba(253, 255, 252, 0.90);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(22, 62, 38, 0.10);
   border-radius: 20px;
+  color: #14261B;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 32px -18px rgba(18, 52, 32, 0.13),
+    0 1px 3px rgba(18, 52, 32, 0.04);
+}
+html.dark .veld-instrument {
+  background: linear-gradient(135deg, #132B1F 0%, #0F2319 52%, #0B1912 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: rgba(142, 210, 158, 0.16);
   color: #EAF6EC;
   box-shadow:
     0 22px 48px -20px rgba(8, 26, 16, 0.56),

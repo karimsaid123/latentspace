@@ -358,8 +358,8 @@ export default function InteractiveStockChart({
   const periodChangePct = periodBaseline > 0 ? (periodChangeAmt / periodBaseline) * 100 : 0;
   const isPeriodUp = periodChangeAmt >= 0;
 
-  // Veld Deep Velvet Pine botanical LED colors
-  const lineColor = isPeriodUp ? '#5CC486' : '#E67658';
+  // Crisp botanical chart colors that stay high-contrast on both clean white and dark surfaces
+  const lineColor = isPeriodUp ? '#248A53' : '#D64E34';
   const cleanSym = symbol.replace(/[^a-zA-Z0-9]/g, '');
   const gradientId = useMemo(
     () => `veld-chart-grad-${cleanSym}-${displayedTimeframe}`,
@@ -910,11 +910,11 @@ export default function InteractiveStockChart({
   return (
     <div className="veld-instrument overflow-hidden h-full flex flex-col">
       {/* Top Bar: Timeframes + Chart Mode + Zoom Controls + Overlays + Live OHLCV HUD */}
-      <div className="p-3.5 sm:p-5 border-b border-[#8ED29E]/[0.14] space-y-2.5 sm:space-y-3">
+      <div className="p-3.5 sm:p-5 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] space-y-2.5 sm:space-y-3">
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5">
           {/* Timeframe Selector Pills (horizontally scrollable on small phones) */}
           <div
-            className="flex items-center gap-1 rounded-[11px] bg-[#08150E]/70 p-1 border border-[#8ED29E]/[0.14] overflow-x-auto no-scrollbar max-w-full"
+            className="flex items-center gap-1 rounded-[11px] bg-[#EDF4F0]/90 dark:bg-[#08150E]/70 p-1 border border-[#163E26]/[0.10] dark:border-[#8ED29E]/[0.14] overflow-x-auto no-scrollbar max-w-full"
             role="tablist"
             aria-label="Chart timeframe"
           >
@@ -929,8 +929,8 @@ export default function InteractiveStockChart({
                   onClick={() => handleSelectTimeframe(tf)}
                   className={`shrink-0 min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-[8px] font-mono text-[11.5px] font-semibold tabular-nums transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#2C6B46] text-[#F2FAF4] shadow-[inset_0_1px_0_rgba(206,244,214,0.28)] ring-1 ring-[#8ED29E]/30'
-                      : 'text-[#96BCA4] hover:text-[#EAF6EC] hover:bg-[#1A3929]/60'
+                      ? 'bg-white text-[#14261B] shadow-xs ring-1 ring-[#163E26]/[0.14] dark:bg-[#2C6B46] dark:text-[#F2FAF4] dark:shadow-[inset_0_1px_0_rgba(206,244,214,0.28)] dark:ring-[#8ED29E]/30'
+                      : 'text-[#4D6B59] hover:text-[#14261B] hover:bg-white/60 dark:text-[#96BCA4] dark:hover:text-[#EAF6EC] dark:hover:bg-[#1A3929]/60'
                   }`}
                 >
                   {tf}
@@ -947,12 +947,12 @@ export default function InteractiveStockChart({
                 onClick={() => setChartMode('line')}
                 className={`veld-btn-pine !h-8 !px-2.5 text-[11.5px] ${
                   chartMode === 'line'
-                    ? '!border-[#72C8A4]/45 !bg-[#285E3E]/90 !text-[#F7FDF7]'
-                    : 'opacity-65 hover:opacity-100'
+                    ? '!border-[#2C734B]/35 !bg-[#E6F4EB] !text-[#14261B] dark:!border-[#72C8A4]/45 dark:!bg-[#285E3E]/90 dark:!text-[#F7FDF7]'
+                    : 'opacity-75 hover:opacity-100'
                 }`}
                 title="Trading212 Area Line Chart"
               >
-                <TrendingUp className="w-3.5 h-3.5 text-[#5CC486]" />
+                <TrendingUp className="w-3.5 h-3.5 text-[#2C734B] dark:text-[#5CC486]" />
                 <span>Area</span>
               </button>
               <button
@@ -960,17 +960,17 @@ export default function InteractiveStockChart({
                 onClick={() => setChartMode('candles')}
                 className={`veld-btn-pine !h-8 !px-2.5 text-[11.5px] ${
                   chartMode === 'candles'
-                    ? '!border-[#72C8A4]/45 !bg-[#285E3E]/90 !text-[#F7FDF7]'
-                    : 'opacity-65 hover:opacity-100'
+                    ? '!border-[#2C734B]/35 !bg-[#E6F4EB] !text-[#14261B] dark:!border-[#72C8A4]/45 dark:!bg-[#285E3E]/90 dark:!text-[#F7FDF7]'
+                    : 'opacity-75 hover:opacity-100'
                 }`}
                 title="OHLC Candlestick Chart"
               >
-                <BarChart2 className="w-3.5 h-3.5 text-[#58B4D4]" />
+                <BarChart2 className="w-3.5 h-3.5 text-[#297B9F] dark:text-[#58B4D4]" />
                 <span>Candles</span>
               </button>
             </div>
 
-            <div className="h-4 w-px bg-[#8ED29E]/15 mx-0.5 hidden sm:block" />
+            <div className="h-4 w-px bg-[#163E26]/12 dark:bg-[#8ED29E]/15 mx-0.5 hidden sm:block" />
 
             <div className="flex items-center gap-1.5">
               <button
@@ -981,7 +981,7 @@ export default function InteractiveStockChart({
                 title="Zoom out"
                 aria-label="Zoom out"
               >
-                <ZoomOut className="w-3.5 h-3.5 text-[#96BCA4]" />
+                <ZoomOut className="w-3.5 h-3.5 text-[#4D6B59] dark:text-[#96BCA4]" />
               </button>
               <button
                 type="button"
@@ -991,16 +991,16 @@ export default function InteractiveStockChart({
                 title="Zoom in"
                 aria-label="Zoom in"
               >
-                <ZoomIn className="w-3.5 h-3.5 text-[#96BCA4]" />
+                <ZoomIn className="w-3.5 h-3.5 text-[#4D6B59] dark:text-[#96BCA4]" />
               </button>
               {isZoomed && (
                 <button
                   type="button"
                   onClick={resetZoom}
-                  className="veld-btn-pine !h-8 !px-2.5 text-[11px] !border-[#E5B24C]/40 !text-[#F7DF9F]"
+                  className="veld-btn-pine !h-8 !px-2.5 text-[11px] !border-[#C47A1E]/40 !text-[#8E540E] dark:!border-[#E5B24C]/40 dark:!text-[#F7DF9F]"
                   title="Reset zoom (or double-click chart)"
                 >
-                  <RotateCcw className="w-3 h-3 text-[#E5B24C]" />
+                  <RotateCcw className="w-3 h-3 text-[#C47A1E] dark:text-[#E5B24C]" />
                   <span>Reset</span>
                 </button>
               )}
@@ -1010,13 +1010,15 @@ export default function InteractiveStockChart({
 
         {/* Overlay Toggles Row (Single clean horizontally scrollable row on mobile) */}
         <div className="flex items-center gap-1.5 text-[11px] overflow-x-auto no-scrollbar flex-nowrap sm:flex-wrap -mx-1 px-1">
-          <span className="veld-eyebrow !text-[#8CB89C] mr-1 shrink-0">Overlays</span>
+          <span className="veld-eyebrow !text-[#4D6B59] dark:!text-[#8CB89C] mr-1 shrink-0">
+            Overlays
+          </span>
           {[
-            { label: 'SMA 20', active: showSma20, toggle: () => setShowSma20((v) => !v), dot: '#E5B24C' },
-            { label: 'SMA 50', active: showSma50, toggle: () => setShowSma50((v) => !v), dot: '#58B4D4' },
-            { label: 'SMA 200', active: showSma200, toggle: () => setShowSma200((v) => !v), dot: '#8CB0C4' },
-            { label: 'BB (20,2σ)', active: showBollinger, toggle: () => setShowBollinger((v) => !v), dot: '#72C8A4' },
-            { label: 'Volume', active: showVolume, toggle: () => setShowVolume((v) => !v), dot: '#5CC486' },
+            { label: 'SMA 20', active: showSma20, toggle: () => setShowSma20((v) => !v), dot: '#D99B26' },
+            { label: 'SMA 50', active: showSma50, toggle: () => setShowSma50((v) => !v), dot: '#2990B8' },
+            { label: 'SMA 200', active: showSma200, toggle: () => setShowSma200((v) => !v), dot: '#6D8EA3' },
+            { label: 'BB (20,2σ)', active: showBollinger, toggle: () => setShowBollinger((v) => !v), dot: '#39A377' },
+            { label: 'Volume', active: showVolume, toggle: () => setShowVolume((v) => !v), dot: '#248A53' },
           ].map((ov) => (
             <button
               key={ov.label}
@@ -1024,13 +1026,13 @@ export default function InteractiveStockChart({
               onClick={ov.toggle}
               className={`shrink-0 px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap ${
                 ov.active
-                  ? 'border-[#8ED29E]/30 bg-[#1B422C]/75 text-[#EAF6EC]'
-                  : 'border-[#8ED29E]/12 bg-[#0B1B13]/40 text-[#7EA38D] hover:text-[#CFE5D6] hover:border-[#8ED29E]/24'
+                  ? 'border-[#163E26]/20 bg-[#EDF6F0] text-[#14261B] dark:border-[#8ED29E]/30 dark:bg-[#1B422C]/75 dark:text-[#EAF6EC]'
+                  : 'border-[#163E26]/[0.10] bg-white/75 text-[#5C7566] hover:text-[#14261B] hover:border-[#163E26]/22 dark:border-[#8ED29E]/12 dark:bg-[#0B1B13]/40 dark:text-[#7EA38D] dark:hover:text-[#CFE5D6] dark:hover:border-[#8ED29E]/24'
               }`}
             >
               <span
                 className="w-2 h-2 rounded-full inline-block shrink-0"
-                style={{ backgroundColor: ov.active ? ov.dot : 'rgba(142, 210, 158, 0.28)' }}
+                style={{ backgroundColor: ov.active ? ov.dot : 'rgba(100, 124, 109, 0.30)' }}
               />
               <span>{ov.label}</span>
             </button>
@@ -1050,13 +1052,13 @@ export default function InteractiveStockChart({
               }
               className={`shrink-0 px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 transition-all whitespace-nowrap ${
                 !coneAllowedTimeframe
-                  ? 'border-[#8ED29E]/10 bg-[#0B1B13]/30 text-[#668574] opacity-50 cursor-not-allowed'
+                  ? 'border-[#163E26]/[0.08] bg-[#F4F8F5] text-[#7D9487] dark:border-[#8ED29E]/10 dark:bg-[#0B1B13]/30 dark:text-[#668574] opacity-55 cursor-not-allowed'
                   : showForecastCone
-                    ? 'border-[#E5B24C]/45 bg-[#E5B24C]/18 text-[#F7DF9F] cursor-pointer'
-                    : 'border-[#8ED29E]/12 bg-[#0B1B13]/40 text-[#7EA38D] hover:text-[#CFE5D6] cursor-pointer'
+                    ? 'border-[#C47A1E]/38 bg-[#FDF5E5] text-[#8E540E] dark:border-[#E5B24C]/45 dark:bg-[#E5B24C]/18 dark:text-[#F7DF9F] cursor-pointer'
+                    : 'border-[#163E26]/[0.10] bg-white/75 text-[#5C7566] hover:text-[#14261B] dark:border-[#8ED29E]/12 dark:bg-[#0B1B13]/40 dark:text-[#7EA38D] dark:hover:text-[#CFE5D6] cursor-pointer'
               }`}
             >
-              <Sparkles className="w-3 h-3 text-[#E5B24C]" />
+              <Sparkles className="w-3 h-3 text-[#C47A1E] dark:text-[#E5B24C]" />
               <span>30D Cone</span>
             </button>
           )}
@@ -1067,11 +1069,11 @@ export default function InteractiveStockChart({
               onClick={() => setShowNewsPins((v) => !v)}
               className={`shrink-0 px-2.5 py-1 rounded-[8px] border font-mono text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap ${
                 showNewsPins
-                  ? 'border-[#8ED29E]/30 bg-[#1B422C]/75 text-[#EAF6EC]'
-                  : 'border-[#8ED29E]/12 bg-[#0B1B13]/40 text-[#7EA38D] hover:text-[#CFE5D6]'
+                  ? 'border-[#163E26]/20 bg-[#EDF6F0] text-[#14261B] dark:border-[#8ED29E]/30 dark:bg-[#1B422C]/75 dark:text-[#EAF6EC]'
+                  : 'border-[#163E26]/[0.10] bg-white/75 text-[#5C7566] hover:text-[#14261B] dark:border-[#8ED29E]/12 dark:bg-[#0B1B13]/40 dark:text-[#7EA38D] dark:hover:text-[#CFE5D6]'
               }`}
             >
-              <Newspaper className="w-3 h-3 text-[#E5B24C]" />
+              <Newspaper className="w-3 h-3 text-[#C47A1E] dark:text-[#E5B24C]" />
               <span>News Pins</span>
             </button>
           )}
@@ -1079,16 +1081,18 @@ export default function InteractiveStockChart({
 
         {/* Live OHLCV Crosshair HUD */}
         {activeCandle && (
-          <div className="pt-2.5 border-t border-[#8ED29E]/[0.12] font-mono text-[11px] tabular-nums space-y-1.5 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
+          <div className="pt-2.5 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] font-mono text-[11px] tabular-nums space-y-1.5 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
             <div className="flex items-center justify-between gap-2 sm:contents">
-              <span className="font-semibold text-[#CBEAD3]">
+              <span className="font-semibold text-[#14261B] dark:text-[#CBEAD3]">
                 {hoverIdx !== null
                   ? formatFullDate(activeCandle, displayedTimeframe)
                   : `${displayedTimeframe} Latest`}
               </span>
               <span
                 className={`font-semibold sm:order-last ${
-                  activeDelta >= 0 ? 'text-[#5CC486]' : 'text-[#E67658]'
+                  activeDelta >= 0
+                    ? 'text-[#1E7A48] dark:text-[#5CC486]'
+                    : 'text-[#C24B30] dark:text-[#E67658]'
                 }`}
               >
                 {activeDelta >= 0 ? '+' : ''}
@@ -1097,31 +1101,31 @@ export default function InteractiveStockChart({
               </span>
             </div>
 
-            <div className="grid grid-cols-3 sm:flex sm:items-center gap-x-3 gap-y-1 text-[#9AC0A8]">
+            <div className="grid grid-cols-3 sm:flex sm:items-center gap-x-3 gap-y-1 text-[#5C7566] dark:text-[#9AC0A8]">
               <span>
-                O <strong className="text-[#EAF6EC]">${activeCandle.open.toFixed(2)}</strong>
+                O <strong className="text-[#14261B] dark:text-[#EAF6EC]">${activeCandle.open.toFixed(2)}</strong>
               </span>
               <span>
-                H <strong className="text-[#EAF6EC]">${activeCandle.high.toFixed(2)}</strong>
+                H <strong className="text-[#14261B] dark:text-[#EAF6EC]">${activeCandle.high.toFixed(2)}</strong>
               </span>
               <span>
-                L <strong className="text-[#EAF6EC]">${activeCandle.low.toFixed(2)}</strong>
+                L <strong className="text-[#14261B] dark:text-[#EAF6EC]">${activeCandle.low.toFixed(2)}</strong>
               </span>
               <span>
-                C <strong className="text-[#EAF6EC]">${activeCandle.close.toFixed(2)}</strong>
+                C <strong className="text-[#14261B] dark:text-[#EAF6EC]">${activeCandle.close.toFixed(2)}</strong>
               </span>
               <span className="col-span-2 sm:col-span-1">
-                Vol <strong className="text-[#EAF6EC]">{formatVolumeCompact(activeCandle.volume)}</strong>
+                Vol <strong className="text-[#14261B] dark:text-[#EAF6EC]">{formatVolumeCompact(activeCandle.volume)}</strong>
               </span>
             </div>
           </div>
         )}
       </div>
 
-      {/* Main SVG Interactive Plot on Deep Velvet Pine */}
-      <div className="relative p-2.5 sm:p-4 bg-[#0B1912]/70 flex-1 flex flex-col justify-between">
+      {/* Main SVG Interactive Plot (Clean Frosted White in Light Mode, Deep Pine in Dark Mode) */}
+      <div className="relative p-2.5 sm:p-4 bg-white/65 dark:bg-[#0B1912]/70 flex-1 flex flex-col justify-between">
         {tfError && (
-          <div className="mb-3 px-3 py-2 rounded-[10px] border border-[#E67658]/35 bg-[#E67658]/15 text-[#FAD4C8] text-[12px] flex items-center justify-between">
+          <div className="mb-3 px-3 py-2 rounded-[10px] border border-[#C24B30]/30 bg-[#FDF1EC] text-[#96341E] dark:border-[#E67658]/35 dark:bg-[#E67658]/15 dark:text-[#FAD4C8] text-[12px] flex items-center justify-between">
             <span>{tfError}</span>
             <button
               type="button"
@@ -1134,7 +1138,7 @@ export default function InteractiveStockChart({
         )}
 
         {candles.length === 0 ? (
-          <div className="h-[260px] sm:h-[320px] flex items-center justify-center text-xs font-mono text-[#8CB89C]">
+          <div className="h-[260px] sm:h-[320px] flex items-center justify-center text-xs font-mono text-[#5C7566] dark:text-[#8CB89C]">
             No historical price candles available for {displayedTimeframe}
           </div>
         ) : (
@@ -1144,8 +1148,8 @@ export default function InteractiveStockChart({
           >
             {/* Subtle Zero-Flash Corner Loading Badge */}
             {loadingTimeframe && (
-              <div className="absolute top-2 left-2 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#0B1B13]/90 border border-[#58B4D4]/35 font-mono text-[10.5px] font-semibold text-[#CBEAD3] shadow-md pointer-events-none">
-                <RefreshCw className="w-3 h-3 animate-spin text-[#58B4D4]" />
+              <div className="absolute top-2 left-2 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-white/95 dark:bg-[#0B1B13]/90 border border-[#297B9F]/30 dark:border-[#58B4D4]/35 font-mono text-[10.5px] font-semibold text-[#14261B] dark:text-[#CBEAD3] shadow-sm pointer-events-none">
+                <RefreshCw className="w-3 h-3 animate-spin text-[#297B9F] dark:text-[#58B4D4]" />
                 <span>Loading {loadingTimeframe}…</span>
               </div>
             )}
@@ -1153,7 +1157,7 @@ export default function InteractiveStockChart({
             <svg
               ref={svgRef}
               viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-              className={`w-full h-auto block text-[#EAF6EC] ${svgCursorClass}`}
+              className={`w-full h-auto block text-[#14261B] dark:text-[#EAF6EC] ${svgCursorClass}`}
               role="img"
               aria-label={`${symbol} ${displayedTimeframe} interactive price chart`}
               onPointerMove={handleSvgPointerMove}
@@ -1168,7 +1172,7 @@ export default function InteractiveStockChart({
             >
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={lineColor} stopOpacity="0.30" />
+                  <stop offset="0%" stopColor={lineColor} stopOpacity="0.22" />
                   <stop offset="100%" stopColor={lineColor} stopOpacity="0.01" />
                 </linearGradient>
                 <clipPath id={clipId}>
@@ -1191,8 +1195,7 @@ export default function InteractiveStockChart({
                       y1={y}
                       x2={SVG_W - PAD_RIGHT}
                       y2={y}
-                      stroke="#8ED29E"
-                      strokeOpacity="0.11"
+                      className="stroke-[#163E26]/[0.10] dark:stroke-[#8ED29E]/[0.12]"
                       strokeDasharray="3 3"
                     />
                     <text
@@ -1200,7 +1203,7 @@ export default function InteractiveStockChart({
                       y={y + 3}
                       fontSize="10"
                       fontFamily="var(--font-mono)"
-                      fill="#9BC0A8"
+                      className="fill-[#5C7566] dark:fill-[#9BC0A8]"
                     >
                       ${val >= 1000 ? val.toFixed(0) : val.toFixed(2)}
                     </text>
@@ -1216,7 +1219,7 @@ export default function InteractiveStockChart({
                     y1={yForPrice(safePrevClose)}
                     x2={PAD_LEFT + candleAreaW}
                     y2={yForPrice(safePrevClose)}
-                    stroke="#E5B24C"
+                    stroke="#C47A1E"
                     strokeOpacity="0.68"
                     strokeDasharray="4 4"
                     strokeWidth="1.25"
@@ -1227,10 +1230,7 @@ export default function InteractiveStockChart({
                     width="92"
                     height="14"
                     rx="3"
-                    fill="#142F21"
-                    fillOpacity="0.9"
-                    stroke="#E5B24C"
-                    strokeOpacity="0.4"
+                    className="fill-[#FFFBF2] dark:fill-[#142F21] stroke-[#C47A1E]/55 dark:stroke-[#E5B24C]/45"
                     strokeWidth="0.75"
                   />
                   <text
@@ -1239,7 +1239,7 @@ export default function InteractiveStockChart({
                     fontSize="8.5"
                     fontFamily="var(--font-mono)"
                     fontWeight="600"
-                    fill="#F7DF9F"
+                    className="fill-[#8E540E] dark:fill-[#F7DF9F]"
                   >
                     Prev ${safePrevClose.toFixed(2)}
                   </text>
@@ -1254,18 +1254,18 @@ export default function InteractiveStockChart({
                     <path
                       d={buildPolylinePath(bollinger.upper, viewStart, viewEnd, xForIdx, yForPrice)}
                       fill="none"
-                      stroke="#72C8A4"
+                      stroke="#39A377"
                       strokeWidth="1"
                       strokeDasharray="3 3"
-                      strokeOpacity="0.6"
+                      strokeOpacity="0.65"
                     />
                     <path
                       d={buildPolylinePath(bollinger.lower, viewStart, viewEnd, xForIdx, yForPrice)}
                       fill="none"
-                      stroke="#72C8A4"
+                      stroke="#39A377"
                       strokeWidth="1"
                       strokeDasharray="3 3"
-                      strokeOpacity="0.6"
+                      strokeOpacity="0.65"
                     />
                   </g>
                 )}
@@ -1293,7 +1293,7 @@ export default function InteractiveStockChart({
                       const yOpen = yForPrice(c.open);
                       const yClose = yForPrice(c.close);
                       const up = c.close >= c.open;
-                      const color = up ? '#5CC486' : '#E67658';
+                      const color = up ? '#248A53' : '#D64E34';
                       const bodyTop = Math.min(yOpen, yClose);
                       const bodyH = Math.max(1.6, Math.abs(yClose - yOpen));
                       return (
@@ -1319,25 +1319,25 @@ export default function InteractiveStockChart({
                   <path
                     d={buildPolylinePath(sma20, viewStart, viewEnd, xForIdx, yForPrice)}
                     fill="none"
-                    stroke="#E5B24C"
+                    stroke="#D99B26"
                     strokeWidth="1.4"
-                    strokeOpacity="0.9"
+                    strokeOpacity="0.92"
                   />
                 )}
                 {showSma50 && sma50.length > 0 && (
                   <path
                     d={buildPolylinePath(sma50, viewStart, viewEnd, xForIdx, yForPrice)}
                     fill="none"
-                    stroke="#58B4D4"
+                    stroke="#2990B8"
                     strokeWidth="1.4"
-                    strokeOpacity="0.9"
+                    strokeOpacity="0.92"
                   />
                 )}
                 {showSma200 && sma200.length > 0 && (
                   <path
                     d={buildPolylinePath(sma200, viewStart, viewEnd, xForIdx, yForPrice)}
                     fill="none"
-                    stroke="#8CB0C4"
+                    stroke="#6D8EA3"
                     strokeWidth="1.5"
                     strokeOpacity="0.88"
                   />
@@ -1360,8 +1360,8 @@ export default function InteractiveStockChart({
                           width={candleWidth}
                           height={h}
                           rx="0.8"
-                          fill={up ? '#5CC486' : '#E67658'}
-                          fillOpacity="0.34"
+                          fill={up ? '#248A53' : '#D64E34'}
+                          fillOpacity="0.32"
                         />
                       );
                     })}
@@ -1377,15 +1377,14 @@ export default function InteractiveStockChart({
                     y1={PAD_TOP + PRICE_H + VOL_GAP - 4}
                     x2={SVG_W - PAD_RIGHT}
                     y2={PAD_TOP + PRICE_H + VOL_GAP - 4}
-                    stroke="#8ED29E"
-                    strokeOpacity="0.14"
+                    className="stroke-[#163E26]/[0.10] dark:stroke-[#8ED29E]/[0.14]"
                   />
                   <text
                     x={SVG_W - PAD_RIGHT + 8}
                     y={PAD_TOP + PRICE_H + VOL_GAP + 10}
                     fontSize="9"
                     fontFamily="var(--font-mono)"
-                    fill="#7EA38D"
+                    className="fill-[#647C6D] dark:fill-[#7EA38D]"
                   >
                     VOL
                   </text>
@@ -1400,38 +1399,38 @@ export default function InteractiveStockChart({
                     y1={PAD_TOP}
                     x2={xForIdx(candles.length - 1)}
                     y2={PAD_TOP + PRICE_H}
-                    stroke="#E5B24C"
-                    strokeOpacity="0.40"
+                    stroke="#D99B26"
+                    strokeOpacity="0.45"
                     strokeDasharray="2 3"
                   />
-                  <path d={coneGeometry.polygonPath} fill="#E5B24C" fillOpacity="0.14" />
+                  <path d={coneGeometry.polygonPath} fill="#D99B26" fillOpacity="0.14" />
                   <path
                     d={coneGeometry.upperLinePath}
                     fill="none"
-                    stroke="#72C8A4"
+                    stroke="#248A53"
                     strokeWidth="1.2"
                     strokeDasharray="3 3"
-                    strokeOpacity="0.82"
+                    strokeOpacity="0.80"
                   />
                   <path
                     d={coneGeometry.lowerLinePath}
                     fill="none"
-                    stroke="#E67658"
+                    stroke="#D64E34"
                     strokeWidth="1.2"
                     strokeDasharray="3 3"
-                    strokeOpacity="0.82"
+                    strokeOpacity="0.80"
                   />
                   <path
                     d={coneGeometry.basePath}
                     fill="none"
-                    stroke="#E5B24C"
+                    stroke="#D99B26"
                     strokeWidth="2"
                     strokeDasharray="5 3"
                   />
 
-                  <circle cx={coneGeometry.endX} cy={coneGeometry.highY} r="3" fill="#72C8A4" />
-                  <circle cx={coneGeometry.endX} cy={coneGeometry.baseY} r="3.5" fill="#E5B24C" />
-                  <circle cx={coneGeometry.endX} cy={coneGeometry.lowY} r="3" fill="#E67658" />
+                  <circle cx={coneGeometry.endX} cy={coneGeometry.highY} r="3" fill="#248A53" />
+                  <circle cx={coneGeometry.endX} cy={coneGeometry.baseY} r="3.5" fill="#D99B26" />
+                  <circle cx={coneGeometry.endX} cy={coneGeometry.lowY} r="3" fill="#D64E34" />
 
                   <g>
                     <rect
@@ -1440,7 +1439,7 @@ export default function InteractiveStockChart({
                       width="46"
                       height="15"
                       rx="4"
-                      fill="#2C734B"
+                      fill="#248A53"
                     />
                     <text
                       x={coneGeometry.endX + 10}
@@ -1448,7 +1447,7 @@ export default function InteractiveStockChart({
                       fontSize="8.5"
                       fontFamily="var(--font-mono)"
                       fontWeight="700"
-                      fill="#EAF6EC"
+                      fill="#FFFFFF"
                     >
                       ${coneGeometry.lastPt.high.toFixed(0)}
                     </text>
@@ -1461,7 +1460,7 @@ export default function InteractiveStockChart({
                       width="46"
                       height="15"
                       rx="4"
-                      fill="#E5B24C"
+                      fill="#D99B26"
                     />
                     <text
                       x={coneGeometry.endX + 10}
@@ -1469,7 +1468,7 @@ export default function InteractiveStockChart({
                       fontSize="8.5"
                       fontFamily="var(--font-mono)"
                       fontWeight="800"
-                      fill="#0B1B13"
+                      fill="#14261B"
                     >
                       ${coneGeometry.lastPt.base.toFixed(0)}
                     </text>
@@ -1505,10 +1504,10 @@ export default function InteractiveStockChart({
                 const lead = pin.articles[0];
                 const pinColor =
                   lead.sentimentLabel === 'BULLISH' || lead.sentiment >= 0.15
-                    ? '#5CC486'
+                    ? '#248A53'
                     : lead.sentimentLabel === 'BEARISH' || lead.sentiment <= -0.15
-                      ? '#E67658'
-                      : '#E5B24C';
+                      ? '#D64E34'
+                      : '#D99B26';
                 return (
                   <g
                     key={pin.candleIdx}
@@ -1516,8 +1515,15 @@ export default function InteractiveStockChart({
                     onMouseEnter={() => setHoveredNewsPin(pin)}
                     onMouseLeave={() => setHoveredNewsPin(null)}
                   >
-                    <circle cx={x} cy={y} r="6" fill={pinColor} fillOpacity="0.25" />
-                    <circle cx={x} cy={y} r="3" fill={pinColor} stroke="#0B1B13" strokeWidth="1" />
+                    <circle cx={x} cy={y} r="6" fill={pinColor} fillOpacity="0.22" />
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r="3"
+                      fill={pinColor}
+                      className="stroke-white dark:stroke-[#0B1B13]"
+                      strokeWidth="1"
+                    />
                   </g>
                 );
               })}
@@ -1535,7 +1541,7 @@ export default function InteractiveStockChart({
                     textAnchor="middle"
                     fontSize="9.5"
                     fontFamily="var(--font-mono)"
-                    fill="#8CB89C"
+                    className="fill-[#5C7566] dark:fill-[#8CB89C]"
                   >
                     {formatAxisDate(c, displayedTimeframe)}
                   </text>
@@ -1550,7 +1556,7 @@ export default function InteractiveStockChart({
                   fontSize="9.5"
                   fontFamily="var(--font-mono)"
                   fontWeight="700"
-                  fill="#E5B24C"
+                  className="fill-[#B86D14] dark:fill-[#E5B24C]"
                 >
                   +30D
                 </text>
@@ -1567,8 +1573,7 @@ export default function InteractiveStockChart({
                       y1={PAD_TOP}
                       x2={xForIdx(hoverIdx)}
                       y2={PAD_TOP + PRICE_H + (showVolume ? VOL_GAP + VOL_H : 0)}
-                      stroke="#CBEAD3"
-                      strokeOpacity="0.40"
+                      className="stroke-[#14261B]/35 dark:stroke-[#CBEAD3]/40"
                       strokeDasharray="3 3"
                     />
                     <line
@@ -1576,8 +1581,7 @@ export default function InteractiveStockChart({
                       y1={yForPrice(candles[hoverIdx].close)}
                       x2={SVG_W - PAD_RIGHT}
                       y2={yForPrice(candles[hoverIdx].close)}
-                      stroke="#CBEAD3"
-                      strokeOpacity="0.30"
+                      className="stroke-[#14261B]/25 dark:stroke-[#CBEAD3]/30"
                       strokeDasharray="3 3"
                     />
                     <circle
@@ -1585,7 +1589,7 @@ export default function InteractiveStockChart({
                       cy={yForPrice(candles[hoverIdx].close)}
                       r="5"
                       fill={lineColor}
-                      stroke="#0B1B13"
+                      className="stroke-white dark:stroke-[#0B1B13]"
                       strokeWidth="2"
                     />
                     <rect
@@ -1594,7 +1598,7 @@ export default function InteractiveStockChart({
                       width={PAD_RIGHT - 6}
                       height="18"
                       rx="4"
-                      fill="#2C6B46"
+                      className="fill-[#14261B] dark:fill-[#2C6B46]"
                     />
                     <text
                       x={SVG_W - PAD_RIGHT + 8}
@@ -1602,7 +1606,7 @@ export default function InteractiveStockChart({
                       fontSize="9.5"
                       fontFamily="var(--font-mono)"
                       fontWeight="700"
-                      fill="#F2FAF4"
+                      fill="#FFFFFF"
                     >
                       ${candles[hoverIdx].close.toFixed(2)}
                     </text>
@@ -1612,8 +1616,8 @@ export default function InteractiveStockChart({
 
             {/* Hovered News Catalyst Pin Preview Card */}
             {hoveredNewsPin && hoveredNewsPin.articles[0] && (
-              <div className="mt-2.5 p-3 rounded-[12px] border border-[#E5B24C]/40 bg-[#142F21]/95 text-xs shadow-lg">
-                <div className="flex items-center justify-between gap-2 text-[10px] font-mono font-semibold uppercase text-[#E5B24C]">
+              <div className="mt-2.5 p-3 rounded-[12px] border border-[#C47A1E]/35 bg-[#FFFDF8] dark:border-[#E5B24C]/40 dark:bg-[#142F21]/95 text-xs shadow-lg">
+                <div className="flex items-center justify-between gap-2 text-[10px] font-mono font-semibold uppercase text-[#B86D14] dark:text-[#E5B24C]">
                   <span>
                     News Catalyst ({hoveredNewsPin.articles.length}) ·{' '}
                     {hoveredNewsPin.articles[0].sourceName}
@@ -1625,7 +1629,7 @@ export default function InteractiveStockChart({
                     </span>
                   )}
                 </div>
-                <p className="font-sans font-medium text-[#EAF6EC] mt-1 line-clamp-2">
+                <p className="font-sans font-medium text-[#14261B] dark:text-[#EAF6EC] mt-1 line-clamp-2">
                   {hoveredNewsPin.articles[0].title}
                 </p>
               </div>
@@ -1634,12 +1638,12 @@ export default function InteractiveStockChart({
         )}
 
         {/* Legend Footer */}
-        <div className="mt-2.5 pt-2.5 border-t border-[#8ED29E]/[0.12] flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#8CB89C] tabular-nums">
+        <div className="mt-2.5 pt-2.5 border-t border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#5C7566] dark:text-[#8CB89C] tabular-nums">
           <span>
             Scroll/pinch to zoom · Drag to pan · Double-click to reset ({currency})
           </span>
           {activeCone.length > 0 && (
-            <span className="font-semibold text-[#EAF6EC]">
+            <span className="font-semibold text-[#14261B] dark:text-[#EAF6EC]">
               30D Range: ${activeCone[activeCone.length - 1].low.toFixed(2)} — $
               {activeCone[activeCone.length - 1].base.toFixed(2)} — $
               {activeCone[activeCone.length - 1].high.toFixed(2)}
