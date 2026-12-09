@@ -92,6 +92,8 @@ export type ModelTrajectory =
 
 export type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'EXTREME';
 
+export type ConvictionTier = 'HIGH' | 'MODERATE' | 'LOW';
+
 export type ChartTimeframe = '1D' | '1W' | '1M' | '3M' | '6M' | '1Y' | '5Y';
 
 export interface ChartCandle {
@@ -150,6 +152,7 @@ export interface NewsFusionInput {
   newsVelocityScore?: number; // 0 to 100
   dominantCatalyst?: string;
   articleImpacts?: Record<string, number>;
+  consensusScore?: number;
 }
 
 export interface NewsCatalyst {
@@ -278,6 +281,21 @@ export interface ModelValidationMetrics {
   calibrationEce?: number;
   alphaBrierScore?: number;
   universeTickerCount?: number;
+  // v4 Institutional Multi-Horizon & Portfolio Quant Metrics
+  direction21dOosAccuracyPct?: number;
+  direction21dBrierScore?: number;
+  direction21dBaselineBrierScore?: number;
+  direction21dRocAuc?: number;
+  oosRocAuc?: number;
+  alphaOosRocAuc?: number;
+  highConvictionAccuracyPct?: number;
+  highConvictionCoveragePct?: number;
+  oosInformationCoefficient?: number;
+  oosInformationCoefficient21d?: number;
+  oosSharpeLongShort?: number;
+  tailDownsideZ?: number;
+  tailUpsideZ?: number;
+  featureCount?: number;
 }
 
 export interface MacroRegimeSnapshot {
@@ -314,6 +332,10 @@ export interface XGBoostPrediction {
   expected30dChannel?: PriceChannel30d;
   paperVelocityScore?: number;
   upProbabilityPct?: number;
+  upProbability5dPct?: number;
+  upProbability21dPct?: number;
+  convictionTier?: ConvictionTier;
+  signalAgreementScore?: number; // 0 to 100
   predictedDirection?: 'UP' | 'DOWN' | 'FLAT';
   expectedReturn5dPct?: number;
   expectedReturn30dPct?: number;
@@ -336,6 +358,13 @@ export interface XGBoostPrediction {
   pos52w?: number;
   trendStrength?: number;
   macdHistNorm?: number;
+  // v4 Institutional Microstructure & Idiosyncratic Alpha Telemetry
+  ibs?: number;
+  cmf20?: number;
+  volCompression?: number;
+  betaAdjAlpha21d?: number;
+  downsideVolRatio?: number;
+  drawdown63d?: number;
   forecastCone?: ForecastConePoint[];
   decisionTree?: ExplainableDecisionTree;
 }
