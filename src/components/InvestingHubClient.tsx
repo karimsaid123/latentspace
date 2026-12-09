@@ -28,6 +28,8 @@ type SortMode = 'DEFAULT' | 'BIGGEST_MOVERS' | 'MOST_BULLISH' | 'MOST_BEARISH' |
 
 type SectorFilter = 'ALL' | 'WATCHLIST' | 'CHIPS' | 'BIG_TECH' | 'AI_CLOUD' | 'CYBER' | 'CONSUMER';
 
+type MobileTab = 'stocks' | 'headlines';
+
 interface FeedNewsArticle {
   id: string;
   title: string;
@@ -150,6 +152,7 @@ function getMarketMood(vixLevel: number | undefined): {
 function getPlainOutlook(stock: StockAnalysis): {
   label: 'Likely Up' | 'Likely Down' | 'Neutral';
   badgeClass: string;
+  textClass: string;
   targetPrice: number | null;
 } {
   const pred = stock.prediction;
@@ -172,6 +175,7 @@ function getPlainOutlook(stock: StockAnalysis): {
       label: 'Likely Up',
       badgeClass:
         'bg-[#E2F5E9] text-[#1B5736] border-[#2C734B]/20 dark:bg-[#193C27] dark:text-[#7CE0A1] dark:border-[#5CC486]/25',
+      textClass: 'text-[#1B5736] dark:text-[#7CE0A1]',
       targetPrice,
     };
   }
@@ -180,6 +184,7 @@ function getPlainOutlook(stock: StockAnalysis): {
       label: 'Likely Down',
       badgeClass:
         'bg-[#FDF1EC] text-[#96341E] border-[#C24B30]/20 dark:bg-[#3A1D16] dark:text-[#F4A58E] dark:border-[#E67658]/25',
+      textClass: 'text-[#96341E] dark:text-[#F4A58E]',
       targetPrice,
     };
   }
@@ -187,18 +192,27 @@ function getPlainOutlook(stock: StockAnalysis): {
     label: 'Neutral',
     badgeClass:
       'bg-[#EDF3EF] text-[#486253] border-[#163E26]/12 dark:bg-[#173023] dark:text-[#A4C4B0] dark:border-[#8ED29E]/18',
+    textClass: 'text-[#5B7465] dark:text-[#8CB89C]',
     targetPrice,
   };
 }
 
-function MiniSparkline({ values, isUp }: { values: number[]; isUp: boolean }) {
+function MiniSparkline({
+  values,
+  isUp,
+  width = 68,
+  height = 22,
+}: {
+  values: number[];
+  isUp: boolean;
+  width?: number;
+  height?: number;
+}) {
   const clean = Array.isArray(values) ? values.filter(Number.isFinite) : [];
-  const w = 68;
-  const h = 22;
   if (clean.length < 2) {
     return (
-      <svg width={w} height={h} aria-hidden="true">
-        <line x1="0" y1={h / 2} x2={w} y2={h / 2} stroke="#8CB89C" strokeWidth="1.5" />
+      <svg width={width} height={height} aria-hidden="true">
+        <line x1="0" y1={height / 2} x2={width} y2={height / 2} stroke="#8CB89C" strokeWidth="1.5" />
       </svg>
     );
   }
@@ -207,13 +221,13 @@ function MiniSparkline({ values, isUp }: { values: number[]; isUp: boolean }) {
   const span = max - min || 1;
   const pts = clean
     .map((v, idx) => {
-      const x = (idx / (clean.length - 1)) * w;
-      const y = h - ((v - min) / span) * (h - 4) - 2;
+      const x = (idx / (clean.length - 1)) * width;
+      const y = height - ((v - min) / span) * (height - 4) - 2;
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     })
     .join(' ');
   return (
-    <svg width={w} height={h} className="overflow-visible" aria-hidden="true">
+    <svg width={width} height={height} className="overflow-visible" aria-hidden="true">
       <polyline
         fill="none"
         stroke={isUp ? '#2C734B' : '#C24B30'}
@@ -237,6 +251,7 @@ export default function InvestingHubClient() {
   const [sectorFilter, setSectorFilter] = useState<SectorFilter>('ALL');
   const [sortMode, setSortMode] = useState<SortMode>('DEFAULT');
   const [showAllStocks, setShowAllStocks] = useState(false);
+  const [mobileTab, setMobileTab] = useState<MobileTab>('stocks');
 
   // Persisted Watchlist
   const [watchlist, setWatchlist] = useState<string[]>([]);
@@ -521,7 +536,6 @@ export default function InvestingHubClient() {
   const topHeadlines = useMemo<UnifiedHeadline[]>(() => {
     const map = new Map<string, UnifiedHeadline>();
 
-    // 1. Stock-correlated headlines (bring associated $TICKER badges)
     for (const stock of stocks) {
       for (const art of stock.correlatedArticles.slice(0, 3)) {
         const key = art.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 64);
@@ -546,14 +560,12 @@ export default function InvestingHubClient() {
       }
     }
 
-    // 2. General tech & AI headlines from /api/news?limit=10
     for (const art of feedHeadlines) {
       if (!art.title) continue;
       const key = art.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 64);
       if (!key || map.has(key)) continue;
       const ts = art.pubDate ? Date.parse(art.pubDate) || 0 : 0;
 
-      // Match any mentioned ticker symbol or company name cleanly
       const matchedSymbols: string[] = [];
       const lowerTitle = art.title.toLowerCase();
       for (const t of TECH_UNIVERSE) {
@@ -592,83 +604,131 @@ export default function InvestingHubClient() {
     <div className="min-h-screen bg-transparent text-[#14261B] dark:text-[#EAF6EC] flex flex-col">
       <GlobalHeader active="investing" isSyncing={isRefreshing} />
 
-      <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-5 veld-view-enter">
+      <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-24 space-y-4 sm:space-y-5 veld-view-enter">
         {/* 1. COMPACT TOP BAR: Heading + Slim Market Mood Strip + Refresh */}
-        <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC] leading-none">
-            Tech Markets
-          </h1>
+        <section className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="text-[24px] sm:text-3xl font-semibold tracking-[-0.028em] text-[#14261B] dark:text-[#EAF6EC] leading-none">
+              Tech Markets
+            </h1>
 
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap text-[12.5px]">
-            {macro && (
-              <div className="inline-flex items-center gap-3 sm:gap-4 px-3.5 py-1.5 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-white/65 dark:bg-[#11271C]/70 backdrop-blur-md font-mono tabular-nums">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="font-sans text-[12px] text-[#5B7465] dark:text-[#8CB89C]">
-                    NASDAQ
+            <div className="flex items-center gap-3 text-[12.5px]">
+              {/* Desktop/Tablet Inline Mood Strip */}
+              {macro && (
+                <div className="hidden sm:inline-flex items-center gap-4 px-3.5 py-1.5 rounded-[12px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-white/65 dark:bg-[#11271C]/70 backdrop-blur-md font-mono tabular-nums">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="font-sans text-[12px] text-[#5B7465] dark:text-[#8CB89C]">
+                      NASDAQ
+                    </span>
+                    <span
+                      className={`font-semibold ${
+                        nasdaqPct >= 0
+                          ? 'text-[#2C734B] dark:text-[#5CC486]'
+                          : 'text-[#C24B30] dark:text-[#E67658]'
+                      }`}
+                    >
+                      {nasdaqPct >= 0 ? '+' : ''}
+                      {nasdaqPct.toFixed(2)}%
+                    </span>
                   </span>
-                  <span
-                    className={`font-semibold ${
-                      nasdaqPct >= 0
-                        ? 'text-[#2C734B] dark:text-[#5CC486]'
-                        : 'text-[#C24B30] dark:text-[#E67658]'
-                    }`}
-                  >
-                    {nasdaqPct >= 0 ? '+' : ''}
-                    {nasdaqPct.toFixed(2)}%
+
+                  <span className="h-3 w-px bg-[#163E26]/[0.12] dark:bg-[#8ED29E]/[0.18]" />
+
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="font-sans text-[12px] text-[#5B7465] dark:text-[#8CB89C]">
+                      Semis
+                    </span>
+                    <span
+                      className={`font-semibold ${
+                        semisPct >= 0
+                          ? 'text-[#2C734B] dark:text-[#5CC486]'
+                          : 'text-[#C24B30] dark:text-[#E67658]'
+                      }`}
+                    >
+                      {semisPct >= 0 ? '+' : ''}
+                      {semisPct.toFixed(2)}%
+                    </span>
                   </span>
+
+                  <span className="h-3 w-px bg-[#163E26]/[0.12] dark:bg-[#8ED29E]/[0.18]" />
+
+                  <span className="inline-flex items-center gap-1.5 font-sans">
+                    <span className="text-[12px] text-[#5B7465] dark:text-[#8CB89C]">Mood</span>
+                    <span className={`inline-flex items-center gap-1.5 font-semibold ${mood.colorClass}`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${mood.dotClass}`} />
+                      {mood.label}
+                    </span>
+                  </span>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => fetchData(true)}
+                disabled={isRefreshing}
+                className="veld-btn !h-9 !w-9 sm:!h-8 sm:!w-auto !p-0 sm:!px-2.5"
+                title="Refresh prices and headlines"
+                aria-label="Refresh prices and headlines"
+              >
+                <RefreshCw
+                  className={`w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#2F6140] dark:text-[#6EA456] ${
+                    isRefreshing ? 'animate-spin' : ''
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* Compact 3-Column Mobile Mood Strip (< sm) */}
+          {macro && (
+            <div className="sm:hidden grid grid-cols-3 divide-x divide-[#163E26]/[0.09] dark:divide-[#8ED29E]/[0.14] rounded-[13px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-white/70 dark:bg-[#11271C]/75 backdrop-blur-md py-2 px-1 text-center">
+              <div className="px-1.5">
+                <span className="block text-[10.5px] text-[#5B7465] dark:text-[#8CB89C]">
+                  NASDAQ
                 </span>
-
-                <span className="h-3 w-px bg-[#163E26]/[0.12] dark:bg-[#8ED29E]/[0.18]" />
-
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="font-sans text-[12px] text-[#5B7465] dark:text-[#8CB89C]">
-                    Semis
-                  </span>
-                  <span
-                    className={`font-semibold ${
-                      semisPct >= 0
-                        ? 'text-[#2C734B] dark:text-[#5CC486]'
-                        : 'text-[#C24B30] dark:text-[#E67658]'
-                    }`}
-                  >
-                    {semisPct >= 0 ? '+' : ''}
-                    {semisPct.toFixed(2)}%
-                  </span>
-                </span>
-
-                <span className="h-3 w-px bg-[#163E26]/[0.12] dark:bg-[#8ED29E]/[0.18]" />
-
-                <span className="inline-flex items-center gap-1.5 font-sans">
-                  <span className="text-[12px] text-[#5B7465] dark:text-[#8CB89C]">Mood</span>
-                  <span className={`inline-flex items-center gap-1.5 font-semibold ${mood.colorClass}`}>
-                    <span className={`w-1.5 h-1.5 rounded-full ${mood.dotClass}`} />
-                    {mood.label}
-                  </span>
+                <span
+                  className={`font-mono text-[13px] font-semibold tabular-nums ${
+                    nasdaqPct >= 0
+                      ? 'text-[#2C734B] dark:text-[#5CC486]'
+                      : 'text-[#C24B30] dark:text-[#E67658]'
+                  }`}
+                >
+                  {nasdaqPct >= 0 ? '+' : ''}
+                  {nasdaqPct.toFixed(2)}%
                 </span>
               </div>
-            )}
 
-            <button
-              type="button"
-              onClick={() => fetchData(true)}
-              disabled={isRefreshing}
-              className="veld-btn veld-btn-sm !px-2.5"
-              title="Refresh prices and headlines"
-              aria-label="Refresh prices and headlines"
-            >
-              <RefreshCw
-                className={`w-3.5 h-3.5 text-[#2F6140] dark:text-[#6EA456] ${
-                  isRefreshing ? 'animate-spin' : ''
-                }`}
-              />
-            </button>
-          </div>
+              <div className="px-1.5">
+                <span className="block text-[10.5px] text-[#5B7465] dark:text-[#8CB89C]">Semis</span>
+                <span
+                  className={`font-mono text-[13px] font-semibold tabular-nums ${
+                    semisPct >= 0
+                      ? 'text-[#2C734B] dark:text-[#5CC486]'
+                      : 'text-[#C24B30] dark:text-[#E67658]'
+                  }`}
+                >
+                  {semisPct >= 0 ? '+' : ''}
+                  {semisPct.toFixed(2)}%
+                </span>
+              </div>
+
+              <div className="px-1.5">
+                <span className="block text-[10.5px] text-[#5B7465] dark:text-[#8CB89C]">Mood</span>
+                <span
+                  className={`inline-flex items-center justify-center gap-1 text-[13px] font-semibold ${mood.colorClass}`}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${mood.dotClass}`} />
+                  {mood.label}
+                </span>
+              </div>
+            </div>
+          )}
         </section>
 
-        {/* 2. SINGLE GLOBAL SEARCH BAR */}
+        {/* 2. SINGLE GLOBAL SEARCH BAR (16px on mobile to prevent iOS auto-zoom) */}
         <section ref={searchBoxRef} className="relative z-20">
-          <div className="veld-glass-strong !rounded-[15px] flex items-center px-4 py-1.5 focus-within:ring-2 focus-within:ring-[#2F6140]/30 dark:focus-within:ring-[#6EA456]/35 transition-shadow">
-            <Search className="w-4 h-4 text-[#5B7465] dark:text-[#8CB89C] mr-3 shrink-0" />
+          <div className="veld-glass-strong !rounded-[15px] h-11 sm:h-12 flex items-center px-3.5 sm:px-4 focus-within:ring-2 focus-within:ring-[#2F6140]/30 dark:focus-within:ring-[#6EA456]/35 transition-shadow">
+            <Search className="w-4 h-4 text-[#5B7465] dark:text-[#8CB89C] mr-2.5 sm:mr-3 shrink-0" />
             <input
               ref={searchInputRef}
               type="text"
@@ -702,9 +762,9 @@ export default function InvestingHubClient() {
                   setIsDropdownOpen(false);
                 }
               }}
-              placeholder="Search any stock or company (NVDA, AAPL, SAP, SPOT)..."
+              placeholder="Search any stock or company (NVDA, AAPL, SAP)..."
               aria-label="Search any stock or company"
-              className="w-full py-2 bg-transparent text-[14px] text-[#14261B] dark:text-[#EAF6EC] placeholder-[#647C6D] dark:placeholder-[#8CB89C]/75 focus:outline-none"
+              className="w-full h-full bg-transparent text-base sm:text-sm text-[#14261B] dark:text-[#EAF6EC] placeholder-[#647C6D] dark:placeholder-[#8CB89C]/75 focus:outline-none"
             />
             {globalQuery && (
               <button
@@ -724,7 +784,8 @@ export default function InvestingHubClient() {
                 onClick={() => navigateToSymbol(directTickerCandidate)}
                 className="veld-btn-primary veld-btn-sm shrink-0"
               >
-                <span>Open ${directTickerCandidate}</span>
+                <span className="hidden sm:inline">Open </span>
+                <span>${directTickerCandidate}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -741,18 +802,18 @@ export default function InvestingHubClient() {
                       : `Results for "${globalQuery.trim().toUpperCase()}"`
                     : 'Popular Stocks'}
                 </span>
-                <span>Enter to open</span>
+                <span className="hidden sm:inline">Enter to open</span>
               </div>
 
               {directTickerCandidate && (
                 <button
                   type="button"
                   onClick={() => navigateToSymbol(directTickerCandidate)}
-                  className="w-full text-left px-4 py-2.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] bg-[#E2F5E9]/65 dark:bg-[#1B422A]/60 hover:bg-[#D5EEDF]/85 dark:hover:bg-[#245638]/75 transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                  className="w-full text-left px-4 py-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] bg-[#E2F5E9]/65 dark:bg-[#1B422A]/60 hover:bg-[#D5EEDF]/85 dark:hover:bg-[#245638]/75 transition-colors flex items-center justify-between gap-2 cursor-pointer"
                 >
-                  <div className="flex items-center gap-2 text-[13px] font-medium text-[#154027] dark:text-[#CBEAD3]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#6EA456]" />
-                    <span>
+                  <div className="flex items-center gap-2 text-[13px] font-medium text-[#154027] dark:text-[#CBEAD3] min-w-0">
+                    <Sparkles className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#6EA456] shrink-0" />
+                    <span className="truncate">
                       View live chart &amp; outlook for <strong>${directTickerCandidate}</strong>
                     </span>
                   </div>
@@ -774,7 +835,7 @@ export default function InvestingHubClient() {
                       type="button"
                       onClick={() => navigateToSymbol(item.symbol)}
                       onMouseEnter={() => setActiveResultIdx(idx)}
-                      className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
+                      className={`w-full text-left px-4 py-3 sm:py-2.5 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
                         activeResultIdx === idx
                           ? 'bg-[#E2F2E3]/65 dark:bg-[#1B422A]/55'
                           : 'hover:bg-[#F0F8F1]/65 dark:hover:bg-[#153123]/55'
@@ -805,6 +866,40 @@ export default function InvestingHubClient() {
           )}
         </section>
 
+        {/* Mobile/Tablet Segmented Switch: Stocks | Top Headlines (< lg) */}
+        <div
+          className="lg:hidden grid grid-cols-2 gap-1 rounded-[12px] border border-[#1A4B2E]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#D9EAE0]/[0.58] dark:bg-[#132B1F]/[0.82] p-[3px]"
+          role="tablist"
+          aria-label="Markets view"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === 'stocks'}
+            onClick={() => setMobileTab('stocks')}
+            className={`h-9 rounded-[9px] text-[13px] font-medium transition-all cursor-pointer ${
+              mobileTab === 'stocks'
+                ? 'bg-white/[0.95] dark:bg-[#1F4B33] text-[#14261B] dark:text-[#F2FAF4] shadow-xs'
+                : 'text-[#486253] dark:text-[#9BC0A8]'
+            }`}
+          >
+            Stocks
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === 'headlines'}
+            onClick={() => setMobileTab('headlines')}
+            className={`h-9 rounded-[9px] text-[13px] font-medium transition-all cursor-pointer ${
+              mobileTab === 'headlines'
+                ? 'bg-white/[0.95] dark:bg-[#1F4B33] text-[#14261B] dark:text-[#F2FAF4] shadow-xs'
+                : 'text-[#486253] dark:text-[#9BC0A8]'
+            }`}
+          >
+            Top Headlines
+          </button>
+        </div>
+
         {/* Error Banner */}
         {loadError && (
           <div className="p-4 rounded-[14px] border border-[#C24B30]/30 bg-[#FDF1EC]/90 dark:bg-[#371C15]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -821,13 +916,17 @@ export default function InvestingHubClient() {
           </div>
         )}
 
-        {/* 3. MAIN 2-COLUMN WORKSPACE: Clean Stocks Table (8/12) + Top Headlines (4/12) */}
+        {/* 3. MAIN 2-COLUMN WORKSPACE: Stocks (8/12) + Top Headlines (4/12) */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT: Clean 5-Column Tech Stocks Table */}
-          <div className="lg:col-span-8 veld-glass overflow-hidden">
-            {/* Single-Row Toolbar: Sector Pills + Sort Dropdown */}
-            <div className="px-4 sm:px-5 py-3.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 flex-wrap">
+          {/* LEFT: Clean Stocks Card (Dedicated Trading212 Mobile List + 5-Col Desktop Table) */}
+          <div
+            className={`${
+              mobileTab === 'stocks' ? 'block' : 'hidden lg:block'
+            } lg:col-span-8 veld-glass overflow-hidden min-w-0`}
+          >
+            {/* Single-Row Toolbar: Horizontally Scrollable Sector Pills + Centered Sort Select */}
+            <div className="px-3.5 sm:px-5 py-3 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2.5">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap -mx-1 px-1 min-w-0 flex-1">
                 {SECTOR_PILLS.map((pill) => {
                   const isActive = sectorFilter === pill.id;
                   const label =
@@ -842,9 +941,9 @@ export default function InvestingHubClient() {
                         setSectorFilter(pill.id);
                         setShowAllStocks(false);
                       }}
-                      className={`px-3 py-1.5 rounded-[9px] text-[12.5px] font-medium transition-colors cursor-pointer ${
+                      className={`shrink-0 px-3 py-1.5 rounded-[9px] text-[12.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                         isActive
-                          ? 'bg-[#2C6B46] text-[#F2FAF4] shadow-xs dark:bg-[#2C6B46] dark:text-[#F2FAF4]'
+                          ? 'bg-[#2C6B46] text-[#F2FAF4] shadow-xs'
                           : 'text-[#486253] dark:text-[#9BC0A8] hover:bg-[#163E26]/[0.06] dark:hover:bg-[#8ED29E]/[0.10] hover:text-[#14261B] dark:hover:text-[#EAF6EC]'
                       }`}
                     >
@@ -860,7 +959,7 @@ export default function InvestingHubClient() {
                   value={sortMode}
                   onChange={(e) => setSortMode(e.target.value as SortMode)}
                   aria-label="Sort stocks"
-                  className="h-8 rounded-[9px] border border-[#163E26]/[0.12] dark:border-[#8ED29E]/[0.18] bg-white/80 dark:bg-[#11271C]/85 px-2.5 text-[12.5px] font-medium text-[#14261B] dark:text-[#EAF6EC] focus:outline-none focus:ring-2 focus:ring-[#2F6140]/30 cursor-pointer"
+                  className="h-8 py-0 leading-normal rounded-[9px] border border-[#163E26]/[0.12] dark:border-[#8ED29E]/[0.18] bg-white/85 dark:bg-[#11271C]/85 px-2.5 text-[12.5px] font-medium text-[#14261B] dark:text-[#EAF6EC] focus:outline-none focus:ring-2 focus:ring-[#2F6140]/30 cursor-pointer"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>
@@ -875,14 +974,16 @@ export default function InvestingHubClient() {
             {isLoading ? (
               <div className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.10] animate-pulse">
                 {Array.from({ length: 8 }).map((_, i) => (
-                  <div key={i} className="px-5 py-4 flex items-center justify-between gap-4">
+                  <div key={i} className="px-4 sm:px-5 py-4 flex items-center justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="h-3.5 w-16 rounded bg-[#163E26]/10 dark:bg-[#8ED29E]/15" />
-                      <div className="h-3 w-36 rounded bg-[#163E26]/08 dark:bg-[#8ED29E]/10" />
+                      <div className="h-3 w-32 rounded bg-[#163E26]/08 dark:bg-[#8ED29E]/10" />
                     </div>
-                    <div className="h-4 w-20 rounded bg-[#163E26]/10 dark:bg-[#8ED29E]/15" />
-                    <div className="h-6 w-16 rounded-full bg-[#163E26]/10 dark:bg-[#8ED29E]/15" />
-                    <div className="h-6 w-24 rounded-full bg-[#163E26]/10 dark:bg-[#8ED29E]/15" />
+                    <div className="h-5 w-14 rounded bg-[#163E26]/10 dark:bg-[#8ED29E]/15" />
+                    <div className="space-y-1.5 flex flex-col items-end">
+                      <div className="h-4 w-16 rounded bg-[#163E26]/10 dark:bg-[#8ED29E]/15" />
+                      <div className="h-3 w-20 rounded bg-[#163E26]/08 dark:bg-[#8ED29E]/10" />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -890,7 +991,7 @@ export default function InvestingHubClient() {
               <div className="p-10 text-center space-y-3">
                 <p className="text-[14px] text-[#4D6B59] dark:text-[#9BC0A8]">
                   {sectorFilter === 'WATCHLIST'
-                    ? 'Your watchlist is empty. Click the star next to any stock to follow it here.'
+                    ? 'Your watchlist is empty. Tap the star next to any stock to follow it here.'
                     : 'No stocks found in this category.'}
                 </p>
                 {sectorFilter !== 'ALL' && (
@@ -905,19 +1006,119 @@ export default function InvestingHubClient() {
               </div>
             ) : (
               <>
-                <div className="overflow-x-auto">
+                {/* DEDICATED TRADING212-STYLE MOBILE LIST (< md) */}
+                <div className="md:hidden divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.10]">
+                  {visibleStocks.map((stock) => {
+                    const isUp = stock.changePercent >= 0;
+                    const isSaved = watchlistSet.has(stock.symbol.toUpperCase());
+                    const outlook = getPlainOutlook(stock);
+                    const sparkValues =
+                      stock.sparkline && stock.sparkline.length >= 2
+                        ? stock.sparkline.slice(-15)
+                        : [];
+                    const sparkUp =
+                      sparkValues.length >= 2
+                        ? sparkValues[sparkValues.length - 1] >= sparkValues[0]
+                        : isUp;
+
+                    return (
+                      <div
+                        key={stock.symbol}
+                        onClick={() => navigateToSymbol(stock.symbol)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            navigateToSymbol(stock.symbol);
+                          }
+                        }}
+                        tabIndex={0}
+                        role="link"
+                        aria-label={`Open ${stock.symbol} ${stock.companyName}`}
+                        className="min-h-[68px] px-3.5 py-3 flex items-center justify-between gap-2.5 active:bg-[#E7F4EB]/75 dark:active:bg-[#173626]/75 transition-colors cursor-pointer"
+                      >
+                        {/* Left: Star + Symbol + 1-line Name */}
+                        <div className="flex items-center gap-2 min-w-0 flex-1">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleWatchlist(stock.symbol);
+                            }}
+                            aria-label={
+                              isSaved
+                                ? `Remove ${stock.symbol} from watchlist`
+                                : `Add ${stock.symbol} to watchlist`
+                            }
+                            className="w-8 h-8 -ml-1.5 flex items-center justify-center rounded-lg text-[#8BA395] active:text-[#C47A1E] dark:active:text-[#E5B24C] shrink-0"
+                          >
+                            <Star
+                              className={`w-4 h-4 ${
+                                isSaved
+                                  ? 'fill-[#C47A1E] text-[#C47A1E] dark:fill-[#E5B24C] dark:text-[#E5B24C]'
+                                  : ''
+                              }`}
+                            />
+                          </button>
+
+                          <div className="min-w-0">
+                            <div className="font-mono font-semibold text-[14.5px] text-[#14261B] dark:text-[#EAF6EC] leading-tight">
+                              {stock.symbol}
+                            </div>
+                            <div className="text-[12px] text-[#5B7465] dark:text-[#8CB89C] truncate mt-0.5">
+                              {stock.companyName}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Middle: Compact Sparkline */}
+                        <div className="w-14 h-7 flex items-center justify-center shrink-0">
+                          <MiniSparkline values={sparkValues} isUp={sparkUp} width={54} height={24} />
+                        </div>
+
+                        {/* Right: Price + Today Badge + Compact AI Outlook */}
+                        <div className="text-right shrink-0 min-w-[92px]">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <span className="font-mono text-[14px] font-semibold tabular-nums text-[#14261B] dark:text-[#EAF6EC]">
+                              ${stock.currentPrice.toFixed(2)}
+                            </span>
+                          </div>
+                          <div className="mt-1 flex items-center justify-end gap-1.5">
+                            <span
+                              className={`inline-flex items-center px-1.5 py-0.5 rounded-[6px] font-mono text-[11px] font-semibold tabular-nums leading-none ${
+                                isUp
+                                  ? 'bg-[#E2F5E9] text-[#1B5736] dark:bg-[#193C27] dark:text-[#7CE0A1]'
+                                  : 'bg-[#FDF1EC] text-[#96341E] dark:bg-[#3A1D16] dark:text-[#F4A58E]'
+                              }`}
+                            >
+                              {isUp ? '+' : ''}
+                              {stock.changePercent.toFixed(2)}%
+                            </span>
+                          </div>
+                          <div className="mt-0.5 text-[10.5px] font-medium tabular-nums truncate">
+                            <span className={outlook.textClass}>{outlook.label}</span>
+                            {outlook.targetPrice !== null && (
+                              <span className="font-mono text-[#5B7465] dark:text-[#8CB89C]">
+                                {' '}
+                                · ${outlook.targetPrice.toFixed(0)}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* CLEAN 5-COLUMN DESKTOP TABLE (md+) */}
+                <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] text-[11.5px] font-medium text-[#5B7465] dark:text-[#8CB89C]">
-                        <th className="py-2.5 pl-4 sm:pl-5 pr-3 font-medium">Stock</th>
+                        <th className="py-2.5 pl-5 pr-3 font-medium">Stock</th>
                         <th className="py-2.5 px-3 text-right font-medium">Price</th>
                         <th className="py-2.5 px-3 text-right font-medium">Today</th>
-                        <th className="py-2.5 px-3 text-center font-medium hidden sm:table-cell">
-                          15D
-                        </th>
-                        <th className="py-2.5 pl-3 pr-4 sm:pr-5 text-right font-medium">
-                          AI Outlook
-                        </th>
+                        <th className="py-2.5 px-3 text-center font-medium">15D</th>
+                        <th className="py-2.5 pl-3 pr-5 text-right font-medium">AI Outlook</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#163E26]/[0.07] dark:divide-[#8ED29E]/[0.10]">
@@ -950,7 +1151,7 @@ export default function InvestingHubClient() {
                             className="group cursor-pointer hover:bg-[#E7F4EB]/65 dark:hover:bg-[#173626]/65 transition-colors focus:outline-none focus-visible:bg-[#E7F4EB]/85 dark:focus-visible:bg-[#173626]/85"
                           >
                             {/* 1. Stock */}
-                            <td className="py-3.5 pl-4 sm:pl-5 pr-3">
+                            <td className="py-3.5 pl-5 pr-3">
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <button
                                   type="button"
@@ -977,7 +1178,7 @@ export default function InvestingHubClient() {
                                   <div className="font-mono font-semibold text-[14px] text-[#14261B] dark:text-[#EAF6EC] leading-tight">
                                     {stock.symbol}
                                   </div>
-                                  <div className="text-[12px] text-[#5B7465] dark:text-[#8CB89C] truncate max-w-[150px] sm:max-w-[230px] mt-0.5">
+                                  <div className="text-[12px] text-[#5B7465] dark:text-[#8CB89C] truncate max-w-[230px] mt-0.5">
                                     {stock.companyName}
                                   </div>
                                 </div>
@@ -1004,14 +1205,14 @@ export default function InvestingHubClient() {
                             </td>
 
                             {/* 4. 15D Sparkline */}
-                            <td className="py-3.5 px-3 hidden sm:table-cell">
+                            <td className="py-3.5 px-3">
                               <div className="flex justify-center">
                                 <MiniSparkline values={sparkValues} isUp={sparkUp} />
                               </div>
                             </td>
 
                             {/* 5. AI Outlook + subtle chevron */}
-                            <td className="py-3.5 pl-3 pr-4 sm:pr-5 text-right whitespace-nowrap">
+                            <td className="py-3.5 pl-3 pr-5 text-right whitespace-nowrap">
                               <div className="inline-flex items-center justify-end gap-2">
                                 <div className="text-right">
                                   <span
@@ -1054,8 +1255,12 @@ export default function InvestingHubClient() {
           </div>
 
           {/* RIGHT: Sticky Top Headlines Card */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-20 veld-glass overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2">
+          <aside
+            className={`${
+              mobileTab === 'headlines' ? 'block' : 'hidden lg:block'
+            } lg:col-span-4 lg:sticky lg:top-20 veld-glass overflow-hidden min-w-0`}
+          >
+            <div className="px-4 sm:px-5 py-3.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12] flex items-center justify-between gap-2">
               <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-[#14261B] dark:text-[#EAF6EC]">
                 Top Headlines
               </h2>
@@ -1068,7 +1273,7 @@ export default function InvestingHubClient() {
             </div>
 
             {isLoading && topHeadlines.length === 0 ? (
-              <div className="p-5 space-y-4 animate-pulse">
+              <div className="p-4 sm:p-5 space-y-4 animate-pulse">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div key={i} className="space-y-2">
                     <div className="h-3.5 w-full rounded bg-[#163E26]/10 dark:bg-[#8ED29E]/15" />
@@ -1090,7 +1295,7 @@ export default function InvestingHubClient() {
                 {topHeadlines.map((item) => (
                   <article
                     key={item.id}
-                    className="px-5 py-3.5 hover:bg-[#E7F4EB]/45 dark:hover:bg-[#173626]/45 transition-colors space-y-1.5"
+                    className="px-4 sm:px-5 py-3.5 hover:bg-[#E7F4EB]/45 dark:hover:bg-[#173626]/45 transition-colors space-y-1.5"
                   >
                     {item.url ? (
                       <a
@@ -1099,11 +1304,11 @@ export default function InvestingHubClient() {
                         rel="noopener noreferrer"
                         className="group flex items-start justify-between gap-2 text-[13.5px] font-medium leading-snug text-[#14261B] dark:text-[#EAF6EC] hover:text-[#2C734B] dark:hover:text-[#7CE0A1] transition-colors"
                       >
-                        <span className="line-clamp-2">{item.title}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-[#7A9485] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 mt-0.5" />
+                        <span className="line-clamp-2 break-words">{item.title}</span>
+                        <ExternalLink className="w-3.5 h-3.5 text-[#7A9485] opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0 mt-0.5" />
                       </a>
                     ) : (
-                      <h3 className="text-[13.5px] font-medium leading-snug text-[#14261B] dark:text-[#EAF6EC] line-clamp-2">
+                      <h3 className="text-[13.5px] font-medium leading-snug text-[#14261B] dark:text-[#EAF6EC] line-clamp-2 break-words">
                         {item.title}
                       </h3>
                     )}

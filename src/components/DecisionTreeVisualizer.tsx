@@ -281,21 +281,21 @@ export default function DecisionTreeVisualizer({
   const selectedTree = tree.trainedTrees[selectedTreeIdx] || tree.trainedTrees[0];
 
   return (
-    <div className="veld-glass p-5 sm:p-6">
+    <div className="veld-glass p-4 sm:p-6 min-w-0 overflow-hidden">
       {/* Header + Segmented Mode Switch */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14]">
-        <div>
+        <div className="min-w-0">
           <div className="veld-eyebrow flex items-center gap-1.5">
-            <GitBranch className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#6EA456]" />
+            <GitBranch className="w-3.5 h-3.5 text-[#2F6140] dark:text-[#6EA456] shrink-0" />
             <span>Glass-Box Decision Tree</span>
           </div>
-          <h2 className="text-[18px] font-semibold tracking-[-0.025em] text-[#14261B] dark:text-[#EAF6EC] mt-0.5">
+          <h2 className="text-[16.5px] sm:text-[18px] font-semibold tracking-[-0.025em] text-[#14261B] dark:text-[#EAF6EC] mt-0.5 break-words">
             How the forecast for ${stock.symbol} was built
           </h2>
         </div>
 
         <div
-          className="inline-flex items-center rounded-[11px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#D9EAE0]/[0.58] dark:bg-[#132B1F]/[0.82] p-[3px] shrink-0"
+          className="grid grid-cols-2 sm:inline-flex items-center rounded-[11px] border border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] bg-[#D9EAE0]/[0.58] dark:bg-[#132B1F]/[0.82] p-[3px] w-full sm:w-auto shrink-0"
           role="tablist"
           aria-label="Decision tree view mode"
         >
@@ -524,18 +524,18 @@ export default function DecisionTreeVisualizer({
                   </div>
 
                   {/* Decision Node Card */}
-                  <div className="w-full rounded-[16px] border border-[#163E26]/[0.11] dark:border-[#8ED29E]/[0.15] bg-white/82 dark:bg-[#11271C]/78 p-4 shadow-soft">
+                  <div className="w-full rounded-[16px] border border-[#163E26]/[0.11] dark:border-[#8ED29E]/[0.15] bg-white/82 dark:bg-[#11271C]/78 p-3.5 sm:p-4 shadow-soft min-w-0">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#163E26]/[0.08] dark:border-[#8ED29E]/[0.12]">
-                      <div>
+                      <div className="min-w-0">
                         <span className="veld-eyebrow !text-[#2F6140] dark:!text-[#7CE0A1]">
                           Checkpoint {step.stepNumber} of 5 · {step.title}
                         </span>
-                        <h4 className="font-semibold text-[14px] text-[#14261B] dark:text-[#EAF6EC] mt-0.5">
+                        <h4 className="font-semibold text-[14px] text-[#14261B] dark:text-[#EAF6EC] mt-0.5 break-words">
                           {step.question}
                         </h4>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0 font-mono tabular-nums">
+                      <div className="flex items-center gap-2 flex-wrap shrink-0 font-mono tabular-nums">
                         <span
                           className={`px-2 py-0.5 rounded-[7px] border text-[11px] font-semibold ${stepTone.badge}`}
                         >
@@ -784,7 +784,7 @@ export default function DecisionTreeVisualizer({
                 </div>
 
                 <div
-                  className="flex items-center gap-1.5 flex-wrap"
+                  className="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap sm:flex-wrap max-w-full"
                   role="tablist"
                   aria-label="Trained XGBoost trees"
                 >
@@ -795,7 +795,7 @@ export default function DecisionTreeVisualizer({
                       role="tab"
                       aria-selected={selectedTreeIdx === idx}
                       onClick={() => setSelectedTreeIdx(idx)}
-                      className={`veld-btn-pine !h-7 !px-2.5 font-mono text-[10.5px] tabular-nums ${
+                      className={`shrink-0 veld-btn-pine !h-8 sm:!h-7 !px-2.5 font-mono text-[10.5px] tabular-nums ${
                         selectedTreeIdx === idx
                           ? '!border-[#E5B24C]/55 !bg-[#285E3E] !text-[#F8E7B4]'
                           : 'opacity-70 hover:opacity-100'
@@ -824,7 +824,7 @@ export default function DecisionTreeVisualizer({
                     </span>
                   </div>
 
-                  <div className="overflow-x-auto pb-2 veld-scroll">
+                  <div className="overflow-x-auto max-w-full pb-2 veld-scroll">
                     <div className="min-w-[460px]">
                       <BinaryTreeNodeView node={selectedTree.root} isRoot onActivePath />
                     </div>
