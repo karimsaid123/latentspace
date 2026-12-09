@@ -657,65 +657,132 @@ export default function DecisionTreeVisualizer({
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono tabular-nums">
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">5D Direction OOS</span>
-                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
-                    {modelValidation.directionOosAccuracyPct.toFixed(2)}%
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 font-mono tabular-nums">
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                    21D ROC-AUC
                   </span>
-                  <span className="text-[10px] text-[#5CC486] block">
-                    vs {modelValidation.oldHeuristicOosAccuracyPct.toFixed(2)}% legacy
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                    {modelValidation.direction21dRocAuc !== undefined
+                      ? modelValidation.direction21dRocAuc.toFixed(3)
+                      : modelValidation.oosRocAuc !== undefined
+                        ? modelValidation.oosRocAuc.toFixed(3)
+                        : `${modelValidation.directionOosAccuracyPct.toFixed(1)}%`}
+                  </span>
+                  <span className="text-[10px] text-[#5CC486] block truncate">
+                    {modelValidation.direction21dOosAccuracyPct !== undefined
+                      ? `21D Acc ${modelValidation.direction21dOosAccuracyPct.toFixed(1)}%`
+                      : `vs ${modelValidation.oldHeuristicOosAccuracyPct.toFixed(1)}% legacy`}
                   </span>
                 </div>
 
                 <div
-                  className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65"
+                  className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0"
                   title={TECHNICAL_INDICATOR_GLOSSARY['Brier Score']}
                 >
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">Calibrated Brier</span>
-                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                    21D Brier
+                  </span>
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                    {(
+                      modelValidation.direction21dBrierScore ??
+                      modelValidation.calibratedBrierScore ??
+                      modelValidation.brierScore
+                    ).toFixed(4)}
+                  </span>
+                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                    base{' '}
+                    {(
+                      modelValidation.direction21dBaselineBrierScore ??
+                      modelValidation.baselineBrierScore
+                    ).toFixed(4)}
+                  </span>
+                </div>
+
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                    5D Calib. Error
+                  </span>
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                    {modelValidation.calibrationEce !== undefined
+                      ? `ECE ${(modelValidation.calibrationEce * 100).toFixed(1)}%`
+                      : `${modelValidation.directionOosAccuracyPct.toFixed(1)}%`}
+                  </span>
+                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                    5D Brier{' '}
                     {(modelValidation.calibratedBrierScore ?? modelValidation.brierScore).toFixed(4)}
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block">
-                    base {modelValidation.baselineBrierScore.toFixed(4)}
-                    {modelValidation.calibrationEce !== undefined
-                      ? ` · ECE ${modelValidation.calibrationEce.toFixed(3)}`
-                      : ''}
+                </div>
+
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                    Rank IC
+                  </span>
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                    {(() => {
+                      const ic =
+                        modelValidation.oosInformationCoefficient21d ??
+                        modelValidation.oosInformationCoefficient;
+                      return ic !== undefined
+                        ? `${ic >= 0 ? '+' : ''}${ic.toFixed(3)}`
+                        : `${modelValidation.alphaOosAccuracyPct.toFixed(1)}%`;
+                    })()}
+                  </span>
+                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                    Alpha {modelValidation.alphaOosAccuracyPct.toFixed(1)}%
                   </span>
                 </div>
 
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">Peer Alpha OOS</span>
-                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
-                    {modelValidation.alphaOosAccuracyPct.toFixed(2)}%
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                    Net L/S Sharpe
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block">
-                    {modelValidation.universeTickerCount
-                      ? `${modelValidation.universeTickerCount}-ticker universe`
-                      : 'vs tech median'}
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                    {modelValidation.oosSharpeLongShort !== undefined
+                      ? `${modelValidation.oosSharpeLongShort >= 0 ? '+' : ''}${modelValidation.oosSharpeLongShort.toFixed(2)}`
+                      : '—'}
+                  </span>
+                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                    Net of 5 bps cost
                   </span>
                 </div>
 
-                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65">
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">Vol Regime OOS</span>
-                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
-                    {modelValidation.volRegimeOosAccuracyPct.toFixed(2)}%
+                <div
+                  className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0"
+                  title={TECHNICAL_INDICATOR_GLOSSARY['Forecast Cone (80%)']}
+                >
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                    80% Target Hit
                   </span>
-                  <span className="text-[10px] text-[#8CB89C] block">
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                    {modelValidation.channel80CoveragePct.toFixed(1)}%
+                  </span>
+                  <span className="text-[10px] text-[#5CC486] block truncate">
+                    vs {modelValidation.oldChannelCoveragePct.toFixed(1)}% legacy
+                  </span>
+                </div>
+
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                    Vol Regime OOS
+                  </span>
+                  <span className="text-[17px] sm:text-[18px] font-semibold text-[#EAF6EC]">
+                    {modelValidation.volRegimeOosAccuracyPct.toFixed(1)}%
+                  </span>
+                  <span className="text-[10px] text-[#8CB89C] block truncate">
                     R² = {modelValidation.volRegressorOosR2.toFixed(3)}
                   </span>
                 </div>
 
-                <div
-                  className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65"
-                  title={TECHNICAL_INDICATOR_GLOSSARY['Forecast Cone (80%)']}
-                >
-                  <span className="text-[9.5px] text-[#8CB89C] uppercase block">30D 80% Coverage</span>
-                  <span className="text-[18px] font-semibold text-[#EAF6EC]">
-                    {modelValidation.channel80CoveragePct.toFixed(1)}%
+                <div className="p-3 rounded-[12px] border border-[#8ED29E]/[0.14] bg-[#0B1B13]/65 min-w-0">
+                  <span className="text-[9.5px] text-[#8CB89C] uppercase block truncate">
+                    Architecture
                   </span>
-                  <span className="text-[10px] text-[#5CC486] block">
-                    vs {modelValidation.oldChannelCoveragePct.toFixed(1)}% legacy
+                  <span className="text-[15px] sm:text-[16px] font-semibold text-[#EAF6EC]">
+                    {modelValidation.featureCount ?? 38}α / 5 heads
+                  </span>
+                  <span className="text-[10px] text-[#8CB89C] block truncate">
+                    {modelValidation.universeTickerCount ?? 64}-ticker universe
                   </span>
                 </div>
               </div>

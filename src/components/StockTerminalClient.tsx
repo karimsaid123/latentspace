@@ -15,6 +15,7 @@ import {
   Info,
   ChevronDown,
   Shield,
+  Sparkles,
 } from 'lucide-react';
 import type { StockDetailResponse, NewsCatalyst } from '@/types/market';
 import { TECHNICAL_INDICATOR_GLOSSARY } from '@/lib/investing-copy';
@@ -500,17 +501,25 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                   return (
                     <>
                       <div className="space-y-4">
-                        {/* Header + Risk Pill */}
-                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#8ED29E]/[0.14]">
+                        {/* Header + Conviction & Risk Pills */}
+                        <div className="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-[#8ED29E]/[0.14]">
                           <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#EAF6EC]">
                             AI Outlook
                           </h2>
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] border text-[11.5px] font-medium ${riskBadge.classes}`}
-                          >
-                            <Shield className="w-3 h-3" />
-                            <span>{riskBadge.label}</span>
-                          </span>
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            {pred.convictionTier === 'HIGH' && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] border border-[#72C8A4]/40 bg-[#1B4930]/85 text-[#A4F0C0] text-[11px] font-semibold">
+                                <Sparkles className="w-3 h-3 text-[#E5B24C]" />
+                                <span>High Conviction</span>
+                              </span>
+                            )}
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] border text-[11.5px] font-medium ${riskBadge.classes}`}
+                            >
+                              <Shield className="w-3 h-3" />
+                              <span>{riskBadge.label}</span>
+                            </span>
+                          </div>
                         </div>
 
                         {/* Plain-English Verdict */}
@@ -566,6 +575,13 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                               <span>{Math.round(upProb)}% up chance</span>
                               <span>{Math.round(100 - upProb)}% down</span>
                             </div>
+                            {pred.upProbability5dPct !== undefined &&
+                              pred.upProbability21dPct !== undefined && (
+                                <div className="pt-1 text-[11px] text-[#B5D6C0]/80 font-mono tabular-nums">
+                                  Short-term (5d): {Math.round(pred.upProbability5dPct)}% up ·
+                                  1-Month (21d): {Math.round(pred.upProbability21dPct)}% up
+                                </div>
+                              )}
                           </div>
                         </div>
 
@@ -739,12 +755,12 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                 aria-expanded={showAdvanced}
                 className="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-4 text-left hover:bg-[#E7F4EB]/45 dark:hover:bg-[#173626]/45 transition-colors cursor-pointer"
               >
-                <div className="space-y-0.5">
+                <div className="space-y-0.5 min-w-0">
                   <div className="text-[15px] font-semibold tracking-[-0.015em] text-[#14261B] dark:text-[#EAF6EC]">
                     Advanced: Decision Tree &amp; Model Details
                   </div>
                   <p className="text-[12.5px] text-[#5B7465] dark:text-[#8CB89C]">
-                    See how the AI decided · 5-step decision tree, RSI, moving averages &amp; model
+                    XGBoost v4 · 38 alpha factors · 5-head ensemble · decision tree, RSI &amp; model
                     stats
                   </p>
                 </div>
@@ -757,79 +773,212 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
 
               {showAdvanced && (
                 <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-[#163E26]/[0.09] dark:border-[#8ED29E]/[0.14] space-y-6 min-w-0">
-                  {/* Model Confidence & Quant Stats */}
-                  <div>
-                    <h3 className="text-[13px] font-semibold text-[#14261B] dark:text-[#EAF6EC] mb-3">
-                      Model &amp; Volatility Stats
-                    </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono tabular-nums">
-                      {[
-                        {
-                          label: 'Model Certainty',
-                          value: `${pred.confidencePercent}%`,
-                          sub: 'Calibrated confidence',
-                        },
-                        {
-                          label: 'Peer Alpha (5D)',
-                          value: `${(pred.peerOutperformProbPct ?? 50).toFixed(1)}%`,
-                          sub: 'vs tech peers',
-                        },
-                        {
-                          label: 'High-Vol Risk',
-                          value: `${(pred.highVolRegimeProbPct ?? 30).toFixed(0)}%`,
-                          sub: '30D turbulence odds',
-                        },
-                        {
-                          label: 'Forecast Vol',
-                          value: `${(pred.forecastVolAnnualized ?? pred.volatilityAnnualized ?? 30).toFixed(0)}%/yr`,
-                          sub: 'Annualized estimate',
-                        },
-                        ...(detail.modelValidation
-                          ? [
-                              {
-                                label: 'OOS Accuracy',
-                                value: `${detail.modelValidation.directionOosAccuracyPct.toFixed(1)}%`,
-                                sub: 'Walk-forward test',
-                              },
-                              {
-                                label: 'Brier Score',
-                                value: (
-                                  detail.modelValidation.calibratedBrierScore ??
-                                  detail.modelValidation.brierScore
-                                ).toFixed(4),
-                                sub: 'Lower is better',
-                              },
-                            ]
-                          : []),
-                      ].map((stat) => (
-                        <div key={stat.label} className="veld-well p-3">
-                          <span className="font-sans text-[11px] text-[#5B7465] dark:text-[#8CB89C] block">
-                            {stat.label}
-                          </span>
-                          <div className="text-[15px] font-semibold text-[#14261B] dark:text-[#EAF6EC] mt-1">
-                            {stat.value}
+                  {/* Institutional Validation Scorecard (v4) */}
+                  {detail.modelValidation && (
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                        <h3 className="text-[13px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
+                          Institutional Validation Scorecard
+                        </h3>
+                        <span className="font-mono text-[11px] tabular-nums text-[#647C6D] dark:text-[#8CB89C]">
+                          {detail.modelValidation.modelVersion} ·{' '}
+                          {detail.modelValidation.validationSamples.toLocaleString()} OOS rows
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono tabular-nums">
+                        {[
+                          {
+                            label: '21D ROC-AUC',
+                            value:
+                              detail.modelValidation.direction21dRocAuc !== undefined
+                                ? detail.modelValidation.direction21dRocAuc.toFixed(3)
+                                : detail.modelValidation.oosRocAuc !== undefined
+                                  ? detail.modelValidation.oosRocAuc.toFixed(3)
+                                  : '—',
+                            sub:
+                              detail.modelValidation.direction21dOosAccuracyPct !== undefined
+                                ? `21D Acc ${detail.modelValidation.direction21dOosAccuracyPct.toFixed(1)}%`
+                                : `5D Acc ${detail.modelValidation.directionOosAccuracyPct.toFixed(1)}%`,
+                          },
+                          {
+                            label: '21D Brier',
+                            value: (
+                              detail.modelValidation.direction21dBrierScore ??
+                              detail.modelValidation.calibratedBrierScore ??
+                              detail.modelValidation.brierScore
+                            ).toFixed(4),
+                            sub: `vs ${(
+                              detail.modelValidation.direction21dBaselineBrierScore ??
+                              detail.modelValidation.baselineBrierScore
+                            ).toFixed(4)} base`,
+                          },
+                          {
+                            label: '5D Calib. Error',
+                            value:
+                              detail.modelValidation.calibrationEce !== undefined
+                                ? `ECE ${(detail.modelValidation.calibrationEce * 100).toFixed(1)}%`
+                                : '—',
+                            sub: `5D Brier ${(
+                              detail.modelValidation.calibratedBrierScore ??
+                              detail.modelValidation.brierScore
+                            ).toFixed(4)}`,
+                          },
+                          {
+                            label: 'Rank IC',
+                            value: (() => {
+                              const ic =
+                                detail.modelValidation.oosInformationCoefficient21d ??
+                                detail.modelValidation.oosInformationCoefficient;
+                              return ic !== undefined
+                                ? `${ic >= 0 ? '+' : ''}${ic.toFixed(3)}`
+                                : '—';
+                            })(),
+                            sub: 'Spearman OOS rank',
+                          },
+                          {
+                            label: 'Net L/S Sharpe',
+                            value:
+                              detail.modelValidation.oosSharpeLongShort !== undefined
+                                ? `${detail.modelValidation.oosSharpeLongShort >= 0 ? '+' : ''}${detail.modelValidation.oosSharpeLongShort.toFixed(2)}`
+                                : '—',
+                            sub: 'Walk-forward net 5 bps',
+                          },
+                          {
+                            label: '80% Target Hit Rate',
+                            value: `${detail.modelValidation.channel80CoveragePct.toFixed(1)}%`,
+                            sub: `vs ${detail.modelValidation.oldChannelCoveragePct.toFixed(1)}% legacy`,
+                          },
+                          {
+                            label: 'Features',
+                            value: `${detail.modelValidation.featureCount ?? 38} alpha / 5 heads`,
+                            sub: `${detail.modelValidation.universeTickerCount ?? 64}-stock universe`,
+                          },
+                          {
+                            label: 'Vol Forecast R²',
+                            value: detail.modelValidation.volRegressorOosR2.toFixed(3),
+                            sub: `Regime Acc ${detail.modelValidation.volRegimeOosAccuracyPct.toFixed(1)}%`,
+                          },
+                        ].map((stat) => (
+                          <div key={stat.label} className="veld-well p-3 min-w-0">
+                            <span className="font-sans text-[11px] text-[#5B7465] dark:text-[#8CB89C] block truncate">
+                              {stat.label}
+                            </span>
+                            <div className="text-[14.5px] font-semibold text-[#14261B] dark:text-[#EAF6EC] mt-1 truncate">
+                              {stat.value}
+                            </div>
+                            <div className="font-sans text-[10.5px] text-[#647C6D] dark:text-[#8CB89C] mt-0.5 truncate">
+                              {stat.sub}
+                            </div>
                           </div>
-                          <div className="font-sans text-[10.5px] text-[#647C6D] dark:text-[#8CB89C] mt-0.5 truncate">
-                            {stat.sub}
-                          </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
-                  {/* Technical Indicators Grid */}
+                  {/* V4 Microstructure, Alpha & Technical Indicators Grid */}
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
                       <h3 className="text-[13px] font-semibold text-[#14261B] dark:text-[#EAF6EC]">
-                        Technical Indicators
+                        Microstructure, Alpha &amp; Technical Telemetry
                       </h3>
                       <span className="text-[11.5px] text-[#647C6D] dark:text-[#8CB89C]">
                         Hover any indicator for definition
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-2.5">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
                       {[
+                        {
+                          label: 'Internal Bar Strength (IBS)',
+                          value: pred.ibs !== undefined ? pred.ibs.toFixed(2) : '—',
+                          sub:
+                            pred.ibs !== undefined
+                              ? pred.ibs < 0.25
+                                ? 'Near session low'
+                                : pred.ibs > 0.75
+                                  ? 'Near session high'
+                                  : 'Mid-bar close'
+                              : 'Close in day range',
+                          tooltip:
+                            'Internal Bar Strength (Close - Low) / (High - Low): short-horizon mean-reversion microstructure signal.',
+                        },
+                        {
+                          label: 'Money Flow (CMF-20)',
+                          value:
+                            pred.cmf20 !== undefined
+                              ? `${pred.cmf20 >= 0 ? '+' : ''}${pred.cmf20.toFixed(2)}`
+                              : '—',
+                          sub:
+                            pred.cmf20 !== undefined
+                              ? pred.cmf20 > 0.08
+                                ? 'Accumulation'
+                                : pred.cmf20 < -0.08
+                                  ? 'Distribution'
+                                  : 'Balanced flow'
+                              : '20D volume flow',
+                          tooltip:
+                            '20-day Chaikin Money Flow measuring volume-weighted accumulation vs distribution pressure.',
+                        },
+                        {
+                          label: 'Vol Squeeze (5d/60d)',
+                          value:
+                            pred.volCompression !== undefined
+                              ? `${pred.volCompression.toFixed(2)}x`
+                              : '—',
+                          sub:
+                            pred.volCompression !== undefined
+                              ? pred.volCompression < 0.85
+                                ? 'Volatility squeeze'
+                                : pred.volCompression > 1.25
+                                  ? 'Expanding swing'
+                                  : 'Normal regime'
+                              : 'Short vs long vol',
+                          tooltip:
+                            'Ratio of 5-day realized volatility to 60-day baseline volatility. Below 0.85x signals compression.',
+                        },
+                        {
+                          label: 'Beta-Adj Alpha (21d)',
+                          value:
+                            pred.betaAdjAlpha21d !== undefined
+                              ? `${pred.betaAdjAlpha21d >= 0 ? '+' : ''}${pred.betaAdjAlpha21d.toFixed(1)}%`
+                              : '—',
+                          sub: 'Idiosyncratic vs QQQ',
+                          tooltip:
+                            '21-trading-day excess return after removing rolling 60-day NASDAQ-100 (QQQ) beta exposure.',
+                        },
+                        {
+                          label: '63D Drawdown',
+                          value:
+                            pred.drawdown63d !== undefined
+                              ? `${pred.drawdown63d.toFixed(1)}%`
+                              : '—',
+                          sub: 'From 3-month high',
+                          tooltip: 'Distance below the trailing 63-trading-day peak price.',
+                        },
+                        {
+                          label: 'Signal Agreement %',
+                          value:
+                            pred.signalAgreementScore !== undefined
+                              ? `${Math.round(pred.signalAgreementScore)}%`
+                              : '—',
+                          sub: `Cert ${pred.confidencePercent}% · 5D/21D/α`,
+                          tooltip:
+                            'Agreement across the 5-day tactical head, 21-day swing head, and peer alpha model.',
+                        },
+                        {
+                          label: 'Peer Alpha (5D)',
+                          value: `${(pred.peerOutperformProbPct ?? 50).toFixed(1)}%`,
+                          sub: 'Odds to beat peers',
+                          tooltip:
+                            'Market-neutral probability of outperforming the median tech peer over the next 5 days.',
+                        },
+                        {
+                          label: 'Forecast Vol',
+                          value: `${(pred.forecastVolAnnualized ?? pred.volatilityAnnualized ?? 30).toFixed(0)}%/yr`,
+                          sub: `High-vol odds ${(pred.highVolRegimeProbPct ?? 30).toFixed(0)}%`,
+                          tooltip:
+                            'Annualized volatility forecast from the dedicated XGBoost volatility regressor head.',
+                        },
                         {
                           label: 'RSI-14',
                           value: pred.rsi14 !== undefined ? pred.rsi14.toFixed(1) : '—',
@@ -840,12 +989,6 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                                 ? 'Oversold'
                                 : 'Balanced',
                           tooltip: TECHNICAL_INDICATOR_GLOSSARY['RSI-14'],
-                        },
-                        {
-                          label: 'RSI-5',
-                          value: pred.rsi5 !== undefined ? pred.rsi5.toFixed(1) : '—',
-                          sub: 'Fast momentum',
-                          tooltip: TECHNICAL_INDICATOR_GLOSSARY['RSI-5'],
                         },
                         {
                           label: 'SMA 20/50/200',
@@ -859,29 +1002,16 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                           tooltip: TECHNICAL_INDICATOR_GLOSSARY['SMA 20/50/200'],
                         },
                         {
-                          label: 'Dist SMA-50',
+                          label: 'Dist SMA-50 / 200',
                           value:
                             pred.distSma50 !== undefined
                               ? `${pred.distSma50 >= 0 ? '+' : ''}${pred.distSma50.toFixed(1)}%`
                               : '—',
-                          sub: 'vs 50-day avg',
-                          tooltip: TECHNICAL_INDICATOR_GLOSSARY['SMA 20/50/200'],
-                        },
-                        {
-                          label: 'Dist SMA-200',
-                          value:
+                          sub:
                             pred.distSma200 !== undefined
-                              ? `${pred.distSma200 >= 0 ? '+' : ''}${pred.distSma200.toFixed(1)}%`
-                              : '—',
-                          sub: `200D: $${pred.sma200?.toFixed(0) ?? '—'}`,
+                              ? `200D: ${pred.distSma200 >= 0 ? '+' : ''}${pred.distSma200.toFixed(1)}%`
+                              : 'vs moving averages',
                           tooltip: TECHNICAL_INDICATOR_GLOSSARY['SMA 20/50/200'],
-                        },
-                        {
-                          label: 'Bollinger %B',
-                          value:
-                            pred.bbPctB !== undefined ? `${(pred.bbPctB * 100).toFixed(0)}%` : '—',
-                          sub: 'Envelope pos',
-                          tooltip: TECHNICAL_INDICATOR_GLOSSARY['Bollinger %B'],
                         },
                         {
                           label: 'MACD Hist',
@@ -889,20 +1019,14 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                             pred.macdHistNorm !== undefined
                               ? `${pred.macdHistNorm >= 0 ? '+' : ''}${pred.macdHistNorm.toFixed(2)}σ`
                               : '—',
-                          sub: 'Vol-normalized',
+                          sub: `BB %B ${pred.bbPctB !== undefined ? `${(pred.bbPctB * 100).toFixed(0)}%` : '—'}`,
                           tooltip: TECHNICAL_INDICATOR_GLOSSARY['MACD'],
                         },
                         {
                           label: 'ATR-14 %',
                           value: pred.atr14Pct !== undefined ? `${pred.atr14Pct.toFixed(2)}%` : '—',
-                          sub: 'Avg daily swing',
+                          sub: `RVOL ${pred.rvol20 !== undefined ? `${pred.rvol20.toFixed(2)}x` : '—'}`,
                           tooltip: TECHNICAL_INDICATOR_GLOSSARY['ATR-14'],
-                        },
-                        {
-                          label: 'RVOL-20',
-                          value: pred.rvol20 !== undefined ? `${pred.rvol20.toFixed(2)}x` : '—',
-                          sub: 'vs 20D volume',
-                          tooltip: TECHNICAL_INDICATOR_GLOSSARY['RVOL-20'],
                         },
                         {
                           label: '52W Position',
@@ -925,7 +1049,7 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                             'Composite multi-horizon score combining 21D/63D returns and SMA-20/50/200 alignment.',
                         },
                         {
-                          label: '21D Return',
+                          label: '21D / 5D Return',
                           value:
                             pred.return21dPct !== undefined
                               ? `${pred.return21dPct >= 0 ? '+' : ''}${pred.return21dPct.toFixed(1)}%`
@@ -942,15 +1066,15 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
                         <div
                           key={metric.label}
                           title={metric.tooltip}
-                          className="veld-well p-3 transition-colors hover:border-[#2F6140]/28 dark:hover:border-[#8ED29E]/28"
+                          className="veld-well p-3 min-w-0 transition-colors hover:border-[#2F6140]/28 dark:hover:border-[#8ED29E]/28"
                         >
                           <div className="flex items-center justify-between gap-1">
-                            <span className="font-sans text-[11px] font-medium text-[#5B7465] dark:text-[#8CB89C]">
+                            <span className="font-sans text-[11px] font-medium text-[#5B7465] dark:text-[#8CB89C] truncate">
                               {metric.label}
                             </span>
                             <Info className="w-3 h-3 text-[#647C6D]/70 dark:text-[#8CB89C]/70 shrink-0" />
                           </div>
-                          <div className="font-mono text-[15px] font-semibold tabular-nums text-[#14261B] dark:text-[#EAF6EC] mt-1">
+                          <div className="font-mono text-[14.5px] font-semibold tabular-nums text-[#14261B] dark:text-[#EAF6EC] mt-1 truncate">
                             {metric.value}
                           </div>
                           <div className="font-mono text-[10.5px] tabular-nums text-[#647C6D] dark:text-[#8CB89C] mt-0.5 truncate">
