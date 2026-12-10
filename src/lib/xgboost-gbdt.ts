@@ -1683,6 +1683,39 @@ export function extractQuantFeatureVector(
   };
 }
 
+/**
+ * Patches live cross-sectional peer ranks (indices 33..37) directly onto an already-extracted
+ * feature vector so Pass 2 of market-overview inference never recomputes 252-bar OHLCV indicators twice.
+ */
+export function applyCrossSectionalRanksToExtracted(
+  extracted: ExtractedQuantFeatures,
+  ranks: CrossSectionalRankInput
+): ExtractedQuantFeatures {
+  const vec = extracted.directionVector;
+  const ind = extracted.indicators;
+  if (typeof ranks.csMom5Rank === 'number' && Number.isFinite(ranks.csMom5Rank)) {
+    vec[33] = ranks.csMom5Rank;
+    ind.csMom5Rank = Math.round(ranks.csMom5Rank * 1000) / 1000;
+  }
+  if (typeof ranks.csMom21Rank === 'number' && Number.isFinite(ranks.csMom21Rank)) {
+    vec[34] = ranks.csMom21Rank;
+    ind.csMom21Rank = Math.round(ranks.csMom21Rank * 1000) / 1000;
+  }
+  if (typeof ranks.csMom63Rank === 'number' && Number.isFinite(ranks.csMom63Rank)) {
+    vec[35] = ranks.csMom63Rank;
+    ind.csMom63Rank = Math.round(ranks.csMom63Rank * 1000) / 1000;
+  }
+  if (typeof ranks.csVolRank === 'number' && Number.isFinite(ranks.csVolRank)) {
+    vec[36] = ranks.csVolRank;
+    ind.csVolRank = Math.round(ranks.csVolRank * 1000) / 1000;
+  }
+  if (typeof ranks.csRvolRank === 'number' && Number.isFinite(ranks.csRvolRank)) {
+    vec[37] = ranks.csRvolRank;
+    ind.csRvolRank = Math.round(ranks.csRvolRank * 1000) / 1000;
+  }
+  return extracted;
+}
+
 export function predictTreeLeaf(node: SerializedTreeNode, features: number[]): number {
   let cur = node;
   while (cur.f !== undefined && cur.t !== undefined && cur.l && cur.r) {
@@ -1755,6 +1788,60 @@ function buildAnnotatedTreeTrace(
     expectedValue: node.ev,
     left: buildAnnotatedTreeTrace(node.l, features, featureKeys, onActivePath && wentLeft),
     right: buildAnnotatedTreeTrace(node.r, features, featureKeys, onActivePath && !wentLeft),
+  };
+}
+
+const ensembleEffectiveBaseCache = new WeakMap<SerializedGBDTEnsemble, number>();
+
+function getEnsembleEffectiveBase(ensemble: SerializedGBDTEnsemble): number {
+  const cached = ensembleEffectiveBaseCache.get(ensemble);
+  if (cached !== undefined) return cached;
+  let effectiveBase = ensemble.baseScore;
+  const lr = ensemble.learningRate;
+  for (let i = 0; i < ensemble.trees.length; i++) {
+    effectiveBase += lr * ensemble.trees[i].ev;
+  }
+  ensembleEffectiveBaseCache.set(ensemble, effectiveBase);
+  return effectiveBase;
+}
+
+/**
+ * Zero-allocation fast GBDT + L2-Linear meta-stacked evaluator producing bit-for-bit identical
+ * `calibratedBaseScore`, `calibratedScore`, and `calibratedProbability` to `evaluateGBDTWithAttribution`
+ * without constructing Saabas attribution arrays or annotated binary tree traces.
+ * Used for Cloudflare-safe 64-stock overview inference.
+ */
+export function evaluateGBDTFast(
+  ensemble: SerializedGBDTEnsemble,
+  features: number[]
+): {
+  calibratedScore: number;
+  calibratedBaseScore: number;
+  calibratedProbability: number;
+} {
+  const effectiveBase = getEnsembleEffectiveBase(ensemble);
+  const rawScore = predictEnsembleScore(ensemble, features);
+
+  let stackedBase = effectiveBase;
+  let stackedScore = rawScore;
+
+  if (ensemble.linearModel && ensemble.metaBlend) {
+    const linScore = predictLinearModelScore(ensemble.linearModel, features);
+    const gbdtWeight = ensemble.metaBlend.gbdtWeight;
+    const linWeight = ensemble.metaBlend.linearWeight;
+    stackedBase = gbdtWeight * effectiveBase + linWeight * ensemble.linearModel.intercept;
+    stackedScore = gbdtWeight * rawScore + linWeight * linScore;
+  }
+
+  const calSlope = ensemble.calibration?.slope ?? 1;
+  const calIntercept = ensemble.calibration?.intercept ?? 0;
+  const calibratedBaseScore = calSlope * stackedBase + calIntercept;
+  const calibratedScore = calSlope * stackedScore + calIntercept;
+
+  return {
+    calibratedScore,
+    calibratedBaseScore,
+    calibratedProbability: sigmoid(calibratedScore),
   };
 }
 

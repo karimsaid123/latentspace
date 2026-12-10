@@ -150,10 +150,15 @@ export default function StockTerminalClient({ symbol }: StockTerminalClientProps
       setErrorMessage('');
 
       try {
-        const url = `/api/stocks/${encodeURIComponent(normalizedSymbol)}?timeframe=1Y${
-          forceFresh ? `&fresh=1&t=${Date.now()}` : ''
-        }`;
-        const res = await fetch(url, { signal, cache: forceFresh ? 'no-store' : 'default' });
+        const baseUrl = `/api/stocks/${encodeURIComponent(normalizedSymbol)}?timeframe=1Y`;
+        const firstUrl = forceFresh ? `${baseUrl}&fresh=1&t=${Date.now()}` : baseUrl;
+        let res = await fetch(firstUrl, { signal, cache: forceFresh ? 'no-store' : 'default' });
+        if (res.status >= 500 && !signal?.aborted) {
+          await new Promise((r) => setTimeout(r, 600));
+          if (!signal?.aborted) {
+            res = await fetch(baseUrl, { signal, cache: 'default' });
+          }
+        }
         if (res.status === 404 || res.status === 400) {
           setDetail(null);
           setErrorKind('not_found');

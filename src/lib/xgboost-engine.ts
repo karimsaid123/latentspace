@@ -18,11 +18,14 @@ import {
   CHANNEL_80_Z_MULTIPLIER,
   CrossSectionalRankInput,
   DIRECTION_FEATURE_KEYS,
+  ExtractedQuantFeatures,
   FEATURE_META,
   MacroContextInput,
   OHLCVBar,
   TrainedXGBoostArtifact,
+  applyCrossSectionalRanksToExtracted,
   calculateWilderRSISeries,
+  evaluateGBDTFast,
   evaluateGBDTWithAttribution,
   extractQuantFeatureVector,
   predictEnsembleScore,
@@ -61,6 +64,10 @@ export interface QuantInferenceContext {
   newsFusion?: NewsFusionInput;
   startDate?: string | Date;
   crossSectionalStats?: CrossSectionalRankInput;
+  /** Reuse already-extracted OHLCV features (avoids 2x extraction in 64-stock overview). */
+  preExtracted?: ExtractedQuantFeatures;
+  /** Skip Saabas tree traces, glass-box decisionTree & forecastCone for ultra-fast overview payloads. */
+  lightweight?: boolean;
 }
 
 /**
@@ -576,42 +583,48 @@ export function runXGBoostQuantModel(
     marketBreadthPct: 50,
   };
 
-  const extracted = extractQuantFeatureVector(
-    bars,
-    macro,
-    isChipSector,
-    priceChangePercent24h,
-    undefined,
-    context?.todayVolume,
-    context?.crossSectionalStats,
-    TRAINED_MODEL_ARTIFACT.crossSectionalReference
-  );
+  const isLightweight = context?.lightweight === true;
+  const extracted = context?.preExtracted
+    ? context.crossSectionalStats
+      ? applyCrossSectionalRanksToExtracted(context.preExtracted, context.crossSectionalStats)
+      : context.preExtracted
+    : extractQuantFeatureVector(
+        bars,
+        macro,
+        isChipSector,
+        priceChangePercent24h,
+        undefined,
+        context?.todayVolume,
+        context?.crossSectionalStats,
+        TRAINED_MODEL_ARTIFACT.crossSectionalReference
+      );
   const ind = extracted.indicators;
   const currentPrice = explicitCurrentPrice || bars[bars.length - 1]?.c || 100;
 
-  // Evaluate all 5 trained v4 heads (GBDT + L2-Linear meta-stacking + OOS calibration)
-  const dir5Eval = evaluateGBDTWithAttribution(
-    TRAINED_MODEL_ARTIFACT.directionModel,
-    extracted.directionVector,
-    6
-  );
   const dir21Model =
     TRAINED_MODEL_ARTIFACT.direction21dModel ?? TRAINED_MODEL_ARTIFACT.directionModel;
-  const dir21Eval = evaluateGBDTWithAttribution(
-    dir21Model,
-    extracted.directionVector,
-    6
-  );
-  const alphaEval = evaluateGBDTWithAttribution(
-    TRAINED_MODEL_ARTIFACT.alphaModel,
-    extracted.directionVector,
-    4
-  );
-  const volRegEval = evaluateGBDTWithAttribution(
-    TRAINED_MODEL_ARTIFACT.volRegimeModel,
-    extracted.volVector,
-    4
-  );
+
+  // Evaluate all 5 trained v4 heads (GBDT + L2-Linear meta-stacking + OOS calibration)
+  const dir5Full = isLightweight
+    ? null
+    : evaluateGBDTWithAttribution(TRAINED_MODEL_ARTIFACT.directionModel, extracted.directionVector, 6);
+  const dir21Full = isLightweight
+    ? null
+    : evaluateGBDTWithAttribution(dir21Model, extracted.directionVector, 6);
+  const alphaFull = isLightweight
+    ? null
+    : evaluateGBDTWithAttribution(TRAINED_MODEL_ARTIFACT.alphaModel, extracted.directionVector, 4);
+  const volRegFull = isLightweight
+    ? null
+    : evaluateGBDTWithAttribution(TRAINED_MODEL_ARTIFACT.volRegimeModel, extracted.volVector, 4);
+
+  const dir5Eval =
+    dir5Full ?? evaluateGBDTFast(TRAINED_MODEL_ARTIFACT.directionModel, extracted.directionVector);
+  const dir21Eval = dir21Full ?? evaluateGBDTFast(dir21Model, extracted.directionVector);
+  const alphaEval =
+    alphaFull ?? evaluateGBDTFast(TRAINED_MODEL_ARTIFACT.alphaModel, extracted.directionVector);
+  const volRegEval =
+    volRegFull ?? evaluateGBDTFast(TRAINED_MODEL_ARTIFACT.volRegimeModel, extracted.volVector);
   const predLogVol = predictEnsembleScore(
     TRAINED_MODEL_ARTIFACT.volatilityModel,
     extracted.volVector
@@ -624,14 +637,14 @@ export function runXGBoostQuantModel(
     SYNTH_WEIGHT_5D * dir5Eval.calibratedBaseScore +
     SYNTH_WEIGHT_ALPHA * alphaEval.calibratedBaseScore;
   const attr = new Array<number>(numDirFeats).fill(0);
-  if (hasFullHistory) {
+  if (hasFullHistory && dir21Full && dir5Full && alphaFull) {
     for (let i = 0; i < numDirFeats; i++) {
       attr[i] =
-        SYNTH_WEIGHT_21D * (dir21Eval.calibratedAttributions[i] ?? 0) +
-        SYNTH_WEIGHT_5D * (dir5Eval.calibratedAttributions[i] ?? 0) +
-        SYNTH_WEIGHT_ALPHA * (alphaEval.calibratedAttributions[i] ?? 0);
+        SYNTH_WEIGHT_21D * (dir21Full.calibratedAttributions[i] ?? 0) +
+        SYNTH_WEIGHT_5D * (dir5Full.calibratedAttributions[i] ?? 0) +
+        SYNTH_WEIGHT_ALPHA * (alphaFull.calibratedAttributions[i] ?? 0);
     }
-  } else {
+  } else if (!hasFullHistory) {
     baseLogOdds = 0;
     const relMom = priceChangePercent24h - techSectorMeanChange;
     attr[4] = Math.max(-0.55, Math.min(0.55, priceChangePercent24h * 0.11 + relMom * 0.03));
@@ -757,9 +770,17 @@ export function runXGBoostQuantModel(
   const L0 = baseLogOdds;
   const L1 = L0 + deltaStep1;
   const L2 = L1 + deltaStep2;
-  const L3 = L2 + deltaStep3;
+  const L3 =
+    isLightweight && hasFullHistory
+      ? SYNTH_WEIGHT_21D * dir21Eval.calibratedScore +
+        SYNTH_WEIGHT_5D * dir5Eval.calibratedScore +
+        SYNTH_WEIGHT_ALPHA * alphaEval.calibratedScore
+      : L2 + deltaStep3;
   const L4 = L3 + deltaStep4;
-  const L5 = L4 + deltaStep5;
+  const L5 =
+    isLightweight && hasFullHistory
+      ? L4 + benchmarkLogOdds
+      : L4 + deltaStep5;
 
   const p0 = Math.round(sigmoid(L0) * 1000) / 10;
   const p1 = Math.round(sigmoid(L1) * 1000) / 10;
@@ -914,14 +935,16 @@ export function runXGBoostQuantModel(
     expectedReturn30dPct,
     tails
   );
-  const forecastCone = generateForecastConePoints(
-    currentPrice,
-    expectedReturn5dPct,
-    expectedReturn30dPct,
-    forecastVolAnnualized,
-    context?.startDate,
-    tails
-  );
+  const forecastCone = isLightweight
+    ? undefined
+    : generateForecastConePoints(
+        currentPrice,
+        expectedReturn5dPct,
+        expectedReturn30dPct,
+        forecastVolAnnualized,
+        context?.startDate,
+        tails
+      );
 
   // Dynamic per-stock feature importance (derived from actual Tree-Path + Linear + News + Vol contributions)
   const rawImpNews = Math.abs(deltaStep4) + Math.min(0.18, correlatedCatalysts.length * 0.025);
@@ -996,6 +1019,66 @@ export function runXGBoostQuantModel(
     94,
     Math.max(50, Math.round(50 + Math.abs(upProbabilityPct - 50) * 1.45 - volPenalty + agreeBoost))
   );
+
+  // Fast-path return for 64-stock overview: identical quant probabilities/targets, zero tree-trace bloat
+  if (isLightweight) {
+    return {
+      trajectory,
+      confidencePercent,
+      signalScore: normalizedSignal,
+      thesis: '',
+      riskLevel,
+      featureImportance: {
+        newsSentiment: wNews,
+        dispatchVolume: wDisp,
+        priceMomentum: wMom,
+        openSourcePressure: wOpen,
+        volatility: wVol,
+      },
+      decisionPath: [],
+      rsi14: ind.rsi14,
+      smaTrend,
+      sma5: ind.sma5,
+      sma15: ind.sma15,
+      relativeAlpha: Math.round((momentum - techSectorMeanChange) * 100) / 100,
+      volatilityAnnualized: ind.realizedVol20d,
+      expected30dChannel,
+      paperVelocityScore,
+      upProbabilityPct,
+      upProbability5dPct,
+      upProbability21dPct,
+      convictionTier,
+      signalAgreementScore,
+      predictedDirection,
+      expectedReturn5dPct,
+      expectedReturn30dPct,
+      peerOutperformProbPct,
+      highVolRegimeProbPct,
+      forecastVolAnnualized,
+      rsi5: ind.rsi5,
+      sma20: ind.sma20,
+      sma50: ind.sma50,
+      sma200: ind.sma200,
+      atr14Pct: ind.atr14Pct,
+      rvol20: ind.rvol20,
+      bbPctB: ind.bbPctB,
+      return5dPct: ind.return5dPct,
+      return21dPct: ind.return21dPct,
+      ret63d: ind.return63dPct,
+      distSma50: ind.distSma50Pct,
+      distSma200: ind.distSma200Pct,
+      sma20vs50: ind.sma20vs50Pct,
+      pos52w: ind.pos52w,
+      trendStrength: ind.trendStrength,
+      macdHistNorm: ind.macdHistNorm,
+      ibs: ind.ibs,
+      cmf20: ind.cmf20,
+      volCompression: ind.volCompression,
+      betaAdjAlpha21d: ind.betaAdjAlpha21dPct,
+      downsideVolRatio: ind.downsideVolRatio,
+      drawdown63d: ind.drawdown63dPct,
+    };
+  }
 
   // Build Easy-to-Read 5-Stage Glass-Box Decision Tree (v4 multi-horizon + microstructure + peer ranks)
   const macroCalm = macro.vixLevel < 20 && ind.vixZScore <= 0.08;
@@ -1329,7 +1412,7 @@ export function runXGBoostQuantModel(
     bullishFactors,
     bearishFactors,
     featureAttributions,
-    trainedTrees: hasFullHistory ? dir21Eval.treeTraces : [],
+    trainedTrees: hasFullHistory && dir21Full ? dir21Full.treeTraces : [],
   };
 
   const decisionPath = steps.map(

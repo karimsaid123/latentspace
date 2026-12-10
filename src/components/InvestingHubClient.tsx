@@ -319,6 +319,31 @@ export default function InvestingHubClient() {
     [watchlist, watchlistMounted]
   );
 
+  const hasDataRef = useRef(false);
+
+  // Hydrate instant last-good snapshot from localStorage so page never flashes empty on cold load
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('latentspace_markets_snapshot_v3');
+      if (raw) {
+        const parsed = JSON.parse(raw) as { savedAt?: number; data?: MarketOverviewResponse };
+        if (
+          parsed?.data &&
+          Array.isArray(parsed.data.stocks) &&
+          parsed.data.stocks.length > 0 &&
+          typeof parsed.savedAt === 'number' &&
+          Date.now() - parsed.savedAt < 30 * 60_000
+        ) {
+          setMarketData(parsed.data);
+          hasDataRef.current = true;
+          setIsLoading(false);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
   const fetchData = useCallback(async (forceFresh = false, signal?: AbortSignal) => {
     if (forceFresh) {
       setIsRefreshing(true);
@@ -337,31 +362,79 @@ export default function InvestingHubClient() {
       : `/api/markets?v=${MARKETS_API_VERSION}`;
     const newsUrl = forceFresh ? `/api/news?limit=16&_v=${Date.now()}` : '/api/news?limit=16';
 
-    try {
-      const [marketsRes, newsRes] = await Promise.all([
-        fetch(marketsUrl, { signal, cache: forceFresh ? 'no-store' : 'default' }),
-        fetch(newsUrl, { signal, cache: forceFresh ? 'no-store' : 'default' }).catch(() => null),
-      ]);
+    // 1. Fetch Top Headlines completely independently so a transient markets hiccup never blanks News
+    const newsPromise = fetch(newsUrl, { signal, cache: forceFresh ? 'no-store' : 'default' })
+      .then(async (res) => {
+        if (!res.ok) return;
+        const nJson = (await res.json()) as { articles?: FeedNewsArticle[] };
+        if (Array.isArray(nJson.articles) && !signal?.aborted) {
+          setFeedHeadlines(nJson.articles);
+        }
+      })
+      .catch(() => {
+        // Ignore transient news error
+      });
 
-      if (!marketsRes.ok) {
-        throw new Error(`Market API returned HTTP ${marketsRes.status}`);
-      }
-      const mData: MarketOverviewResponse = await marketsRes.json();
-      setMarketData(mData);
-
-      if (newsRes && newsRes.ok) {
+    // 2. Fetch Markets with automatic silent retry (2 retries w/ short backoff) on transient 5xx/network hiccups
+    const fetchMarketsWithRetry = async (): Promise<MarketOverviewResponse> => {
+      const delays = [450, 1100];
+      let lastErr: unknown;
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        if (signal?.aborted) {
+          throw new DOMException('Aborted', 'AbortError');
+        }
         try {
-          const nJson: { articles?: FeedNewsArticle[] } = await newsRes.json();
-          if (Array.isArray(nJson.articles)) {
-            setFeedHeadlines(nJson.articles);
+          // On retry after a fresh request fails, fall back to cached edge endpoint so recovery is instant
+          const url = attempt > 0 ? `/api/markets?v=${MARKETS_API_VERSION}` : marketsUrl;
+          const res = await fetch(url, {
+            signal,
+            cache: forceFresh && attempt === 0 ? 'no-store' : 'default',
+          });
+          if (res.ok) {
+            return (await res.json()) as MarketOverviewResponse;
           }
+          if (res.status >= 500 && attempt < delays.length) {
+            lastErr = new Error(`Market API returned HTTP ${res.status}`);
+          } else {
+            throw new Error(`Market API returned HTTP ${res.status}`);
+          }
+        } catch (err) {
+          if ((err as { name?: string })?.name === 'AbortError') throw err;
+          lastErr = err;
+          if (attempt >= delays.length) throw err;
+        }
+        await new Promise<void>((resolve) => {
+          const timer = setTimeout(resolve, delays[attempt]);
+          signal?.addEventListener('abort', () => {
+            clearTimeout(timer);
+            resolve();
+          }, { once: true });
+        });
+      }
+      throw lastErr instanceof Error ? lastErr : new Error('Failed to load market data');
+    };
+
+    try {
+      const [mData] = await Promise.all([fetchMarketsWithRetry(), newsPromise]);
+      if (!signal?.aborted) {
+        setMarketData(mData);
+        hasDataRef.current = true;
+        setLoadError(null);
+        try {
+          localStorage.setItem(
+            'latentspace_markets_snapshot_v3',
+            JSON.stringify({ savedAt: Date.now(), data: mData })
+          );
         } catch {
-          // Ignore malformed news response
+          // Ignore storage quota errors
         }
       }
     } catch (err: unknown) {
+      await newsPromise;
       if ((err as { name?: string })?.name === 'AbortError') return;
-      setLoadError('Live market data is temporarily unavailable. Check your connection or retry.');
+      if (!hasDataRef.current) {
+        setLoadError('Live market data is temporarily unavailable. Check your connection or retry.');
+      }
     } finally {
       if (!signal?.aborted) {
         setIsLoading(false);

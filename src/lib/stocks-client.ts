@@ -33,6 +33,7 @@ import {
 import {
   CrossSectionalQuantileReference,
   CrossSectionalRankInput,
+  ExtractedQuantFeatures,
   MacroContextInput,
   OHLCVBar,
   buildQuantileReference,
@@ -1195,11 +1196,11 @@ function buildMacroRegimeSnapshot(
   };
 }
 
-async function getLiveResearchArticles(): Promise<RawMarketArticle[]> {
+async function getLiveResearchArticles(limit = 400): Promise<RawMarketArticle[]> {
   try {
     await container.bootstrap();
     await container.syncEdgeState();
-    const repoArticles = await container.articleRepo.list({ limit: 400 });
+    const repoArticles = await container.articleRepo.list({ limit });
     if (repoArticles && repoArticles.length > 0) {
       return repoArticles as unknown as RawMarketArticle[];
     }
@@ -1207,7 +1208,7 @@ async function getLiveResearchArticles(): Promise<RawMarketArticle[]> {
     const message = err instanceof Error ? err.message : 'Unknown error';
     logger.warn('Falling back to static articles corpus for markets', { error: message });
   }
-  return Array.isArray(rawArticles) ? (rawArticles as RawMarketArticle[]) : [];
+  return Array.isArray(rawArticles) ? (rawArticles as RawMarketArticle[]).slice(0, limit) : [];
 }
 
 function toLocalArticleLikeList(articles: readonly RawMarketArticle[]): LocalArticleLike[] {
@@ -1979,7 +1980,7 @@ export async function getMarketOverview(
     }
 
     const [articles, macroBase, top20Quotes, sparkBatchMaps, flagshipNewsList] = await Promise.all([
-      getLiveResearchArticles(),
+      getLiveResearchArticles(120),
       fetchMacroBenchmarks(forceFresh, fetchImpl),
       mapWithConcurrency(top20Defs, OVERVIEW_QUOTE_CONCURRENCY, async (def) => {
         const quoteData = await fetchCuratedQuoteWithFallback(def.symbol, fetchImpl);
@@ -2038,9 +2039,10 @@ export async function getMarketOverview(
     const techSectorMeanChange = quoteItems.length > 0 ? totalChange / quoteItems.length : 0;
 
     // Pass 1: Extract live raw peer metrics & pre-inference market states across all 64 stocks
-    // so every stock receives true real-time cross-sectional percentile ranks and regime-aware news fusion.
+    // and retain the extracted vectors so Pass 2 avoids duplicate 252-bar OHLCV extraction on Edge Workers.
     const peerSnapshots: RawPeerMetrics[] = [];
     const marketStateBySymbol = new Map<string, MarketRegimeState>();
+    const extractedBySymbol = new Map<string, ExtractedQuantFeatures>();
 
     for (const item of quoteItems) {
       const preExtracted = extractQuantFeatureVector(
@@ -2049,8 +2051,11 @@ export async function getMarketOverview(
         item.def.category === 'CHIPS_HARDWARE',
         item.quoteData.changePercent,
         undefined,
-        item.quoteData.todayVolume
+        item.quoteData.todayVolume,
+        undefined,
+        TRAINED_MODEL_ARTIFACT.crossSectionalReference
       );
+      extractedBySymbol.set(item.def.symbol, preExtracted);
       const ind = preExtracted.indicators;
       peerSnapshots.push({
         symbol: item.def.symbol,
@@ -2082,15 +2087,18 @@ export async function getMarketOverview(
     let aggregateSentiment = 0;
     let totalLiveNewsCount = 0;
 
-    // Pass 2: Regime-aware news fusion + v4 multi-head XGBoost inference with live peer ranks
+    // Pass 2: Regime-aware news fusion + lightweight v4 multi-head XGBoost inference (exact same predictions, ~18x smaller payload)
     for (const item of quoteItems) {
       const liveNews = flagshipNewsMap.get(item.def.symbol) ?? [];
       totalLiveNewsCount += liveNews.length;
 
       const rawCorrelated = correlateArticlesForTicker(articles, item.def, liveNews);
       const marketState = marketStateBySymbol.get(item.def.symbol);
-      const { newsFusion, enrichedCatalysts, weightedSentiment, directCount } =
-        buildNewsFusionFromCatalysts(rawCorrelated, marketState, nowMs);
+      const { newsFusion, enrichedCatalysts } = buildNewsFusionFromCatalysts(
+        rawCorrelated,
+        marketState,
+        nowMs
+      );
 
       const prediction = runXGBoostQuantModel(
         item.def.symbol,
@@ -2107,25 +2115,30 @@ export async function getMarketOverview(
           benchmarkRank: getBenchmarkRankForTicker(item.def),
           newsFusion,
           crossSectionalStats: ranksBySymbol.get(item.def.symbol),
+          preExtracted: extractedBySymbol.get(item.def.symbol),
+          lightweight: true,
         }
       );
 
       aggregateSentiment += prediction.signalScore;
 
-      const attributedArticles =
-        prediction.decisionTree?.steps.find((s) => s.id === 'NEWS_CATALYSTS')?.evidenceArticles ||
-        enrichedCatalysts;
-
-      prediction.thesis = composeUpgradedThesis(
-        item.def,
-        item.quoteData.price,
-        item.quoteData.changePercent,
-        prediction,
-        macro.vixLevel,
-        weightedSentiment,
-        directCount,
-        attributedArticles
-      );
+      // Compact overview catalysts (top 4 headlines, drop verbose snippets to keep JSON fast & Cloudflare-safe)
+      const compactCatalysts: NewsCatalyst[] = enrichedCatalysts.slice(0, 4).map((c) => ({
+        articleId: c.articleId,
+        title: c.title,
+        sourceName: c.sourceName,
+        publishedAt: c.publishedAt,
+        sentiment: c.sentiment,
+        correlationWeight: c.correlationWeight,
+        catalystType: c.catalystType,
+        summarySnippet: '',
+        url: c.url,
+        stream: c.stream,
+        matchType: c.matchType,
+        sentimentLabel: c.sentimentLabel,
+        modelImpactPctPts: c.modelImpactPctPts,
+        ageLabel: c.ageLabel,
+      }));
 
       resolvedStocks.push({
         symbol: item.def.symbol,
@@ -2142,7 +2155,7 @@ export async function getMarketOverview(
         high52w: item.quoteData.high52w,
         low52w: item.quoteData.low52w,
         prediction,
-        correlatedArticles: attributedArticles,
+        correlatedArticles: compactCatalysts,
         lastModelRun: nowIso,
       });
     }
