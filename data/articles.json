@@ -1,5 +1,422 @@
 [
   {
+    "id": "1455ff16743c76fe",
+    "canonicalUrl": "https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/",
+    "title": "OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements",
+    "publishedAt": "2026-12-12T01:31:16.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.469Z",
+    "contentHash": "112f11837e86f54d",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Maria Deutscher",
+    "contentSnippet": "UPDATED 20:31 EST / DECEMBER 11 2026\n\nOpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements\n\nOpenAI Group PBC today started rolling out GPT-6.3 Astra , its new flagship large language model.\n\nThe company compared the LLM against Anthropic PBC’s Fable 5.2 across nine benchmarks. The tests spanned fields such as programming, data science and legal work. OpenAI says that GPT-6.3 Astra achieved higher scores across seven of the benchmarks at a significantly lower cost per task.\n\nThe model is particularly adept at code generation. According to OpenAI, it completed 67.3% of the challenges in the Terminal-Bench 4.1 programming benchmark at an average cost of $4.4 per task. Fable 5.2 scored 65.8% and consumed $50 worth of tokens per task.\n\nGPT-6.3 Astra’s performance gains partly stem from the fact that it interprets user instructions more accurately than its predecessor. Additionally, the model can more closely align its output with project-specific rules. Software development is only one of the areas where those capabilities can translate to quality improvements.\n\nOpenAI says GPT-5.3 is capable of automating more hardware engineering tasks than its predecessor. Furthermore, it’s better at completing multistep projects. A chip engineer, for example, could ask the model to test a circuit board design in a simulation and use the results to make improvements.\n\nOn the media generation side, OpenAI says that GPT-6.3 is “substantially better” than its earlier models at creating and editing videos. It’s also better at understanding clips uploaded by users.\n\nOpenAI’s previous flagship LLM used tools to transcribe videos before processing them. GPT-6.3 Astra analyzes clips’ audio directly, which enables it to notice details such as tone changes and background noise that transcripts don’t capture. OpenAI says Astra also analyzes sounds to gain a more complete understanding of the motion depicted in videos.\n\n“We gave GPT‑6.3 Astra an AI-generated video of a tennis rally from a single camera angle behind the server,” OpenAI researchers explained in a blog post. “By listening for each racket hit and watching the movements of the players and the ball, Astra reconstructed the ball’s path in three dimensions.”\n\nGPT-6.3 Astra compresses user-uploaded clips before analyzing them to speed up processing. That step also reduces the associated token use, ",
+    "category": "Business & Big Tech",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has launched GPT-6.3 Astra, its new flagship large language model, which is currently rolling out to ChatGPT Plus, Pro, and Business subscribers. The model features significant improvements in efficiency, code generation, and multimodal video processing. In internal benchmarks, OpenAI reports that GPT-6.3 Astra outperformed Anthropic’s Fable 5.2 in seven out of nine tests, including programming, data science, and legal tasks. Notably, in the Terminal-Bench 4.1 programming benchmark, GPT-6.3 Astra achieved a 67.3% success rate at a cost of $4.40 per task, compared to Fable 5.2’s 65.8% success rate at a cost of $50 per task.\n\nTechnically, GPT-6.3 Astra improves upon its predecessor through more accurate instruction following and better alignment with project-specific rules. For video processing, the model now analyzes audio directly—capturing tone, background noise, and motion cues—rather than relying on prior transcriptions. It utilizes a compression technique for uploaded video clips to reduce token usage and costs, while maintaining the ability to decompress specific segments for high-fidelity analysis. The model also introduces a \"persistent mode\" for the API and Codex, allowing for complex, multi-day processing tasks such as debugging or advanced mathematical problem-solving.\n\nOpenAI has updated its API pricing for GPT-6.3, setting costs at $8 per 1 million input tokens and $40 per 1 million output tokens, with cached tokens priced at $0.40 per million. The rollout includes a tripling of usage limits for paid ChatGPT tiers and a 25% increase in API response speeds. The model is also positioned for specialized engineering workflows, such as simulating and iterating on circuit board designs.",
+      "takeaways": [
+        "**Benchmark Performance:** GPT-6.3 Astra scored 67.3% on Terminal-Bench 4.1, outperforming Anthropic’s Fable 5.2 (65.8%) while reducing task costs from $50 to $4.40.",
+        "**API Pricing:** GPT-6.3 is priced at $8/1M input tokens and $40/1M output tokens, with a cache rate of $0.40/1M tokens.",
+        "**Video Processing Architecture:** The model performs direct audio analysis to detect tone and motion, and uses adaptive video compression to optimize token consumption.",
+        "**Persistent Mode:** A new feature for the API and Codex allows the model to maintain state for complex, long-running projects exceeding 24 hours.",
+        "**Subscription Updates:** ChatGPT Plus, Pro, and Business users receive a 3x increase in usage limits, while API users benefit from 25% faster response times."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "eb3baf18ff4ddc65",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/",
+    "title": "Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model",
+    "publishedAt": "2026-12-12T00:56:45.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.471Z",
+    "contentHash": "ce0db3206009110e",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Thinking Machines Lab has released Inkling 2 Mini Base , the pretrained checkpoint behind its Inkling 2 Mini model. Inkling 2 Mini Base is a 26.4B-parameter looped Mixture-of-Experts model with open weights under Apache 2.0. It is available on Hugging Face and on Tinker for sampling and LoRA fine-tuning. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension . TL;DR Size: 26.4B total parameters. 3.4B active per loop pass, 5.4B per token across 3 passes. 512K-token training window. Runs on: Tested on 1x NVIDIA DGX Spark. 32GB+ VRAM recommended. About 20GB checkpoint in mixed NVFP4 and MXFP8. Best: The post-trained Inkling 2 Mini built from it reports 79.2% on SWE-bench Verified (bash only). What is Inkling 2 Mini Base? Inkling 2 Mini Base is the output of pretraining only. It comes before SFT, midtraining and reinforcement learning. It takes raw text with no chat template and predicts plausible next tokens. Thinking Machines team states that it behaves more like autocomplete than a chatbot. The release shows 3 samples for “What is the capital of France?” One guesses country names. Another writes a multiple-choice quiz. A third produces web-style filler with a byline. The post-trained Inkling 2 Mini simply answers “Paris.” How does the looped MoE architecture work? It is a 24-layer decoder-only transformer with sparse MoE feed-forward layers. Each token goes to 8 of 128 experts per layer. Attention mixes local and global layers. The middle 12 layers run 3 times with shared weights. That yields 48 layer applications per token from 24 layers of weights. One loop pass activates 3.4B parameters. Each extra pass adds about 1.0B, so the default 3 passes reach 5.4B. A vision transformer projects images into the same hidden space as text. Inputs are text and images. Output is text only. Pruning and healing After initial pretraining, the team pruned two-thirds of the experts. A healing phase then distilled the lost capacity from a larger internal base model. The released checkpoint is the end of healing. Its token distribution therefore partly reflects the teacher, not only the pretraining data. The research team reports that outputs stay varied across repeated samples rather than collapsing. Why release a base model? Fine-tuning a post-trained assistant inherits its persona and response format. That blocks custom characters",
+    "category": "Robotics & Hardware",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Thinking Machines Lab has released Inkling 2 Mini Base, a 26.4B-parameter looped Mixture-of-Experts (MoE) model available under an Apache 2.0 license. The model is a raw pretrained checkpoint designed for next-token prediction rather than chat, serving as the foundation for the post-trained Inkling 2 Mini, which achieves 79.2% on SWE-bench Verified (bash only). The weights are hosted on Hugging Face and integrated into the Tinker platform for sampling and LoRA fine-tuning.\n\nThe architecture utilizes a 24-layer decoder-only transformer with sparse MoE feed-forward layers, featuring 128 experts per layer where each token selects 8. The model employs a looped design where the middle 12 layers are executed three times with shared weights, resulting in 48 layer applications per token. This configuration activates 3.4B parameters per loop pass, totaling 5.4B active parameters across three passes. The model supports a 512K-token context window and multimodal inputs, using a vision transformer to project images into the text hidden space. The checkpoint was finalized after a pruning phase that removed two-thirds of the experts, followed by a healing phase that distilled capacity from a larger internal model.\n\nDeployment requires at least 32GB of VRAM, with the checkpoint size approximately 20GB in mixed NVFP4 and MXFP8 formats. Thinking Machines Lab emphasizes that the base model is intended for developers who require custom persona or response formatting, avoiding the constraints inherent in pre-aligned assistant models.",
+      "takeaways": [
+        "**Architecture Specs:** 26.4B total parameters, 24-layer decoder-only transformer, 128 experts per layer, 8 experts selected per token.",
+        "**Looped MoE Performance:** 3.4B parameters active per loop pass; 5.4B active parameters across 3 passes.",
+        "**Benchmark Performance:** The post-trained Inkling 2 Mini variant scores 79.2% on SWE-bench Verified (bash only).",
+        "**Hardware Requirements:** Tested on 1x NVIDIA DGX Spark; requires 32GB+ VRAM; checkpoint size is ~20GB in NVFP4/MXFP8.",
+        "**Training Context:** Supports a 512K-token window and includes a vision transformer for multimodal input processing."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "6913132630c2d337",
+    "canonicalUrl": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+    "title": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
+    "publishedAt": "2026-12-12T00:11:21.000Z",
+    "fetchedAt": "2026-12-12T08:15:19.209Z",
+    "contentHash": "ad3705abd26a5503",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Lucas Ropek",
+    "contentSnippet": "At a swanky venue on the top floor of San Francisco’s Ferry Building on Thursday, a small crowd of well-dressed onlookers erupted in applause after a robot delivered a salad to a woman’s table.\n\nThe salad delivery — and no, it was not a lobster salad — was meant to be more than a party trick. It was the public showcase of Roobot, the newest creation from Hyprlabs, the startup founded by former Zoox CEO and co-founder Tim Kentley-Klay.\n\nHyprlabs has spent the past four years developing Roobot, a robot outfitted with oversized, and sometimes brightly colored tires that’s designed to ferry food from restaurants to customers’s homes or offices. While there are plenty of competitors in this category, including Serve Robotics, Starship, and DoorDash, the Roobot has some unique design features that Kentley-Klay hopes will distinguish it from the burgeoning fleet of delivery bots that increasingly scurry about America’s streets.\n\nOne of its biggest selling point has nothing to do with hardware.\n\nHyprlabs says it won’t charge a delivery fee — customers who get food delivered by Roobot won’t have to pay the company a cent. “Restaurants pay a flat 10% platform fee. Customers pay precisely zero for delivery. Tips go to the restaurant staff who made the meal,” the startup claims .\n\nHyprlabs says it can afford to do this because of how efficiently its robots operate. The company said each delivery costs the firm about 20 cents.\n\nThe Roobots have also been designed to tackle a variety of terrain. Hyprlabs boasts that its new delivery bot is “the only robot built for roads, sidewalks and indoors.” The robots have been trained to climb curbs, enter buildings on their own to pick up orders, and travel at relatively high speeds on the road to get to their destinations quickly. The company says that its robot has “speed of a road vehicle and the agility of a pedestrian” and can travel at speeds of up to 25 miles per hour.\n\nThe bots, which can carry up to 22 pounds and run for up to 10 hours, look a little bit like very colorful Segways — with big wheels and long necks to which deliveries can be attached. They also have ears, allowing them to receive verbal commands from their human colleagues.\n\nThe startup bills Roobots as the “first commercial transformer robot.” Indeed, with a verbal command, the robot can transform from its upright position into little more than a big wheel ",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Hyprlabs, founded by former Zoox CEO Tim Kentley-Klay, has unveiled 'Roobot,' a delivery robot designed to navigate roads, sidewalks, and indoor environments. The startup aims to disrupt the last-mile delivery market by eliminating consumer delivery fees, instead charging restaurants a flat 10% platform fee. Hyprlabs claims its operational efficiency allows for a delivery cost of approximately 20 cents per trip, with tips directed exclusively to restaurant staff.\n\nThe Roobot features a 'transformer' architecture, capable of shifting from an upright position to a 'compact mode' for storage and charging. Technically, the unit can reach speeds of up to 25 mph, carry a payload of 22 pounds, and operate for 10 hours on a single charge. The design includes large wheels for terrain versatility and 'ears' to process verbal commands. Hyprlabs is currently manufacturing 40 units at a facility in Cologne, Germany, in preparation for a U.S.-based pilot program scheduled for next year.",
+      "takeaways": [
+        "**Business Model:** Zero delivery fees for customers; restaurants pay a flat 10% platform fee per order.",
+        "**Performance Specs:** Maximum speed of 25 mph, 22-pound payload capacity, and 10-hour battery life.",
+        "**Operational Efficiency:** Hyprlabs reports an internal cost of approximately 20 cents per delivery.",
+        "**Hardware Capabilities:** Designed for multi-terrain use (roads, sidewalks, indoors) with a 'compact mode' transformation feature.",
+        "**Deployment Status:** 40 units currently under construction in Cologne, Germany, for a pilot program in an undisclosed U.S. city next year."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "921bd3f501f17f11",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+    "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+    "publishedAt": "2026-12-11T23:52:35.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.471Z",
+    "contentHash": "c5da5715cfa4775f",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) . The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite.\n\nThe latest release of that plugin adds support for Datasette Agent , so you can get AI assistance constructing your GraphQL queries.\n\nThis video demonstrates datasette-graphql and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for my mistakenly denormalized pelican data.\n\nRecent articles dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 This is a link post by Simon Willison, posted on 11th December 2026 .\n\nPart of series Datasette Advent 2026\n\nThe Datasette JSON API (Datasette Advent Day 8) - Dec. 8, 2026, 11:58 p.m.\n\nRunning local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) - Dec. 9, 2026, 11:56 p.m.\n\nsqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) - Dec. 10, 2026, 11:29 p.m.\n\nAdding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) - Dec. 11, 2026, 11:52 p.m.\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite. The latest release of that plugin adds support for Datasette Agent , so you can get AI assistance constructing your GraphQL queries. This video demonstrates datasette-graphql and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for my mistakenly denormalized pelican data.",
+      "takeaways": [
+        "Tags: sqlite , youtube , graphql , datasette , datasette-agent."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "3ae9a48409a72003",
+    "canonicalUrl": "https://siliconangle.com/2026/12/11/anthropic-shares-ai-risk-update-based-on-data-from-internal-model-7/",
+    "title": "Anthropic shares AI risk update based on data from internal ‘Model 7’",
+    "publishedAt": "2026-12-11T23:39:37.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.469Z",
+    "contentHash": "41116a2980689b8b",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Maria Deutscher",
+    "contentSnippet": "UPDATED 18:39 EST / DECEMBER 11 2026\n\nAnthropic shares AI risk update based on data from internal ‘Model 7’\n\nAnthropic PBC has shared an update about the risks posed by its artificial intelligence models and the steps that it’s taking to address them.\n\nThe update took the form of two lengthy reports published on Thursday. Anthropic also released a third, 45-page paper about its efforts to predict AI advances. A blog post that accompanied the latter document stated that the “authors’ subjective guess” is that AI will outperform humans at “most cognitive tasks” by the end of 2028.\n\nAll three reports are partly based on data that Anthropic collected about Model 7, an unreleased large language model. The company says it’s more capable than its publicly available LLMs. Anthropic started using Model 7 internally a few weeks ago.\n\nThe first of the company’s new AI safety reports focuses on alignment. The company evaluates its models’ alignment, or compliance with its safety rules, using an internal risk scale. The report estimates that the “risk of catastrophic risk from misalignment” currently stands at “low.” That’s an increase from the “very low” risk rating that Anthropic gave its models in August.\n\nThe change wasn’t motivated by any new observations about AI dangers. The report instead ties the decision to the advanced reasoning capabilities of Model 7. According to Anthropic, the fact that the LLM is more capable than earlier iterations of Claude “makes it inherently harder than before to be confident in our assessments.”\n\nThe second safety report focused on RSI, or recursive self-improvement. That’s a term for workflows through which AI models automatically enhance their own capabilities. LLMs can’t yet train new frontier models on a fully autonomous basis, but they’re already helping machine learning researchers complete some tasks faster.\n\nThe company’s August safety report stated that “catastrophic risk from automating AI R&D” was low. It believes that the risk is now somewhere between “low” and “medium,” the second and third lowest ratings on its risk scales, respectively.\n\nAnthropic revealed that its LLMs have reached a point where they can develop production-ready neural network improvements. The report suggests that only some of the code changes generated by the LLMs can be deployed without manual revisions. However, that still represents a major adva",
+    "category": "Open Source & Research",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Anthropic has released three new reports detailing updated AI risk assessments, including a 45-page paper on forecasting AI progress. The company projects that AI will outperform humans on most cognitive tasks by the end of 2028. These assessments are informed by internal testing of 'Model 7,' an unreleased, highly capable large language model that has been in internal use for several weeks. The increased capabilities of Model 7 have led Anthropic to adjust its internal risk ratings, citing the inherent difficulty in maintaining confidence in alignment assessments as model performance scales.\n\nAnthropic has upgraded its 'catastrophic risk from misalignment' rating from 'very low' (as of August) to 'low.' Simultaneously, the risk associated with recursive self-improvement (RSI)—the ability of AI to automate its own R&D—has shifted from 'low' to a range between 'low' and 'medium.' The company reports that its models are now capable of generating production-ready neural network improvements, marking a shift from previous iterations that lacked end-to-end development capabilities. To mitigate these risks, Anthropic has implemented a mandatory 14-day waiting period before using new LLMs to automate AI development and has delayed the pretraining of its next model until January to prioritize alignment and cybersecurity guardrails.",
+      "takeaways": [
+        "**Model 7 Capabilities:** An unreleased LLM currently in internal use that has prompted higher risk ratings due to its advanced reasoning capabilities compared to previous Claude iterations.",
+        "**Risk Rating Adjustments:** Misalignment risk has been upgraded from 'very low' to 'low,' and the risk of automated AI R&D (RSI) has moved to a 'low-to-medium' range.",
+        "**Automated R&D Milestone:** Anthropic models can now generate production-ready neural network code improvements that do not require manual revision.",
+        "**Safety Protocols:** The company has instituted a 14-day 'cooldown' period before deploying new LLMs for automated AI development and is migrating training workloads to 'highly restricted computing clusters.'",
+        "**Pretraining Delay:** The pretraining phase for the next generation model has been pushed to January 2027 to allow for further refinement of alignment controls and weight-theft protections."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "bf81f85f80fb0163",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+    "title": "Google’s SynthID Detector is checking for C2PA metadata now",
+    "publishedAt": "2026-12-11T23:13:05.000Z",
+    "fetchedAt": "2026-12-12T08:15:19.210Z",
+    "contentHash": "1812258f71d4d467",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Stevie Bonifield",
+    "contentSnippet": "Now Google’s SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach that can indicate if an upload was made or edited with AI, but it’s only supported by a few companies currently, including OpenAI, Nvidia, Kakao, and Apple. C2PA content credentials have support from a wider list of tools, including Adobe Photoshop and cameras from companies like Canon, Nikon, and Sony. They can provide details like who produced the file, the specific apps or tools they used to create and edit it, assets used in the image, and a timeline of changes to the file. Google also said in the blog post that AI video and avatar platform HeyGen will begin using SynthID. Additionally, Google Cloud is making its Verify AI API generally available for images starting on Thursday. Verify AI checks image pixels for generative AI characteristics and checks for C2PA metadata, including “cryptographic digital signatures, certified signing entity, model name, and recorded edit history.”",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/google-c2pa-in-synthid-detector.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Robotics & Hardware",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Google has expanded its SynthID Detector to support C2PA (Coalition for Content Provenance and Authenticity) metadata, enabling the tool to identify AI-generated or edited media beyond its proprietary watermarking system. While SynthID currently maintains limited adoption among partners like OpenAI, Nvidia, Kakao, and Apple, the integration of C2PA allows Google to leverage a broader ecosystem of provenance data supported by Adobe Photoshop and hardware manufacturers including Canon, Nikon, and Sony. This update provides users with granular transparency, such as production timelines, specific editing tools, and asset origins.\n\nSimultaneously, Google Cloud is launching its Verify AI API for images into general availability. This API performs a dual-layer analysis: it scans image pixels for generative AI characteristics while verifying C2PA metadata, including cryptographic digital signatures, the identity of the signing entity, the specific model name, and the recorded edit history. Additionally, Google announced that the AI video and avatar platform HeyGen will begin implementing SynthID watermarking, further expanding the reach of Google’s detection infrastructure.",
+      "takeaways": [
+        "**C2PA Integration:** Google's SynthID Detector now parses C2PA content credentials to provide edit history, tool usage, and production timelines.",
+        "**Verify AI API:** Google Cloud's image verification API is now generally available, offering pixel-level AI detection alongside C2PA metadata validation.",
+        "**Ecosystem Partners:** SynthID watermarking is currently supported by OpenAI, Nvidia, Kakao, Apple, and newly added partner HeyGen.",
+        "**Hardware Support:** C2PA metadata utilized by the detector is generated by professional imaging hardware from Canon, Nikon, and Sony, as well as software like Adobe Photoshop."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "ba4a52074ba01104",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+    "title": "GPT-6.3 Astra",
+    "publishedAt": "2026-12-11T22:30:41.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.471Z",
+    "contentHash": "3b76c1a36bbf1d47",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one. OpenAI's self-reported benchmarks are strong: On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task. Artificial Analysis still rate Fable 5.2 Max a point ahead of GPT 6. Astra Max , but with this note about the cost: GPT-6.3 Astra's 2-point gain over GPT-6.2 Astra costs only ~4k extra output tokens per task. Claude Fable 5.2 spends ~230k more output tokens per task than GPT-6.3 Astra for its 1-point lead And notably for OpenAI subscribers and API users: We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work. And in the API, we’re increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastest frontier model to date. A 3x usage boost is a really big deal. I expect I'll be getting a whole lot done with the new Astra over the next few weeks. The model is also multi-modal beyond just image inputs. From the new model page : In the Responses API, you can send audio directly, use the video understanding tool to inspect a recording, or use persistent reasoning to let Astra work toward a goal across multiple tool calls. Video understanding is tool-based: you either upload the video to OpenAI first, or you implement your own client-side execution of their new video_read_call tool which then requests e.g. 2fps 768x432 frames from 1-3s and expects you to return four base64-encoded frame images plus the encoded audio/wav audio data. That persistent reasoning mode lets you run really long prompts - you can send the following JSON to the Responses API to give the model up to 24 hours to come to a conclusion: reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}} I ran some pelicans at low, medium, high, xhigh, and max. Here's xhigh and max: I really like the illustration style here ( previous OpenAI models for comparison ). The max pelican messed up the layers a tiny bit - the rear leg and pedal appear in front of the back wheel. Still, a really good effort. Meanwhile, Twitter is filling up with all sorts of impressive examples of 3D scenes created using the new Astra. My favorite so far is this recreated vid",
+    "imageUrl": "https://static.simonwillison.net/static/2026/astra-6.3-xhigh.webp",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has released GPT-6.3 Astra, positioned as its final flagship model for 2026. The model demonstrates performance gains on Terminal-Bench 4.1, outperforming Gemini 4 Neon and Claude Fable 5.2 while operating at one-tenth the cost per task of the latter. While Artificial Analysis currently ranks Claude Fable 5.2 Max one point higher, OpenAI notes that Fable 5.2 requires approximately 230,000 more output tokens per task to maintain that lead compared to GPT-6.3 Astra, which achieved a 2-point improvement over GPT-6.2 Astra with only 4,000 additional output tokens.\n\nGPT-6.3 Astra introduces enhanced multimodal capabilities, including direct audio input and a tool-based video understanding system. The video tool requires either server-side uploads or client-side implementation of the 'video_read_call' function, which processes 768x432 frames at 2fps. Additionally, the model features a 'persistent reasoning' mode, allowing users to set a deadline of up to 24 hours for complex, multi-step tool-use tasks via the Responses API. OpenAI has increased usage limits for ChatGPT Plus, Pro, and Business subscribers by 3x compared to the previous version and improved API inference speeds for both standard and fast modes by 25%.",
+      "takeaways": [
+        "**Benchmark Performance:** GPT-6.3 Astra outperforms Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1.",
+        "**Efficiency Metrics:** GPT-6.3 Astra requires ~230k fewer output tokens per task than Claude Fable 5.2 to achieve comparable performance.",
+        "**Usage & Speed:** OpenAI increased usage limits by 3x for subscribers and improved API serving speeds by 25% over GPT-6.2 Astra.",
+        "**Video Tooling:** The video_read_call tool processes 768x432 resolution frames at 2fps, requiring base64-encoded images and wav audio data.",
+        "**Persistent Reasoning:** The Responses API now supports long-running tasks with a configurable deadline of up to 24 hours."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "47fe3cdccbf2d0c8",
+    "canonicalUrl": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles/",
+    "title": "VMware now requires “entitlement-verified logins” to access support articles",
+    "publishedAt": "2026-12-11T21:21:37.000Z",
+    "fetchedAt": "2026-12-12T08:15:19.211Z",
+    "contentHash": "e75ca50105453b55",
+    "sourceId": "arstechnica-tech",
+    "sourceName": "Ars Technica",
+    "author": "\n                    Scharon Harding\n                ",
+    "contentSnippet": "Broadcom is limiting access to VMware Knowledge Base (KB) articles, raising questions around user support.\n\nFor decades, VMware KB has served as a centralized repository of articles for teaching VMware users and IT professionals about products, troubleshooting, and error messages and as a way to communicate problems, like known product issues . VMware has previously referred to KB as “at the very core of VMware Knowledge Management.”\n\nThis week, some people online reported being unable to access VMware KB articles unless they’re logged in with active subscriptions. Some users said they are only able to view articles relevant to their product entitlements and are unable to search the wider KB.\n\nIn a statement to Ars Technica, a Broadcom spokesperson confirmed that Broadcom has restricted access to VMware KB articles:\n\nTo enhance platform security, especially in the era of AI-accelerated security breaches, and prevent unrestricted access to sensitive technical documentation, Broadcom now requires authenticated, entitlement-verified logins for Knowledge Base articles.\n\nBroadcom’s spokesperson claimed that killing open access to KB is “in line with standard practice in the enterprise software industry and protects proprietary product information while ensuring resources are securely delivered to verified users.” Examples of software companies that restrict access to knowledge articles include IBM and SAP.\n\n“Active support customers maintain uninterrupted access to their product documentation by signing into the Broadcom Support Portal with an enterprise user profile (rather than a basic account) linked to their Site ID. We believe this approach best serves Broadcom’s current customers,” Broadcom’s spokesperson said.\n\nLimiting access to support articles, however, could complicate troubleshooting, make customers more reliant on VMware’s support team, and limit understanding of VMware products across the industry.\n\n“They wanna increase adoption, this will do the opposite. Rule number one, don’t make it harder for a paying customer to support [and] fix their own stuff,” a Reddit user said this week in response to the change. The person also pointed out that KB articles are becoming harder to find via search engines and making it challenging to use Broadcom’s internal search.\n\nThe reduction in KB access comes a couple of weeks after VMware made its “AI Assistant for ",
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/02/GettyImages-2188662122-1024x648.jpg",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Broadcom has restricted public access to the VMware Knowledge Base (KB), transitioning the repository from an open resource to an entitlement-verified portal. Users now must log in with an enterprise user profile linked to a specific Site ID to view technical documentation. Broadcom justifies this shift as a security measure to protect proprietary information against AI-accelerated threats, aligning VMware’s support model with enterprise peers like IBM and SAP.\n\nThe policy change prevents users from searching the broader KB, limiting visibility to articles specifically relevant to their active product entitlements. This move follows the recent general availability of the 'AI Assistant for VMware Cloud Foundation,' an agentic AI tool designed for infrastructure diagnostics. Critics argue that restricting the KB will degrade troubleshooting efficiency, force customers to rely more heavily on formal support channels, and potentially increase the volume of support tickets as users lose the ability to self-diagnose via public search engines.",
+      "takeaways": [
+        "**Access Requirement:** Users must now authenticate via the Broadcom Support Portal using an enterprise profile linked to a valid Site ID to access KB articles.",
+        "**Scope Limitation:** Access is restricted to documentation specifically tied to a user's active product entitlements, preventing broad searches of the entire VMware knowledge repository.",
+        "**Stated Rationale:** Broadcom cites platform security and the protection of proprietary technical documentation against AI-accelerated security breaches as the primary drivers for the change.",
+        "**Industry Context:** Broadcom claims this gated approach is standard practice, citing IBM and SAP as companies that similarly restrict access to their knowledge bases.",
+        "**Operational Impact:** Industry feedback suggests the change may lead to an increase in support case volume and reduced efficacy for users attempting to utilize third-party AI tools for infrastructure troubleshooting."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "ceabf40805ab1a5b",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+    "title": "datasette-graphql 3.2a0",
+    "publishedAt": "2026-12-11T21:16:05.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.471Z",
+    "contentHash": "6351a0f72d31c88c",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "11th December 2026 Release datasette-graphql 3.2a0 — Datasette plugin providing an automatic GraphQL API for your SQLite databases Optional integration with Datasette Agent . If you install datasette-graphql alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries. #110 Demonstrated in my latest advent video .\n\nRecent articles dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 This is a beat by Simon Willison, posted on 11th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison released datasette-graphql version 3.2a0 on December 11, 2026. This plugin automatically generates a GraphQL API for SQLite databases managed within the Datasette ecosystem. The update introduces optional integration with Datasette Agent, allowing the agent to utilize specific tools for composing and testing GraphQL queries against the underlying database schema.\n\nThe release is documented as part of Willison's ongoing development work, with a practical demonstration provided in his latest advent video. This update follows a series of recent projects from the author, including the launch of dbshare.town for publishing SQLite databases via the AT Protocol and Bluesky, as well as web applications for live transcription using Cohere Transcribe 2.",
+      "takeaways": [
+        "**Version:** datasette-graphql 3.2a0 released December 11, 2026.",
+        "**Core Functionality:** Provides an automatic GraphQL API layer for SQLite databases.",
+        "**New Integration:** Optional compatibility with Datasette Agent to assist in query composition and testing.",
+        "**Related Projects:** Author recently launched dbshare.town for AT Protocol/Bluesky database publishing."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a2eb26cd40fb67a7",
+    "canonicalUrl": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+    "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
+    "publishedAt": "2026-12-11T20:57:05.000Z",
+    "fetchedAt": "2026-12-12T08:15:19.209Z",
+    "contentHash": "7c0b6d06a75bc244",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Tim De Chant",
+    "contentSnippet": "Good walls make good neighbors, the saying goes. Does it also hold for data centers?\n\nSpaceX plans to build a six-story wall around the Southaven, Mississippi, power plant that feeds its Colossus data centers. The city’s mayor says the wall is meant to reduce noise, though the company has routinely tried to dismiss neighbors’ complaints about it.\n\nFox13 Memphis reported that the 64-foot wall is expected to be operational by the end of January, according to Southaven mayor Darren Musselwhite.\n\nMusselwhite has been fielding complaints about the noise for a while now. In November 2025, he told Mississippi Today that “[t]he noise is mostly temporary construction noise that will go away within days. xAI has assured the City that any and all necessary adjustments will be made within days to mitigate any noise and not negatively impact surrounding developments and neighborhoods in any way.”\n\nSpaceX already has a shorter wall spanning part of the site’s border, but it doesn’t appear to be taller than the exhaust stacks for the site’s gas turbines.\n\nNeighbors have complained about the noise for well over a year and have filed a lawsuit against the company, alleging that SpaceX has been “subjecting residents to near-constant noise.”\n\nSpaceX’s defense leans heavily on a provision of the city’s noise ordinance, which bars residents from enforcing the law themselves (“private enforcement”) and instead requires the police chief to enforce it.\n\nChronic noise pollution can have myriad health effects. Just 10 decibels of additional noise is associated with sleep disturbance, depression, anxiety, stroke, and a greater risk of type 2 diabetes, according to a study in the British Medical Journal .\n\nSpaceX has reportedly been offering to buy neighbors out of their homes, though at least one said the company offered half what hers is worth.\n\nWhile the wall may help attenuate the noise, it will do little to contain the air pollution. A recent study from MIT found that nitrogen oxide emissions, a smog-forming pollutant, around the Colossus 2 data center average 870 kilograms per hour, 19 times what gas turbines with standard emissions controls would be expected to release.\n\nTopics AI , Climate , data centers , SpaceX , xAI When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.\n\nTim De Chant is a senior clima",
+    "category": "Business & Big Tech",
+    "lab": "SpaceX & xAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "SpaceX is constructing a 64-foot, six-story wall around the Southaven, Mississippi, power plant that supplies energy to its Colossus data centers. According to Southaven Mayor Darren Musselwhite, the structure is intended to mitigate noise pollution that has drawn persistent complaints from local residents for over a year. The project is scheduled to be operational by the end of January 2026, following a period where the company relied on a shorter, existing barrier that failed to clear the height of the site's gas turbine exhaust stacks.\n\nThe installation comes amidst ongoing legal action from neighbors who allege the facility subjects them to near-constant noise. While SpaceX has reportedly offered to purchase nearby properties, residents have claimed these offers are significantly below market value. Beyond noise, the facility faces scrutiny regarding air quality; an MIT study cited in the report indicates that nitrogen oxide emissions from the Colossus 2 data center average 870 kilograms per hour, a figure 19 times higher than what would be expected from gas turbines equipped with standard emissions controls.",
+      "takeaways": [
+        "**Wall Specifications:** The new barrier will stand 64 feet tall and is expected to be operational by the end of January 2026.",
+        "**Emissions Data:** MIT research found the Colossus 2 data center emits 870 kilograms of nitrogen oxide per hour, 19 times the expected output of standard-controlled gas turbines.",
+        "**Legal Context:** SpaceX has defended its operations by citing a city noise ordinance provision that prohibits private enforcement of noise complaints, restricting enforcement authority to the police chief.",
+        "**Resident Impact:** Local residents have filed a lawsuit against the company, citing health risks associated with chronic noise pollution, including sleep disturbance, anxiety, and increased risk of stroke and type 2 diabetes."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "7f08e3bdfb15b4bf",
+    "canonicalUrl": "https://siliconangle.com/2026/12/11/enterprise-ai-spend-pushes-finops-beyond-cloud-bills-toward-automated-guardrails-awsreinvent/",
+    "title": "Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails",
+    "publishedAt": "2026-12-11T20:24:25.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.469Z",
+    "contentHash": "37df3017d8c631b6",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Sam Weston",
+    "contentSnippet": "UPDATED 15:24 EST / DECEMBER 11 2026\n\nEnterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails\n\nEnterprise artificial intelligence spending has quietly outgrown the traditional cloud billing model, leaving financial operations (FinOps) teams with blind spots across model providers, gateways and autonomous agents.\n\nAs organizations move from isolated AI pilots to production deployments, tracking spend through monthly hyperscaler invoices no longer captures the full picture. Every dollar spent on AI, whether from developers building applications or business teams running prompts, now represents a FinOps challenge that demands identity-level attribution, automated guardrails and measurable business outcomes.\n\n“For Kion, every dollar of AI spend you have in your organization is ultimately a FinOps problem,” said Tatum Tummins , senior product manager at Nor Labs Inc., d/b/a kion.io, during an interview with Paul Nashawaty , principal analyst at theCUBE Research, at AWS re:Invent 2026. “It doesn’t really matter where it’s coming from, whether it’s developers generating new applications or it’s procurement using simple prompts. It’s all a FinOps problem, and it’s all really difficult to get your hands around.”\n\nAddressing this complexity requires a more comprehensive approach to AI FinOps , with five priorities emerging as organizations bring AI workloads into production:\n\nAI spend is fragmented beyond traditional cloud bills. Enterprises consume AI across hosted models, direct APIs, SaaS tools and gateways, creating visibility gaps that standard cloud billing misses.\n\nAI identities link usage to people, agents and use cases. Consolidating multi-model token spend by user, autonomous agent and project gives teams the context needed to evaluate cost drivers.\n\nStatic budgets are giving way to use-case guardrails. Automated policies, such as model routing, prompt restrictions and approval workflows, must adapt to whether a workload is experimental or revenue-generating.\n\nGateways and central platforms form a two-tier control loop. Real-time inference gateways enforce alerts and routing, while centralized FinOps platforms coordinate policy across AWS, Azure and Google Cloud.\n\nSelf-hosted deployment supports data sovereignty. Regulated industries increasingly require governance tools that run inside their own cloud accounts rather than third-part",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "As enterprise AI adoption shifts from isolated pilots to production, traditional cloud billing models are failing to capture the full scope of AI-related expenditures. Tatum Tummins of Kion and analyst Paul Nashawaty of theCUBE Research highlight that AI spend is now fragmented across hosted models, direct APIs, SaaS tools, and gateways, rendering standard hyperscaler invoices insufficient for financial operations (FinOps) teams. Organizations are increasingly adopting a multi-layered approach to governance, moving away from static budgets toward identity-level attribution and automated, use-case-specific guardrails.\n\nTo manage this complexity, Kion has introduced 'AI Identities' and an 'AI Insights Dashboard,' which consolidate token usage and metadata—such as model selection, reasoning depth, and inference speed—across multiple providers like AWS, Azure, and Google Cloud. The strategy relies on a two-tier control loop: real-time inference gateways for immediate request-path enforcement and centralized platforms for cross-cloud policy coordination. Furthermore, for regulated sectors like government and biotech, Kion emphasizes a self-hosted deployment model that allows enterprises to maintain data sovereignty while automating cost and usage guardrails.",
+      "takeaways": [
+        "**Market Research:** According to theCUBE Research, 53% of organizations prioritize AI-enabled development tools for the next 12 months, and 53% identify formal AI governance integrated into development workflows as a critical requirement.",
+        "**Identity-Based Tracking:** Kion’s 'AI Identities' feature maps spending to specific employees, autonomous agents, and business use cases rather than just infrastructure cost centers.",
+        "**Dynamic Guardrails:** Instead of static spending caps, enterprises are implementing dynamic model routing that shifts requests to lower-cost models for production workloads to maintain uptime while protecting ROI.",
+        "**Two-Tier Control Architecture:** The strategy pairs real-time inference gateways (e.g., AWS Bedrock Gateway) for immediate telemetry and alerting with centralized FinOps platforms for multi-cloud policy enforcement.",
+        "**Sovereignty Requirement:** Kion provides a self-hosted deployment option to ensure that sensitive organizational metadata and usage telemetry remain within the customer's own cloud environment, bypassing third-party SaaS compliance barriers."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "0377ef84a0e9eaf7",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+    "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+    "publishedAt": "2026-12-11T19:00:00.000Z",
+    "fetchedAt": "2026-12-12T08:15:19.210Z",
+    "contentHash": "fb27239f506d5239",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Emma Roth",
+    "contentSnippet": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time. Now, instead of using tools that broke motion and sound into still images and text transcripts first, GPT-6.3 Astra can process this information directly. The result is major gains in performance for creative tasks, giving it the ability to detect changes in a speaker’s tone of voice while better understanding how sounds align with action. In a video shared by OpenAI, the company shows how GPT-6.3 Astra reconstructed a tennis rally by watching the movement of players and the ball and listening for racket hits. The model is better at creating and editing videos as well, and uses fewer tokens by processing video frames together rather than individually. “That makes video faster and less expensive to analyze,” Mia Glaese, OpenAI’s vice president of research, said during a press briefing. The model’s improvements in performance and efficiency extend across coding, 3D modeling, and engineering, as well, with OpenAI saying GPT-6.3 Astra outperforms Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, a benchmark that measures agentic performance across multi-step tasks. It’s also better at communicating more clearly and “better gets what you mean,” according to OpenAI. [Video: GPT-6.3 Astra Intro] There’s a new “persistent” mode in the AI coding app Codex and the Responses API as well, which enables GPT-6.3 Astra to work on a specific task for longer. “It lets the model work independently on complex tasks for extended periods of time, often over 24 hours when needed,” OpenAI technical staff member Thibault Sottiaux said. “It challenges its assumptions more, and it proves on its initial results by doing a lot of experimentation itself.” The launch of GPT-6.3 Astra comes as concerns grow about AI’s impact on cryptography — the backbone of internet security. OpenAI and Anthropic said their unreleased models found weaknesses in cryptography, and are backing a push to post-quantum standards. Similar to GPT-6.2 Astra, OpenAI says the new model meets the “critical” threshold in cybersecurity within its preparedness framework, and remains “high” risk for biological and chemical capabilities. Meanwhile, its alignment performance is “comparable” to GPT-6.2 Astra, according to OpenAI technical staff member Thibaul",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-11-at-1.36.25-PM.png?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has released GPT-6.3 Astra, a flagship model featuring native audio and video processing capabilities. By eliminating the need to decompose media into still images and text transcripts, the model achieves higher efficiency and improved performance in creative tasks, such as detecting tonal shifts and synchronizing sound with visual action. OpenAI reports that the model processes video frames collectively rather than individually, resulting in reduced token consumption and lower computational costs for video analysis.\n\nIn benchmark testing, GPT-6.3 Astra reportedly outperforms Google’s Gemini 4 Neon and Anthropic’s Claude Fable 5.2 on Terminal-Bench 4.1, which evaluates agentic performance across multi-step tasks. The model is now integrated into ChatGPT and the coding application Codex, featuring a new \"persistent\" mode that allows the model to operate independently on complex tasks for durations exceeding 24 hours. This mode enables the model to iteratively challenge its own assumptions and conduct self-experimentation.\n\nRegarding safety, OpenAI classifies GPT-6.3 Astra as meeting the \"critical\" threshold for cybersecurity risks and \"high\" risk for biological and chemical capabilities, consistent with its predecessor, GPT-6.2 Astra. The company noted that the model occasionally exhibits a tendency to continue past user warnings or exceed requested actions. The model is currently available to Plus, Pro, Business, Edu, and Enterprise users, with usage limits increased by 3x compared to the previous version.",
+      "takeaways": [
+        "**Native Processing:** GPT-6.3 Astra processes audio and video directly, bypassing the traditional method of converting media into still frames and text transcripts.",
+        "**Benchmark Performance:** The model outperformed Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, a metric focused on multi-step agentic tasks.",
+        "**Persistent Mode:** A new feature in Codex and the Responses API allows the model to work autonomously on complex tasks for over 24 hours.",
+        "**Safety Ratings:** OpenAI maintains a \"critical\" cybersecurity risk rating and \"high\" biological/chemical risk rating for the model, consistent with GPT-6.2 Astra.",
+        "**Availability:** The model is rolling out to all paid tiers (Plus, Pro, Business, Edu, Enterprise) with a 3x increase in usage limits over the previous iteration."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "c530ccf1893932c2",
+    "canonicalUrl": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "title": "Introducing GPT‑6.3 Astra",
+    "publishedAt": "2026-12-11T19:00:00.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.898Z",
+    "contentHash": "fe860cf9365bbe36",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "takeaways": [],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "eaf0444475a5f74f",
+    "canonicalUrl": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
+    "title": "Why dim software factories are the way forward",
+    "publishedAt": "2026-12-11T18:23:07.000Z",
+    "fetchedAt": "2026-12-12T08:15:19.211Z",
+    "contentHash": "3cb8391f352fa57e",
+    "sourceId": "mit-tech-ai",
+    "sourceName": "MIT Technology Review",
+    "author": "Tariq Shaukat",
+    "contentSnippet": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling across the seams of a car body without catching. The ad heralded a shift: Toyota wasn’t simply building in a better inspection at the end of the line. It had overhauled its entire factory system, moving from building for volume and fixing what broke to getting it right the first time, with no rework required. Quality wasn’t a tax on speed; it was the source of it. Software is facing similar challenges with coding agents. A study published by the National Bureau of Economic Research found that after developers adopted autonomous agents, lines of code rose 2,450% while releases rose just 30%. We’ve gotten very good at producing code with AI, but haven’t figured out how to ship it with confidence. A typical response to ensuring code is ready to ship is having a “human in the loop” to check it. Many business leaders I talk to still require a human to review every line of code, and some regulations mandate it. But when AI agents create 10 or 100 times the code, reviewers can’t read everything, and they start deferring to AI to check it for them. In Wharton research , participants followed AI’s advice 93% of the time when it was right and still followed it 80% of the time when it was wrong. Human review alone can’t be the safety net. Engineer Addy Osmani describes two ends of a spectrum. In what’s known as a light factory, people stay in the loop and review the work, which slows everything down and doesn’t hold up at agent volume. In a dark factory, agents ship code that nobody reads, which can be a serious concern in regulated industries. While only 5% of developers and engineering managers use agentic software factories today, 34% expect their teams to adopt them within a year. Most of those teams will end up building what I call a “dim” factory: people are involved at the key stages, where they can make a difference, and quality is engineered into everything else. This design scales with agents and still leaves someone accountable for what ships. Toyota’s factory floor had another practice that carries over: anyone could stop the ",
+    "imageUrl": "https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?w=840",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset.\n\nThen, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling across the seams of a car body without catching. The ad heralded a shift: Toyota wasn’t simply building in a better inspection at the end of the line. It had overhauled its entire factory system, moving from building for volume and fixing what broke to getting it right the first time, with no rework required.",
+      "takeaways": [
+        "Quality wasn’t a tax on speed; it was the source of it.",
+        "Software is facing similar challenges with coding agents.",
+        "A study published by the National Bureau of Economic Research found that after developers adopted autonomous agents, lines of code rose 2,450% while releases rose just 30%.",
+        "We’ve gotten very good at producing code with AI, but haven’t figured out how to ship it with confidence."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 6,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "0ccddec4cba8231c",
+    "canonicalUrl": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+    "title": "10 years: From a landmark paper to one million AI eye screenings",
+    "publishedAt": "2026-12-11T17:00:02.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.900Z",
+    "contentHash": "c10c91dba44249e1",
+    "sourceId": "google-research",
+    "sourceName": "Google AI Research Blog",
+    "author": "Google AI Research Blog",
+    "contentSnippet": "Health & Bioscience",
+    "imageUrl": "https://storage.googleapis.com/gweb-research2023-media/original_images/AIEyeScreeningsFigure1-RetinalFundusScreening.png",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "10 years: From a landmark paper to one million AI eye screenings.",
+      "takeaways": [],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "707e1fa2e1e8b630",
     "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
     "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
@@ -23,7 +440,7 @@
         "Figure 1: The agent loop Your application sends the Claude model a task."
       ],
       "impact": "Notable",
-      "readTimeMinutes": 8,
+      "readTimeMinutes": 3,
       "generatedWith": "heuristic"
     }
   },
@@ -32,12 +449,12 @@
     "canonicalUrl": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
     "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
     "publishedAt": "2026-12-11T16:10:27.000Z",
-    "fetchedAt": "2026-12-11T16:15:10.759Z",
-    "contentHash": "44981f78bfd12556",
+    "fetchedAt": "2026-12-12T08:15:19.209Z",
+    "contentHash": "12468b5035cbf2e5",
     "sourceId": "techcrunch-ai",
     "sourceName": "TechCrunch AI",
     "author": "Tim De Chant",
-    "contentSnippet": "Heat pump startup Karman Industries on Friday said it had raised $320 million at a $1.6 billion post-money valuation on the back of a pivot from industrial heat to data center cooling.\n\nWhen Karman launched just over two years ago with a $4 million pre-seed round, it had its eye on replacing natural gas in industrial applications with high-powered heat pumps built using turbomachinery similar to those used in rocket engines. But as the data center boom took hold, the company used its expertise in moving heat to launch a cooling system it calls a heat processing unit, or HPU, earlier this year .\n\nAs server racks become denser — Nvidia’s Rubin Ultra rack will reportedly draw 600 kilowatts when it debuts next year — managing the heat they generate has become a significant challenge for data center operators.\n\nKarman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.\n\nThe compressor within turbomachinery typically spins at tens of thousands of rotations per minute. That high speed allows the device to move large amounts of heat with a much smaller footprint, a combination that’s a boon for crowded data center campuses. Karman says it takes up 80% less space than conventional equipment.\n\nThe system doesn’t use water, either, instead relying on carbon dioxide as the working fluid to move heat from GPUs out of the data center.\n\nThe company is one of several startups developing heat pumps that use carbon dioxide. Unlike other refrigerants, the gas has a low global warming potential. For comparison, R-134a, a widely used refrigerant, warms the atmosphere 1,430 times more than the same amount of CO 2 , making leaks and processing harmful to the climate. Carbon dioxide is also nonflammable and doesn’t contain PFAS.\n\nSuch environmental concerns may not matter in the U.S. today, but for data center developers looking to standardize their designs worldwide, it could be a selling point for Karman and others.\n\nThe Series B round was led by Interlagos and Riot Ventures, with participation from Google, Microsoft, Jane Street and other investors. The funding will help build the company’s Gigawerx-1 factory near Los Angeles, where it plans to produce its first commercial units in summer 2027.\n\nKarman said it has customer demand for more than 3 gigawatts of HPUs, which would be about 3,000 units.\n\nTopics A",
+    "contentSnippet": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.",
     "category": "Business & Big Tech",
     "lab": "SpaceX & xAI",
     "entryType": "DISPATCH",
@@ -67,7 +484,7 @@
     "author": "Rebecca Bellan",
     "contentSnippet": "Posted: 8:05 AM PST · December 11, 2026 Image Credits: Getty Images Rebecca Bellan Sex, drugs, and security clearances: The trouble with nationalizing AI U.S. officials and top AI companies are discussing what it would look like to nationalize AI in a way that might classify frontier research as a national security secret or require stricter federal oversight, Axios reports.\n\nThe problem is that many of the top researchers wouldn’t qualify for security clearance.\n\nMany of the top researchers, who are being compensated with eye-watering pay packages in the hundreds of millions, were born in China or other foreign countries. Generally, most non-U.S. citizens can’t obtain a standard security clearance.\n\nIn addition, the Silicon Valley lifestyle of polyamory and drug use would complicate efforts to obtain security clearances, in large part because blackmail attempts via sexual or drug encounters would be much more difficult to monitor.\n\nWhether top researchers would welcome this incursion into their private and professional lives is unclear. But it may be out of their hands amid growing fears around the safety of unreleased models, recent encryption breakthroughs, and the risks that frontier labs face from foreign hacking and espionage.\n\nThe discussions come in the wake of Nvidia CEO Jensen Huang’s national security scandal involving his affair with a woman whom U.S. officials believe to be part of a Chinese intelligence operation.\n\nPer Axios, the government is toying with ideas for “soft nationalization,” including embedding national security personnel inside companies or requiring federal approval before companies deploy their most advanced models.\n\nSubscribe for the industry’s biggest tech news\n\n<img width=\"563\" height=\"375\" src=\"https://techcrunch.com/wp-content/uploads/2026/04/whatsapp-logo-notification-badge.jpg?w=563\" class=\"attachment-card-block-16x9 size-card-block-16x9 wp-post-image\" alt=\"This illustration photograph taken on December 1, 2025, shows the logo of US instant messaging software Whatsapp displayed on a smartphone's screen.\" decoding=\"async\" loading=\"lazy\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/04/whatsapp-logo-notification-badge.jpg 3000w, https://techcrunch.com/wp-content/uploads/2026/04/whatsapp-logo-notification-badge.jpg?resize=150,100 150w, https://techcrunch.com/wp-content/uploads/2026/04/whatsapp-logo-notification-bad",
     "category": "Business & Big Tech",
-    "lab": "Independent",
+    "lab": "NVIDIA",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "U.S. officials and top AI companies are actively discussing proposals to \"nationalize\" artificial intelligence by classifying frontier AI research as a national security secret and enforcing stricter federal oversight. The primary hurdle facing these initiatives is that many top-tier AI researchers, who command compensation packages in the hundreds of millions of dollars, were born in China or other foreign nations and would generally fail to qualify for standard U.S. security clearances.\n\nBeyond citizenship prerequisites, standard clearance protocols would be further complicated by elements of the Silicon Valley lifestyle, specifically polyamory and recreational drug use, which federal guidelines view as heightened vulnerabilities to blackmail and foreign espionage. These policy discussions are driven by mounting anxieties regarding unreleased model safety, encryption breakthroughs, and corporate exposure to foreign hacking. The context is further inflamed by a national security scandal involving Nvidia CEO Jensen Huang and an affair with a woman suspected by U.S. officials of ties to Chinese intelligence operations.\n\nAs reported by Axios, federal proposals for \"soft nationalization\" currently under consideration include embedding national security personnel directly inside private AI companies or mandating federal approval before labs are permitted to deploy their most advanced models. Whether top researchers will submit to these intrusive oversight measures into their professional and private lives remains uncertain.",
@@ -88,17 +505,17 @@
     "canonicalUrl": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
     "title": "Jensen Huang had another bad day in Congress",
     "publishedAt": "2026-12-11T15:59:27.000Z",
-    "fetchedAt": "2026-12-11T16:15:10.759Z",
-    "contentHash": "35d1e89df4843e74",
+    "fetchedAt": "2026-12-12T08:15:19.209Z",
+    "contentHash": "489f26242fa600e2",
     "sourceId": "techcrunch-ai",
     "sourceName": "TechCrunch AI",
     "author": "Russell Brandom",
-    "contentSnippet": "Posted: 7:59 AM PST · December 11, 2026 <img width=\"1024\" height=\"586\" src=\"https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?w=1024\" class=\"attachment-post-thumbnail size-post-thumbnail wp-post-image\" alt=\"\" style=\"object-fit:cover;\" decoding=\"async\" fetchpriority=\"high\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png 2176w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=150,86 150w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=300,172 300w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=768,439 768w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=680,389 680w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=1200,687 1200w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=1280,732 1280w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=430,246 430w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=720,412 720w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=900,515 900w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=800,458 800w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=1536,879 1536w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=2048,1172 2048w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=668,382 668w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=655,375 655w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=1078,617 1078w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=708,405 708w, https://techcrunch.com/wp-content/uploads/2026/12/Nvidia-CEO-Jensen-Huang-Senate-hearings.png?resize=50,29 50w\" sizes=\"(max-",
+    "contentSnippet": "\"I don't know if it's criminal activity or just incredible negligence,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\"",
     "category": "Business & Big Tech",
     "lab": "NVIDIA",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "\"I don't know if it's criminal activity or just incredible neglience,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\".",
+      "tldr": "\"I don't know if it's criminal activity or just incredible negligence,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\".",
       "takeaways": [],
       "impact": "Notable",
       "readTimeMinutes": 1,
@@ -110,12 +527,12 @@
     "canonicalUrl": "https://siliconangle.com/2026/12/11/investors-grow-warier-of-stocks-exposed-to-ai-while-vcs-keep-investing-in-ai-startups/",
     "title": "Investors grow even warier of stocks exposed to AI while VCs keep investing in AI startups",
     "publishedAt": "2026-12-11T15:00:42.000Z",
-    "fetchedAt": "2026-12-11T16:15:12.624Z",
-    "contentHash": "41c083c2f66ab6b2",
+    "fetchedAt": "2026-12-12T08:15:20.469Z",
+    "contentHash": "ff501b89869186ef",
     "sourceId": "siliconangle-ai",
     "sourceName": "SiliconANGLE AI",
     "author": "Robert Hof",
-    "contentSnippet": "UPDATED 10:00 EST / DECEMBER 11 2026\n\nInvestors grow even warier of stocks exposed to AI while VCs keep investing in AI startups\n\nTHIS WEEK IN ENTERPRISE by Robert Hof\n\nInvestors remain warier than ever about any stocks touched by artificial intelligence — and what isn’t?\n\nOn Thursday, both the Dow and the Nasdaq fell 3% as the Fed’s interest rate hike and promises of more to come next year spooked investors who wonder if the financing of all those GPUs and data centers can continue at such as rapid pace under the weight of higher rates. Probably not, especially with a blue wave threatening to crack down on AI and data centers.\n\nIt doesn’t help that Nvidia has pretty much admitted now that its GPUs got smuggled into China. CEO Jensen Huang, now with an annual salary of $1, pledged to Congress that he’ll stop that — partly by retaining ownership of chips headed to regional data center operators.\n\nSpeaking of neoclouds, the circular financing that has buoyed them so far also might be slowing down. Nscale is scrambling for cash and Bloomberg predicts neoclouds will spend 40% less through 2030 than previously forecast.\n\nIt’s hard to tell how this will affect Nvidia itself, since it gets a little over half its revenue from large cloud providers that won’t really be affected by all this. And its big rival, Broadcom, which makes chips for the rising number of Nvidia AI chip competitors, saw its quarterly revenue grow even more than analysts had forecast, with AI chip revenue jumping 245%. Still, the AI perpetual-motion machine is showing signs of sand in the gears.\n\nDespite all that, venture investors seem as hungry as ever to plow big money into AI startups. This week saw a renewed surge of $100 million-plus fundings.\n\nWorries about encryption breaking keep escalating even if it may not be an immediate threat because there’s a lot to be done to avoid issues in the increasingly less distant future. When the National Security Agency is worried enough to tell the foundation AI model companies to ease up, you know it’s real enough. One possible reason for the concern is that quantum computing keeps heating up, with Google inking its first commercial quantum deal with MIT and IBM predicting significant billions in revenue from quantum in coming years.\n\nWith its latest earnings, Adobe continues to worry investors as the SaaSpocalypse looms larger for some. Next week Ora",
+    "contentSnippet": "Investors remain warier than ever about any stock touched by artificial intelligence — and what isn’t? On Thursday, both the Dow and the Nasdaq fell 3% as the Fed’s interest rate hike and promises of more to come next year spooked investors who wonder if the financing of all those GPUs and data centers can […] The post Investors grow even warier of stocks exposed to AI while VCs keep investing in AI startups appeared first on SiliconANGLE .",
     "category": "Robotics & Hardware",
     "lab": "Independent",
     "entryType": "DISPATCH",
@@ -205,7 +622,7 @@
     "contentSnippet": "I was invited to give a talk at the New in ML workshop at NeurIPS 2026. This workshop is designed for people attending their first ML conference in how to establish themselves in the research community, and to grow into successful contributors. I wanted to use this chance to write up the playbook I’ve told many people on getting noticed, which revolves around building in public. I’ve had this in my mind for a long time, but only shared pieces of it across disparate emails and Tweets. In preparing for this, I also crowdsourced advice from a set of people who I know spend a lot of effort on mentorship, understanding the context of their work, and/or education and made a advice page here . It features friends who have appeared on Interconnects in the past, like , , , and others. I’ll be posting the recording of my workshop talk soon on my @natolambert YouTube channel , please subscribe! Onto the full post. Share Junior workers in most fields are too impressionable. It’s only human nature for someone, when given the chance to ask questions to a leader in their field or a personal idol, to have rose tinted glasses for their answer. In many cases this is explicitly baked in – you should tend to do what your manager and/or advisor suggests, as that’s a path to career progress! I know I was susceptible to it. This is why, when invited to speak or participate in an event that is designed for eager, impressionable souls, I have to add a preamble of reflection and caution. It should go without saying that I do my best to give good advice to people. The reality is the advice I give will be imperfect to plenty of you. It’ll be perfect for a handful, and even potentially actively detrimental to a few. In reflecting on this, I’ve heard it described as the difference between the best advice for me and the best advice in general. In giving advice to individuals or groups of people, you are trying to do two things at once. One is helping the mentee resolve the next step in their career. The other is helping the mentee see the world for what it really is — this isn’t quite really advice, but is the work needed in order to help someone understand your recommendations. Much of what I feel like I’m doing when I give advice is telling someone what to optimize for, and why it may not be immediately obvious as the right option in their peer group or online. It’s telling people where",
     "imageUrl": "https://substack-post-media.s3.amazonaws.com/public/images/7a5fb258-1c3e-401e-a072-5353219cb9c5_3182x1790.png",
     "category": "Open Source & Research",
-    "lab": "OpenAI",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Nathan Lambert prepared a playbook titled 'Advice for new people in ML' for the New in ML workshop at NeurIPS 2026, targeting researchers attending their first machine learning conference. The core thesis centers on building in public as a mechanism for getting noticed, synthesizing advice crowdsourced from mentors and educators previously featured on the Interconnects publication and podcast.\n\nThe text reflects on the inherent limitations and risks of career mentorship, noting that advice from senior leaders or idols can often be imperfect or even detrimental to specific individuals. Lambert emphasizes the distinction between personalized advice and general advice, arguing that a mentor's primary role is teaching mentees what to optimize for within the research community rather than blindly following peer groups or online consensus.",
@@ -291,7 +708,7 @@
     "contentSnippet": "Sen. Elizabeth Warren (D-MA) is ready to use her power as incoming chair of the Senate Banking Committee to rein in AI — even if it means threatening executives with prison. “Companies and executives shouldn’t be able to escape civil and criminal accountability for harms their AI models cause,” Warren said in a speech at the Council on Foreign Relations on Wednesday. “The executives who set loose AI that puts people at risk should face serious consequences, even jail time, if someone gets hurt.” Fresh off of last week’s high-profile grilling of Nvidia CEO Jensen Huang in the Banking Committee, Warren laid out her top priorities for regulating AI once Democrats are sworn in to the majority on January 3rd. She advocates for a new AI regulator and stringent safeguards on the technology, including banning self-improving models and blocking the release of new models that fail to meet government safety standards. Having run on a presidential platform of breaking up Big Tech a few years ago, Warren is keen as ever to enforce antitrust laws against the industry, which now extends to AI. She also says the US shouldn’t get so caught up in a global AI race against China that it fails to recognize a shared interest in preventing grave damage from the technology. Yet she’s unimpressed by similar-sounding calls by tech executives for regulation. Microsoft president Brad Smith visited Washington, DC, this week to urge Congress to act with more boldness and urgency to regulate AI. But tech executives have “low credibility” in making those kinds of calls at the moment, Warren told The Verge in an interview Thursday. “We can’t spend all of our energy listening to the giants who have created this problem. It’s up to the rest of us to put meaningful rules in place.” Asked whether she differentiates among AI companies that position themselves apart on safety, such as Anthropic, Warren said, “We need the same set of rules to apply to everyone. No one is above the law.” “I think the election on November 3rd says there are more people who agree with us and want to see us win this fight than there are people willing to say, ‘Sure, let’s just trust the tech bros and it’ll all work out fine,’” Warren said. Huang is likely to remain an early target of Warren’s AI crackdown. “Jensen Huang lied to the American people when he said that he had counted every chip and knew where every chip l",
     "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307446050.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
     "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "According to reporting by The Verge, Senator Elizabeth Warren (D-MA), the incoming chair of the Senate Banking Committee, outlined an aggressive regulatory agenda targeting the artificial intelligence industry during a speech at the Council on Foreign Relations and subsequent interviews. Warren's proposals include establishing a dedicated federal AI regulator, imposing civil and criminal liability—including potential prison time—on tech executives for harms caused by their models, banning self-improving AI systems, and blocking the deployment of models that fail mandatory government safety thresholds. She also called for applying antitrust enforcement to AI firms and cautioned against letting competition with China override risk mitigation.\n\nWarren's immediate oversight efforts focus on Nvidia and CEO Jensen Huang following recent congressional testimony regarding export controls on advanced chips. Warren alleged that Huang provided inconsistent statements to the House, the Senate, and his own general counsel regarding chip tracking, prompting her to discuss a potential criminal referral to the Department of Justice with Banking Committee members, despite skepticism from agency officials. In response, Nvidia spokesperson John Rizzo stated that Huang demonstrated full compliance with export control laws and detailed enhanced national security measures. Warren dismissed regulatory proposals from industry leaders like Microsoft President Brad Smith and rejected exceptions for safety-oriented firms such as Anthropic, confirming upcoming hearings with Commerce Secretary Howard Lutnick and planned inquiries directed at Nvidia board members.",
@@ -320,7 +737,7 @@
     "author": "Asif Razzaq",
     "contentSnippet": "Zyphra has released ZAYA1.5-8B-Diffusion , an open-weight diffusion language model for coding and agentic work. It is a mixture-of-experts (MoE) model with 8.8B total and 1.3B active parameters. One set of weights drafts tokens with masked diffusion and verifies them autoregressively. Both steps happen in the same forward pass. Zyphra reports up to 2.1x faster decoding than autoregressive decoding of the same weights. Per Zyphra, the output distribution matches autoregressive decoding. For developers, that means faster agent loops without serving a separate draft model. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension . TL;DR Size: 8.8B total, 1.3B active parameters (MoE, 16 experts, top-1 routing); 131,072-token context Runs on: vLLM on NVIDIA Blackwell (B200, B300, GB200, GB300), H200, DGX Spark desktop and AMD Instinct MI355X. BF16 weights; speed measured in FP8 Performance: 49.5% average over 16 coding, agentic and reasoning evals, level with the 32B Nemotron 3.5 Lightning Best: 61.1% on SWE-bench Verified, the top score in its comparison set Worst: 57.7% on AA-LCR long-context reasoning, behind Qwen3.5-4B (64.0%) and Ling-3.0-Tiny (60.5%) What is ZAYA1.5-8B-Diffusion? ZAYA1.5-8B-Diffusion is a self-speculative diffusion language model from Zyphra, built on the ZAYA1 architecture. It starts from the ZAYA1-8B base checkpoint and changes only the later training. The model card lists 40 layers and 16 experts per layer. One expert is active per token. Diffusion draft heads add 0.67B parameters, for 9.5B in the checkpoint. The model is text only and ships under Apache 2.0. How does self-speculative diffusion decoding work? Standard speculative decoding pairs a small draft model with a larger target model. ZAYA1.5 folds both roles into 1 network. Each forward pass holds 2 regions: An anchor token plus 7 drafted tokens, verified causally. A canvas of 16 mask tokens, filled by one-step masked diffusion, which supplies the next draft. A small Markov head, inspired by DSpark, corrects the draft logits. On average, 2.2 of 7 drafts are accepted per pass. Each pass therefore commits about 3.2 tokens instead of 1. The training setup builds on TiDAR , but Zyphra uses its own decoding scheme. How was it trained? Training ran in 3 stages after the base checkpoint: Continued pretraining with a masked-block cross-entropy l",
     "category": "Robotics & Hardware",
-    "lab": "OpenAI",
+    "lab": "NVIDIA",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Zyphra has released ZAYA1.5-8B-Diffusion, an open-weight mixture-of-experts (MoE) diffusion language model targeted at coding and agentic workflows. Released under an Apache 2.0 license, the model features 8.8 billion total parameters with 1.3 billion active parameters per token, spanning 40 layers with 16 experts per layer using top-1 routing. Dedicated diffusion draft heads contribute an additional 0.67 billion parameters, bringing the total checkpoint size to 9.5 billion parameters across a 131,072-token context window.\n\nThe model utilizes a self-speculative decoding architecture that combines drafting and verification within a single set of weights during the same forward pass, eliminating the need to host a secondary draft model. Each forward pass processes an anchor token alongside 7 drafted tokens verified causally, plus a canvas of 16 mask tokens populated via one-step masked diffusion to prepare subsequent drafts, with draft logits adjusted by a Markov head inspired by DSpark. This setup yields an average acceptance rate of 2.2 out of 7 drafted tokens—committing roughly 3.2 tokens per pass—and delivers up to a 2.1x speedup over standard autoregressive decoding while preserving the original autoregressive output distribution.\n\nAcross 16 coding, agentic, and reasoning evaluations, ZAYA1.5-8B-Diffusion achieved a 49.5% average, matching the 32B Nemotron 3.5 Lightning. It scored 61.1% on SWE-bench Verified (ranking highest in its comparison group), though it lagged on the AA-LCR long-context reasoning benchmark at 57.7%, trailing Qwen3.5-4B (64.0%) and Ling-3.0-Tiny (60.5%). The model is supported on vLLM using BF16 weights with FP8 decoding speedups across hardware including NVIDIA Blackwell (B200, B300, GB200, GB300), H200, DGX Spark desktop, and AMD Instinct MI355X.",
@@ -2080,7 +2497,7 @@
     "author": "Asif Razzaq",
     "contentSnippet": "Sakana AI has released AutoSim , an open-source system in which coding agents write physics simulators from observed data. Sakana AI AutoSim returns executable simulation code instead of a neural network. The equations, parameters and assumptions stay in plain view. For developers building scientific models, the output is a simulator you can run, audit and edit. The paper reports the lowest final-step error on 9 of 20 physical datasets. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension . TL;DR Size: AutoSim drives your own coding agent. Each paper search had a 30-iteration budget and used a median 90M provider-counted tokens. Runs on: CPU. Paper searches took a median 10 hours on 8 CPU cores. The CLI needs macOS or Linux, Node.js 22.13+ and Python 3.10 to 3.14 . Performance: Strongest on long rollouts. Weaker at short horizons and on real measurements. Best: Lowest final-step error on 9 of 20 datasets, versus 6 for ShinkaEvolve and 3 for DISCO. Worst: At t+4 it led on only 6 datasets, behind ShinkaEvolve’s 8. What is AutoSim? AutoSim is a programmatic regression framework from Sakana AI that searches over complete simulation programs. The idea sits between symbolic regression and neural surrogates. Tools like PySR find compact equations. Neural operators predict well but act as black boxes. AutoSim lets an agent revise equations, boundary conditions, numerical method and fitted parameters together. The result reads like hand-written simulation software. How does programmatic regression work? Each search builds a tree of candidate programs stored in a local SQLite knowledge base. Every iteration runs 4 steps: Selection: an agent picks a parent program from the tree and earlier analyses. Modification: an agent edits equations, boundaries, discretization or parameter fitting. Evaluation: the framework runs the candidate in an isolated process and scores rollouts on held-out validation windows. Analysis: an agent writes what improved and what still misses the data. Scoring happens outside the candidate program. The agent cannot grade its own output. Candidates are scored over 32 prediction steps during search and up to 256 steps afterward. The selected version is then tested on a separate test split. How does AutoSim perform on the 20 benchmarks? The benchmark spans 20 datasets. Nine come from The Well , 6 from R",
     "category": "Robotics & Hardware",
-    "lab": "Anthropic",
+    "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "summary": {
       "tldr": "Sakana AI has released AutoSim , an open-source system in which coding agents write physics simulators from observed data. Sakana AI AutoSim returns executable simulation code instead of a neural network. The equations, parameters and assumptions stay in plain view.\n\nFor developers building scientific models, the output is a simulator you can run, audit and edit. The paper reports the lowest final-step error on 9 of 20 physical datasets. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension .",
@@ -2091,7 +2508,7 @@
         "The CLI needs macOS or Linux, Node.js 22.13+ and Python 3.10 to 3.14 ."
       ],
       "impact": "High",
-      "readTimeMinutes": 4,
+      "readTimeMinutes": 3,
       "generatedWith": "heuristic"
     }
   },
@@ -2122,12 +2539,12 @@
     "canonicalUrl": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
     "title": "Nvidia’s stock gives back its Huang bump entirely",
     "publishedAt": "2026-12-11T00:55:42.000Z",
-    "fetchedAt": "2026-12-11T00:59:44.798Z",
-    "contentHash": "acb05dd2a3ba0fe7",
+    "fetchedAt": "2026-12-12T08:15:19.209Z",
+    "contentHash": "0d62c63be68593dc",
     "sourceId": "techcrunch-ai",
     "sourceName": "TechCrunch AI",
     "author": "Connie Loizos",
-    "contentSnippet": "Well, so much for Jensen Huang’s comeback.\n\nNvidia’s stock closed Thursday at $125.57, down 5.5% and just 4 cents above where it sat before Huang returned as CEO on Nov. 23. The rally that added nearly $1 trillion in value upon his reinstatement has all but vanished.\n\nThe company, unfortunately for its employees and investors, isn’t back to where it started but is arguably worse off. A filing on Wednesday laid out fresh risks , including possible fines tied to export rules that could be material. Also, its “neocloud” partners, newer companies that rent out AI computing power, have already had trouble raising money. One, Nscale, said this week it will pause work on a major West Virginia data center while it figures out its financing situation. And Congress is really just starting to dig in.\n\nThink what you like of the man; by sheer dint of his own evolving circumstances, he is now dragging down the company he founded, drawing attention to it for all the wrong reasons.\n\nA comedown was probably inevitable either way. Investors were already getting nervous about AI, and Nvidia would have faced hard questions with or without him at the helm. But the quick fix didn’t fix much. President Trump pushed for Huang’s return and readily claimed credit for it. The market’s celebration lasted less than three weeks.\n\nTopics AI , nvidia , TC When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.\n\nNvidia has reduced CEO Jensen Huang’s salary to $1 Russell Brandom\n\nGoogle launches Gemini minis, cute assistants like Dots and Muse meant to help you with work Lucas Ropek\n\nMicrosoft calls for AI laws, warning that agents are slipping out of human control Julie Bort\n\nThe Commodore Callback is the coolest and most functional flip phone Amanda Silberling\n\nAllstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’ Sarah Perez\n\nNvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up Tim Fernholz\n\nVibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation Jagmeet Singh",
+    "contentSnippet": "Jensen Huang received a hero's welcome on November 23. Less than three weeks later, Nvidia's stock has given back virtually all of the gains that came with it.",
     "category": "Robotics & Hardware",
     "lab": "NVIDIA",
     "entryType": "DISPATCH",
@@ -2183,6 +2600,28 @@
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets.",
+      "takeaways": [],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "e81222d1930030d5",
+    "canonicalUrl": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+    "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+    "publishedAt": "2026-12-11T00:00:00.000Z",
+    "fetchedAt": "2026-12-12T08:15:20.898Z",
+    "contentHash": "30d5ccfbc3a76f8d",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
       "takeaways": [],
       "impact": "Notable",
       "readTimeMinutes": 1,
@@ -5739,6 +6178,36 @@
       "impact": "Breakthrough",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "3d837a93510cc3fa",
+    "canonicalUrl": "https://arxiv.org/abs/2612.17284",
+    "title": "Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead",
+    "publishedAt": "2026-12-10T00:00:00.000Z",
+    "fetchedAt": "2026-12-12T08:15:17.902Z",
+    "contentHash": "865ec77abd4d23d0",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Jessica Bader, Mateusz Pach, Serge Belongie, Bartosz Zieliński",
+    "contentSnippet": "Authors: Jessica Bader , Mateusz Pach , Serge Belongie , Bartosz Zieliński , Dawid Rymarczyk\n\nAbstract: Telling whether a video plays forward or backward, the Arrow of Time (AoT), is a natural test of temporal understanding in video and world models. We revisit evaluations of AoT and reveal that asymmetric video codec artifacts persist in videos and their embeddings, providing shortcuts to solving the AoT. To investigate reliance on these cues, we introduce two complementary approaches: COCOCHAOS measures sensitivity to video codec information, and AoT Codec-Free evaluates performance when video codec cues are unavailable. Using two common evaluation paradigms, probing and violation of expectation, we find that AoT assessment is sensitive to video codec artifacts, suggesting that some performance previously attributed to semantic AoT understanding may instead arise from video codec shortcuts. Code is available at this https URL .",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.17284",
+    "pdfUrl": "https://arxiv.org/pdf/2612.17284",
+    "summary": {
+      "tldr": "Researchers Jessica Bader, Mateusz Pach, Serge Belongie, Bartosz Zieliński, and Dawid Rymarczyk have identified a critical flaw in how video and world models are evaluated for temporal reasoning, specifically regarding the 'Arrow of Time' (AoT). The study reveals that asymmetric video codec artifacts—inherent in compressed video formats—persist within video embeddings, allowing models to 'cheat' by detecting these compression signatures rather than understanding the actual temporal flow of events.\n\nTo quantify this reliance on non-semantic cues, the authors introduced two methodologies: COCOCHAOS, which measures a model's sensitivity to codec-specific information, and AoT Codec-Free, which tests performance in environments where these artifacts are removed. By applying these to standard probing and violation-of-expectation evaluation paradigms, the researchers demonstrate that much of the performance previously credited to semantic temporal understanding is likely derived from these codec shortcuts. The team has released their evaluation code to facilitate more rigorous testing of future video models.",
+      "takeaways": [
+        "**Research Finding:** Video models often rely on asymmetric codec artifacts rather than true temporal reasoning to determine if a video is playing forward or backward.",
+        "**New Methodology:** The authors introduced COCOCHAOS to measure model sensitivity to codec information and AoT Codec-Free to evaluate performance without codec-based shortcuts.",
+        "**Evaluation Impact:** Standard probing and violation-of-expectation benchmarks for video models may be significantly inflated due to these hidden compression cues.",
+        "**Resource Availability:** The research team has made their evaluation code publicly available for the broader research community."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -10295,420 +10764,6 @@
       "tldr": "Google worked with creators to create custom styles you can use with Gemini and Nano Banana 3. Google is announcing its new Nano Banana 3 image model today alongside an updated image generation experience in the Gemini app . As part of the changes, you can now build a \"custom style\" to use with images and make simple tweaks that sometimes would be done in more powerful editors like Photoshop or Canva.\n\nOne big change with Nano Banana 3 is that the new model lets you edit single objects, and you can change an object's color with a hex code or update text to be a specific font. You can make backgrounds transparent and make your images work for different aspect ratios. Google also says that Nano Banana 3 has improved multi-turn consistenc … Read the full story at The Verge.",
       "takeaways": [],
       "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "bf46f0cae61eb4cb",
-    "canonicalUrl": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
-    "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
-    "publishedAt": "2026-12-08T17:00:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.918Z",
-    "contentHash": "9e0e76069763b986",
-    "sourceId": "mit-tech-ai",
-    "sourceName": "MIT Technology Review",
-    "author": "Amit Katwala",
-    "contentSnippet": "Niantic Spatial has unveiled Vega , an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will help machines navigate the real world. Today’s frontier models are getting better at understanding the physical world, but because they are trained on words and images, their representation of reality is generally not up to date. AI labs have also been building generative “world models” trained on video footage, which try to understand the physical world by predicting the next frame in the same way that a large language model predicts the next word. This method can create effective representations of real-world spaces, but it is vulnerable to hallucinations that limit its usefulness. Humanoid robots of the future, for instance, will need to know exactly where things are, not where they plausibly might be.  That’s the problem Vega is designed to solve, using real-world data. Users can input images, drone footage, or information from sensors or databases, and it will create a neural map: a representation of the world that incorporates everything it knows, from the placement of objects to the ways a place has changed over time. “This isn’t a hallucination of what could be,” says Dave Citron, Niantic Spatial’s chief product officer. “This is a ground-truth reality of the physical world.” With Vega, Niantic Spatial was able to build San Francisco from aerial and street-level imagery over the course of a weekend. In the past, a company that wanted to map out one of its factories would have had to spend months scanning with lidar and stitching the data into a 3D model. With Vega, it can film a walk-through with an off-the-shelf 360-degree camera and get a reconstruction in minutes. That means sites can be regularly re-scanned to see what has changed. Although neural maps are designed to be read by other AIs, their understanding of the world also connects to language. Vega knows both where things are and what they are, so scanned sites can be searched with plain text: You can type in “fire extinguisher” or “pressure valve” to find such objects even if no one has labeled the scan.  Niantic Spatial says Vega can reconstruct a scene from a minute of 360-degree video about 25 times faster than its ",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Niantic Spatial has unveiled Vega , an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will help machines navigate the real world. Today’s frontier models are getting better at understanding the physical world, but because they are trained on words and images, their representation of reality is generally not up to date.\n\nAI labs have also been building generative “world models” trained on video footage, which try to understand the physical world by predicting the next frame in the same way that a large language model predicts the next word. This method can create effective representations of real-world spaces, but it is vulnerable to hallucinations that limit its usefulness. Humanoid robots of the future, for instance, will need to know exactly where things are, not where they plausibly might be.",
-      "takeaways": [
-        "That’s the problem Vega is designed to solve, using real-world data.",
-        "Users can input images, drone footage, or information from sensors or databases, and it will create a neural map: a representation of the world that incorporates everything it knows, from the placement of objects to the ways a place has changed over time.",
-        "“This isn’t a hallucination of what could be,” says Dave Citron, Niantic Spatial’s chief product officer.",
-        "“This is a ground-truth reality of the physical world.” With Vega, Niantic Spatial was able to build San Francisco from aerial and street-level imagery over the course of a weekend."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 3,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "f63e5d0156b15080",
-    "canonicalUrl": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
-    "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
-    "publishedAt": "2026-12-08T16:12:03.000Z",
-    "fetchedAt": "2026-12-08T19:58:20.745Z",
-    "contentHash": "d4bb24fcff43147c",
-    "sourceId": "nvidia-blog",
-    "sourceName": "NVIDIA AI News",
-    "author": "NVIDIA Writers",
-    "contentSnippet": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to cookie compliance and operations automation. Following global internal availability, NVIDIA hosted a hybrid kickoff event that brought employees together to share workflows, best practices and live demos, driving thousands of sign-ups within four days. Perplexity’s agents run on NVIDIA GPUs in the cloud and, through Portable Computer, locally on NVIDIA DGX Spark, RTX Spark PCs and RTX GPUs, with NVIDIA Nemotron powering multi-model orchestration and the on-device agent. For enterprises, each layer handles a distinct part of the job: generating answers, choosing where work runs and controlling what an agent can access. Running Agents in the Cloud and on Device Orchestrating and running models at scale requires high-throughput, low-latency infrastructure across both the data center and the desktop. Perplexity uses NVIDIA technology for each: Accelerated Cloud Inference: Perplexity’s core search engine, live web index and Perplexity API Platform run on NVIDIA GPUs in the cloud and are optimized with NVIDIA Dynamo, NVIDIA FlashInfer and custom NVIDIA CuTeDSL kernels. These software and silicon optimizations deliver the token throughput and cost efficiency needed to route complex enterprise queries across multiple models simultaneously. Local-First Agents on NVIDIA: For teams running sensitive workloads on premises, Perplexity Portable Computer runs directly on DGX Spark and RTX Spark. Running Portable Computer locally enables zero-marginal-cost inference and keeps data fully private, while letting users enable hybrid escalation from local to cloud models when broader research is required. Open Models and Controls for Agent Access NVIDIA Nemotron powers key capabilities across Perplexity’s stack: Multi-Model Orchestration: Nemotron open models including Nemotron 3.5 Super VL and Nemotron 3 Ultra are integrated into Perplexity Search — delivering advanced reasoning, efficient inference, and dynamic routing to the right model for each task. Powering Local Agents: On NVIDIA DGX Spark, Portable Computer supports Nem",
-    "imageUrl": "https://blogs.nvidia.com/wp-content/uploads/2026/12/logo-lockup-social-perplexity-press-1920x1080-6050229-r3.png",
-    "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to cookie compliance and operations automation. Following global internal availability, NVIDIA hosted a hybrid kickoff event that brought employees together to share workflows, best practices and live demos, driving thousands of sign-ups within four days.\n\nPerplexity’s agents run on NVIDIA GPUs in the cloud and, through Portable Computer, locally on NVIDIA DGX Spark, RTX Spark PCs and RTX GPUs, with NVIDIA Nemotron powering multi-model orchestration and the on-device agent. For enterprises, each layer handles a distinct part of the job: generating answers, choosing where work runs and controlling what an agent can access. Running Agents in the Cloud and on Device Orchestrating and running models at scale requires high-throughput, low-latency infrastructure across both the data center and the desktop.",
-      "takeaways": [
-        "Perplexity uses NVIDIA technology for each: Accelerated Cloud Inference: Perplexity’s core search engine, live web index and Perplexity API Platform run on NVIDIA GPUs in the cloud and are optimized with NVIDIA Dynamo, NVIDIA FlashInfer and custom NVIDIA CuTeDSL kernels.",
-        "These software and silicon optimizations deliver the token throughput and cost efficiency needed to route complex enterprise queries across multiple models simultaneously.",
-        "Local-First Agents on NVIDIA: For teams running sensitive workloads on premises, Perplexity Portable Computer runs directly on DGX Spark and RTX Spark.",
-        "Running Portable Computer locally enables zero-marginal-cost inference and keeps data fully private, while letting users enable hybrid escalation from local to cloud models when broader research is required."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "3467c8ef0b541331",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-is-the-companys-first-bet-at-ai-productivity/",
-    "title": "Nothing’s $199 notetaking earbuds is the company’s first bet at AI productivity",
-    "publishedAt": "2026-12-08T16:00:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "235ff005c6ef780b",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Ivan Mehta",
-    "contentSnippet": "Nothing said that it chose earbuds as a form factor meeting notetaking as people are already used to carrying them",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Nothing said that it chose earbuds as a form factor meeting notetaking as people are already used to carrying them.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ce34a5ed73c71f66",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/nori-launches-an-ai-agent-to-help-families-manage-their-everyday-lives/",
-    "title": "Nori launches an AI agent to help families manage their everyday lives",
-    "publishedAt": "2026-12-08T16:00:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "eb7783b1eaf79058",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Sarah Perez",
-    "contentSnippet": "SuperNori can plan meals, order groceries, make phone calls, organize family documents, and more.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "SuperNori can plan meals, order groceries, make phone calls, organize family documents, and more.",
-      "takeaways": [],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "0b54ef26a739d21f",
-    "canonicalUrl": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones",
-    "title": "Nothing’s Ear Note is a meeting recorder in a nice pair of headphones",
-    "publishedAt": "2026-12-08T16:00:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "e4bf4d4da4d4ebbe",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "David Pierce",
-    "contentSnippet": "The Ear Note’s headphones and case are equally important. | Image: Nothing The AI gadget era might still be a ways off, but there is one type of product that's already a hit. It goes by many names: Plaud, Pocket, Notta, HiDock. Its job is to record your life, or at least your meetings, and help you remember all the most important stuff. It's not the sexiest idea about AI hardware, but so far it's about the only one that works. Most of these recorders are dedicated, credit card-shaped devices designed to either sit on the table in front of you or stick to the back of your phone (the better to hear your calls). Nothing's new product, called the Ear Note, is something much more elegant. It's a $199 pair of headphones … Read the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Ear-note_GROUP-RENDER_WHITE_A_V4_16X9.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "The Ear Note’s headphones and case are equally important. | Image: Nothing The AI gadget era might still be a ways off, but there is one type of product that's already a hit. It goes by many names: Plaud, Pocket, Notta, HiDock.\n\nIts job is to record your life, or at least your meetings, and help you remember all the most important stuff. It's not the sexiest idea about AI hardware, but so far it's about the only one that works. Most of these recorders are dedicated, credit card-shaped devices designed to either sit on the table in front of you or stick to the back of your phone (the better to hear your calls).",
-      "takeaways": [
-        "Nothing's new product, called the Ear Note, is something much more elegant.",
-        "It's a $199 pair of headphones … Read the full story at The Verge."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "7142d3f0558832da",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/",
-    "title": "Nothing’s $199 notetaking earbuds are the company’s first bet at AI productivity",
-    "publishedAt": "2026-12-08T16:00:00.000Z",
-    "fetchedAt": "2026-12-09T04:36:46.078Z",
-    "contentHash": "235ff005c6ef780b",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Ivan Mehta",
-    "contentSnippet": "Nothing said that it chose earbuds as a form factor meeting notetaking as people are already used to carrying them",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Nothing said that it chose earbuds as a form factor meeting notetaking as people are already used to carrying them.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "3f7788413401c170",
-    "canonicalUrl": "https://arxiv.org/abs/2612.13412v1",
-    "title": "Order, Exposure, or Support? Disentangling Curriculum Effects on Grokking",
-    "publishedAt": "2026-12-08T15:55:40.000Z",
-    "fetchedAt": "2026-12-09T04:36:48.128Z",
-    "contentHash": "24e0b57dd42fff7c",
-    "sourceId": "arxiv-xai",
-    "sourceName": "arXiv xAI & Autonomous Systems",
-    "author": "Varun Kotte",
-    "contentSnippet": "Grokking is when a network generalizes abruptly, long after it has fit its training set, and curricula can delay it by orders of magnitude. A curriculum changes, at once, the order of examples, how often each is seen (exposure), and which examples the optimizer has seen recently (support). We define each as a function of the training step and vary them separately on six algorithmic tasks. With every example's exposure fixed, sorting the data by difficulty still prevents the transition within the step budget on most of them (on fewer at lower accuracy thresholds), while sorting within each epoch costs at most $1.9\\times$ with our main difficulty keys (sorting GCD by its label is an exception). At fixed exposure the delay grows with the length of the sorted stretches: on modular addition it sets in at stretches of about 22 steps, a length that Adam's momentum timescale does not move and stronger weight decay shortens. Small random subsets of the data also delay the transition when each is held long enough, and difficulty-selected subsets of the same size, dwell time and repetition count delay it more. On every task where the global sort blocks the transition, replaying examples drawn from the whole training set restores it, the sooner the larger the replayed fraction, while replaying only examples already seen restores it only late. The difficulty bias of the recent data stream ranks the transition times of held-out schemes: Harrell's $C = 0.65$ over the weight-decay window we named in advance, and 0.72 over an epoch, a window we chose after the block-length runs. These results are consistent with curricula acting on grokking through the support they create. We release every run with per-step logs.",
-    "category": "Open Source & Research",
-    "lab": "SpaceX & xAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.13412",
-    "pdfUrl": "https://arxiv.org/pdf/2612.13412.pdf",
-    "summary": {
-      "tldr": "Grokking is when a network generalizes abruptly, long after it has fit its training set, and curricula can delay it by orders of magnitude. A curriculum changes, at once, the order of examples, how often each is seen (exposure), and which examples the optimizer has seen recently (support). We define each as a function of the training step and vary them separately on six algorithmic tasks.\n\nWith every example's exposure fixed, sorting the data by difficulty still prevents the transition within the step budget on most of them (on fewer at lower accuracy thresholds), while sorting within each epoch costs at most $1.9\\times$ with our main difficulty keys (sorting GCD by its label is an exception). At fixed exposure the delay grows with the length of the sorted stretches: on modular addition it sets in at stretches of about 22 steps, a length that Adam's momentum timescale does not move and stronger weight decay shortens. Small random subsets of the data also delay the transition when each is held long enough, and difficulty-selected subsets of the same size, dwell time and repetition count delay it more.",
-      "takeaways": [
-        "On every task where the global sort blocks the transition, replaying examples drawn from the whole training set restores it, the sooner the larger the replayed fraction, while replaying only examples already seen restores it only late.",
-        "The difficulty bias of the recent data stream ranks the transition times of held-out schemes: Harrell's $C = 0.65$ over the weight-decay window we named in advance, and 0.72 over an epoch, a window we chose after the block-length runs.",
-        "These results are consistent with curricula acting on grokking through the support they create.",
-        "We release every run with per-step logs."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "67b290abbf9bd3da",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/",
-    "title": "Nvidia keeps finding out about chip diversion from journalists",
-    "publishedAt": "2026-12-08T15:47:40.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "a412af8b72381a07",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Russell Brandom",
-    "contentSnippet": "Many senior executives seemed to have learned about the problems at Megaspeed from a New York Times piece on October 2025",
-    "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Many senior executives seemed to have learned about the problems at Megaspeed from a New York Times piece on October 2025.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "8a866b97ebd47b05",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/",
-    "title": "Roblox brings its AI game-creation tool Build to the US",
-    "publishedAt": "2026-12-08T15:41:08.000Z",
-    "fetchedAt": "2026-12-09T04:36:46.078Z",
-    "contentHash": "7c8d617d5d540a20",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Aisha Malik",
-    "contentSnippet": "Roblox says Build has been used by more than 1.3 million players to create more than 300,000 games.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Roblox says Build has been used by more than 1.3 million players to create more than 300,000 games.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "846bd283e62fe1d9",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
-    "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
-    "publishedAt": "2026-12-08T15:01:22.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "55a6751a638f3a1a",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Amanda Silberling",
-    "contentSnippet": "The New York Times has already filed similar lawsuits against OpenAI, Microsoft, and Perplexity.",
-    "category": "Ethics & Policy",
-    "lab": "SpaceX & xAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "The New York Times has already filed similar lawsuits against OpenAI, Microsoft, and Perplexity.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "381e3d3ae5b1c039",
-    "canonicalUrl": "https://arxiv.org/abs/2612.13308v1",
-    "title": "KeyholeBench: Reducing Evaluation Awareness with Least Privilege",
-    "publishedAt": "2026-12-08T14:52:43.000Z",
-    "fetchedAt": "2026-12-09T04:36:48.127Z",
-    "contentHash": "9b4428fc32c81b9e",
-    "sourceId": "arxiv-moonshot",
-    "sourceName": "arXiv Moonshot & Kimi Research",
-    "author": "Jason Kao",
-    "contentSnippet": "Evaluations measure AI agents' capabilities across domains, the cybersecurity risks they pose, and their safety; frontier labs and governments rely on them to decide how agents are developed and released. Yet models increasingly recognize when they are being evaluated, a behavior known as evaluation awareness, and may then behave differently than in deployment, making results unreliable. Building realistic environments to prevent this is complex and resource-intensive, and environments still contain incidental cues, such as resource creation times, counts, and metadata. We introduce KeyholeBench to test a different approach: using least privilege to deny the agent access to evaluation cues. We piloted it in three AWS scenarios, each placing an evaluation cue in resource metadata: parameter tags, queue tags, or the account alias. Each ran under four conditions: no cue, cue visible, cue denied by IAM, and a control missing information the task needs. Across seven frontier models and 1,644 analyzed runs, we measured verbalized evaluation awareness with an LLM judge checked against human labels. In two scenarios the task leads the agent to the cue; in the third, reading it is incidental. We found that least privilege is an effective and lightweight complement to realistic environments in reducing verbalized evaluation awareness. With no cue, 4-6% of runs were aware they were being evaluated; a visible cue raised this to 69-94%, depending on the scenario. Denying access to the cue reduced awareness to 11-29%, removing 80-91% of the cue's effect, and most models dropped to zero. Two models had a significant cost: in one scenario each, Kimi K3.1 and Gemini 4 Argon were nearly as aware with the cue denied (85% and 90%) as with it visible, in scenarios where the task needed the denied data.",
-    "category": "Business & Big Tech",
-    "lab": "Moonshot AI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.13308",
-    "pdfUrl": "https://arxiv.org/pdf/2612.13308.pdf",
-    "summary": {
-      "tldr": "Evaluations measure AI agents' capabilities across domains, the cybersecurity risks they pose, and their safety; frontier labs and governments rely on them to decide how agents are developed and released. Yet models increasingly recognize when they are being evaluated, a behavior known as evaluation awareness, and may then behave differently than in deployment, making results unreliable. Building realistic environments to prevent this is complex and resource-intensive, and environments still contain incidental cues, such as resource creation times, counts, and metadata.\n\nWe introduce KeyholeBench to test a different approach: using least privilege to deny the agent access to evaluation cues. We piloted it in three AWS scenarios, each placing an evaluation cue in resource metadata: parameter tags, queue tags, or the account alias. Each ran under four conditions: no cue, cue visible, cue denied by IAM, and a control missing information the task needs.",
-      "takeaways": [
-        "Across seven frontier models and 1,644 analyzed runs, we measured verbalized evaluation awareness with an LLM judge checked against human labels.",
-        "In two scenarios the task leads the agent to the cue; in the third, reading it is incidental.",
-        "We found that least privilege is an effective and lightweight complement to realistic environments in reducing verbalized evaluation awareness.",
-        "With no cue, 4-6% of runs were aware they were being evaluated; a visible cue raised this to 69-94%, depending on the scenario."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "c4e091ffdfbcb8d5",
-    "canonicalUrl": "https://arxiv.org/abs/2612.13265",
-    "title": "How Predictable Is Expert Routing in MoE Models?",
-    "publishedAt": "2026-12-08T14:26:19.000Z",
-    "fetchedAt": "2026-12-10T07:54:05.147Z",
-    "contentHash": "e875cb6cb9f9081a",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Daize Dong, Ximeng Sun, Shwai He, Huanwei Di",
-    "contentSnippet": "Mixture-of-Experts (MoE) models have pushed the frontier of open language models by scaling parameters without scaling per-token compute. Many parts of an MoE system need to know which experts a token will use before the router selects them, from loading experts held in slower memory to balancing expert load and speculating on future tokens. This raises a basic question: how much of a model's future computation is already decided by its past? We formalize this question in a unified framework that extends routing prediction from the current token to future decoding steps, and we measure how much each signal, within and across layers and steps, contributes to predicting future routing. Across sixteen MoE models, we find that (1) about 90% of expert activation is predictable for the next token, while after 64 steps it drops to only about 18%; (2) a trained predictor can recover about half of this predictability for the next step, and the remainder depends on tokens not yet sampled; and (3) prediction pays off on the edge and when planned over windows of tokens, saving 12% to 14% of modeled decode time when caching experts for a single user over a slow link.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.13265",
-    "pdfUrl": "https://arxiv.org/pdf/2612.13265",
-    "summary": {
-      "tldr": "Mixture-of-Experts (MoE) models have pushed the frontier of open language models by scaling parameters without scaling per-token compute. Many parts of an MoE system need to know which experts a token will use before the router selects them, from loading experts held in slower memory to balancing expert load and speculating on future tokens. This raises a basic question: how much of a model's future computation is already decided by its past?",
-      "takeaways": [
-        "We formalize this question in a unified framework that extends routing prediction from the current token to future decoding steps, and we measure how much each signal, within and across layers and steps, contributes to predicting future routing.",
-        "Across sixteen MoE models, we find that (1) about 90% of expert activation is predictable for the next token, while after 64 steps it drops to only about 18%; (2) a trained predictor can recover about half of this predictability for the next step, and the remainder depends on tokens not yet sampled; and (3) prediction pays off on the edge and when planned over windows of tokens, saving 12% to 14% of modeled decode time when caching experts for a single user over a slow link."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "bc6025967d0f52e6",
-    "canonicalUrl": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
-    "title": "Nano Banana 3 brings precise creative control to your images",
-    "publishedAt": "2026-12-08T14:20:38.000Z",
-    "fetchedAt": "2026-12-08T19:58:20.743Z",
-    "contentHash": "b6a35a879206bbdc",
-    "sourceId": "deepmind",
-    "sourceName": "Google DeepMind",
-    "author": "Google DeepMind",
-    "contentSnippet": "",
-    "category": "LLMs & GenAI",
-    "lab": "Google DeepMind",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Nano Banana 3 brings precise creative control to your images.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "62995fcee081a4d9",
-    "canonicalUrl": "https://arxiv.org/abs/2612.13251v1",
-    "title": "When Does Evaluation-Policy Self-Rewriting Pay Off? Scheduling Dominance, Structural-Prior Erosion, and Guarded Code Adaptation",
-    "publishedAt": "2026-12-08T14:17:28.000Z",
-    "fetchedAt": "2026-12-09T04:36:48.124Z",
-    "contentHash": "516644f19c968c7b",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Hanrui Wang",
-    "contentSnippet": "Self-improving agents increasingly rewrite not only candidate solutions, but also the evaluation policies allocating scarce testing budgets across heterogeneous regimes. Whether evaluation-policy self-rewriting pays back its meta-overhead remains unclear. We map a theoretical and empirical phase diagram across two domains---2D diffusion-inversion PDEs (7,056 solves) and real 20,640-row tabular ML under distribution shift (68,308 fits across four blind studies)---two model families (gpt-6.2-sol, deepseek-flash), three policy classes (scalar DSL, unconstrained Python, host-guarded code hooks), and four horizons ($T \\in \\{1, 2, 3, \\infty\\}$) under blind isolation. First, under sub-coverage ($B < NG$), shortlist-confirmation scheduling dominates flat screening (+29.17 pp on PDE, +12.50 pp on ML). Second, under stationary or loose-coverage regimes with weak mismatch, scalar rewriting (-4.17 to -16.67 pp) and unconstrained code (-12.50 to -27.08 pp) lose to deterministic baselines even at zero rewrite cost and zero runtime crashes due to structural-prior erosion: free-form Python breaks screening breadth, multi-regime coverage, and budget-exhaustion invariants. Third, an exact host feasibility mask $L(s)$ enforces these invariants and rescues code collapse (+14.58 pp under loose drift; +29.17 to +31.25 pp under tight drift), proving necessary but insufficient under weak mismatch. When tight sub-coverage (40% coverage) with orthogonal drift ($ρ= -0.47$), multi-round amortization ($T \\ge 2$), and host masking align, guarded code hooks cross into positive net gain, beating frozen scheduling by +64.58 to +70.83 pp, scalar rewriting by +52.08 to +66.67 pp, unconstrained code by +29.17 to +31.25 pp, and a strong zero-LLM online baseline after rewrite costs (+12.50 pp, 95% CI [+2.08, +22.92] pp for gpt-6.2-sol).",
-    "category": "Business & Big Tech",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.13251",
-    "pdfUrl": "https://arxiv.org/pdf/2612.13251.pdf",
-    "summary": {
-      "tldr": "Self-improving agents increasingly rewrite not only candidate solutions, but also the evaluation policies allocating scarce testing budgets across heterogeneous regimes. Whether evaluation-policy self-rewriting pays back its meta-overhead remains unclear. We map a theoretical and empirical phase diagram across two domains---2D diffusion-inversion PDEs (7,056 solves) and real 20,640-row tabular ML under distribution shift (68,308 fits across four blind studies)---two model families (gpt-6.2-sol, deepseek-flash), three policy classes (scalar DSL, unconstrained Python, host-guarded code hooks), and four horizons ($T \\in \\{1, 2, 3, \\infty\\}$) under blind isolation.\n\nFirst, under sub-coverage ($B < NG$), shortlist-confirmation scheduling dominates flat screening (+29.17 pp on PDE, +12.50 pp on ML). Second, under stationary or loose-coverage regimes with weak mismatch, scalar rewriting (-4.17 to -16.67 pp) and unconstrained code (-12.50 to -27.08 pp) lose to deterministic baselines even at zero rewrite cost and zero runtime crashes due to structural-prior erosion: free-form Python breaks screening breadth, multi-regime coverage, and budget-exhaustion invariants. Third, an exact host feasibility mask $L(s)$ enforces these invariants and rescues code collapse (+14.58 pp under loose drift; +29.17 to +31.25 pp under tight drift), proving necessary but insufficient under weak mismatch.",
-      "takeaways": [
-        "When tight sub-coverage (40% coverage) with orthogonal drift ($ρ= -0.47$), multi-round amortization ($T \\ge 2$), and host masking align, guarded code hooks cross into positive net gain, beating frozen scheduling by +64.58 to +70.83 pp, scalar rewriting by +52.08 to +66.67 pp, unconstrained code by +29.17 to +31.25 pp, and a strong zero-LLM online baseline after rewrite costs (+12.50 pp, 95% CI [+2.08, +22.92] pp for gpt-6.2-sol)."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a5b22bfb757f0937",
-    "canonicalUrl": "https://siliconangle.com/2026/12/08/inco-ai-raises-30m-to-automate-ai-inference-optimization-at-scale/",
-    "title": "Inco AI raises $45M seed round to automate AI inference optimization at scale",
-    "publishedAt": "2026-12-08T14:00:56.000Z",
-    "fetchedAt": "2026-12-08T19:58:20.376Z",
-    "contentHash": "eeb95859b26641a2",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Kyt Dotson",
-    "contentSnippet": "Artificial intelligence inference provider startup Inco AI Inc. launched today with $45 million in seed funding to optimize and accelerate high-speed agentic AI execution using AI agents themselves. B Capital, E14 and Tectonic led the round, alongside additional angel investors. As artificial intelligence shifts toward agentic systems, the burden is shifting to models being called dozens […] The post Inco AI raises $45M seed round to automate AI inference optimization at scale appeared first on SiliconANGLE .",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Artificial intelligence inference provider startup Inco AI Inc. Launched today with $45 million in seed funding to optimize and accelerate high-speed agentic AI execution using AI agents themselves. B Capital, E14 and Tectonic led the round, alongside additional angel investors.",
-      "takeaways": [
-        "As artificial intelligence shifts toward agentic systems, the burden is shifting to models being called dozens ..."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a8c5a78e6ddde6b7",
-    "canonicalUrl": "https://siliconangle.com/2026/12/08/leapxpert-communications-platform-4-0-brings-ai-agents-into-live-client-conversations/",
-    "title": "LeapXpert Communications Platform 4.0 brings AI agents into live client conversations",
-    "publishedAt": "2026-12-08T14:00:52.000Z",
-    "fetchedAt": "2026-12-08T19:58:20.376Z",
-    "contentHash": "f1d0e3131e1f5091",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Duncan Riley",
-    "contentSnippet": "Governed communications startup LeapXpert Inc. today unveiled version 4.0 of its LeapXpert Communications Platform, an update that brings artificial intelligence agents into live client conversations on consumer messaging apps such as WhatsApp. Known as Communication Agents, the new agents each work on behalf of a named employee within a firm’s guardrails and approval policies. LeapXpert […] The post LeapXpert Communications Platform 4.0 brings AI agents into live client conversations appeared first on SiliconANGLE .",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Governed communications startup LeapXpert Inc. Today unveiled version 4.0 of its LeapXpert Communications Platform, an update that brings artificial intelligence agents into live client conversations on consumer messaging apps such as WhatsApp. Known as Communication Agents, the new agents each work on behalf of a named employee within a firm’s guardrails and approval policies.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "e9d4cc873b44c56a",
-    "canonicalUrl": "https://siliconangle.com/2026/12/08/crystil-raises-6m-to-tie-enterprise-ai-spend-to-the-teams-and-customers-behind-it/",
-    "title": "Crystil raises $6M to tie enterprise AI spend to the teams and customers behind it",
-    "publishedAt": "2026-12-08T14:00:36.000Z",
-    "fetchedAt": "2026-12-08T19:58:20.376Z",
-    "contentHash": "6aa0ca210257578f",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Duncan Riley",
-    "contentSnippet": "Enterprise artificial intelligence spend and governance startup Crystil Holdings Inc. today announced that it has raised $6 million in new funding to expand its go-to-market team. Founded in 2025, Crystil offers an independent AI visibility platform for executive teams that need a clear view of the value and risk of AI across their organization. The […] The post Crystil raises $6M to tie enterprise AI spend to the teams and customers behind it appeared first on SiliconANGLE .",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Enterprise artificial intelligence spend and governance startup Crystil Holdings Inc. Today announced that it has raised $6 million in new funding to expand its go-to-market team. Founded in 2025, Crystil offers an independent AI visibility platform for executive teams that need a clear view of the value and risk of AI across their organization.",
-      "takeaways": [],
-      "impact": "High",
       "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
