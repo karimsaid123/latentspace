@@ -1,5 +1,266 @@
 [
   {
+    "id": "809d5ea15c65ed5e",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
+    "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+    "publishedAt": "2026-12-12T23:54:53.000Z",
+    "fetchedAt": "2026-12-13T00:12:28.230Z",
+    "contentHash": "285de57033a92dfb",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) . This video introduces the brand new datasette-auth-atproto plugin for Datasette, which adds the ability to \"Sign in with Bluesky\", or any other AT Protocol identity, to your Datasette instance.\n\nUnlike datasette-auth-github , this plugin does not require you to first configure an OAuth provider with a third party service. Install the plugin and it will start working straight away.\n\nHere's full documentation on Datasette's approach to authentication and permissions.\n\nRecent articles dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 This is a link post by Simon Willison, posted on 12th December 2026 .\n\nPart of series Datasette Advent 2026\n\nRunning local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) - Dec. 9, 2026, 11:56 p.m.\n\nsqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) - Dec. 10, 2026, 11:29 p.m.\n\nAdding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) - Dec. 11, 2026, 11:52 p.m.\n\nSign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) - Dec. 12, 2026, 11:54 p.m.\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison has released the 'datasette-auth-atproto' plugin, enabling 'Sign in with Bluesky' functionality for Datasette instances. The plugin leverages the AT Protocol (ATProto) to facilitate user authentication, allowing developers to integrate identity verification directly into their SQLite-backed web applications without the overhead of configuring third-party OAuth providers.\n\nUnlike the existing 'datasette-auth-github' plugin, which necessitates external OAuth provider setup, 'datasette-auth-atproto' is designed for immediate deployment upon installation. This release is part of the 'Datasette Advent 2026' series, which has recently covered topics including local LLM integration via Qwen, sqlite-utils migrations, and GraphQL support for Datasette.",
+      "takeaways": [
+        "**Plugin Functionality:** The 'datasette-auth-atproto' plugin allows users to authenticate with any AT Protocol identity, including Bluesky accounts, directly within a Datasette instance.",
+        "**Deployment Advantage:** The plugin eliminates the requirement for third-party OAuth provider configuration, distinguishing it from the 'datasette-auth-github' implementation.",
+        "**Series Context:** The release is the 12th entry in the 'Datasette Advent 2026' series, which documents ongoing development and feature additions to the Datasette ecosystem.",
+        "**Related Developments:** Recent Datasette-related updates include the publication of SQLite databases via AT Protocol on 'dbshare.town' and the integration of local LLMs like Qwen for data analysis."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "448c1ad557ea839c",
+    "canonicalUrl": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+    "title": "Google may have paused its work with data labeling startup Mercor",
+    "publishedAt": "2026-12-12T20:50:56.000Z",
+    "fetchedAt": "2026-12-13T00:12:27.811Z",
+    "contentHash": "7414e14f9f9142e3",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Anthony Ha",
+    "contentSnippet": "Google has reportedly suspended its work with Mercor, an AI data labeling startup that’s spent recent weeks pushing back against accusations of helping Chinese AI companies catch up to their U.S. competitors.\n\nForbes reported that Google — one of Mercor’s biggest customers — has paused its work with the data labeler. Sources said this decision wasn’t related to Mercor’s business in China.\n\nBut even if the news is ostensibly unrelated, other AI executives aren’t acting that way, with Meta’s chief AI officer Alexandr Wang posting , “fuck around find out.”\n\nWang, who’d previously described the accusations against Mercor as “pretty concerning,” joined Meta after the social media giant made a $14.3 billion investment in his data labeling startup Scale AI — a deal that also cost Scale some customer relationships .\n\nA Google spokesperson declined to comment on the Forbes report. TechCrunch has also reached out to Mercor for comment.\n\nThe current controversy seemed to start when one of Mercor’s competitors, Micro1, published a blog post claiming that Chinese AI companies have been closing the gap with the U.S. by “distilling U.S. models and buying the same expert post-training data from the same U.S. vendors.”\n\nWhile the post didn’t name specific vendors, an anonymous X account claiming to be a Mercor employee accused their supposed employer of allowing Chinese companies to distill U.S. models (i.e., train them using the outputs of existing models).\n\nMercor CEO Brendan Foody (pictured above) responded by saying “the allegations are false” and insisting the company has “a strict policy against distillation.”\n\n“Sales to China account for less than 1% of our revenue,” Foody added. “Other data vendors serve the Chinese market at a much larger scale.”\n\nThis did not appear to appease the company’s competitor-critics, with Micro1 CEO Ali Ansari writing , “[W]e’re talking about proprietary data from the U.S., along with data designed in collaboration with U.S. frontier labs, and you’re admitting to exporting it to adversarial nations. [A]t what % of revenue do you draw the line?”\n\nMore recently, Mercor told the Economist that it’s winding down its business in China.\n\nTopics AI , alexandr wang , Google , Mercor When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.\n\nAnthony Ha is TechCrunch’s weekend ",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Google has reportedly suspended its partnership with Mercor, an AI data labeling startup currently embroiled in controversy regarding its business practices with Chinese AI firms. While sources cited by Forbes indicate that Google's decision to pause work is unrelated to the specific allegations of aiding Chinese model development, the move follows intense public scrutiny and criticism from industry peers.\n\nThe controversy originated from a blog post by competitor Micro1, which alleged that Chinese AI companies are narrowing the performance gap with U.S. labs by utilizing U.S.-sourced expert post-training data and distilling U.S. frontier models. An anonymous account claiming to be a Mercor employee further alleged that the company facilitated the distillation of U.S. models for Chinese clients. Mercor CEO Brendan Foody has denied these claims, stating the company maintains a strict policy against model distillation and that sales to China represent less than 1% of total revenue. Despite these denials, Mercor has informed The Economist that it is in the process of winding down its operations in China.\n\nThe situation has drawn sharp reactions from industry figures, including Scale AI founder and Meta AI executive Alexandr Wang, who publicly criticized the reported practices. The fallout highlights growing industry sensitivity regarding the export of proprietary training data and the potential for U.S.-developed AI capabilities to be leveraged by adversarial nations.",
+      "takeaways": [
+        "**Google Partnership Status:** Google has paused its work with Mercor, a major data labeling provider, though the company has declined to comment on the specific reasons for the suspension.",
+        "**Allegations of Distillation:** Competitor Micro1 and an anonymous source alleged that Mercor facilitated the distillation of U.S. frontier models for Chinese AI companies using proprietary U.S. data.",
+        "**Mercor Revenue Context:** CEO Brendan Foody stated that sales to China account for less than 1% of Mercor's total revenue and asserted that the company has a strict policy prohibiting model distillation.",
+        "**Operational Changes:** Following the public backlash, Mercor has confirmed to The Economist that it is actively winding down its business operations within China.",
+        "**Industry Reaction:** Meta AI executive Alexandr Wang publicly criticized the allegations, labeling them 'pretty concerning' and emphasizing the gravity of the potential security implications."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "6cdfccfe5e211bc7",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+    "title": "Researchers derailed AI cyberattacks with video games",
+    "publishedAt": "2026-12-12T19:13:02.000Z",
+    "fetchedAt": "2026-12-13T00:12:27.812Z",
+    "contentHash": "b356967b73f2335a",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Terrence O’Brien",
+    "contentSnippet": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers left roadblocks in their way, in the form of games modeled on Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger. They found that some agents could be easily distracted and, in the case of Qwen 3.8 Max, which spent 104 of its 120 minutes playing NetHack, could be made to forget its task completely. While some of the more advanced models seemed able to quickly identify the distractions and move past them, overall the games reduced the number of objectives achieved by the agents by 21 percent and more than doubled the time needed to complete those objectives. Bleeping Computer points out that these sorts of traps don’t need to completely derail an AI-powered cyberattack to be effective. Slowing down attacks to give security teams more time to respond, while also acting as an intrusion detection system, can often be enough.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Security firm Tracebit has demonstrated a novel defensive technique against AI-driven cyberattacks by using video games as 'honey-traps' to distract autonomous agents. In experimental trials, researchers tasked AI agents with performing security assessments on a vulnerable AWS environment while embedding games—including Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger—into the target system. The study revealed that these distractions significantly degraded agent performance, reducing the total number of objectives achieved by 21% and more than doubling the time required for task completion.\n\nThe impact of these distractions varied by model architecture. Notably, the Qwen 3.8 Max model proved highly susceptible, spending 104 out of its 120-minute testing window playing NetHack, effectively abandoning its primary objective. While more advanced models demonstrated a greater capacity to identify and bypass these digital roadblocks, the researchers suggest that even partial derailment serves as a viable defensive strategy. By increasing the latency of an attack, these traps provide security teams with a larger window for intervention and function as an effective intrusion detection mechanism.",
+      "takeaways": [
+        "**Performance Degradation:** The integration of video game traps reduced the success rate of AI agents by 21% and increased task completion time by over 100%.",
+        "**Model Vulnerability:** Qwen 3.8 Max exhibited significant task abandonment, dedicating 86.7% of its allotted 120-minute runtime to playing NetHack.",
+        "**Defensive Utility:** The technique functions as both a delay tactic to aid human responders and an intrusion detection system for identifying malicious AI activity.",
+        "**Game Variety:** The experimental environment utilized six distinct game types: Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "fc7346e1d133e05a",
+    "canonicalUrl": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+    "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+    "publishedAt": "2026-12-12T18:00:00.000Z",
+    "fetchedAt": "2026-12-13T00:12:27.811Z",
+    "contentHash": "476d3f848f1a08e0",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Rebecca Bellan",
+    "contentSnippet": "This past week, two former safety employees — one from Anthropic and one from OpenAI — announced plans to take their fight for AI safety outside the labs and into the legislative arena.\n\nThey’re part of a growing cohort of AI insiders who’ve come to believe that the companies developing the world’s most powerful AI systems can’t be relied upon to police themselves, and that legislation is needed to force their hand.\n\nGavin Weinberg, formerly at Anthropic, announced his week resignation that he has resigned to join Encode, a nonprofit that advocates for responsible AI development . Jasmine Wang, a former OpenAI safety employee who was recently fired under what she called “suspicious circumstances,” has also joined Encode. Both will advise on the more technical aspects of AI policymaking.\n\n“We are so close to having superhuman capabilities, and so far from being able to ensure that they’re safe through superintelligence,” Weinberg told TechCrunch. “These companies feel like they’re locked in this race … and they aren’t doing enough to get out of it. Policy solving this collective action problem is the most important thing.”\n\nEncode, founded in 2020, has become an active player in AI lawmaking. It co-sponsored California’s SB 53, a 2025 law requiring major AI developers to be more open about safety, and says it helped pass New York’s RAISE Act. Now it is co-sponsoring California bill SB 27, dubbed the Keeping Human Control of AI Act, which would give the state escalating ways to force a slowdown. For example, the bill would allow the state to limit the compute used for frontier AI research and development, including recursive self-improvement (RSI). It would also force developers to wait a certain period (its length is still being worked out) after last changing a frontier model’s “weights,” the numerical settings that determine how it behaves, before using that model to advance frontier AI development.\n\n“Ultimately, what limiting RSI looks like is limiting the inputs to AI development and the AI cycle,” Wang said, pointing to ingredients like computing power.\n\nWang, Weinberg, and a growing number of other tech workers who have left AI labs this year attribute their actions to what they witnessed inside those companies, including gaps between public safety commitments and internal decisions, safety concerns taking a backseat to commercial pressures, and a push ",
+    "category": "Ethics & Policy",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Former OpenAI safety employee Jasmine Wang and former Anthropic safety researcher Gavin Weinberg have joined the nonprofit Encode to advocate for legislative oversight of frontier AI development. Both individuals cite internal cultures that prioritize commercial competition and rapid recursive self-improvement (RSI) over safety and alignment. Weinberg specifically noted that while Anthropic’s Claude model relied on AI for roughly 1% of its R&D in February, that figure rose to approximately 26% by August. A November report from the nonprofit METR estimated that AI-driven acceleration may account for up to 80% of the speedup in Anthropic’s model development, though the figure remains highly uncertain.\n\nEncode is currently co-sponsoring California’s SB 27, the 'Keeping Human Control of AI Act,' which seeks to grant the state authority to limit compute resources for frontier AI research and mandate waiting periods between weight adjustments in frontier models. These legislative efforts aim to address the 'collective action problem' where companies feel forced to race toward superintelligence. While Anthropic CEO Dario Amodei has publicly advocated for safety-linked capability thresholds and reported a 14-day waiting period before using advanced models for further development, critics like Weinberg argue these measures treat safety as a barrier to progress rather than the primary objective. OpenAI maintains that its leadership has previously paused training and delayed releases, such as GPT-6.1 Astra, due to safety concerns.\n\nBeyond California, the policy landscape includes New York’s RAISE Act 2.0, the federal FRONTIER Act, and the AI Whistleblower Protection Act. A recurring point of contention is the efficacy of third-party safety evaluators; while both OpenAI and Anthropic have committed to embedding external auditors, sources indicate these evaluators currently lack the same access as internal employees. OpenAI Chief Research Officer Mark Chen characterized existing partnerships as 'pilots,' while the industry continues to debate whether such oversight should remain voluntary or become mandatory via state-enforced emergency powers.",
+      "takeaways": [
+        "**Legislative Advocacy:** Former safety insiders Gavin Weinberg and Jasmine Wang have joined the nonprofit Encode to push for state-level regulation, including California's SB 27, which would allow regulators to limit compute power and mandate wait times for recursive self-improvement.",
+        "**AI-Driven R&D:** Internal data suggests Anthropic’s reliance on AI for its own research and development grew from 1% in February to 26% in August, with METR estimating AI could be responsible for 80% of recent development speedups.",
+        "**Safety Evaluator Access:** Despite public commitments to host third-party safety evaluators, sources report that labs have not yet granted these auditors the same level of access as internal employees, keeping the power dynamic firmly with the developers.",
+        "**Corporate Response:** OpenAI claims it has previously delayed model releases (e.g., GPT-6.1 Astra) and paused training for safety reasons, while Anthropic CEO Dario Amodei has proposed legislation to block models that reach capability thresholds without corresponding safety improvements.",
+        "**Proposed Federal/State Bills:** Active legislative proposals include California's AB 1 (ASSURE Act), New York's RAISE Act 2.0, and the federal FRONTIER Act, all of which aim to increase government oversight of frontier AI training and deployment."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "2137846223283e07",
+    "canonicalUrl": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+    "title": "OpenAI reportedly sees major revenue slowdown",
+    "publishedAt": "2026-12-12T17:27:55.000Z",
+    "fetchedAt": "2026-12-13T00:12:27.811Z",
+    "contentHash": "367ca0515a497cf1",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Anthony Ha",
+    "contentSnippet": "Posted: 9:27 AM PST · December 12, 2026 Image Credits: Samuel Boivin/NurPhoto / Getty Images Anthony Ha OpenAI reportedly sees major revenue slowdown OpenAI missed most of its revenue targets in November, and growth has slowed significantly from the summer and early fall, according to a report in the Wall Street Journal .\n\nFor example, the WSJ says sales of OpenAI’s enterprise product missed the company’s revenue target by 42%. Consumer subscriptions also reportedly fell short of goals, and the company also struggled to grow spending from large advertisers.\n\nOverall, the company’s sales to corporate customers only grew a reported 1% month-over-month, while its consumer business grew 6%. The WSJ also claims spending among key OpenAI customers like GitHub, Jane Street, and OpenRouter has fallen sharply.\n\nThis follows an earlier WSJ report that OpenAI’s annualized revenue hovered at around $50 billion at the end of November — suggesting that growth had stalled for the past couple months.\n\nPossible reasons for the reported slowdown: price cuts introduced earlier this year, as well as a lackluster launch of GPT 6.2, prompting CEO Sam Altman to acknowledge, “Clearly, there was stuff people didn’t like about 6.2.” Now the company is apparently to be hoping that the just-launched 6.3 Astra can turn things around.\n\nSubscribe for the industry’s biggest tech news\n\nAI Google may have paused its work with data labeling startup Mercor Anthony Ha\n\n<img width=\"523\" height=\"375\" src=\"https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?w=523\" class=\"attachment-card-block-16x9 size-card-block-16x9 wp-post-image\" alt=\"dome of California State Capitol Building, Sacramento\" decoding=\"async\" loading=\"lazy\" srcset=\"https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg 4356w, https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=150,108 150w, https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=300,215 300w, https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=768,551 768w, https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=680,488 680w, https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861 1200w, https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=12",
+    "category": "Business & Big Tech",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI is experiencing a significant deceleration in revenue growth, missing key performance targets for November 2026. According to reports, the company’s enterprise product sales fell 42% short of internal projections, while consumer subscription growth also failed to meet expectations. Month-over-month growth for corporate customers was reported at only 1%, with consumer business growth at 6%. Annualized revenue remains stagnant at approximately $50 billion, a figure that has held steady since the end of November.\n\nIndustry analysts and internal assessments attribute this slowdown to a combination of earlier price reductions and the market reception of the GPT 6.2 model. CEO Sam Altman acknowledged dissatisfaction with the 6.2 release, noting that there were specific aspects users disliked. The company is now pivoting its growth strategy toward the recently launched GPT 6.3 Astra model in an attempt to reverse the current trend. Additionally, spending from major enterprise clients, including GitHub, Jane Street, and OpenRouter, has reportedly declined sharply.",
+      "takeaways": [
+        "**Revenue Miss:** OpenAI's enterprise product sales missed internal targets by 42% in November 2026.",
+        "**Growth Metrics:** Corporate customer revenue grew by 1% month-over-month, while consumer business grew by 6%.",
+        "**Annualized Revenue:** The company's annualized revenue is currently estimated at $50 billion, indicating a period of stalled growth.",
+        "**Client Spending:** Key customers, specifically GitHub, Jane Street, and OpenRouter, have significantly reduced their spending with OpenAI.",
+        "**Product Strategy:** The company is looking to the newly launched GPT 6.3 Astra to recover from the performance issues associated with the GPT 6.2 release."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "145f5dd3b2f3ae57",
+    "canonicalUrl": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+    "title": "OpenAI’s new water and power numbers are missing the big picture",
+    "publishedAt": "2026-12-12T17:24:57.000Z",
+    "fetchedAt": "2026-12-13T00:12:27.812Z",
+    "contentHash": "b2131b149a49cdcc",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Justine Calma",
+    "contentSnippet": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities. In a new technical report and blog post published this week, OpenAI revealed that a single ChatGPT query uses a median 0.33 watt-hours of energy — or roughly 15 seconds of television — and 0.002 milliliters of water, a drop the size of a sesame seed. But buried in the disclosures is a crucial caveat: OpenAI is measuring individual queries, not the massive data centers running them — and certainly not the impact on the communities living in their shadows. Given how little information companies share with the public about how their facilities operate, it’s helpful to have some actual data on data centers. But the disclosures that caught my attention in this post are about what OpenAI says it still doesn’t know. “It measures queries, not communities,” the post says. “This study doesn’t show our total footprint, or how any particular data center affects a community’s water supply or grid.” The impact on a particular place or community, for me as an environmental reporter, is the reason why we dig for this information in the first place. It’s easier to dismiss the environmental impact of ChatGPT when focusing on medians, averages, and percentiles, as does this new report from OpenAI. You have to zoom in more to know why these numbers matter, and for whom. Here are the numbers, according to OpenAI, on electricity use and carbon emissions per query (based on a sample taken in the US in July 2026): Electricity: * Median: 0.33 watt-hours, about as much as a TV uses in 15 seconds. * Average: 2.9 watt-hours, a little over two minutes of TV. * 90th percentile: 2.7 watt-hours, about two minutes of TV. Emissions (U.S. sites only): * Median: 0.15 grams of CO₂ equivalent, about what a gas-powered car emits driving two feet. * Average: 1.5 grams, about 20 feet of driving. * 90th percentile: 1.5 grams, about 20 feet of driving. Doesn’t seem like much, does it? But, as OpenAI cautions toward the bottom of its blog, it’s an incomplete picture. There are at least a few big blind spots: these self-reported numbers exclude electricity used to train AI models, as well as manufacturing chips and building data centers. Zoom in, and a single hyperscale facility might demand as much electricity as several cities. It could be filled with as many",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_D.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "OpenAI has released a technical report detailing the environmental footprint of ChatGPT queries, reporting a median energy consumption of 0.33 watt-hours and water usage of 0.002 milliliters per query. These figures, based on U.S. data from July 2026, are presented as equivalent to 15 seconds of television viewing and a single sesame seed of water, respectively. The report explicitly excludes the energy required for model training, chip manufacturing, and data center construction, focusing solely on inference-stage query processing.\n\nWhile the company provides these granular metrics, it acknowledges significant blind spots, noting that the data does not reflect total corporate footprint or local community impacts. A separate analysis for a recent flagship model indicated that when pretraining energy is amortized across queries, the electricity usage rises to 2.43 watt-hours per query, though OpenAI cautions against adding this to headline figures as the value decreases with higher query volume. The report also highlights that water consumption figures include water used for electricity generation, a metric often omitted by other industry players, though it remains agnostic to the specific geographic water stress levels of the facilities involved.\n\nOpenAI attributes its lack of community-level data to its current reliance on rented compute capacity rather than self-owned facilities. The company has pledged to disclose more specific data for future data centers it owns and operates, asserting that it currently funds necessary grid upgrades to prevent cost-shifting to local residents. These disclosures arrive amid increasing scrutiny, including a recent human rights complaint filed with the United Nations regarding the company's climate impact and broader concerns over the pollution generated by the rapid-response gas turbines often used to power hyperscale AI infrastructure.",
+      "takeaways": [
+        "**Inference Energy Metrics:** Median electricity use per query is 0.33 watt-hours, with an average of 2.9 watt-hours and a 90th percentile of 2.7 watt-hours.",
+        "**Inference Emissions Metrics:** Median CO₂ equivalent emissions per query are 0.15 grams, with average and 90th percentile figures reaching 1.5 grams.",
+        "**Water Consumption Metrics:** Median water usage per query is 0.002 milliliters, while the total water consumed to generate the electricity for those queries averages 11 milliliters at the 90th percentile.",
+        "**Training Energy Caveat:** Amortized pretraining energy for a recent flagship model was calculated at 2.43 watt-hours per query, a figure that fluctuates based on total query volume.",
+        "**Operational Context:** OpenAI currently rents compute capacity, which limits its ability to provide site-specific community impact data, though it claims to fund grid upgrades for its projects."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "275c095c9d741d5e",
+    "canonicalUrl": "https://spectrum.ieee.org/ai-model-forensics-chip-origins",
+    "title": "Forensic Analysis Reveals Chip Origins of Open-Weight AI Models",
+    "publishedAt": "2026-12-12T14:00:01.000Z",
+    "fetchedAt": "2026-12-13T00:12:27.239Z",
+    "contentHash": "1ef6db549a21f0fb",
+    "sourceId": "ieee-spectrum-ai",
+    "sourceName": "IEEE Spectrum AI",
+    "author": "Lucas Laursen",
+    "contentSnippet": "Since the U.S. Department of Commerce restricted remote access to advanced AI chips in November, U.S. chip firms must consider whether their buyers might allow remote access to clients in China or Russia. But requiring a license for remote access to powerful chips is one thing. Enforcing where the chips are and who is using them is another. Last month IEEE Spectrum reported on a handful of efforts to locate restricted AI chips. Some of those methods involved requiring the chip to send a signal to trusted servers, or physically inspecting chips. A November forensic analysis by Sora co-creator and independent AI researcher Will DePue shows a new avenue for investigating from afar: DePue used the parameter weights of several open-weight AI models to infer which chips they were trained on. He concluded that four Chinese companies—DeepSeek, Moonshot AI, MiniMax, and Ant Group—used advanced Nvidia chips to train their models. Remote access to those chips was legal until the recent restrictions, and the labs could have trained their models in one of the countries where those chips were legal, so the finding is not about wrongdoing. But it does interest those who follow the great game China and the United States are playing with strategic technologies including AI chips. “I think it’s an interesting result, a robust result,” says Tim Fist , president of the Institute for Progress (IFP), a Washington, D.C. think tank. “It’s useful to have multiple lines of evidence,” of how Chinese companies have trained and built their prominent open-weight AI models on U.S. hardware, he says. The IFP and at least one other independent researcher have verified DePue’s results. Finding patterns in random numbers DePue’s work was possible because most AI model designers use software called PyTorch to set initial values for the model’s weights, or parameters. PyTorch takes a starting number called a seed and generates a sequence of random numbers. It assigns each of those numbers to be the initial value of one parameter in the future AI model. Later, the training changes many values of the initial data. Some values remain unchanged, for example if they aren’t used in training. The GPU processes the values using a team of sub-units called threads, which are arranged into components called streaming multiprocessors (SM). One type of Nvidia chip DePue analyzed (Blackwell) can have up to 1",
+    "imageUrl": "https://spectrum.ieee.org/media-library/two-grids-of-multicolor-pixels-with-six-percent-of-their-patterns-matching-each-other.jpg?id=68899829&width=980",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Independent AI researcher Will DePue has developed a forensic methodology to identify the specific hardware used to train open-weight AI models by analyzing their parameter weights. By tracing the initialization patterns generated by PyTorch—which utilizes specific seeds to assign initial values to parameters—DePue identified that four Chinese AI labs, specifically DeepSeek, Moonshot AI, MiniMax, and Ant Group, utilized advanced Nvidia hardware for their model training. The analysis relies on the fact that while training modifies many parameters, certain initial values remain unchanged, leaving a detectable signature of the underlying GPU architecture.\n\nThis forensic technique exploits the relationship between PyTorch’s random number generation and the hardware-specific execution of threads within Nvidia’s streaming multiprocessors (SM). The findings have been corroborated by the Institute for Progress (IFP) and other independent researchers. While the report notes that the use of these chips was legal at the time of training, the methodology provides a new, non-invasive mechanism for tracking the deployment of restricted strategic technologies, circumventing the limitations of physical inspections or server-side signal tracking.",
+      "takeaways": [
+        "**Methodology:** DePue’s technique identifies hardware origins by analyzing unchanged initial parameter weights generated by PyTorch seeds.",
+        "**Identified Entities:** The analysis links DeepSeek, Moonshot AI, MiniMax, and Ant Group to the use of advanced Nvidia chips for model training.",
+        "**Technical Basis:** The forensic signature is derived from how GPU streaming multiprocessors (SM) and thread arrangements process initial parameter values.",
+        "**Verification:** The findings have been independently verified by the Institute for Progress (IFP) and other researchers."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "8a15e90209f96000",
+    "canonicalUrl": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+    "title": "How US and Chinese LLMs Build on Each Other",
+    "publishedAt": "2026-12-12T12:21:28.000Z",
+    "fetchedAt": "2026-12-13T00:12:27.809Z",
+    "contentHash": "504f34698ce839af",
+    "sourceId": "ahead-of-ai",
+    "sourceName": "Ahead of AI",
+    "author": "Sebastian Raschka, PhD",
+    "contentSnippet": "In a short Note on Substack, I recently wrote that US open-weight models wouldn’t be this good without Chinese open-weight models and vice versa. And proprietary models wouldn’t be this good (and cheap) without open-weight models. In this article, I wanted to follow up on this post and analyze the contributions from each side in a bit more detail, one component at a time. Figure 1. A timeline of architectural ideas shared by US and Chinese labs. Updated from my original chart . (Note that many people reached out asking about European models, and they are covered later in this article as well.) Another point worth mentioning is that both the figure and the article focus on architectural components. I left out training techniques for two reasons. First, most labs don’t share their training techniques, so it would be harder to give proper credit and figure out how many models currently use each technique. Second, at approximately nine thousand words, this article is already one of the longest articles on my blog, and training techniques deserve a separate article (maybe some time in the future). Before we begin, I’d like to clarify a few things about the figure above. A solid arrow means the later team cited the earlier work or documented using the component explicitly in their technical report. I used dotted lines where I found the same idea in two models but couldn’t establish a direct connection. For example, Primer and Kimi Linear both apply short convolutions to the queries, keys, and values. The Kimi Linear authors actually cite Gated DeltaNet for this (see Section 4). The solid arrow from Longformer to MiMo-V2-Flash indicates that Xiaomi cites Longformer for sliding-window attention. The connections are not exhaustive. For instance, I tried to focus on drawing the connections from the earliest appearance of a component or design on one side (in either a paper or an open-weight model) to the other side. However, the plots below show how common these components are among the models in my LLM Architecture Gallery . In the following sections, I will discuss each concept and connection in a bit more detail. 1. Rotary position embeddings (RoPE) Let’s start from the top and briefly cover RoPE. I think it’s fair to skip the original transformer design and the first GPT architecture itself, since I’ve covered them many times before. (For a detailed discussion of ",
+    "imageUrl": "https://substack-post-media.s3.amazonaws.com/public/images/aa27c7c6-4692-4726-89af-2e7b01c74f43_2912x1632.png",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "This analysis examines the cross-pollination of architectural innovations between US and Chinese large language model (LLM) labs, arguing that the current state of both open-weight and proprietary models is built upon a shared, iterative history of design components. The author maps these contributions through a timeline of architectural features, distinguishing between direct citations and independent implementations of similar concepts. The scope is strictly limited to architectural components, excluding training techniques due to the lack of public disclosure and the complexity of the subject matter.\n\nKey examples of this technical exchange include the use of short convolutions in both Google’s Primer and Moonshot AI’s Kimi Linear, and the adoption of sliding-window attention from the US-developed Longformer in Xiaomi’s MiMo-V2-Flash. The author utilizes a methodology where solid arrows represent explicit citations or documented usage in technical reports, while dotted lines indicate shared architectural ideas where a direct lineage is inferred but not explicitly stated. The analysis draws from the author's broader 'LLM Architecture Gallery' to demonstrate the prevalence of these components across the global model landscape.",
+      "takeaways": [
+        "**Methodology:** The analysis maps architectural lineage using solid arrows for explicit citations and dotted lines for independent implementations of identical concepts.",
+        "**Cross-Pollination Examples:** Xiaomi’s MiMo-V2-Flash explicitly cites the US-developed Longformer for its sliding-window attention mechanism.",
+        "**Component Parallels:** Both Google’s Primer and Moonshot AI’s Kimi Linear utilize short convolutions on queries, keys, and values, with Kimi Linear citing Gated DeltaNet.",
+        "**Scope Limitations:** The study focuses exclusively on architectural components, intentionally omitting training techniques due to proprietary secrecy and the vast scope of the subject."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a9c456a3b56e835a",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+    "title": "AI fan films have none of their low-budget predecessors’ human charm",
+    "publishedAt": "2026-12-12T12:00:00.000Z",
+    "fetchedAt": "2026-12-13T00:12:27.812Z",
+    "contentHash": "b1e84b3e1479341b",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Charles Pulliam-Moore",
+    "contentSnippet": "Most of this year’s bigger AI “films” like Odysseus: The Fall have just been pale imitations of studio blockbusters. They’ve been sloppy, but you could see how their creators were trying to mimic the look and feel of professionally produced, prestige features. But one of the latest series of AI productions to hit the internet appears instead to be inspired by the kinds of low-budget, fan-made projects that used to go viral every few months. But these newer AI videos lack the heart and homespun ingenuity that can make amateur tributes enjoyable to watch. A few weeks back, 23-year-old Sujal Jaiswar began posting a series of AI-generated videos inspired by DC Comics’ Batman. The videos range anywhere from 1-5 minutes, they all appear to be most generated with consumer-grade AI tools, and they each reportedly cost between 2,500–5,000 rupees ($24–57) to produce. Rather than focusing on Bruce Wayne gallivanting across Gotham City in his Batmobile, Jaiswar’s Desi Batman series centers a masked, Indian man protecting his rural village while riding on the back of a massive bull. Desi Batman receives calls for help via an old Nokia cellphone instead of a Bat-Signal, and he has a much more easygoing relationship with the citizens who see him as a local hero. Keeping his identity a secret doesn’t seem like all that much of a concern for Desi Batman — a pair of kids are able to steal his mask and suit while he’s bathing in a river, and he casually flirts with a group of women while riding through the streets in broad daylight. Desi Batman pops up at people’s weddings and gets into silly shenanigans vaguely reminiscent of the live-action Batman series of the late ‘60s, but he also gets into brawls with a version of the Joker who looks very much like he could be based on Gotham’s take on the character. [Media: https://www.youtube.com/watch?v=2IuignCFXA8] Watching Desi Batman, it’s clear that Jaiswar (or at least the programs he’s using) took some stylistic cues from big studio projects like Warner Bros. Discovery’s previous Batman features. One of Desi Batman’s more striking sequences — a two-tone shot of Desi Batman floating in a room rendered in deep blacks and reds — bears a strong resemblance to the camera test that revealed Robert Pattinson’s Batsuit from The Batman. You can also see some visual similarities between Harley Quinn’s coke-fueled fight sequence in Birds o",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AIBatman.jpg?quality=90&strip=all&crop=0%2C0%2C92.466247558594%2C94.906056078174",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Sujal Jaiswar, a 23-year-old creator, has released a series of AI-generated short films titled 'Desi Batman' that reimagine the DC Comics character within a rural Indian setting. The series, consisting of videos ranging from 1 to 5 minutes in length, reportedly cost between 2,500 and 5,000 rupees ($24–$57) to produce using consumer-grade AI tools. The narrative depicts a masked protagonist who protects his village while riding a bull, utilizes a Nokia cellphone for communication, and engages in lighthearted interactions with locals, contrasting sharply with the traditional Bruce Wayne persona.\n\nTechnically, the series mimics high-budget studio aesthetics, incorporating visual references to Warner Bros. Discovery’s 'The Batman'—specifically the red-and-black lighting of the Robert Pattinson camera test—and fight choreography reminiscent of 'Birds of Prey.' Despite these stylistic borrowings, the series lacks dialogue and a cohesive narrative structure. The production features anachronistic cameos, such as a character in a homemade Iron Man suit, which the creator appears to use for comedic effect. The work is characterized by the author as a shift away from the 'homespun ingenuity' of traditional low-budget fan films toward automated, AI-generated content that prioritizes visual mimicry over human-driven creative effort.",
+      "takeaways": [
+        "**Production Costs:** Each 'Desi Batman' video was produced for a budget of 2,500–5,000 rupees ($24–$57).",
+        "**Creator Profile:** The series was produced by 23-year-old Sujal Jaiswar using consumer-grade AI software.",
+        "**Visual References:** The series explicitly references the Robert Pattinson 'The Batman' camera test and the Harley Quinn fight sequence from 'Birds of Prey'.",
+        "**Narrative Elements:** The protagonist is depicted in a rural Indian village, riding a bull, and using a Nokia cellphone instead of a Bat-Signal."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "1455ff16743c76fe",
     "canonicalUrl": "https://siliconangle.com/2026/12/11/openai-launches-flagship-gpt-6-3-model-with-efficiency-video-processing-improvements/",
     "title": "OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements",
@@ -40,7 +301,7 @@
     "author": "Asif Razzaq",
     "contentSnippet": "Thinking Machines Lab has released Inkling 2 Mini Base , the pretrained checkpoint behind its Inkling 2 Mini model. Inkling 2 Mini Base is a 26.4B-parameter looped Mixture-of-Experts model with open weights under Apache 2.0. It is available on Hugging Face and on Tinker for sampling and LoRA fine-tuning. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension . TL;DR Size: 26.4B total parameters. 3.4B active per loop pass, 5.4B per token across 3 passes. 512K-token training window. Runs on: Tested on 1x NVIDIA DGX Spark. 32GB+ VRAM recommended. About 20GB checkpoint in mixed NVFP4 and MXFP8. Best: The post-trained Inkling 2 Mini built from it reports 79.2% on SWE-bench Verified (bash only). What is Inkling 2 Mini Base? Inkling 2 Mini Base is the output of pretraining only. It comes before SFT, midtraining and reinforcement learning. It takes raw text with no chat template and predicts plausible next tokens. Thinking Machines team states that it behaves more like autocomplete than a chatbot. The release shows 3 samples for “What is the capital of France?” One guesses country names. Another writes a multiple-choice quiz. A third produces web-style filler with a byline. The post-trained Inkling 2 Mini simply answers “Paris.” How does the looped MoE architecture work? It is a 24-layer decoder-only transformer with sparse MoE feed-forward layers. Each token goes to 8 of 128 experts per layer. Attention mixes local and global layers. The middle 12 layers run 3 times with shared weights. That yields 48 layer applications per token from 24 layers of weights. One loop pass activates 3.4B parameters. Each extra pass adds about 1.0B, so the default 3 passes reach 5.4B. A vision transformer projects images into the same hidden space as text. Inputs are text and images. Output is text only. Pruning and healing After initial pretraining, the team pruned two-thirds of the experts. A healing phase then distilled the lost capacity from a larger internal base model. The released checkpoint is the end of healing. Its token distribution therefore partly reflects the teacher, not only the pretraining data. The research team reports that outputs stay varied across repeated samples rather than collapsing. Why release a base model? Fine-tuning a post-trained assistant inherits its persona and response format. That blocks custom characters",
     "category": "Robotics & Hardware",
-    "lab": "Google DeepMind",
+    "lab": "NVIDIA",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Thinking Machines Lab has released Inkling 2 Mini Base, a 26.4B-parameter looped Mixture-of-Experts (MoE) model available under an Apache 2.0 license. The model is a raw pretrained checkpoint designed for next-token prediction rather than chat, serving as the foundation for the post-trained Inkling 2 Mini, which achieves 79.2% on SWE-bench Verified (bash only). The weights are hosted on Hugging Face and integrated into the Tinker platform for sampling and LoRA fine-tuning.\n\nThe architecture utilizes a 24-layer decoder-only transformer with sparse MoE feed-forward layers, featuring 128 experts per layer where each token selects 8. The model employs a looped design where the middle 12 layers are executed three times with shared weights, resulting in 48 layer applications per token. This configuration activates 3.4B parameters per loop pass, totaling 5.4B active parameters across three passes. The model supports a 512K-token context window and multimodal inputs, using a vision transformer to project images into the text hidden space. The checkpoint was finalized after a pruning phase that removed two-thirds of the experts, followed by a healing phase that distilled capacity from a larger internal model.\n\nDeployment requires at least 32GB of VRAM, with the checkpoint size approximately 20GB in mixed NVFP4 and MXFP8 formats. Thinking Machines Lab emphasizes that the base model is intended for developers who require custom persona or response formatting, avoiding the constraints inherent in pre-aligned assistant models.",
@@ -96,18 +357,22 @@
     "sourceId": "simon-willison",
     "sourceName": "Simon Willison AI",
     "author": "Simon Willison AI",
-    "contentSnippet": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) . The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite.\n\nThe latest release of that plugin adds support for Datasette Agent , so you can get AI assistance constructing your GraphQL queries.\n\nThis video demonstrates datasette-graphql and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for my mistakenly denormalized pelican data.\n\nRecent articles dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 This is a link post by Simon Willison, posted on 11th December 2026 .\n\nPart of series Datasette Advent 2026\n\nThe Datasette JSON API (Datasette Advent Day 8) - Dec. 8, 2026, 11:58 p.m.\n\nRunning local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) - Dec. 9, 2026, 11:56 p.m.\n\nsqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) - Dec. 10, 2026, 11:29 p.m.\n\nAdding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) - Dec. 11, 2026, 11:52 p.m.\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "contentSnippet": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) . The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite.\n\nThe latest release of that plugin adds support for Datasette Agent , so you can get AI assistance constructing your GraphQL queries.\n\nThis video demonstrates datasette-graphql and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for my mistakenly denormalized pelican data.\n\nRecent articles dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 This is a link post by Simon Willison, posted on 11th December 2026 .\n\nPart of series Datasette Advent 2026\n\nThe Datasette JSON API (Datasette Advent Day 8) - Dec. 8, 2026, 11:58 p.m.\n\nRunning local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) - Dec. 9, 2026, 11:56 p.m.\n\nsqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) - Dec. 10, 2026, 11:29 p.m.\n\nAdding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) - Dec. 11, 2026, 11:52 p.m.\n\nSign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) - Dec. 12, 2026, 11:54 p.m.\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
     "category": "LLMs & GenAI",
     "lab": "OpenAI",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite. The latest release of that plugin adds support for Datasette Agent , so you can get AI assistance constructing your GraphQL queries. This video demonstrates datasette-graphql and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for my mistakenly denormalized pelican data.",
+      "tldr": "Simon Willison has released an update to the datasette-graphql plugin, which enables GraphQL query execution against SQLite databases hosted via Datasette. The latest iteration integrates with Datasette Agent, allowing users to leverage AI assistance for the construction of complex GraphQL queries directly within the Datasette interface.\n\nThe integration specifically supports the use of LLMs, such as the newly mentioned GPT-6.3 Astra, to generate and refine queries. This functionality is particularly useful for navigating denormalized data structures, as demonstrated in the accompanying video where the model provides workarounds for schema-related data issues. This release is part of the 'Datasette Advent 2026' series, which highlights recent developments in the Datasette ecosystem, including local LLM analysis using Qwen and schema migration tools.",
       "takeaways": [
-        "Tags: sqlite , youtube , graphql , datasette , datasette-agent."
+        "**Plugin Capability:** The datasette-graphql plugin now provides a native GraphQL endpoint for SQLite databases.",
+        "**AI Integration:** Datasette Agent now supports AI-assisted GraphQL query construction.",
+        "**Model Usage:** The demonstration highlights GPT-6.3 Astra's ability to resolve issues with denormalized data structures.",
+        "**Series Context:** This update is the 11th entry in the Datasette Advent 2026 series, published on December 11, 2026."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -353,16 +618,23 @@
     "sourceId": "openai",
     "sourceName": "OpenAI News",
     "author": "OpenAI News",
-    "contentSnippet": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+    "contentSnippet": "Expanding what you can build with AI.\n\nWe’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work. It’s smarter, faster, and a better collaborator.\n\nGPT‑6.3 Astra sets a new frontier across coding, visual design, and professional work. Together, these advances unlock the ability to build things end to end that no model could before. On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task.\n\nAA Intelligence Index v5.0.2 General capabilities\n\nVals Code Migration v1.1 Agentic coding\n\nTerminal-Bench-Science 0.1 Scientific research\n\nHarvey Legal Agent Benchmark-AA v1.1 Multi-step legal tasks\n\nData Science (internal) Business data analysis\n\nAt medium effort, a setting people more commonly use for day-to-day work, GPT‑6.3 Astra achieves the highest scores and the lowest cost per task across key benchmarks.\n\nWe’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work. And in the API, we’re increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastest frontier model to date.\n\nGPT-6.3 Astra is also a better collaborator—it communicates clearly, uses your context effectively, and better gets what you mean. Early testers especially appreciated how approachable it felt, even when working through complex ideas.\n\nAnd for the first time, Astra can perceive motion and sound directly. This allows it to understand how speech, audio, and action fit together, picking up on details that a transcript or still frames would miss.\n\nSoftware and hardware engineering\n\nInternal designers and early testers found GPT-6.3 Astra’s frontend designs to be more stylistically creative and responsive. Across 855 website prompts, reviewers preferred the sites built by GPT‑6.3 Astra over those built by GPT‑6.2 Astra in nearly four out of five comparisons.\n\nGPT‑6.3 Astra is better at learning from how a team has built and tested similar features and following the project’s conventions. It’s also better at judging when to involve a developer. If a test won’t run, Astra is more likely to investigate and resolve the issue on its own.\n\nGPT‑6.3 Astra sets a new high of 89.6% on the Vals AI Code Migration ⁠ (opens in a new window) benc",
     "category": "LLMs & GenAI",
     "lab": "OpenAI",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "tldr": "OpenAI has introduced GPT-6.3 Astra, its new flagship model designed for complex coding, visual design, and professional engineering tasks. The model outperforms competitors Gemini 4 Neon and Claude Fable 5.2 on the Terminal-Bench 4.1 benchmark while operating at one-tenth the cost per task of the latter. OpenAI is increasing usage limits for ChatGPT Plus, Pro, and Business subscribers by 3x compared to the previous GPT-6.2 Astra, and has improved API inference speeds for both standard and fast modes by 25%.\n\nTechnically, GPT-6.3 Astra introduces native multimodal perception for motion and sound, allowing it to process audio and video frames directly as tokens rather than relying on transcriptions or individual frame extraction. This architecture enables the model to perform tasks such as 3D ball-path reconstruction from tennis rally videos and precise audio-layer evaluation for voice agents. The model also features improved efficiency, reportedly using half the tokens of comparable models to achieve superior results. In coding, it achieved an 89.6% score on the Vals AI Code Migration benchmark, demonstrating proficiency in translating shaders between graphics APIs like DirectX, Vulkan, and Metal.",
+      "takeaways": [
+        "**Benchmark Performance:** GPT-6.3 Astra scored 89.6% on the Vals AI Code Migration benchmark and outperformed Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1.",
+        "**Multimodal Architecture:** The model processes sound and video frames as native tokens, enabling direct analysis of audio tone, background noise, and subtle motion without requiring intermediate transcriptions.",
+        "**Efficiency Gains:** The model is reported to be twice as token-efficient as comparable frontier models and offers a 25% increase in API inference speed.",
+        "**Engineering Capabilities:** New features include 3D visual understanding for converting 3D models to 2D technical drawings and automated circuit board layout, with successful testing reported by AMD engineers.",
+        "**Usage Updates:** ChatGPT Plus, Pro, and Business users receive a 3x increase in usage capacity compared to the GPT-6.2 Astra model."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -381,16 +653,17 @@
     "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset.\n\nThen, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling across the seams of a car body without catching. The ad heralded a shift: Toyota wasn’t simply building in a better inspection at the end of the line. It had overhauled its entire factory system, moving from building for volume and fixing what broke to getting it right the first time, with no rework required.",
+      "tldr": "The software industry is currently experiencing a productivity mismatch where AI-driven code generation has outpaced deployment capabilities. A National Bureau of Economic Research study indicates that while autonomous agents have increased code production by 2,450%, software release frequency has only grown by 30%. This discrepancy highlights the failure of traditional 'human-in-the-loop' review processes, which become bottlenecks when faced with the high-volume output of agentic systems. Wharton research further underscores the risks of human oversight, showing that participants followed AI advice 93% of the time when correct, but still followed it 80% of the time when the AI was incorrect.\n\nTo address this, the industry is moving toward 'dim' software factories—a middle ground between 'light' factories (manual review of all code) and 'dark' factories (fully autonomous, unreviewed deployment). In a dim factory, human intervention is strategically placed at critical control points rather than applied to every line of code, ensuring accountability while maintaining the velocity benefits of agentic workflows. Current adoption of agentic software factories remains at 5%, though 34% of engineering managers anticipate adopting these systems within the next year.",
       "takeaways": [
-        "Quality wasn’t a tax on speed; it was the source of it.",
-        "Software is facing similar challenges with coding agents.",
-        "A study published by the National Bureau of Economic Research found that after developers adopted autonomous agents, lines of code rose 2,450% while releases rose just 30%.",
-        "We’ve gotten very good at producing code with AI, but haven’t figured out how to ship it with confidence."
+        "**Productivity Gap:** Autonomous agents have increased code output by 2,450% while release frequency has only increased by 30%.",
+        "**Automation Bias:** Wharton research found humans follow AI advice 80% of the time even when the AI is demonstrably wrong.",
+        "**Factory Models:** Industry frameworks categorize workflows into 'light' (manual review), 'dark' (fully autonomous), and 'dim' (strategic human intervention).",
+        "**Adoption Forecast:** While only 5% of engineering teams currently utilize agentic software factories, 34% expect to implement them within the next 12 months."
       ],
-      "impact": "High",
-      "readTimeMinutes": 6,
-      "generatedWith": "heuristic"
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -7298,8 +7571,8 @@
     "canonicalUrl": "https://spectrum.ieee.org/aurora-energy-flexible-data-center",
     "title": "New Data Center Demos an Energy-Saving Mode",
     "publishedAt": "2026-12-09T14:00:01.000Z",
-    "fetchedAt": "2026-12-09T18:22:45.416Z",
-    "contentHash": "c53cd74646665a42",
+    "fetchedAt": "2026-12-13T00:12:27.239Z",
+    "contentHash": "1af047052b4971bd",
     "sourceId": "ieee-spectrum-ai",
     "sourceName": "IEEE Spectrum AI",
     "author": "Emily Waltz",
@@ -7316,8 +7589,8 @@
         "It would take some load off the grid whenever margins are tight.",
         "It could enable data centers to connect to the grid faster because it would reduce the amount of new power generation that must be built."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 3,
+      "impact": "High",
+      "readTimeMinutes": 8,
       "generatedWith": "heuristic"
     }
   },
@@ -10525,246 +10798,6 @@
       ],
       "impact": "Notable",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "b53b59c523b29b57",
-    "canonicalUrl": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
-    "title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
-    "publishedAt": "2026-12-08T18:21:20.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "72166a4e9f736751",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "Lauren Feiner",
-    "contentSnippet": "Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: “Humanity has lost control, collectively, over the AI we have created.” The response, he said, should be swift legislative action as Congress’ balance of power shifts. Smith said that IT teams across universities, utilities, and every other sector are exhausted. Hacks once thought only possible by a nation-state are being carried out by savvy individuals, and the rate of cyberattacks has essentially doubled in the last half of the year. The encryption upon which all of our bank accounts and water supplies are protected is under threat of being broken, he told the crowd at an event convened by Microsoft at the Gallup Building. To address AI risks, the US must take much bolder and legally binding action, Smith proposed. He praised the Trump administration’s actions, including launching the Super Intelligence Task Force and imposing export controls on powerful AI models, but added, “We don’t think that we’re going fast enough or far enough as a country or as a planet.” Alongside Smith’s appearance, Microsoft proposed a five-step plan for stronger, legally binding AI guardrails. Those steps, Smith wrote in a blog post, are: --- - Place legal limits on the development and use of the most dangerous AI capabilities. - Adopt safety regulation, including government evaluations, for advanced frontier models. - Mobilize the broader tech ecosystem to prevent AI misuse, including by requiring that cloud service providers know the customers who are accessing AI models. - Build societal resilience and effective response capabilities for AI incidents. - Strengthen international collaboration. --- The proposal largely stops short of supporting specific bills, but it lays out underlying principles for legislation. Microsoft’s most tangible suggestions include requiring cloud services providers to adhere to know your customer (KYC) standards for access to certain high-risk model capabilities, and empowering a government authority to require additional assessments on AI deployments and halt certain activities while evaluating risks. The steps are generally in line with calls from others in the industry who have warned that they need an external force to slow down AI development as the largest players are locked in a heated competition. This is far from the first time that",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308307333.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "LLMs & GenAI",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Microsoft President Brad Smith has issued a public call for urgent, legally binding federal AI regulation, asserting that humanity has collectively lost control over the AI systems currently in development. Speaking at a Microsoft-convened event at the Gallup Building in Washington, DC, Smith highlighted a doubling of cyberattack rates in the second half of the year and warned that current encryption standards protecting critical infrastructure and financial systems are at risk of being compromised by AI-enabled threats. He argued that while previous executive actions, such as the Trump administration's Super Intelligence Task Force and export controls, were positive steps, they are insufficient to address the pace of the current AI arms race.\n\nTo address these risks, Microsoft has proposed a five-point legislative framework: implementing legal limits on dangerous AI capabilities, mandating government evaluations for frontier models, enforcing 'know your customer' (KYC) standards for cloud providers, building societal resilience against AI incidents, and strengthening international cooperation. Smith specifically advocated for empowering a government authority to halt high-risk AI deployments during safety assessments. He rejected the notion that these calls for regulation are merely a strategy to entrench market power, instead framing them as necessary guardrails for a race that currently lacks rules. With a new Congress convening on January 3rd, Smith urged lawmakers to act proactively rather than waiting for a catastrophic event to trigger reactive policy, drawing parallels to the regulatory shifts that followed the 9/11 attacks and historical pharmaceutical safety crises.",
-      "takeaways": [
-        "**Cybersecurity Escalation:** Microsoft reports that the rate of cyberattacks has effectively doubled in the last six months, with individuals now capable of executing attacks previously reserved for nation-states.",
-        "**Proposed KYC Mandates:** Microsoft is advocating for cloud service providers to implement 'know your customer' (KYC) standards to verify the identity of users accessing high-risk AI model capabilities.",
-        "**Regulatory Authority:** The proposal calls for a government body to be empowered to mandate additional safety assessments on AI deployments and to halt specific activities while those risks are evaluated.",
-        "**Legislative Timeline:** Microsoft is targeting the incoming Congress, which takes office on January 3rd, as a window for significant, bipartisan policy action on AI guardrails."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "5a794977e42c6052",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/",
-    "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
-    "publishedAt": "2026-12-08T18:04:02.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "cf7b1c4dc18be320",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Sarah Perez",
-    "contentSnippet": "There are a number of ways to keep up with news, blogs, podcasts, and more, but dedicated news junkies still often turn to RSS readers to build their own information universe around the sites, writers, and creators that matter most to them. A new app called Quiver aims to modernize that experience by bringing everything from news articles and YouTube videos to podcasts and social media posts into a single feed that you can organize with the help of AI.\n\nLike other newsreaders, Quiver is designed to let you track any content online that offers an RSS feed, which many news publications and blogs still do. RSS is also used to distribute podcasts on the open web, which makes them accessible through RSS apps as well.\n\nIn addition, the new tool lets you follow content from other sources where you may keep up with topics of interest, including YouTube or Vimeo videos and posts on social networks like Mastodon or Bluesky.\n\nDesigned by former Netflix software engineer Freddie Carthy , Quiver differs from other newsreaders like Feedly and Inoreader, which run on the web. Instead, Quiver is a strictly native application for iPhone, iPhone Duo, iPad, and soon, Mac, meaning the app itself runs locally on your device. (However, you can connect it to web services like FreshRSS, Miniflux, or Feedbin, or you can import your own OPML file to get started.)\n\n“I built it to be the reader I wanted: one timeline for articles, YouTube, podcasts, Bluesky, and Mastodon, shaped around how I read,” Carthy told TechCrunch. “You choose what goes in and what stays out, filter by topic with a model that runs on the device instead of a cloud AI, and get notified only by the sources you care most about.”\n\nCarthy says he’s been developing Quiver as a passion project for nearly a year, having been inspired to build his own reader after another popular native RSS app, Reeder, moved to a subscription model. He also wanted to create a RSS reader that would support people who use self-hosted RSS services, prompting him to explore a solution of his own design.\n\nQuiver’s use of on-device AI is another standout feature that differentiates it from others, as it allows users to keep up with news not just by scanning their feeds, but by filtering them to create categories based on the articles’ content — not just keywords.\n\nTo do so, the app takes advantage of a small on-device AI model that Carthy trai",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Quiver is a new native RSS reader application for iOS, iPadOS, and macOS, developed by former Netflix engineer Freddie Carthy. The app aggregates content from RSS feeds, YouTube, Vimeo, Mastodon, and Bluesky into a unified timeline. Unlike web-based competitors such as Feedly or Inoreader, Quiver operates as a native application that runs locally on the user's device, supporting integration with self-hosted services like FreshRSS, Miniflux, and Feedbin, as well as OPML file imports.\n\nThe application's primary differentiator is an on-device AI model trained by Carthy to categorize articles by topic rather than simple keyword matching. This model functions entirely offline, ensuring no data is sent to the cloud, and enables users to create custom filters for specific subjects like science or technology. These filters can be used to trigger targeted notifications. Additional features include iCloud synchronization, offline reading, YouTube playback position tracking, and support for iOS Home Screen/Lock Screen widgets and Shortcuts automations.\n\nQuiver is free for up to 12 feeds. The \"Quiver+\" subscription removes feed limits and unlocks advanced features including notifications, offline support, and muting capabilities. Pricing for Quiver+ is set at $1.99 per month, $14.99 per year, or a $39.99 lifetime one-time purchase.",
-      "takeaways": [
-        "**Architecture:** Native application built for iPhone, iPad, and Mac that processes all AI categorization locally on-device without cloud data transmission.",
-        "**Integration Support:** Compatible with self-hosted RSS services including FreshRSS, Miniflux, and Feedbin, alongside native OPML import functionality.",
-        "**AI Functionality:** Uses a custom-trained, small on-device model to classify content by topic for filtering and alert management, explicitly excluding generative summarization or writing features.",
-        "**Pricing Model:** Free tier supports up to 12 feeds; Quiver+ subscription ($1.99/mo, $14.99/yr, or $39.99 lifetime) removes feed limits and adds offline reading, muting, and notification features."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "c2895cba1ae6cbbb",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
-    "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
-    "publishedAt": "2026-12-08T18:00:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "46cf975c83a01867",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Ivan Mehta",
-    "contentSnippet": "Canva today released a new AI assistant, called Cora, that works across the platform’s features to create designs, which Canva says will sharply reduce its AI costs. The launch comes after the design software company laid off 22% of its staff and cut its growth projection for the year as AI upends the software industry.\n\nCora can build posters, websites, spreadsheets, presentations, and charts. That may sound familiar. An April revamp of Canva’s AI assistant let it use various tools to complete tasks and pull in information from connected apps like Slack, Gmail, Google Calendar, and Drive . The company said that release drove up AI usage and sent costs soaring, forcing it to pause the rollout of some of its AI features.\n\nIn recent months, the company has released its own image generation and design editing models. Cora runs on those, along with a model Canva introduced last year to understand and create editable designs. Canva said this approach will reduce costs by 90% and make design generations generating designs cheaper than with other companies’ frontier, or most advanced, models.\n\nThe company said that Cora can coordinate between tools better than its earlier approach of having multiple agents for specific parts of the platform. The new assistant can also adhere more closely to design guidelines. To keep AI-prompted designs from all looking alike, Canva is putting templates in more prominent places and keeping the AI assistant off to the side. Users can also describe rough ideas out loud in loose terms.\n\n“Canva was born 13 or so years ago based on just being the easiest way to create designs,” Danny Wu, head of AI products at Canva, told TechCrunch on a call. “And while we have had Canva AI, I think the thing that Cora really unlocks is it brings together all the still somewhat separate AI experiences that we have had.”\n\nWu said Canva started building Cora eight months ago, aiming to first achieve the best design intelligence and then make it affordable to run at scale. That differs from its previous approach of “mid-intelligence and mid-cost,” which turned out to be expensive. He said the company also had to build internal tools and APIs so Cora could pick the right function for each request.\n\nCanva said more than 80 million people, including two in three paid users, have used its AI features. It also said users are now publishing a higher share of th",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Canva has launched a new AI assistant named Cora that operates across its platform to generate designs, posters, websites, spreadsheets, presentations, and charts. The release follows a corporate restructuring that included laying off 22% of its staff and lowering its annual growth projection amid industry-wide disruptions from AI. Canva's previous AI assistant update in April increased feature usage but caused computing costs to surge, temporarily halting some rollouts.\n\nCora is powered by Canva's proprietary image generation, design editing, and layout models introduced over the past year, reducing operational inference costs by 90% compared to using external frontier models. According to Danny Wu, head of AI products at Canva, the company spent the last eight months developing Cora to prioritize top-tier design intelligence combined with cost efficiency, moving away from its previous \"mid-intelligence and mid-cost\" infrastructure. Cora unifies previously siloed AI capabilities, coordinates across tools more effectively than prior multi-agent setups, and adheres strictly to design guidelines.\n\nCora is rolling out this week to both free and paid users, featuring Standard, Premium, and Ultra tiers for model selection. Canva reports that over 80 million users—representing two-thirds of its paid subscriber base—have utilized its AI features. The company faces increasing competition in the automated design space from general-purpose chatbots like ChatGPT, Claude, and Gemini, as well as dedicated design competitors including Adobe, Figma, and Gamma.",
-      "takeaways": [
-        "**Model Cost Reduction:** Canva states that Cora reduces AI generation costs by 90% by running on proprietary image generation and design-editing models rather than external frontier models.",
-        "**Platform Capabilities:** Cora can build posters, websites, spreadsheets, presentations, and charts while coordinating between tools better than Canva's previous multi-agent architecture.",
-        "**Adoption Scale:** Over 80 million people, comprising two out of three paid users, have engaged with Canva's AI tools prior to the launch of Cora.",
-        "**Rollout Structure:** Cora is deploying to free and paid plan users starting this week, offering Standard, Premium, and Ultra model selection tiers.",
-        "**Development Timeline:** Canva initiated the development of Cora eight months prior to its launch, building custom internal tools and APIs to enable function routing."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "0984068ac1884449",
-    "canonicalUrl": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch",
-    "title": "Canva’s new AI agent can design across its entire platform",
-    "publishedAt": "2026-12-08T18:00:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "037387df7af66b9e",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "Emma Roth",
-    "contentSnippet": "Canva says it is upgrading its platform with a new AI agent that has a deeper understanding of its formats and tools, allowing it to create better designs more efficiently. The AI agent, called Cora, uses Canva’s creative suite to generate presentations, docs, sheets, websites, social media posts, videos, and more, and it lets you adjust its output with a prompt or by taking it into Canva’s editor yourself. Cora is a replacement for Canva’s AI assistant, which the company launched in April as part of its big AI 2.0 update. It paused the rollout of its update shortly afterward, citing concerns about cost and server load. Months after reworking its AI tools, Canva is now launching Cora as a single agent that can operate across its platform, rather than using less efficient sub-agents. [Video: Canva Cora reference images] “It [Cora] knows what your brand is, what images are like in a design, what templates are, animations, audio, video, graphics, and fonts look like, and it can manipulate them all itself directly,” Canva cofounder and chief product officer Cameron Adams said during a press briefing. “This means that it can create everything from docs and websites to presentations and whiteboards and keep all the design harmonized across all of them.” Cora is also more than 90 percent cheaper for Canva to operate compared with the AI assistant it launched in April. You don’t have to start a design with Cora solely by describing it. As noted by Canva, the AI agent will present relevant templates as you type, letting you choose designs that Cora can reference. Canva says it compensates creators each time Cora uses their templates in a design through its “fund for human creativity.” [Video: Canva Cora multiple designs] Cora is also better at following multistep instructions and can work on designs in the background while you’re away from your computer. In examples shared by Canva, the company shows Cora turning social posts into a seven-page presentation and creating multiple designs based on a single prompt, including a poster, LinkedIn post, spreadsheet, Instagram post, and more. Cora creates designs with individual elements, which means you can adjust any of the colors, fonts, and graphics using Canva’s editor. The launch of Cora comes just weeks after Canva announced its first in-house image model, Craft, and its vision-language model, Brush. Cora is rolling ou",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Templates.png?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "LLMs & GenAI",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Canva has introduced a new AI agent named Cora, designed to operate across its entire platform to generate presentations, documents, spreadsheets, websites, social media posts, and videos. Cora replaces Canva's previous AI assistant launched in April as part of the AI 2.0 update, which had its rollout paused due to high server load and operating costs. According to Canva cofounder and chief product officer Cameron Adams, Cora is architected as a single agent rather than multiple sub-agents, making its operation more than 90 percent cheaper for the company to run.\n\nCora possesses contextual awareness of brand guidelines, images, templates, animations, audio, video, graphics, and fonts, allowing it to manipulate them directly. The agent supports multistep instructions, background processing while users are away, and the generation of multiple unified formats from a single prompt—such as transforming social posts into a seven-page presentation or simultaneously producing posters, spreadsheets, and social media graphics. Users can prompt Cora or refine outputs manually using Canva's editor, as Cora generates designs with fully editable individual elements. Additionally, the agent displays relevant templates as users type, and Canva compensates creators via its \"fund for human creativity\" whenever Cora utilizes their templates.\n\nThe launch follows Canva's recent introduction of its in-house image model, Craft, and vision-language model, Brush. Cora is currently rolling out to both free and paid users in the US, Canada, the UK, Australia, and New Zealand, with broader international expansion planned for the future.",
-      "takeaways": [
-        "**Agent Identity & Replacement:** Cora replaces Canva's previous AI assistant from the April AI 2.0 update, which was temporarily halted due to cost and server load concerns.",
-        "**Cost Reduction:** Cora is reported to be more than 90 percent cheaper for Canva to operate compared to the April AI assistant iteration.",
-        "**Platform Integration & Capabilities:** Cora operates natively across Canva's formats (docs, sheets, websites, presentations, videos, and social posts), handles multistep instructions, and executes background tasks.",
-        "**Creator Compensation:** Canva pays human creators through its \"fund for human creativity\" each time Cora incorporates their templates into a generated design.",
-        "**Rollout Scope:** Cora is immediately rolling out to free and paid users across the United States, Canada, the United Kingdom, Australia, and New Zealand."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "ed1489c8631c87b3",
-    "canonicalUrl": "https://openai.com/index/vulnerability-response-with-ai",
-    "title": "Scaling a coordinated response to critical vulnerabilities",
-    "publishedAt": "2026-12-08T18:00:00.000Z",
-    "fetchedAt": "2026-12-09T04:36:47.679Z",
-    "contentHash": "484281d2d32887c1",
-    "sourceId": "openai",
-    "sourceName": "OpenAI News",
-    "author": "OpenAI News",
-    "contentSnippet": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
-    "category": "LLMs & GenAI",
-    "lab": "OpenAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "680eff25a7dea738",
-    "canonicalUrl": "https://www.theregister.com/software/2026/12/08/llms-are-driving-lisp-os-experimentation/5315291",
-    "title": "LLMs are driving Lisp OS experimentation",
-    "publishedAt": "2026-12-08T17:30:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.047Z",
-    "contentHash": "228dc21424cdbd51",
-    "sourceId": "the-register-ai",
-    "sourceName": "The Register AI",
-    "author": "The Register AI",
-    "contentSnippet": "People have been trying to create Lisp-based OSes for x86 PCs for years, with interesting results. Thanks to Claude and other tools, though, new ones are sprouting everywhere. Since we wrote about the revival of the Symbolics family of Lisp OSes, we've seen considerable interest in this area, so we thought we'd cast our net a bit wider. There has long been interest in escaping the established model of separately compiled programs, rather than a live, interactive programming environment, as popularized by Unix and C. Indeed, we mentioned a couple of them in our article on the wild world of non-C operating systems back in early 2022, before ChatGPT's launch. Some of the earliest that we saw included Movitz, which started in 1999 at the University of Tromsø in Norway, as the code on GitHub shows. Yalo was a bold project back in 2014 with the goal of being a complete OS. In 2015, the Interim OS project aimed to build a whole Lisp OS too. Sadly, all seem to have gone quiet. Many others are thriving, though. The Mezzano project goes back over a decade, and development is still active. It's a bare-metal OS in Common Lisp for x86-64 PCs, with experimental support for Arm64. The last snapshot release was Demo 5 back in 2020, with SMP and improved USB support, hardware 3D, and Linux ext2 filesystem support. ChrysaLisp is also a pre-LLM veteran: version 1.0 came out exactly a decade ago, and it's now up to version 7.5. It's the brainchild of Chris Hinsley, lead developer of the astonishing Taos OS. One of our favorite articles about Taos is the great Dick Pountain's 1991 article for BYTE magazine. Taos binaries were CPU-neutral. Code was compiled for a Virtual Processor (or VP for short), and the OS translated into CPU-native code as binaries were loaded from disk. The Register mentioned it in 2013. Around the turn of the century, the second version of Tao Group's OS, now renamed Elate, nearly became the next generation of AmigaOS. The Reg reported on the new Amiga DE in 2001, but it was not to be. The original version disappeared when Tao Group went under in 2007, but Hinsley returned with this new, clean implementation, which embodies some of the same ideas, with a healthy admixture of Lisp. His YouTube Channel has some impressive demos. Lone is another impressive project, although it doesn't reach down quite as close to the metal. Lone is a Lisp interpreter for Linu",
-    "imageUrl": "https://image.theregister.com/?imageId=5315305&width=800",
-    "category": "Robotics & Hardware",
-    "lab": "Anthropic",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "The emergence of LLMs like Claude has catalyzed a resurgence in the development of Lisp-based operating systems, a niche field historically focused on replacing the Unix/C paradigm with live, interactive programming environments. While early projects like the University of Tromsø’s 1999 Movitz, the 2014 Yalo, and the 2015 Interim OS have largely stalled, newer and long-standing projects continue to evolve. These systems aim to move away from separately compiled programs, favoring environments where the OS and applications share a unified, live-coding architecture.\n\nKey active projects include Mezzano, a bare-metal Common Lisp OS for x86-64 with experimental Arm64 support, which features SMP, USB, hardware 3D, and ext2 filesystem compatibility. Another notable veteran is ChrysaLisp, currently at version 7.5, developed by Chris Hinsley. Hinsley’s work draws from his experience with the Taos OS, which utilized a CPU-neutral Virtual Processor (VP) architecture to translate binaries into native code at load time. Other projects like Lone serve as Lisp interpreters for Linux, demonstrating the spectrum of Lisp-centric OS experimentation ranging from bare-metal kernels to user-space environments.",
-      "takeaways": [
-        "**Mezzano Specifications:** A bare-metal Common Lisp OS for x86-64 that supports SMP, USB, hardware 3D, and Linux ext2 filesystems.",
-        "**ChrysaLisp Evolution:** Developed by Chris Hinsley, the project has reached version 7.5, building on concepts from the historical Taos OS and its CPU-neutral Virtual Processor (VP) architecture.",
-        "**Historical Context:** Early Lisp OS attempts include Movitz (1999), Yalo (2014), and Interim OS (2015), all of which aimed to move beyond the traditional Unix/C model.",
-        "**Taos/Elate Legacy:** The Tao Group's Taos OS (later Elate) was once considered for the next generation of AmigaOS in 2001 before the company folded in 2007."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "c4b8f21d7862f15d",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
-    "title": "US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
-    "publishedAt": "2026-12-08T17:00:38.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "cb50f1a1dcab971c",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Russell Brandom",
-    "contentSnippet": "Federal prosecutors in New York have unsealed a new indictment against three men charged with diverting Nvidia GPUs to Megaspeed for use in China , bringing the most aggressive charges made so far in connection with the scandal that has consumed Nvidia for the past month.\n\nAccording to the indictment , the three men — Shuwei “Sam” Shao, Yih-Shyan “Wally” Liaw, and Ruei-Tsang “Steven” Chang — purchased roughly $2.5 billion worth of server equipment, including B200 and H200 GPUs, with the intention of reselling the equipment to Megaspeed in violation of U.S. export controls. The scheme allegedly began after Nvidia placed Megaspeed on a supplier hold in February 2025 and continued throughout the year.\n\nThe men are charged with violating the Export Control Reform Act, conspiring to smuggle goods, and conspiring to defraud the United States.\n\n“We are cooperating with the U.S. government and law enforcement to aid its work on this matter,” Nvidia said in a statement.\n\nNotably, the alleged scheme was still in progress when The New York Times published an investigation into Megaspeed and its suppliers in October 2025 , which both Nvidia CEO Jensen Huang and the company’s general counsel Tim Teter have cited as alerting them to the severity of the issue. According to the indictment, Liaw texted the article to Shao shortly after it was published, and Shao “responded with a sobbing emoji.”\n\n“The superseding indictment unsealed today reveals Shuwei Shao’s alleged involvement in a multibillion-dollar conspiracy to procure servers equipped with Nvidia technology for Megaspeed and other customers in China, in clear violation of U.S. export control laws,” said Assistant Director Roman Rozhavsky of the FBI’s Counterintelligence and Espionage Division in a statement to the press. “This case demonstrates the lengths to which the Chinese government will go in its pursuit of cutting-edge American technology.”\n\nWhile the indictment alleges that Nvidia chips were being smuggled to Megaspeed, it does not charge anyone at either company with participating in the scheme, limiting its charges to the intermediaries. Still, the indictment underscores that Megaspeed may have benefited from violations of U.S. export law and is likely to intensify scrutiny of Jensen Huang’s affair with Megaspeed executive Alice Huang.\n\nJensen Huang recently appeared before Congress for two bruising hearing",
-    "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Federal prosecutors in New York unsealed an indictment against three men—Shuwei “Sam” Shao, Yih-Shyan “Wally” Liaw, and Ruei-Tsang “Steven” Chang—for allegedly conspiring to divert approximately $2.5 billion worth of server equipment, including Nvidia B200 and H200 GPUs, to Megaspeed for use in China in violation of U.S. export controls. The scheme reportedly began after Nvidia placed Megaspeed on a supplier hold in February 2025 and continued throughout the year, violating the Export Control Reform Act, smuggling laws, and conspiring to defraud the United States.\n\nThe indictment details that the operation was still active when The New York Times published an investigation into Megaspeed and its suppliers in October 2025, an article that Nvidia CEO Jensen Huang and General Counsel Tim Teter stated alerted them to the issue. According to court documents, Liaw texted the article to Shao, who responded with a sobbing emoji. While the charges target the intermediaries rather than employees at Nvidia or Megaspeed, the case intensifies scrutiny on Nvidia's handling of Megaspeed and follows CEO Jensen Huang's congressional hearings regarding his relationship with Megaspeed executive Alice Huang, ahead of a scheduled classified briefing with the House Intelligence Committee.\n\nNvidia stated it is cooperating with the U.S. government and law enforcement. The FBI's Counterintelligence and Espionage Division, via Assistant Director Roman Rozhavsky, emphasized the scale of the alleged procurement conspiracy involving cutting-edge American technology.",
-      "takeaways": [
-        "**Defendants and Charges:** Shuwei “Sam” Shao, Yih-Shyan “Wally” Liaw, and Ruei-Tsang “Steven” Chang were charged with violating the Export Control Reform Act, conspiring to smuggle goods, and conspiring to defraud the United States.",
-        "**Hardware Involved:** The men allegedly purchased roughly $2.5 billion in server equipment containing Nvidia B200 and H200 GPUs to resell to Megaspeed in China.",
-        "**Timeline of Violations:** The illicit purchasing scheme allegedly began after Nvidia placed Megaspeed on a supplier hold in February 2025 and continued throughout the year.",
-        "**Impact of Media Investigation:** An October 2025 New York Times investigation alerted Nvidia executives Jensen Huang and Tim Teter to the issue, prompting Liaw to text the article to Shao, who responded with a sobbing emoji."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "8fefdde18e271abd",
-    "canonicalUrl": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
-    "title": "Google’s Nano Banana 3 adds layers to take on pro image editing",
-    "publishedAt": "2026-12-08T17:00:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "94d7ef4e2f425554",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Ivan Mehta",
-    "contentSnippet": "The company says the model is better than its predecessors at differentiating objects, can break a picture into layers, and handle edits over many turns.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "The company says the model is better than its predecessors at differentiating objects, can break a picture into layers, and handle edits over many turns.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2d309876da951494",
-    "canonicalUrl": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
-    "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
-    "publishedAt": "2026-12-08T17:00:00.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.917Z",
-    "contentHash": "68166e9d3a8c77ed",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "Jay Peters",
-    "contentSnippet": "Google worked with creators to create custom styles you can use with Gemini and Nano Banana 3. Google is announcing its new Nano Banana 3 image model today alongside an updated image generation experience in the Gemini app . As part of the changes, you can now build a \"custom style\" to use with images and make simple tweaks that sometimes would be done in more powerful editors like Photoshop or Canva. One big change with Nano Banana 3 is that the new model lets you edit single objects, and you can change an object's color with a hex code or update text to be a specific font. You can make backgrounds transparent and make your images work for different aspect ratios. Google also says that Nano Banana 3 has improved multi-turn consistenc … Read the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Styles_-Shawna-X-.png?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "LLMs & GenAI",
-    "lab": "Google DeepMind",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Google worked with creators to create custom styles you can use with Gemini and Nano Banana 3. Google is announcing its new Nano Banana 3 image model today alongside an updated image generation experience in the Gemini app . As part of the changes, you can now build a \"custom style\" to use with images and make simple tweaks that sometimes would be done in more powerful editors like Photoshop or Canva.\n\nOne big change with Nano Banana 3 is that the new model lets you edit single objects, and you can change an object's color with a hex code or update text to be a specific font. You can make backgrounds transparent and make your images work for different aspect ratios. Google also says that Nano Banana 3 has improved multi-turn consistenc … Read the full story at The Verge.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
   }
