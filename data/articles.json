@@ -1,5 +1,120 @@
 [
   {
+    "id": "5fe3f3988c75b035",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/13/how-llms-are-trained/",
+    "title": "How LLMs Are Trained: A Step-by-Step Guide From Raw Web Text to Reasoning Models",
+    "publishedAt": "2026-12-13T11:27:32.000Z",
+    "fetchedAt": "2026-12-13T13:32:58.278Z",
+    "contentHash": "5c19ea2b7f96f018",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Every modern LLM is built in 2 phases: pretraining on trillions of tokens, then post-training to make it useful. Meta’s Llama 3 405B consumed 15.6T text tokens and 3.8×10²⁵ FLOPs on up to 16,384 H100 GPUs. That base model was still not a chatbot. Supervised fine-tuning, preference optimization and, more recently, reinforcement learning turned it into one. This guide walks through each stage in order. Key Takeaways Pretraining is next-token prediction over 10T+ cleaned web, code and math tokens. Compute scales as roughly 6 × parameters × tokens; Chinchilla showed both should grow together. Training at frontier scale is a systems problem: 4D parallelism, BF16 and constant failure recovery. SFT teaches format; RLHF or DPO teaches preference; verifiable-reward RL (GRPO) teaches reasoning. Data quality beats data quantity at every stage, from FineWeb-Edu filtering to curated SFT sets. The Training Pipeline at a Glance An LLM moves through 7 stages before release. The first 5 build a base model. The last 2 turn it into an assistant. Data: crawl, extract, filter and deduplicate text, code and math. Tokenization: convert text into integer IDs from a fixed vocabulary. Architecture: pick a decoder-only Transformer and its size. Pretraining: predict the next token, trillions of times, across thousands of GPUs. Mid-training: extend context length and anneal on high-quality data. Supervised fine-tuning (SFT): imitate curated prompt-response pairs. Preference and RL training: RLHF, DPO or GRPO shape behavior and reasoning. The InstructGPT paper made this split concrete. Its 1.3B post-trained model was preferred over the 175B GPT-3 base model. Post-training changed behavior more than 100× extra parameters did. 1. Data: Turning the Web Into a Training Corpus Pretraining data is mostly filtered web text, plus code, math and multilingual sources. Raw crawls are noisy, duplicated and full of boilerplate. Most engineering effort goes into removing text, not adding it. Hugging Face’s FineWeb documents a public version of this pipeline. It built a 15T-token dataset from 96 Common Crawl snapshots. The steps run in a fixed order: Extract: pull main text from raw HTML, dropping menus and ads. Filter: apply language ID, URL blocklists and heuristic quality rules. Deduplicate: remove near-duplicate documents, which waste compute and encourage memorization. Classify for quality: score ",
+    "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/image-d2067490.png",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Modern Large Language Model (LLM) development follows a two-phase trajectory: massive-scale pretraining followed by post-training alignment. Meta’s Llama 3 405B serves as the current industry benchmark for this process, utilizing 15.6 trillion tokens and 3.8×10²⁵ FLOPs across a cluster of 16,384 H100 GPUs. Pretraining focuses on next-token prediction over trillions of tokens, governed by the Chinchilla scaling laws which dictate that parameter count and token volume must grow proportionally. The engineering challenge at this scale involves 4D parallelism, BF16 precision, and robust failure recovery mechanisms.\n\nPost-training is the critical phase that transforms a raw base model into a functional assistant. While pretraining builds the foundational knowledge, techniques like Supervised Fine-Tuning (SFT), Reinforcement Learning from Human Feedback (RLHF), Direct Preference Optimization (DPO), and Group Relative Policy Optimization (GRPO) dictate behavior and reasoning capabilities. The InstructGPT research demonstrated that a 1.3B post-trained model could outperform a 175B base model, proving that alignment often yields greater behavioral impact than raw parameter scaling. Data quality remains the primary bottleneck, with pipelines like Hugging Face’s FineWeb utilizing 96 Common Crawl snapshots to curate 15T tokens through extraction, heuristic filtering, and deduplication.",
+      "takeaways": [
+        "**Compute Scaling:** Training compute requirements are estimated at approximately 6 × parameters × tokens.",
+        "**Llama 3 405B Specs:** The model required 15.6 trillion tokens and 3.8×10²⁵ FLOPs, utilizing up to 16,384 H100 GPUs.",
+        "**Data Pipeline:** The FineWeb dataset represents a 15T-token corpus derived from 96 Common Crawl snapshots, emphasizing deduplication and quality filtering over raw volume.",
+        "**Alignment Efficacy:** Post-training techniques (SFT, RLHF, DPO, GRPO) are shown to be more effective at shaping model behavior than simply increasing parameter counts."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "e49227c9c035045b",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/",
+    "title": "Google DeepMind Releases AlphaFold Kinome: 154M Kinase Predictions Across 6 Species",
+    "publishedAt": "2026-12-13T10:25:40.000Z",
+    "fetchedAt": "2026-12-13T13:32:58.278Z",
+    "contentHash": "519a06da6259ab07",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Google DeepMind has released AlphaFold Kinome , a model built on AlphaFold 3 . AlphaFold Kinome predicts which kinase adds a phosphate tag to a given protein site. It ranks every candidate serine/threonine kinase for that site, with a calibrated confidence score. The research team released 154,683,151 predictions across 6 species in the AlphaFold Database . For computational biologists, this turns a costly wet-lab search into a ranked shortlist. TL;DR Size: Frozen AlphaFold 3 trunk plus LoRA adapters and a 16-head ensemble; 768-token crops. Runs on: Precomputed predictions sit in the AlphaFold Database. Code and weights come after peer review. Performance: Best of 6 methods on DeepMind’s held-out human benchmark (617 sites, 372 kinases). Best: Median true-kinase rank of 12, versus 33 for Kinase Library peptide screens. Worst: Top-10 accuracy is 47.00%, so most true kinases rank outside the top 10. No tyrosine kinases. What problem does AlphaFold Kinome solve? Kinases switch proteins on and off by adding phosphate groups. Mass spectrometry finds these sites at scale. But for over 95% of known phosphosites , the responsible kinase is unknown. Confirming each link in the lab is slow. Peptide screens help, but they test short fragments, not full proteins. How does AlphaFold Kinome work? AlphaFold Kinome is a molecular biology model from Google DeepMind that scores kinase and substrate pairs in 3D. As per the research paper , it keeps the AlphaFold 3 trunk frozen. Low-rank adapters (LoRA) are added to every trunk layer. Inputs: kinase sequence, full-length substrate, plus Mg2+ and ADP cofactors. Crops are 768 tokens. They keep the catalytic domain and 7 residues on each side of the site. Heads: 16 heads read kinase-substrate interface attention. A router uses 4 heads in training and all 16 at inference. Outputs: a ranking score and a calibrated probability P(k,s). Each head predicts affinity and uncertainty. Trust score: ETD@10 sums P(k,s) over the top 10 kinases. It maps sites to 5 tiers, Very High to Very Low. Speed path: structural heads can be dropped at inference for fast sequence-only proteome scans. Training used about 15,000 curated human and mouse pairs from GPS 6.0. Self-training added about 4,400 pairs from cell-extract mass spec screens. Removing self-training cost about 15% relative auCDF@25. How well does AlphaFold Kinome perform on benchmarks? Deep",
+    "category": "Robotics & Hardware",
+    "lab": "Google DeepMind",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "Google DeepMind has unveiled AlphaFold Kinome, a specialized model built upon the AlphaFold 3 architecture designed to predict kinase-substrate interactions. By identifying which kinase phosphorylates a specific protein site, the model aims to address the knowledge gap where over 95% of known phosphosites lack a confirmed responsible kinase. The team has released 154,683,151 predictions across six species via the AlphaFold Database, providing computational biologists with a ranked shortlist of candidate serine/threonine kinases to replace traditional, labor-intensive wet-lab screening methods.\n\nTechnically, AlphaFold Kinome utilizes a frozen AlphaFold 3 trunk augmented with LoRA (Low-Rank Adaptation) adapters added to every layer. The model processes inputs including the kinase sequence, full-length substrate, and Mg2+ and ADP cofactors, using 768-token crops that retain the catalytic domain and seven residues flanking the target site. The architecture employs a 16-head ensemble for inference, which evaluates the kinase-substrate interface to output a ranking score and a calibrated probability. The model was trained on approximately 15,000 curated human and mouse pairs from GPS 6.0, supplemented by 4,400 pairs derived from self-training on cell-extract mass spectrometry data.\n\nIn performance evaluations on a held-out human benchmark of 617 sites and 372 kinases, AlphaFold Kinome outperformed five other methods, achieving a median true-kinase rank of 12 compared to 33 for Kinase Library peptide screens. While the model demonstrates significant predictive utility, it currently excludes tyrosine kinases and maintains a top-10 accuracy of 47.00%. The model weights and code are slated for release following peer review, though the precomputed predictions are currently accessible in the AlphaFold Database.",
+      "takeaways": [
+        "**Model Architecture:** Utilizes a frozen AlphaFold 3 trunk with LoRA adapters and a 16-head ensemble for inference.",
+        "**Benchmark Performance:** Achieved a median true-kinase rank of 12 on a 617-site human benchmark, outperforming Kinase Library peptide screens (rank 33).",
+        "**Data Scale:** Published 154,683,151 predictions across six species in the AlphaFold Database.",
+        "**Training Methodology:** Trained on 15,000 curated human/mouse pairs plus 4,400 self-training pairs; removing self-training reduced performance by 15% relative auCDF@25.",
+        "**Input Specifications:** Processes 768-token crops including the catalytic domain, 7 flanking residues, and Mg2+/ADP cofactors."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "061ffbc8f8fcb249",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/",
+    "title": "OpenAI Releases GPT-6.3 Astra: 67.3% on Terminal-Bench 4.1 at Same Price",
+    "publishedAt": "2026-12-13T03:17:46.000Z",
+    "fetchedAt": "2026-12-13T13:32:58.278Z",
+    "contentHash": "2dcb3d98f680a35d",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Michal Sutter",
+    "contentSnippet": "OpenAI has released GPT-6.3 Astra , its new flagship model for coding, visual design and professional work. GPT-6.3 Astra is a closed-weights model from OpenAI that succeeds GPT-6.2 Astra at the same API price. It ships in ChatGPT, Codex and the API as gpt-6.3-astra . The main change to notice for developers is persistent reasoning. This mode lets the model work on one problem for up to 24 hours. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension . TL;DR Size: 1,050,000-token context window (922K max input, 128K max output). Runs on: OpenAI’s cloud only (ChatGPT, Codex, API). Closed weights, so no self-hosting and no quantized variants. Performance: Leads 7 of 9 rows in OpenAI’s table vs Opus 5.5, Fable 5.2 and Gemini 4 Neon. Best: 89.6% on Vals Code Migration v1.1 (Fable 5.2: 85.8%). Worst: Trails Fable 5.2 on AA Intelligence Index (64.0 vs 64.8) and FrontierCode-AA 2.0 (48.4% vs 48.8%). What is GPT-6.3 Astra? GPT-6.3 Astra is OpenAI’s flagship model for coding, visual design and professional work. The API model page lists text, image and audio input with text output. The knowledge cutoff is May 18, 2026. Reasoning effort has 5 levels, from low to max . How does persistent reasoning work? Persistent mode gives Astra more time on a single task than even max effort allows. OpenAI’s developer guide states that the model questions its own assumptions. It uses what it learns from each attempt to improve the next. It can work for up to 24 hours on hard coding, science and gaming problems. You omit the reasoning effort parameter when you use it. It is available in Codex settings and the Responses API. OpenAI reports 2 results for this mode. On math research problems, persistent mode scored 78.5% versus 67.3% at max effort. On KernelGen 1P, it scored 76.5% versus 60.8%. What else changed: audio, video and speed Astra processes audio directly as tokens, not through transcripts. For video, it encodes frames together to use fewer tokens. It can revisit short segments at a higher frame rate. OpenAI says API standard and fast modes are served 25% faster. On frontend work, raters preferred it over GPT-6.2 Astra in nearly 4 of 5 comparisons. That test covered 855 website prompts. How does GPT-6.3 Astra perform on benchmarks? OpenAI compared Astra with Claude Opus 5.5, Claude Fable 5.2 and Gemini 4 Neon. It reports both scor",
+    "category": "Robotics & Hardware",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has launched GPT-6.3 Astra, a closed-weights flagship model designed for coding, visual design, and professional workflows. Succeeding GPT-6.2 Astra at the same API price point, the model is available via ChatGPT, Codex, and the API under the identifier 'gpt-6.3-astra'. It features a 1,050,000-token context window, split into 922K for input and 128K for output, with a knowledge cutoff date of May 18, 2026. The model supports text, image, and audio inputs with text-based outputs and introduces a 'persistent reasoning' mode capable of working on complex tasks for up to 24 hours.\n\nTechnically, GPT-6.3 Astra utilizes direct audio-to-token processing and frame-encoded video processing to optimize token usage. The persistent reasoning mode, which omits the standard reasoning effort parameter, demonstrated significant performance gains over 'max' effort, scoring 78.5% on math research problems (vs. 67.3%) and 76.5% on KernelGen 1P (vs. 60.8%). In comparative benchmarks against Claude Opus 5.5, Claude Fable 5.2, and Gemini 4 Neon, Astra leads in 7 of 9 categories, including an 89.6% score on Vals Code Migration v1.1. However, it trails Fable 5.2 on the AA Intelligence Index (64.0% vs. 64.8%) and FrontierCode-AA 2.0 (48.4% vs. 48.8%).",
+      "takeaways": [
+        "**Persistent Reasoning:** A new mode allowing the model to self-correct and iterate on complex coding or scientific problems for up to 24 hours.",
+        "**Benchmark Performance:** Achieved 89.6% on Vals Code Migration v1.1, outperforming Claude Fable 5.2's 85.8%.",
+        "**Efficiency Gains:** API standard and fast modes are reported to be 25% faster than previous iterations, with frontend task preference ratings showing a 4-in-5 win rate over GPT-6.2 Astra.",
+        "**Architecture:** Employs direct audio tokenization and frame-grouping for video to reduce token overhead."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "50d7bb0166adc4ad",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/",
+    "title": "Cloudflare Releases Clef 2, an Open-Weight Decision Model on Workers AI",
+    "publishedAt": "2026-12-13T02:41:28.000Z",
+    "fetchedAt": "2026-12-13T13:32:58.278Z",
+    "contentHash": "08e3c4181e95a9b4",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Cloudflare has released Clef 2 , the second generation of its open-weight decision models. The Cloudflare Clef 2 decision model is live on Workers AI as @cf/cloudflare/clef-2 . It ships under Apache 2.0 with weights on Hugging Face . Developers get typed answers their code can branch on, with better accuracy than the first Clef. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension . TL;DR Size: 57B total parameters per the Hugging Face listing ; active count not disclosed. 65,536-token context on Workers AI . Runs on: Cloudflare-hosted Workers AI, or your own CUDA GPU via Transformers or vLLM. VRAM needs not disclosed; community quantizations exist. Performance: Tops 9 of 12 decision benchmarks against 6 models in Cloudflare’s own table. Best: PhishNChips accuracy of 99.8, versus 98.1 for Baseten Bison 1. Worst: ToolRet nDCG@10 of 65.3, behind Bison 1 (72.9) and the first Clef (69.1). What is Clef 2? Clef 2 is a multimodal decision model from Cloudflare that returns probabilities instead of generated text. You send a state (text, JSON or images) and typed questions. The model scores every allowed option for every question in 1 pass. Question types are noul (yes/no), choice and score . A request holds up to 64 questions. The format matches Clef, which Cloudflare launched in October as Jev-API compatible. How does Clef 2 work? Cloudflare Clef 2 runs on a new mixture-of-experts “Qwen4” backbone. This includes Qwen4-35B-A3B in BF16, including its vision encoder. A joint schema head scores options for all questions together. That design skips token-by-token generation. Output tokens are therefore free. The first Clef sat on a frozen Qwen3.8-27B with low-rank adapters. Images are the biggest input change. Clef 2 accepts up to 32 images per request, up from 4. For a separate answer per image, the limit is 12. Each image costs at most 1,024 tokens. Audio and video go to Clef-omni instead. How does Clef 2 score on benchmarks? All scores below come from Cloudflare’s changelog. They are self-reported, and no independent run is cited yet. Clef 2 leads 9 of the 12 benchmarks in its main table. The largest margins are on classification and reasoning: MMLU-Pro: 91.0, versus 82.1 for TypeSafe Jev 1.14. Amazon ESCI macro-F1: 72.9, versus 63.0 for Bison 1. When2Call: 96.7, up from 72.5 on the first Clef. MuSR: 94.9, versus 89.1 f",
+    "category": "Robotics & Hardware",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Cloudflare has launched Clef 2, the second iteration of its open-weight decision model, now available on Workers AI as @cf/cloudflare/clef-2. Released under an Apache 2.0 license with weights hosted on Hugging Face, the model is designed to return typed probabilities rather than generated text, allowing developers to branch code based on specific outputs. It supports up to 64 questions per request and accepts text, JSON, or image inputs, with a maximum capacity of 32 images per request.\n\nTechnically, Clef 2 utilizes a new mixture-of-experts 'Qwen4' backbone, specifically the Qwen4-35B-A3B architecture in BF16, which includes a vision encoder. By employing a joint schema head to score all options in a single pass, the model eliminates token-by-token generation, effectively making output tokens free. The model features a 65,536-token context window on Workers AI and can be deployed on Cloudflare’s infrastructure or self-hosted on CUDA GPUs via Transformers or vLLM.\n\nAccording to Cloudflare’s internal benchmarks, Clef 2 outperformed competitors in 9 out of 12 categories, including an MMLU-Pro score of 91.0 and a When2Call score of 96.7. While it showed significant gains in classification and reasoning, it underperformed against the Baseten Bison 1 and the original Clef in the ToolRet nDCG@10 benchmark, recording a 65.3 compared to 72.9 and 69.1, respectively.",
+      "takeaways": [
+        "**Architecture:** Built on a Qwen4-35B-A3B mixture-of-experts backbone with a joint schema head for single-pass scoring.",
+        "**Input Capacity:** Supports up to 32 images per request (up from 4 in the previous version) and 64 questions per request.",
+        "**Performance Metrics:** Achieved 91.0 on MMLU-Pro and 99.8 on the PhishNChips benchmark, though it trailed in ToolRet nDCG@10.",
+        "**Deployment:** Available via Workers AI or self-hosted on CUDA hardware; weights are Apache 2.0 licensed on Hugging Face.",
+        "**Operational Efficiency:** Eliminates token-by-token generation costs by returning probabilities for predefined options."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "809d5ea15c65ed5e",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
     "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
@@ -23,6 +138,34 @@
       ],
       "impact": "Notable",
       "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "4c67cf659ca71700",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
+    "title": "datasette-auth-atproto 0.1",
+    "publishedAt": "2026-12-12T23:35:39.000Z",
+    "fetchedAt": "2026-12-13T13:32:58.279Z",
+    "contentHash": "3c576e3346254941",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "12th December 2026 Release datasette-auth-atproto 0.1 — Sign into Datasette with your Bluesky/AT Protocol DID A new authentication plugin for Datasette, and the subject of today's advent video . It lets you sign in to any Datasette instance using a Bluesky account or other compatible AT Protocol identifier.\n\nThe experience feels a lot like OpenAI, even to the point of using a URL-like identifier (my Bluesky/AT Protocol handle is simonwillison.net ) as the identity to kick off the sign in process.\n\nMy favorite thing about sign in with Bluesky/AT Protocol though is that there's no setup required . If you want to do OAuth with a provider like GitHub or Google you have to go configure your integration in their labyrinthine dashboards first. With AT Protocol you can just install the Datasette plugin and you're done.\n\nRecent articles dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 This is a beat by Simon Willison, posted on 12th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison has released datasette-auth-atproto 0.1, a new authentication plugin for the Datasette ecosystem that enables users to sign into any Datasette instance using a Bluesky or AT Protocol (ATProto) identifier. The plugin leverages the decentralized nature of the AT Protocol to bypass the traditional, complex OAuth configuration processes required by centralized providers like GitHub or Google.\n\nThe authentication flow functions similarly to OpenAI’s login mechanism, utilizing a URL-like identifier—such as a Bluesky handle—to initiate the process. By removing the need for external dashboard configuration, the plugin simplifies identity management for Datasette administrators and users, relying on the native AT Protocol DID (Decentralized Identifier) system for verification.",
+      "takeaways": [
+        "**Plugin Name:** datasette-auth-atproto version 0.1.",
+        "**Core Functionality:** Enables authentication for Datasette instances using Bluesky or AT Protocol identifiers.",
+        "**Technical Advantage:** Eliminates the need for manual OAuth dashboard configuration required by providers like Google or GitHub.",
+        "**Identity Format:** Uses URL-like identifiers (e.g., simonwillison.net) to initiate the sign-in process."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
@@ -676,17 +819,24 @@
     "sourceId": "google-research",
     "sourceName": "Google AI Research Blog",
     "author": "Google AI Research Blog",
-    "contentSnippet": "Health & Bioscience",
+    "contentSnippet": "December 11, 2026 Yossi Matias, VP Google and GM, Google Research\n\nTen years since our 2016 landmark JAMA paper on using machine learning to detect diabetic retinopathy. Reflecting on how the research evolved to a licensed AI model adapted by third party partners in clinics, with more than one million screenings across India, Thailand, and Australia.\n\nDiabetic retinopathy is a leading cause of preventable, irreversible blindness: more than 400 million people living with diabetes globally are at risk, and over half live in the Asia-Pacific region where there is a severe shortage of eye specialists. Ten years ago, Google Research published a study demonstrating that deep learning could be used to screen for diabetic retinopathy as accurately as eye doctors, using retinal photos.\n\nOur AI research model for diabetic retinopathy screening has since enabled our partners to conduct over one million AI-powered screenings for patients across hundreds of clinics in India, Thailand, and Australia. This milestone demonstrates the profound potential to apply AI to global healthcare challenges and to detect disease. Through this journey, we’ve gained practical insights into what it takes for partners to translate breakthrough research into effective clinical care.\n\nFrom a research paper to real-world screening\n\nMedical imaging-based screening is an apt use case for AI because deep learning models excel at identifying subtle visual patterns, and they can do this both quickly and at scale. Our 2016 study in JAMA , \" Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs \", showed that a convolutional neural network trained on retinal images could detect referable diabetic retinopathy with high sensitivity and specificity. The accuracy was on par with ophthalmologists. We trained the model on more than 128,000 retinal images, with grades from a panel of 54 ophthalmologists, and validated it on two separate datasets of nearly 12,000 images.\n\nTen years later, third-party partners licensing our AI research model have adapted it to real-world use cases. In practice, a patient sits in front of a fundus camera and a nurse takes a photograph of the back of the eye. A partner’s software using the model then analyzes the image and can flag signs of disease during the visit. This ability to deliver rapid results — vs",
     "imageUrl": "https://storage.googleapis.com/gweb-research2023-media/original_images/AIEyeScreeningsFigure1-RetinalFundusScreening.png",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "summary": {
-      "tldr": "10 years: From a landmark paper to one million AI eye screenings.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "tldr": "Google Research is marking the ten-year anniversary of its 2016 JAMA-published study on using deep learning to detect diabetic retinopathy. The original research, which utilized a convolutional neural network trained on over 128,000 retinal images and validated against a panel of 54 ophthalmologists, demonstrated diagnostic accuracy on par with human specialists. This model has since been licensed to third-party partners in India, Thailand, and Australia, facilitating over one million AI-powered screenings for patients at risk of preventable blindness.\n\nTransitioning from research to clinical deployment required significant adaptation to local infrastructure, regulatory environments, and workflows. Key partners, including Aravind Eye Hospital and Forus Health in India, Perceptra in Thailand, and the Lions Eye Institute in Australia, have integrated the model into diverse settings ranging from mobile clinics to national health systems. These deployments emphasize human-centered design, such as integrating blood glucose testing and teleophthalmology to ensure continuity of care, and rigorous local validation, including a 30,000-patient study in Thailand that compared AI performance against human graders to support national policy integration.",
+      "takeaways": [
+        "**Core Model Performance:** The original 2016 model was trained on 128,000 retinal images and validated on two separate datasets totaling nearly 12,000 images.",
+        "**Deployment Scale:** Partners have completed over one million screenings across India, Thailand, and Australia, with a collective goal of reaching 6 million screenings over a 10-year period.",
+        "**Clinical Integration:** In Thailand, the model is deployed across more than 140 hospitals, with recent efforts focused on integrating the AI directly into nationwide Hospital Information Systems.",
+        "**Research Validation:** A 30,000-patient implementation study in Thailand validated the model by comparing AI results against human graders, with specialists reviewing all referrals and a 10% random sample of non-referrals.",
+        "**Operational Efficiency:** At Rajavithi Hospital, the AI-integrated workflow allows nurses to screen approximately 20 patients in 30 minutes."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -705,16 +855,17 @@
     "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "On December 1st we announced the preview of Claude Managed Agents for Amazon Bedrock . Amazon Bedrock customers can now build and run long-running autonomous agents, with AWS operating the service and processing the data. Teams that build agents write and run the agent loop, sandboxing infrastructure, and the session state management around them.\n\nClaude Managed Agents for Amazon Bedrock provides that loop and infrastructure as a managed service on AWS, with tools running in an environment you control, and with the AWS controls and services you already use. In this post, we explain what an agent is, show how Claude Managed Agents for Amazon Bedrock works and walk through setting up your first agent. What an agent is A single model call answers a single message.",
+      "tldr": "On December 1st, Anthropic and AWS announced the preview of Claude Managed Agents for Amazon Bedrock, a managed service designed to handle the orchestration of autonomous agents. While traditional agent implementations require developers to manually manage the agent loop—including session state, tool execution, and infrastructure sandboxing—this service offloads these responsibilities to AWS. The service is specifically tuned for Claude models and operates within the user's existing AWS account controls, ensuring that tool execution occurs in a customer-controlled environment.\n\nThe architecture functions by automating the iterative agent loop: the model receives a task, determines the necessary tool, executes that tool, and processes the result, repeating this cycle until the task is complete. By moving this logic to a managed service, developers no longer need to write custom code for session persistence or progress streaming. The service includes built-in prompt caching and allows users to steer or interrupt agents mid-execution, while AWS handles the underlying infrastructure and data processing.",
       "takeaways": [
-        "An agent works through a task in steps, using tools such as running a command, reading a file, or calling an API.",
-        "The model keeps no memory between calls, so each call sends the whole conversation so far: the task, every tool request, and every tool result.",
-        "The cycle the agent repeats until the task is done is called the agent loop, shown in Figure 1.",
-        "Figure 1: The agent loop Your application sends the Claude model a task."
+        "**Service Scope:** Claude Managed Agents for Amazon Bedrock automates the agent loop, session state management, and infrastructure orchestration for autonomous agents.",
+        "**Operational Control:** Tools executed by the agents run within the customer's own AWS environment, maintaining existing security and compliance controls.",
+        "**Core Features:** The service includes native support for prompt caching and provides mechanisms for users to interrupt or steer agents during task execution.",
+        "**Developer Benefit:** The service eliminates the need for teams to build and maintain custom code for model-to-tool communication, conversation history management, and progress streaming."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 3,
-      "generatedWith": "heuristic"
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -7589,8 +7740,8 @@
         "It would take some load off the grid whenever margins are tight.",
         "It could enable data centers to connect to the grid faster because it would reduce the amount of new power generation that must be built."
       ],
-      "impact": "High",
-      "readTimeMinutes": 8,
+      "impact": "Notable",
+      "readTimeMinutes": 3,
       "generatedWith": "heuristic"
     }
   },
@@ -10655,150 +10806,6 @@
       "readTimeMinutes": 2,
       "generatedWith": "gemini",
       "summaryVersion": 2
-    }
-  },
-  {
-    "id": "c1892ef1eaabffa5",
-    "canonicalUrl": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
-    "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
-    "publishedAt": "2026-12-08T19:40:46.000Z",
-    "fetchedAt": "2026-12-09T04:36:46.078Z",
-    "contentHash": "5ab4cd9a7c50840b",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "Emma Roth",
-    "contentSnippet": "The US Department of Justice claims a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia's powerful AI chips to China, as reported earlier by The Associated Press and The New York Times . The updated indictment, unsealed today, builds on a federal case against other individuals, including Super Micro cofounder Yih-Shyan \"Wally\" Liaw, accused of funneling chips to China in violation of US export laws. Federal prosecutors allege Shuwei \"Sam\" Shao helped Megaspeed procure servers with Nvidia GPUs while coordinating their shipments to China. Megaspeed is the Singapore-based company at the center of Nvidia CEO Jensen Huang's re … Read the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2303986855.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "The U.S. Department of Justice has unsealed a superseding indictment against Shuwei “Sam” Shao, alleging he conspired with Super Micro co-founder Yih-Shyan “Wally” Liaw and sales manager Ruei-Tsang “Steven” Chang to illegally divert Nvidia AI chips to China. The case centers on the Singapore-based firm Megaspeed, which prosecutors claim acted as a conduit for funneling U.S. server technology and high-end GPUs to Chinese entities, including those with direct ties to the Chinese military. This legal action expands upon a March indictment that already included Liaw, Chang, and contractor Ting-Wei “Willy” Sun, the latter of whom has already entered a guilty plea.\n\nThe investigation has intersected with a separate corporate governance crisis at Nvidia, involving CEO Jensen Huang. Following reports of personal affairs with employees and former Megaspeed executive Alice Huang—who is accused of being a Chinese spy—Jensen Huang briefly resigned before being reinstated by the Nvidia board. Despite Huang testifying to Congress that he believed Megaspeed had not diverted chips, the New York Times reports that Megaspeed executives maintained direct contact with China’s primary intelligence agency. U.S. Attorney for the Southern District of New York Jamie McDonald stated that the defendants specifically targeted the procurement of massive quantities of U.S. technology for restricted Chinese customers.",
-      "takeaways": [
-        "**Indictment Expansion:** The DOJ added Shuwei “Sam” Shao to an existing federal case involving Super Micro co-founder Yih-Shyan “Wally” Liaw and employee Ruei-Tsang “Steven” Chang.",
-        "**Guilty Plea:** Ting-Wei “Willy” Sun, a contractor previously indicted in March for his role in the chip smuggling scheme, has pleaded guilty.",
-        "**Corporate Scandal:** Nvidia CEO Jensen Huang faced congressional questioning regarding his personal ties to former Megaspeed executive Alice Huang and the company's alleged involvement in illegal exports.",
-        "**Intelligence Links:** Reports indicate that Megaspeed leadership maintained active communication channels with China’s top intelligence agency while procuring U.S. server hardware.",
-        "**Export Violations:** Prosecutors allege the defendants bypassed U.S. export controls to supply Nvidia GPUs to customers with documented ties to the Chinese military."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "64ff7288212de32d",
-    "canonicalUrl": "https://simonwillison.net/2026/Dec/8/anthropic/",
-    "title": "Quoting Anthropic",
-    "publishedAt": "2026-12-08T19:17:25.000Z",
-    "fetchedAt": "2026-12-08T19:58:20.378Z",
-    "contentHash": "250ab03c6c0e1409",
-    "sourceId": "simon-willison",
-    "sourceName": "Simon Willison AI",
-    "author": "Simon Willison AI",
-    "contentSnippet": "8th December 2026 Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.\n\n— Anthropic , Updates to our Usage Policy and cyber safeguards for cryptanalysis\n\nRecent articles A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 Code-driven AI illustrations are more useful than images from dedicated image models - 28th November 2026 Three LLM inflection points in twelve months - 24th November 2026 This is a quotation collected by Simon Willison, posted on 8th December 2026 .",
-    "category": "Ethics & Policy",
-    "lab": "Anthropic",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "On December 8, 2026, Anthropic updated its Usage Policy to explicitly prohibit using the Claude model family to develop novel or improved methods for breaking widely used cryptography, or for solving the underlying mathematical problems upon which cryptanalytic security relies.\n\nThis policy change represents a direct operational safeguard implemented by Anthropic regarding cyber safeguards and cryptanalysis. The restriction targets the automated generation of attacks against standard encryption schemes and cryptographic primitives, reflecting growing industry concerns over advanced AI capabilities in cybersecurity contexts.\n\nThe update was publicly documented and collected by Simon Willison on December 8, 2026, alongside other recent web and podcast analyses tracking AI inflection points and transcription tools.",
-      "takeaways": [
-        "**Policy Update Date:** Implemented on December 8, 2026, by Anthropic regarding cyber safeguards and cryptanalysis.",
-        "**Prohibited AI Use:** Developing novel or improved methods to break widely used cryptography using Claude.",
-        "**Mathematical Restriction:** Bans using Claude to solve the mathematical problems that cryptographic security relies on.",
-        "**Source Attribution:** Collected and published as a quotation by Simon Willison on December 8, 2026."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "8882e17e5281daf1",
-    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
-    "title": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
-    "publishedAt": "2026-12-08T19:17:05.000Z",
-    "fetchedAt": "2026-12-08T19:58:19.043Z",
-    "contentHash": "d5724db81269b9c6",
-    "sourceId": "aws-ml",
-    "sourceName": "AWS Machine Learning",
-    "author": "Brent Rabowsky",
-    "contentSnippet": "AI agents are most useful when they can act: run shell commands, write and run code, call APIs, and modify the systems they work on. The same abilities make them hard to trust. An agent that is wrong or compromised can read files it was not meant to see, send data to hosts it was not meant to reach, or grab a credential and use it elsewhere. Containing an agent means setting boundaries that hold even when the agent is actively trying to circumvent them. In October, we introduced Strands Box in developer preview: an open source sandbox that pairs operating-system containment with fine-grained policies. You write those policies in Dogwood , an open source governance language designed for agents and their tools. With Box, you control what an agent actually does, not only what it can reach. In early November, Strands Box came to Linux , bringing these capabilities to agents on Amazon Bedrock AgentCore runtime , Amazon Elastic Kubernetes Service (Amazon EKS) , and other Linux hosts. However, deploying to the cloud meant packaging Box yourself and creating and wiring up the AWS resources by hand. At re:Invent 2026 we announced a new capability for deploying Strands Box on AgentCore runtime with the AgentCore CLI . The result is defense in depth. Your agent runs inside a Box, inside its own runtime microVM. Its outbound traffic goes through an Amazon Bedrock AgentCore gateway , which injects credentials outside the microVM, so the agent does not hold the secrets for the tools it calls. On runtime, tool credentials stay in the AgentCore identity and gateway, not in the microVM. As another isolation layer, you can also place the agent in a virtual private cloud (VPC) with no route to the internet and other network limits. With a few AgentCore CLI commands, you create a project where the agent runs in a Box from the start and test it locally under the same Dogwood policy it will run with in production. Then you deploy it to AgentCore runtime, with the gateway, its targets, and the credentials set up for you. In this post, we will examine layered isolation concepts and how the new capabilities work. Then we will walk through the full journey, from creating an agent project in a private VPC, to running it in a Box on a laptop, to giving it a tool without handing it a token, to deploying it on AgentCore runtime. We will close by examining what each layer protects against",
-    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "summary": {
-      "tldr": "Strands has announced new deployment capabilities for its open-source Strands Box sandbox, now integrated with the Amazon Bedrock AgentCore runtime and accessible via the AgentCore CLI. Originally introduced in October as a developer preview, Strands Box provides OS-level containment paired with fine-grained governance policies written in the open-source Dogwood language. The integration allows developers to deploy AI agents that operate within a microVM, ensuring that agents cannot access unauthorized files, reach restricted hosts, or exfiltrate credentials.\n\nThe architecture utilizes a defense-in-depth approach where the agent runs inside a Box within a microVM, and all outbound traffic is routed through an Amazon Bedrock AgentCore gateway. This gateway handles credential injection, meaning the agent itself never holds the secrets for the tools it invokes. Further isolation is achieved by placing agents within a VPC with restricted network access. The AgentCore CLI streamlines the workflow by allowing developers to test agents locally under the same Dogwood policies used in production, then deploying the entire stack—including the gateway and target configurations—to the cloud.",
-      "takeaways": [
-        "**Core Technology:** Strands Box uses OS-level containment and the Dogwood governance language to restrict agent actions, including shell commands, code execution, and API calls.",
-        "**Credential Security:** The Amazon Bedrock AgentCore gateway performs credential injection, ensuring tool secrets remain outside the agent's microVM environment.",
-        "**Deployment Workflow:** The AgentCore CLI enables a unified development cycle, allowing local testing of agents in a Box before deploying to Amazon EKS or other Linux hosts on the AgentCore runtime.",
-        "**Network Isolation:** Agents can be deployed within a VPC with no internet route, providing an additional layer of network-level security alongside the microVM sandbox."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "18fdf5af8ce62240",
-    "canonicalUrl": "https://arxiv.org/abs/2612.13684v1",
-    "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
-    "publishedAt": "2026-12-08T18:56:50.000Z",
-    "fetchedAt": "2026-12-10T07:54:09.088Z",
-    "contentHash": "7035b7f06c961f91",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Jiaqi Li",
-    "contentSnippet": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks. Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections. EmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue. To our knowledge, it is the first public corpus for interaction models with asynchronous delegation. Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time. Across Full-Duplex-Bench v1.0, v1.5, and v3, $τ$-Voice, VoiceBench, and OpenAudioBench, AmphionLive-1.0-9B delivers low latency with natural turn-taking and leads evaluated open full-duplex models on tool use. We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI. The release is at https://github.com/AmphionTeam/AmphionLive and the live demo page is at https://amphionlive.github.io",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.13684",
-    "pdfUrl": "https://arxiv.org/pdf/2612.13684.pdf",
-    "summary": {
-      "tldr": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks. Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections.\n\nEmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue. To our knowledge, it is the first public corpus for interaction models with asynchronous delegation. Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time.",
-      "takeaways": [
-        "Across Full-Duplex-Bench v1.0, v1.5, and v3, $τ$-Voice, VoiceBench, and OpenAudioBench, AmphionLive-1.0-9B delivers low latency with natural turn-taking and leads evaluated open full-duplex models on tool use.",
-        "We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI.",
-        "The release is at https://github.com/AmphionTeam/AmphionLive and the live demo page is at https://amphionlive.github.io."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "1ba2fc18518384ed",
-    "canonicalUrl": "https://arxiv.org/abs/2612.13674v1",
-    "title": "ORBIT: Online Robust Battery-Aware Scheduling for Collaborative VLM Inference over Solar-Powered LEO Satellite Networks",
-    "publishedAt": "2026-12-08T18:53:55.000Z",
-    "fetchedAt": "2026-12-10T07:54:09.091Z",
-    "contentHash": "805400275398d019",
-    "sourceId": "arxiv-xai",
-    "sourceName": "arXiv xAI & Autonomous Systems",
-    "author": "Junfei Zhan",
-    "contentSnippet": "Future Low Earth Orbit (LEO) satellites will pro- cess imagery in orbit to deliver near-real-time analysis without downlinking raw data. Vision-language models (VLMs) provide broad visual recognition through large-scale image-text pretrain- ing, but their quality and resource costs vary across model scales. More capable VLMs often require larger memory footprints and may not fit on one satellite. Their collaborative execution must also contend with periodic eclipse, instantaneous power caps, and time-varying inter-satellite links. These coupled constraints re- quire a scheduler that coordinates split inference while preserving long-term operation. We propose ORBIT (Online Robust Battery- Aware Inference Scheduling on Two Timescales), which combines hardware profiling with online Lyapunov scheduling. Profiling identifies a compact set of deployable configurations, while the per-slot scheduler controls task admission, model tier, and serving mode from the current system state. For any strictly cycle-feasible quality target, ORBIT satisfies the per-source constraints with an O(1/V) secondary total-quality gap to the best cycle-level zero- deficit comparator and O(V) average virtual-queue backlog. The Lyapunov control weight V governs this trade-off. We further establish a disturbance-aware cycle-level recovery condition for queue stability across zero-harvest eclipse intervals. We calibrate all inference costs on a Jetson Orin NX using six VLMs from 2B to 7B parameters and evaluate ORBIT on real Starlink ephemeris traces. The results characterize its availability-quality trade-off across varied energy, load, and connectivity conditions. On the four-satellite mainline, ORBIT sustains the 7B split with 2.0% downtime and satisfies the 5% service-level agreement (SLA).",
-    "category": "Robotics & Hardware",
-    "lab": "SpaceX & xAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.13674",
-    "pdfUrl": "https://arxiv.org/pdf/2612.13674.pdf",
-    "summary": {
-      "tldr": "Future Low Earth Orbit (LEO) satellites will pro- cess imagery in orbit to deliver near-real-time analysis without downlinking raw data. Vision-language models (VLMs) provide broad visual recognition through large-scale image-text pretrain- ing, but their quality and resource costs vary across model scales. More capable VLMs often require larger memory footprints and may not fit on one satellite.\n\nTheir collaborative execution must also contend with periodic eclipse, instantaneous power caps, and time-varying inter-satellite links. These coupled constraints re- quire a scheduler that coordinates split inference while preserving long-term operation. We propose ORBIT (Online Robust Battery- Aware Inference Scheduling on Two Timescales), which combines hardware profiling with online Lyapunov scheduling.",
-      "takeaways": [
-        "Profiling identifies a compact set of deployable configurations, while the per-slot scheduler controls task admission, model tier, and serving mode from the current system state.",
-        "For any strictly cycle-feasible quality target, ORBIT satisfies the per-source constraints with an O(1/V) secondary total-quality gap to the best cycle-level zero- deficit comparator and O(V) average virtual-queue backlog.",
-        "The Lyapunov control weight V governs this trade-off.",
-        "We further establish a disturbance-aware cycle-level recovery condition for queue stability across zero-harvest eclipse intervals."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
     }
   }
 ]
