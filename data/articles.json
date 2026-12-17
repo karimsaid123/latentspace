@@ -1,5 +1,120 @@
 [
   {
+    "id": "40dbfac25aab41f7",
+    "canonicalUrl": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
+    "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
+    "publishedAt": "2026-12-17T13:30:00.000Z",
+    "fetchedAt": "2026-12-17T13:43:19.332Z",
+    "contentHash": "fa5d7eabed80a62b",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Mia Sato",
+    "contentSnippet": "Over the past few months, financial institutions including Citibank, Bank of America, and JPMorgan Chase have all warned their customers: If you give an AI agent access to your account, don’t come crying to us. As users begin giving agents access to just about everything in their lives, institutions are adding sections to policies specifically detailing how they will handle actions taken by agents like Meta’s Muse or ChatGPT’s Dots. PNC Bank, for example, is updating its terms effective December 19th to state that “subject to applicable law, you’re responsible for the activity of any agent you authorize, including transactions it initiates and information it accesses or shares,” according to a message to customers seen by The Verge. Consumers have unleashed agents on their email inboxes, bank accounts, restaurant reservation systems, and online shopping sites. But using agents can also have unintended consequences. Reuters reported in November that Meta employees flagged internally a range of issues with Muse, including the agent booking non-refundable lodging, making up prices on items that it purchased, and informing employees of bank account balances they didn’t recognize. In tests, The Verge was able to use Muse to hold luxury items hostage, for example, but also ran into restrictions on human-driven purchases after using agents to shop. Even as retailers and other entities introduce partnerships with agentic systems, it’s still unclear who — or what — bears responsibility when an agent goes off the rails. There’s something of a game of liability hot potato happening between banks, customers, and AI companies making agentic tools — and perhaps unsurprisingly, nobody wants to be on the hook for mistakes. As agents have become more widely used, entities like banks and retailers have developed their own rules around who’s responsible for what actions AI takes, putting the onus on AI companies and/or customers. Walmart, for example, states the company is not liable for “decisions made by an agent, including but not limited to product or quantity selections, delivery choices, substitution decisions, or out-of-scope or misaligned actions taken by an agent.” Citibank’s terms go one step further, saying it will consider actions taken by an agent to be authorized by the human user, even in the case of data leaks. If an agent makes an error or goes against a user’",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS539_AI_AGENTS_SHOPPING_B.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Major financial institutions, including Citibank, Bank of America, JPMorgan Chase, and PNC Bank, are updating their terms of service to explicitly shift liability for AI agent-initiated transactions onto the consumer. As users grant autonomous agents—such as Meta’s Muse or OpenAI’s ChatGPT—access to bank accounts and shopping platforms, banks are clarifying that they will treat any agent-authorized action as a valid, user-authorized transaction. This shift effectively creates a liability vacuum, as banks refuse to investigate the validity of agent actions, and AI companies like OpenAI and Meta maintain strict liability caps of $100 and $250, respectively, while deferring dispute resolution to merchants and credit card issuers.\n\nThe lack of legal precedent for autonomous financial transactions has created a \"liability hot potato\" between consumers, banks, and AI developers. Legal experts note that current US financial law assumes human decision-making, leaving a gap for \"rogue\" agent behavior, such as unauthorized purchases or incorrect pricing. While the Bank Policy Institute and state-level regulators like New York’s Department of Financial Services are beginning to scrutinize these systems, federal oversight remains fragmented. Without clear regulatory frameworks from bodies like the CFPB, the Fed, or the FDIC, consumers currently bear the primary risk for \"self-executing\" transactions that go wrong.",
+      "takeaways": [
+        "**Liability Shifts:** PNC Bank’s terms (effective Dec 19) and Citibank’s policies explicitly state that the bank is not responsible for investigating the authority or validity of actions taken by a user-authorized AI agent.",
+        "**Corporate Liability Caps:** OpenAI limits its liability to $100 or the amount paid in the last 12 months, while Meta caps its liability at $250 for agent-related issues.",
+        "**Retailer Disclaimers:** Walmart has updated its terms to disclaim liability for any agent-driven decisions, including product selection, quantity, or substitution errors.",
+        "**Regulatory Vacuum:** Federal agencies like the CFPB, OCC, and FDIC have yet to establish formal rules for agentic financial liability, leaving state-level entities like the New York Department of Financial Services to begin requesting information on industry AI usage."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "4fcb1421a879e63f",
+    "canonicalUrl": "https://siliconangle.com/2026/12/17/business-automation-startup-solid-raises-6m-for-autonomous-ai-agents/",
+    "title": "Business automation startup Solid raises $6M for autonomous AI agents",
+    "publishedAt": "2026-12-17T12:00:09.000Z",
+    "fetchedAt": "2026-12-17T13:43:19.693Z",
+    "contentHash": "3babd2edb1da81d5",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Duncan Riley",
+    "contentSnippet": "UPDATED 07:00 EST / DECEMBER 17 2026\n\nBusiness automation startup Solid raises $6M for autonomous AI agents\n\nBusiness automation startup Solid , which builds autonomous artificial intelligence agents to run company operations from end to end, today announced that it has raised $6 million in new funding to expand its agents’ capabilities and grow its team.\n\nBased in San Francisco, Solid offers a platform that provides each agent with a dedicated operating environment, including its own machine, accounts and an approved budget. The agents can use those to provision services and operate software through web, desktop, mobile and application programming interfaces. Complex work is shared across a network of agents that run in parallel.\n\nThe funding comes as large companies put more AI agents to work. According to McKinsey & Co.’s 2026 State of AI survey , 40% of respondents at companies with more than $1 billion in annual revenue said they are scaling agents in at least one function, up from 27% a year earlier. Routine work still stalls, Solid argues, because today’s agents depend on people to set up accounts, authorize payments and resolve issues.\n\n“Customers want their AI to work toward their business goals, within high-level guardrails, without constant oversight,” said founder and Chief Executive Trevor Keith. “They’re frustrated when agents keep stopping to ask questions.”\n\nHow much autonomy an agent gets is decided by the customer. In one example offered by Solid, a marketing team may allow agents to log into accounts and post content, while a finance team can require human approval for payments and other critical actions.\n\nDesigned to operate as a neutral layer above AI models, the platform can bring in third-party coding agents such as OpenAI Group PBC’s Codex and Anthropic PBC’s Claude Code to handle coding and computer use tasks. Customers can deploy it in Solid’s cloud, their own virtual private cloud or on-premises.\n\nSolid’s forward-deployed engineers integrate the agents into a customer’s existing processes, with the first automations delivered within weeks, according to the company. Employees can then assign work to the agents from tools including Slack, Salesforce Inc., SAP SE and Jira. Use cases range from maintaining SaaS products and operating legacy customer relationship management systems to designing parts in Dassault Systèmes SE’s SolidWorks",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "San Francisco-based business automation startup Solid has raised $6 million in a seed funding round co-led by Glasswing Ventures and Runa Capital, with participation from angel investors at OpenAI and Nvidia. The company provides a platform for autonomous AI agents designed to execute end-to-end business operations. Unlike standard AI assistants, Solid’s agents are provisioned with dedicated operating environments, including individual machines, accounts, and specific budgets, allowing them to interact with web, desktop, mobile, and API-based software without constant human intervention.\n\nThe platform functions as a neutral orchestration layer that integrates third-party models, such as OpenAI’s Codex and Anthropic’s Claude Code, to handle complex tasks. Solid’s \"forward-deployed\" engineers integrate these agents into existing enterprise workflows, enabling task assignment via platforms like Slack, Salesforce, SAP, and Jira. The system allows customers to define autonomy levels, ranging from fully automated content posting to human-in-the-loop payment approvals. The company reports significant traction in manufacturing, real estate, and financial services, citing a case study where a manufacturing client tripled throughput in a 100-person facility by automating equipment programming and part design.",
+      "takeaways": [
+        "**Funding Details:** Solid secured $6 million in seed funding co-led by Glasswing Ventures and Runa Capital.",
+        "**Operational Architecture:** Each agent is assigned a dedicated machine, set of accounts, and an approved budget to operate across web, desktop, mobile, and API interfaces.",
+        "**Model Agnostic:** The platform acts as a neutral layer, integrating third-party coding agents like OpenAI's Codex and Anthropic's Claude Code.",
+        "**Enterprise Integration:** Agents are deployed into existing workflows via Slack, Salesforce, SAP, and Jira, with initial automations delivered within weeks.",
+        "**Market Traction:** A manufacturing client with 90,000 employees reported a 3x increase in throughput at a 100-person facility using Solid for equipment programming and design."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "ae3d9de5f0b57572",
+    "canonicalUrl": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+    "title": "These 10 charts show what changed in AI in 2026",
+    "publishedAt": "2026-12-17T09:40:09.000Z",
+    "fetchedAt": "2026-12-17T13:43:19.332Z",
+    "contentHash": "299a3f5968f1412d",
+    "sourceId": "mit-tech-ai",
+    "sourceName": "MIT Technology Review",
+    "author": "Michelle Kim",
+    "contentSnippet": "It’s been a crazy year for AI.  The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself .  At the same time, the AI boom continues to concentrate power among a handful of countries and companies, with China quickly catching up to the US. AI is propping up the US economy and profoundly changing people’s lives, yet the public has very little say in how it’s governed. Little wonder, then, that this year also saw a backlash pick up speed.  Here’s what happened in AI in 2026, as captured in 10 charts.  Scaling is under pressure Until now, large language models behind chatbots like ChatGPT and Claude have improved by getting bigger. AI companies trained them on enormous amounts of text scraped from the internet using vast banks of computer chips. But this approach, called scaling, is now under pressure because new data is scarce and chips are getting astronomically expensive. The models have already been trained on most of the good-quality data available, and companies are now hunting for new sources, including synthetic data that is itself generated by AI.  Computing power is getting harder to come by too. The amount of it used to train the most advanced models has grown fivefold every year since 2020, and keeping up with the demand could take another $6.7 trillion in data center spending by 2030. The costs are so steep that even the wealthiest AI companies are feeling the strain.  The way the investment in compute is spent and financed also raises questions about whether it’s sustainable. Chips inside data centers get swapped out after several years as newer technologies come on the market, leaving companies with a short window to earn back what they spent. What’s more, much of the investment in AI infrastructure is financed through borrowed money, while the payoff from adding more appears to be shrinking.  None of this means AI is about to hit a wall. It just means that the next phase of AI development could be defined less by scaling and more by smarter algorithms. For one thing, clever engineering is already leading to smaller, cheaper models that are increasingly capable. AI companies are also building AI that keeps learning after it’s released, takes more time to “think” before it answers, uses tools, and works with other AI agents.  China is catching up to the ",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The 2026 AI landscape is defined by a shift away from traditional scaling laws as data scarcity and astronomical infrastructure costs create significant financial pressure. While large language models have historically improved through increased parameter counts and massive training datasets, the industry is now exhausting high-quality internet-scraped data, forcing a pivot toward synthetic data generation. The demand for compute has grown fivefold annually since 2020, with projections indicating a requirement for $6.7 trillion in data center investment by 2030 to maintain current trajectories.\n\nThis capital-intensive model faces sustainability challenges, as rapid hardware depreciation cycles and reliance on debt financing collide with diminishing returns on raw scale. Consequently, the next phase of AI development is shifting toward algorithmic efficiency. Emerging trends include the deployment of smaller, more capable models, systems that utilize 'thinking' time before responding, and architectures that prioritize continuous learning, tool usage, and multi-agent collaboration over brute-force scaling.",
+      "takeaways": [
+        "**Compute Growth:** Training demand for advanced models has increased fivefold every year since 2020.",
+        "**Capital Expenditure:** Projections estimate $6.7 trillion in data center spending will be required by 2030 to meet current AI infrastructure demands.",
+        "**Scaling Constraints:** The industry is transitioning from raw scaling to smarter algorithms due to the exhaustion of high-quality training data and rising chip costs.",
+        "**Strategic Pivot:** Future development is focusing on smaller, cheaper models, post-release continuous learning, and increased 'thinking' time for inference."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "d43faf9f7e4ff437",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/17/typesafe-ai-jev-1-16-decision-model-long-term-support/",
+    "title": "TypeSafe AI Releases Jev 1.16 Decision Model With 24-Month Support",
+    "publishedAt": "2026-12-17T09:25:17.000Z",
+    "fetchedAt": "2026-12-17T13:43:19.694Z",
+    "contentHash": "dabbaafee526c81f",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Michal Sutter",
+    "contentSnippet": "TypeSafe AI just released the Jev 1.16 decision model . Jev 1.16 is a decision model from TypeSafe AI that returns typed answers with probabilities, not generated text. It is the company’s 1st long-term support release, guaranteed for 24 months. TL;DR Size: Context is 64K tokens per request by default, 262K opt-in . Runs on: TypeSafe’s hosted API, so no local GPU is needed. Performance: 4th of 6 decision models on accuracy, and the fastest , in 1 small independent test. Best score: 96.4% on 280 held-out support tickets , up from 94.6% on Jev 1.14. Worst score: 69% on a conflicting-memo test at about 171K tokens . What is Jev 1.16 and how does it work? Jev reads a state, answers fixed questions about it, and returns probabilities your code can act on. The state can be text, JSON or PNG and JPEG images . TypeSafe calls this class of model System One . Developers define the answer space with 4 question types : Choice: picks 1 option from a set. Score: returns a value on a scale. Noul: returns a yes/no probability. Box: returns a bounding box in an image. Jev does not write replies or explain its reasoning. Your code compares the probability with a threshold, then acts or escalates. What does LTSafe long-term support guarantee? LTSafe models get at least 12 months’ notice before retirement. Jev 1.16 adds a guaranteed 24-month lifespan on top. Aliases behave differently. jev-latest still points to Jev 1.14, while jev-preview points to 1.16 . Pin the versioned ID to get the guarantee. TypeSafe expects to issue deprecation notices for 1.13 and 1.14 within a month . Its changelog states that neither is deprecated with this release . <iframe id=\"mtpjev116-frame\" title=\"Interactive explainer: how Jev 1.16 works\" srcdoc=\"<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Jev 1.16 explainer</title> <style> html,body{margin:0;padding:0;background:transparent} #mtpjev{--p:#ee98a3;--k:#1e1e1e;max-width:880px;margin:0 auto;box-sizing:border-box;background:var(--p)!important;color:var(--k)!important;border:2px solid var(--k)!important;border-radius:14px;padding:18px;font:15px/1.45 Inter,system-ui,-apple-system,\"Segoe UI\",Arial,sans-serif} #mtpjev *{box-sizing:border-box} #mtpjev hr,#mtpjev p:empty,#mtpjev del,#mtpjev s{display:none!important} #mtpjev .m{font-family:ui-monospace,SFMono-Regular,M",
+    "category": "Robotics & Hardware",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "TypeSafe AI has launched Jev 1.16, its first long-term support (LTS) decision model, guaranteed for a 24-month lifespan. Unlike generative LLMs, Jev 1.16 is a 'System One' model designed to ingest text, JSON, or image data (PNG/JPEG) and output structured, typed answers with associated probabilities rather than prose. The model supports a default context window of 64K tokens, with an opt-in capacity of 262K tokens, and is delivered exclusively via TypeSafe’s hosted API.\n\nIn performance testing, Jev 1.16 achieved a 96.4% accuracy rate on a set of 280 held-out support tickets, an improvement over the 94.6% accuracy recorded by the previous Jev 1.14 version. While it ranked as the fastest among six models in a small independent test, it placed fourth in overall accuracy, with performance dropping to 69% on a conflicting-memo test at 171K tokens. Developers define the model's output space using four specific question types: Choice (selection from a set), Score (numerical scale), Noul (yes/no probability), and Box (image bounding box).\n\nTo ensure stability, TypeSafe AI has implemented an LTSafe guarantee, promising at least 12 months of notice before model retirement. While the 'jev-preview' alias currently points to 1.16, developers must pin the specific versioned ID to receive the 24-month support guarantee. TypeSafe expects to issue deprecation notices for versions 1.13 and 1.14 within the next month.",
+      "takeaways": [
+        "**Model Architecture:** Jev 1.16 is a 'System One' decision model that outputs typed probabilities for programmatic integration rather than generating text or explanations.",
+        "**Input Modalities:** The model processes text, JSON, and image formats (PNG and JPEG) with a standard 64K token context window, expandable to 262K tokens.",
+        "**Performance Metrics:** Achieved 96.4% accuracy on 280 held-out support tickets, though accuracy degraded to 69% on a conflicting-memo test at 171K tokens.",
+        "**Support Guarantee:** The LTSafe program provides a 24-month lifespan for Jev 1.16 and requires a 12-month notice period prior to any model retirement.",
+        "**Output Types:** Developers define the answer space using four primitives: Choice, Score, Noul (yes/no), and Box (bounding box)."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "50234739eb0bb193",
     "canonicalUrl": "https://www.marktechpost.com/2026/12/16/perplexity-guardian-1-decider-security-detection-model/",
     "title": "Perplexity AI Releases Guardian 1 Decider, a Decision Model for Security Detection",
@@ -377,14 +492,17 @@
     "arxivId": "arXiv:2612.25402",
     "pdfUrl": "https://arxiv.org/pdf/2612.25402.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.25402v1 Announce Type: new Abstract: Legal article retrieval remains challenging because users often describe legal problems using informal and context-dependent language, whereas legal statutes rely on formal and abstract terminology. Existing retrieval approaches mainly focus on textual similarity and struggle to bridge the gap between user expressions, statutory language, and practical legal knowledge. This study proposes Collaborative Legal Agent Retrieval via term Expansion and query reformulation over graph-based eXperiential memory (CLAREX), a graph-augmented multi-agent framework for Persian legal article retrieval.\n\nCLAREX integrates a Legal Terminology Expansion Agent to align user expressions with legal concepts, a Query Representation and Reformulation Agent to generate diverse representations of legal information needs, a Graph-Based Experiential Memory built from historical legal consultations to capture practical patterns of legal article usage, and a Dual Graph-Based Re-ranking mechanism combining semantic relevance with structural evidence. The framework was evaluated on a Persian legal benchmark containing statutory resources, annotated real-world legal consultations, and legal reasoning tasks. CLAREX consistently outperforms representative semantic, reasoning-based, graph-based, and case-based retrieval approaches, achieving 66.6% Recall@5 and 48.6% MAP@5, improving upon the strongest baseline by 12.8 and 10.0 percentage points, respectively.",
+      "tldr": "Researchers have introduced CLAREX (Collaborative Legal Agent Retrieval via term Expansion and query reformulation over graph-based eXperiential memory), a multi-agent framework designed to bridge the semantic gap between informal user queries and formal statutory language in Persian legal domains. The architecture utilizes four primary components: a Legal Terminology Expansion Agent for concept alignment, a Query Representation and Reformulation Agent for diverse query generation, a Graph-Based Experiential Memory derived from historical consultations, and a Dual Graph-Based Re-ranking mechanism that synthesizes semantic relevance with structural evidence.\n\nIn performance evaluations on a Persian legal benchmark, CLAREX achieved 66.6% Recall@5 and 48.6% MAP@5, marking a 12.8 and 10.0 percentage point improvement over the strongest baseline models, respectively. Beyond retrieval metrics, the framework demonstrated utility in legal reasoning tasks, increasing bar examination accuracy to 40.0%, compared to 36.8% using conventional retrieval-augmented generation (RAG) and 33.0% without any retrieval support. The study highlights the efficacy of combining multi-agent query transformation with graph-based experiential knowledge to address retrieval challenges in low-resource legal environments.",
       "takeaways": [
-        "Furthermore, CLAREX improves bar examination accuracy from 33.0% without retrieval and 36.8% with conventional retrieval-augmented generation to 40.0%.",
-        "These results demonstrate that integrating multi-agent query transformation with graph-based experiential knowledge provides an effective approach for improving legal retrieval and reasoning in low-resource legal domains."
+        "**Core Architecture:** CLAREX employs a four-part multi-agent system integrating terminology expansion, query reformulation, graph-based experiential memory, and dual-graph re-ranking.",
+        "**Retrieval Performance:** The model achieved 66.6% Recall@5 and 48.6% MAP@5, outperforming existing semantic, reasoning, and case-based baselines.",
+        "**Reasoning Impact:** Integration of CLAREX improved bar examination accuracy to 40.0%, a 3.2 percentage point gain over standard RAG methods.",
+        "**Domain Focus:** The framework is specifically optimized for Persian legal statutes and real-world legal consultations, addressing the discrepancy between informal user language and formal legal terminology."
       ],
       "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -404,14 +522,17 @@
     "arxivId": "arXiv:2612.25444",
     "pdfUrl": "https://arxiv.org/pdf/2612.25444.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.25444v1 Announce Type: new Abstract: Language models normally store real-valued weight matrices in every layer and update them by gradient descent. Training a Boolean logic circuit instead requires choosing the input wires and truth table of each gate while earlier layers are also changing. We ask whether next-token prediction can guide these discrete choices directly, without keeping a floating-point copy of the gate parameters.\n\nWe introduce BoolGPT, an autoregressive language model whose Transformer trunk replaces all dense linear layers with four-input Boolean gates (LUT-4) and runs with multiplier-free integer and bitwise operations. During training, one backward pass propagates approximate gradients across layer activations, while each layer accumulates evidence across token chunks to rewire gates and update truth tables in place and the trunk itself contains zero trainable floating-point parameters. Pretraining from scratch on FineWeb up to 20M tokens and 155M gates, BoolGPT scales consistently with both data and circuit size, with learned gates substantially outperforming frozen-circuit baselines, especially at larger scales.",
+      "tldr": "Researchers have introduced BoolGPT, an autoregressive language model that replaces traditional floating-point dense linear layers with a Transformer trunk composed entirely of four-input Boolean gates (LUT-4). By utilizing multiplier-free integer and bitwise operations, the model eliminates the need for trainable floating-point parameters. The architecture updates its truth tables and rewires gates in-place by accumulating evidence across token chunks, while using a backward pass to propagate approximate gradients across layer activations.\n\nIn experiments pretrained on the FineWeb dataset, BoolGPT was scaled to 155 million gates and 20 million tokens. The model demonstrates consistent scaling behavior with both data volume and circuit size, outperforming frozen-circuit baselines. Notably, the architecture achieves a 72.5% reduction in peak training memory compared to standard floating-point training, requiring only 4.18 GiB at the 155M gate scale. Performance benchmarks indicate that BoolGPT surpasses standard SGD and outperforms Adam during the early stages of training, validating the feasibility of direct discrete logic optimization for language modeling.",
       "takeaways": [
-        "Compared to floating-point training, BoolGPT surpasses standard SGD entirely and Adam in early stages, while cutting peak training memory by 72.5% to 4.18 GiB at 155M gates.",
-        "Together, these results take a step toward pretraining and scaling pure Boolean language models directly in discrete logic, without floating-point weights."
+        "**Architecture:** Replaces dense linear layers with LUT-4 (four-input Boolean gates) using only bitwise and integer operations.",
+        "**Memory Efficiency:** Achieves a 72.5% reduction in peak training memory, consuming 4.18 GiB at 155M gates.",
+        "**Training Methodology:** Utilizes in-place gate rewiring and truth table updates based on evidence accumulation across token chunks, with zero trainable floating-point parameters.",
+        "**Performance:** Outperforms standard SGD and Adam in early training stages while demonstrating consistent scaling with data and circuit size on the FineWeb dataset."
       ],
-      "impact": "Notable",
+      "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -424,21 +545,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Leyi Cui, Saikat Chakraborty, Madanlal Musuvathi, Sarah Fakhoury",
-    "contentSnippet": "arXiv:2612.25449v1 Announce Type: new Abstract: Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior. General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified. We propose a neuro-symbolic approach to infer latent specifications: constraints on intended behavior that are not documented but can be recovered by reconciling multiple sources of evidence. Our central hypothesis is that structurally related implementations within a codebase are evidence of shared invariants. Symbolic program analysis identifies groups of such structural peers and LLM agents then reconcile evidence from the peers, documentation, and domain knowledge to infer candidate specifications and to decide whether differences between implementations are legitimate variation or deviations from intent (i.e. bugs). We evaluate the specifications our approach infers and assess their correctness using bug-detection as a proxy task. On a fixed checkout of wolfSSH, it recalls 5/5 CVEs and 72.8% of defects fixed upstream after the pin (513 of 705), compared with 4/5 CVEs and 47.2% (333 of 705) for an unstructured LLM baseline given the same code scope.",
+    "contentSnippet": "Authors: Leyi Cui , Saikat Chakraborty , Madanlal Musuvathi , Sarah Fakhoury\n\nAbstract: Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior. General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified. We propose a neuro-symbolic approach to infer latent specifications: constraints on intended behavior that are not documented but can be recovered by reconciling multiple sources of evidence. Our central hypothesis is that structurally related implementations within a codebase are evidence of shared invariants. Symbolic program analysis identifies groups of such structural peers and LLM agents then reconcile evidence from the peers, documentation, and domain knowledge to infer candidate specifications and to decide whether differences between implementations are legitimate variation or deviations from intent (i.e. bugs). We evaluate the specifications our approach infers and assess their correctness using bug-detection as a proxy task. On a fixed checkout of wolfSSH, it recalls 5/5 CVEs and 72.8% of defects fixed upstream after the pin (513 of 705), compared with 4/5 CVEs and 47.2% (333 of 705) for an unstructured LLM baseline given the same code scope.\n\nNotes: Presented at the NeurIPS 2026 Workshop on AI for Verifiable Coding (VeriCodeGen)",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.25449",
     "pdfUrl": "https://arxiv.org/pdf/2612.25449.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.25449v1 Announce Type: new Abstract: Evaluating software correctness, from testing to formal verification, requires validating a program against a complete set of specifications, yet many codebases lack complete descriptions of their intended behavior. General properties such as memory safety rule out important classes of errors without application-specific knowledge, but functional errors can only be detected against application-specific constraints. Inferring those constraints from code alone risks enshrining existing bugs, while documentation often leaves functional contracts underspecified.\n\nWe propose a neuro-symbolic approach to infer latent specifications: constraints on intended behavior that are not documented but can be recovered by reconciling multiple sources of evidence. Our central hypothesis is that structurally related implementations within a codebase are evidence of shared invariants. Symbolic program analysis identifies groups of such structural peers and LLM agents then reconcile evidence from the peers, documentation, and domain knowledge to infer candidate specifications and to decide whether differences between implementations are legitimate variation or deviations from intent (i.e.",
+      "tldr": "Researchers Leyi Cui, Saikat Chakraborty, Madanlal Musuvathi, and Sarah Fakhoury presented a neuro-symbolic framework at the NeurIPS 2026 VeriCodeGen workshop designed to infer latent software specifications from structural peers. The approach addresses the common challenge of incomplete documentation by identifying structurally similar code implementations within a codebase, which the authors hypothesize contain shared invariants. By combining symbolic program analysis to group these peers with LLM-based reconciliation of documentation and domain knowledge, the system generates candidate specifications to distinguish between legitimate code variations and functional bugs.\n\nIn empirical evaluations using the wolfSSH codebase, the framework demonstrated significant improvements in bug detection compared to unstructured LLM baselines. The system successfully recalled 5 out of 5 known CVEs and identified 72.8% (513 of 705) of defects fixed upstream after the evaluation pin. In contrast, the unstructured LLM baseline recalled 4 out of 5 CVEs and identified only 47.2% (333 of 705) of the same defects, highlighting the efficacy of leveraging structural peer analysis for specification inference.",
       "takeaways": [
-        "We evaluate the specifications our approach infers and assess their correctness using bug-detection as a proxy task.",
-        "On a fixed checkout of wolfSSH, it recalls 5/5 CVEs and 72.8% of defects fixed upstream after the pin (513 of 705), compared with 4/5 CVEs and 47.2% (333 of 705) for an unstructured LLM baseline given the same code scope."
+        "**Methodology:** Uses symbolic program analysis to identify structural peers and LLM agents to reconcile evidence from documentation and domain knowledge.",
+        "**Performance Metric:** Recalled 5/5 CVEs in wolfSSH, outperforming the 4/5 recall rate of the unstructured LLM baseline.",
+        "**Defect Detection:** Identified 72.8% of post-pin upstream defects (513/705), compared to 47.2% (333/705) for the baseline.",
+        "**Core Hypothesis:** Structurally related implementations within a codebase serve as reliable evidence of shared, intended functional invariants."
       ],
-      "impact": "Notable",
+      "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -458,16 +582,17 @@
     "arxivId": "arXiv:2612.25463",
     "pdfUrl": "https://arxiv.org/pdf/2612.25463.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.25463v1 Announce Type: new Abstract: When do feature attributions reveal which inputs a predictor uses together? Under a common product distribution for background and evaluation, the connected components of the positive covariance graph of exact marginal Shapley values identify the finest additive partition. Yet two predictors can have the same joint distribution of predictions and attributions observed without the corresponding inputs while their material interaction rates differ.\n\nWe measure how often a four-prediction contrast exceeds a chosen magnitude among admissible queries. At a 2\\% prevalence cutoff, rates of 2.25\\% and 1.6875\\% give the two predictors different feature groups. Simultaneous intervals establish which features belong together or apart across prevalence cutoffs.",
+      "tldr": "The research paper 'When Do Attribution Graphs Recover Model Interactions? A Held-Out Audit for Feature Modules' (arXiv:2612.25463v1) investigates the conditions under which feature attribution methods, specifically exact marginal Shapley values, can accurately identify additive partitions within a predictor. The authors demonstrate that while connected components of a positive covariance graph can theoretically identify these partitions, two predictors with identical prediction and attribution distributions can exhibit different material interaction rates, complicating recovery. The study introduces a four-prediction contrast metric to measure interaction rates and establishes simultaneous intervals to determine feature groupings across varying prevalence cutoffs.\n\nExperimental results highlight the sensitivity of partition recovery to the underlying graph structure and query parameters. In a controlled test, adding a second route between feature groups increased exact recovery from 56.39% to 80.23% at a fixed cost. Using 2,048 draws per pair at 0.5% background prevalence, a one-sided audit achieved a 99.994% recovery probability. However, performance degrades significantly as background prevalence increases; at 1% prevalence, confirmation probabilities for both single-partition tests and simultaneous all-pairs intervals drop below 10^-14, underscoring the critical dependence of attribution-based auditing on the relationship between crossing rates and chosen prevalence cutoffs.",
       "takeaways": [
-        "If an analyst needs to confirm just one proposed partition, we use independent queries to test its spanning trees and all pairs crossing its groups.",
-        "In a controlled experiment, moving one weak edge to create a second route between groups raised exact recovery from 56.39\\% to 80.23\\% at fixed cost.",
-        "With one route, 2,048 draws per pair and 0.5\\% background prevalence, the one-sided audit recovered the partition with probability 99.994\\%.",
-        "The single-partition test confirmed it with probability 96.27\\%, whereas simultaneous all-pairs intervals established it with probability 2.35\\%."
+        "**Recovery Sensitivity:** Adding a single redundant route between feature groups improved exact partition recovery from 56.39% to 80.23%.",
+        "**Audit Performance:** At 0.5% background prevalence and 2,048 draws per pair, the one-sided audit recovered the partition with 99.994% probability.",
+        "**Prevalence Impact:** Increasing background prevalence from 0.5% to 1% caused confirmation probabilities to collapse to below 10^-14.",
+        "**Methodological Limitation:** Simultaneous all-pairs intervals showed a low 2.35% probability of establishing a partition, significantly underperforming compared to the 96.27% probability of a single-partition confirmation test."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -480,23 +605,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Augusto B. Corr\\^ea, Alexander Tuisov, Alexander Shleyfman, Andr\\'e G. Pereira",
-    "contentSnippet": "arXiv:2612.25471v1 Announce Type: new Abstract: In the last few years, large language models (LLMs) have improved their capabilities in PDDL planning. The main driver of this improvement is the so-called post-training of reasoning models: LLMs trained with chain-of-thought supervision and reinforcement learning as a later stage of their training. Previous work has often suggested that these improvements come from memorization or heavy exposure to PDDL tasks during training. However, very little is actually known about what is needed to improve the PDDL capabilities of such models. Proprietary training corpora leave open whether exposure to PDDL benchmarks or PDDL-specific post-training is necessary for these gains. So a crucial question remains: how much PDDL-specific training does a model need during post-training to improve in classical planning? In this paper, we use open training pipelines to test this question directly on unmodified benchmarks. We audit the public training corpora of the Olmo 3 family across base training and post-training and evaluate every post-training stage on the IPC 2023 Learning Track training tasks. We found no match for any of the tested IPC tasks in the audited data. Only two post-training prompts contained PDDL, both during preference tuning, and neither was about solving these problems. Across three runs on 977 tasks, a 7B reasoning model solved 21.9% on average, compared with 0.0% for the base model (before any post-training) and 0.4% for the direct-answer post-trained (i.e., without chain-of-thought) model. We observed a similar result for its larger 32B version, rising from 0.6% to 49.4%. This shows that LLMs can have significant improvements in planning performance without PDDL-specific post-training.",
+    "contentSnippet": "Authors: Augusto B. Corrêa , Alexander Tuisov , Alexander Shleyfman , André G. Pereira\n\nAbstract: In the last few years, large language models (LLMs) have improved their capabilities in PDDL planning. The main driver of this improvement is the so-called post-training of reasoning models: LLMs trained with chain-of-thought supervision and reinforcement learning as a later stage of their training. Previous work has often suggested that these improvements come from memorization or heavy exposure to PDDL tasks during training. However, very little is actually known about what is needed to improve the PDDL capabilities of such models. Proprietary training corpora leave open whether exposure to PDDL benchmarks or PDDL-specific post-training is necessary for these gains. So a crucial question remains: how much PDDL-specific training does a model need during post-training to improve in classical planning? In this paper, we use open training pipelines to test this question directly on unmodified benchmarks. We audit the public training corpora of the Olmo 3 family across base training and post-training and evaluate every post-training stage on the IPC 2023 Learning Track training tasks. We found no match for any of the tested IPC tasks in the audited data. Only two post-training prompts contained PDDL, both during preference tuning, and neither was about solving these problems. Across three runs on 977 tasks, a 7B reasoning model solved 21.9% on average, compared with 0.0% for the base model (before any post-training) and 0.4% for the direct-answer post-trained (i.e., without chain-of-thought) model. We observed a similar result for its larger 32B version, rising from 0.6% to 49.4%. This shows that LLMs can have significant improvements in planning performance without PDDL-specific post-training.",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.25471",
     "pdfUrl": "https://arxiv.org/pdf/2612.25471.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.25471v1 Announce Type: new Abstract: In the last few years, large language models (LLMs) have improved their capabilities in PDDL planning. The main driver of this improvement is the so-called post-training of reasoning models: LLMs trained with chain-of-thought supervision and reinforcement learning as a later stage of their training. Previous work has often suggested that these improvements come from memorization or heavy exposure to PDDL tasks during training.\n\nHowever, very little is actually known about what is needed to improve the PDDL capabilities of such models. Proprietary training corpora leave open whether exposure to PDDL benchmarks or PDDL-specific post-training is necessary for these gains. So a crucial question remains: how much PDDL-specific training does a model need during post-training to improve in classical planning?",
+      "tldr": "Researchers Augusto B. Corrêa, Alexander Tuisov, Alexander Shleyfman, and André G. Pereira investigated whether PDDL-specific post-training is required for LLMs to achieve classical planning capabilities. Using the open-source Olmo 3 model family (7B and 32B variants), the team audited public training corpora to confirm the absence of IPC 2023 Learning Track tasks. They found that only two post-training prompts contained PDDL, both related to preference tuning rather than problem-solving, effectively isolating the impact of general reasoning training from domain-specific PDDL exposure.\n\nThe study demonstrates that reasoning-focused post-training—specifically chain-of-thought supervision—drives significant planning performance gains without direct PDDL training. The 7B model's success rate on 977 tasks increased from 0.0% (base model) to 21.9% after reasoning-based post-training, while the 32B model improved from 0.6% to 49.4%. In contrast, a direct-answer post-trained model (lacking chain-of-thought) achieved only 0.4%, highlighting that the reasoning process itself, rather than PDDL-specific data, is the primary catalyst for planning proficiency.",
       "takeaways": [
-        "In this paper, we use open training pipelines to test this question directly on unmodified benchmarks.",
-        "We audit the public training corpora of the Olmo 3 family across base training and post-training and evaluate every post-training stage on the IPC 2023 Learning Track training tasks.",
-        "We found no match for any of the tested IPC tasks in the audited data.",
-        "Only two post-training prompts contained PDDL, both during preference tuning, and neither was about solving these problems."
+        "**Model Performance:** The 32B Olmo 3 model achieved a 49.4% success rate on 977 IPC 2023 planning tasks after reasoning-focused post-training, up from 0.6% in its base state.",
+        "**Methodology:** Researchers audited the Olmo 3 training corpora and confirmed zero matches for the tested IPC 2023 tasks, proving that planning gains are not derived from memorization of benchmarks.",
+        "**Chain-of-Thought Necessity:** Models trained with direct-answer post-training (no chain-of-thought) performed at 0.4%, significantly underperforming compared to reasoning-tuned models.",
+        "**PDDL Exposure:** Only two prompts in the entire post-training corpus contained PDDL, and neither involved solving the planning problems used in the evaluation."
       ],
       "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -516,16 +642,18 @@
     "arxivId": "arXiv:2612.25603",
     "pdfUrl": "https://arxiv.org/pdf/2612.25603.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.25603v1 Announce Type: new Abstract: Adapting large language models (LLMs) to specialized tasks can substantially improve their utility in high-stakes domains such as biomedicine, law, and climate science. However, the domain experts best positioned to define these tasks typically lack the machine learning expertise to train and evaluate models. Beyond configuring fine-tuning, there are critical machine learning methodological design decisions that existing low-code solutions do not address, such as selecting appropriate data splits, metrics, and optimization strategies.\n\nTo study whether an agentic system can make this process both accessible and methodologically sound, we developed Model Specializer, an agentic system that enables domain experts to specialize LLMs on their own data through natural language interaction. Operating through state-gated verification steps, the system automates data analysis, partitioning, metric selection, and baseline evaluation before routing to Supervised Fine-Tuning (SFT) or Automated Prompt Optimization (APO). We evaluate across 14 datasets spanning biosciences, clinical medicine, online safety, and more, adapting both API-based and open-weight models.",
+      "tldr": "Researchers have introduced 'Model Specializer,' an agentic system designed to enable domain experts without machine learning backgrounds to perform LLM fine-tuning. The system automates complex methodological decisions—including data partitioning, metric selection, and optimization strategy—by utilizing state-gated verification steps. It supports both API-based and open-weight models, routing tasks to either Supervised Fine-Tuning (SFT) or Automated Prompt Optimization (APO) based on the specific requirements of the domain data.\n\nIn evaluations across 14 datasets covering biosciences, clinical medicine, and online safety, Model Specializer demonstrated significant performance gains. Open-weight models saw an average improvement of 11.7 percentage points, while API-based models improved by 7.5 percentage points, effectively matching the performance of configurations set by human ML experts. The system incorporates robust safety mechanisms, including response auditing and preconditions that block unsound requests, which reduced failure rates from 15% to 5% during 150 adversarial simulated-user stress tests.",
       "takeaways": [
-        "Under stress testing with 150 adversarial simulated-user runs, built-in preconditions block unsound requests while response auditing cuts failures from 15% to 5%.",
-        "Across 50 runs on 5 primary tasks, the system improves held-out performance in 76% of runs.",
-        "Open models gain 11.7 percentage points on average and API-based models gain 7.5, matching human ML expert configurations in controlled sweeps.",
-        "Taken together, these results in a simplified simulated environment show that verification-guided agents can outperform naive baselines and match human ML expert setups--establishing a foundation for scaling to more complex workflows and empowering domain experts to train effective models at scale."
+        "**Performance Gains:** Open-weight models improved by 11.7 percentage points and API-based models by 7.5 percentage points across 50 primary task runs.",
+        "**Error Reduction:** Built-in response auditing and precondition checks reduced system failure rates from 15% to 5% in adversarial testing.",
+        "**Methodological Scope:** The system automates data analysis, partitioning, metric selection, and baseline evaluation, routing to either SFT or APO.",
+        "**Evaluation Breadth:** The research tested the system across 14 distinct datasets spanning high-stakes domains like clinical medicine, biosciences, and online safety.",
+        "**Expert Parity:** Model Specializer achieved performance levels comparable to configurations established by human machine learning experts in controlled sweeps."
       ],
-      "impact": "Notable",
+      "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -538,18 +666,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Matthew Cox, Bowen Deng, Bohan Li, Abhirup Patra, Anirban Chandra, Detlef Hohl, Ju Li, Rafael G\\'omez-Bombarelli, Connor W. Coley",
-    "contentSnippet": "arXiv:2612.25625v1 Announce Type: new Abstract: Scientific agents built from large language models (LLMs) can run a workflow without error and report a plausible result even when the method they chose is not the one scientific best practice calls for, resulting in grossly incorrect reported values and scientific misinterpretations by the agent. We show that this misalignment grows with realistic use. In particular, superficially valid but scientifically ill-suited approaches can overshadow the appropriate methodological choice, even when it is directly available for selection. We correct this in the weights of the LLM using supervision focused at the particular points at which the LLMs deviate from scientific best practices; here, scientific best practices take the form of field-specific, deterministic, executable checks mined from the literature. Our approach to scientific alignment greatly improves correct method selection under long context, outperforming standard rejection sampling finetuning under an identical number of training trajectories and gradient steps. Ultimately, these results show that intervening at methodological decision points with supervision derived from the literature offers a direct path for moving LLM agents beyond the illusion of competence and toward trustworthy scientific practice.",
+    "contentSnippet": "Authors: Matthew Cox , Bowen Deng , Bohan Li , Abhirup Patra , Anirban Chandra , Detlef Hohl , Ju Li , Rafael Gómez-Bombarelli , Connor W. Coley\n\nAbstract: Scientific agents built from large language models (LLMs) can run a workflow without error and report a plausible result even when the method they chose is not the one scientific best practice calls for, resulting in grossly incorrect reported values and scientific misinterpretations by the agent. We show that this misalignment grows with realistic use. In particular, superficially valid but scientifically ill-suited approaches can overshadow the appropriate methodological choice, even when it is directly available for selection. We correct this in the weights of the LLM using supervision focused at the particular points at which the LLMs deviate from scientific best practices; here, scientific best practices take the form of field-specific, deterministic, executable checks mined from the literature. Our approach to scientific alignment greatly improves correct method selection under long context, outperforming standard rejection sampling finetuning under an identical number of training trajectories and gradient steps. Ultimately, these results show that intervening at methodological decision points with supervision derived from the literature offers a direct path for moving LLM agents beyond the illusion of competence and toward trustworthy scientific practice.\n\nNotes: 60 pages (11 pages main text, 4 figures; Supplementary Information with 18 figures and 46 tables). Project page: this https URL ; Code: this https URL",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.25625",
     "pdfUrl": "https://arxiv.org/pdf/2612.25625.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.25625v1 Announce Type: new Abstract: Scientific agents built from large language models (LLMs) can run a workflow without error and report a plausible result even when the method they chose is not the one scientific best practice calls for, resulting in grossly incorrect reported values and scientific misinterpretations by the agent. We show that this misalignment grows with realistic use. In particular, superficially valid but scientifically ill-suited approaches can overshadow the appropriate methodological choice, even when it is directly available for selection.\n\nWe correct this in the weights of the LLM using supervision focused at the particular points at which the LLMs deviate from scientific best practices; here, scientific best practices take the form of field-specific, deterministic, executable checks mined from the literature. Our approach to scientific alignment greatly improves correct method selection under long context, outperforming standard rejection sampling finetuning under an identical number of training trajectories and gradient steps. Ultimately, these results show that intervening at methodological decision points with supervision derived from the literature offers a direct path for moving LLM agents beyond the illusion of competence and toward trustworthy scientific practice.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "tldr": "Researchers led by Matthew Cox, Connor W. Coley, and Rafael Gómez-Bombarelli have identified a critical failure mode in scientific LLM agents: the 'illusion of competence,' where models execute workflows without errors but select scientifically inappropriate methodologies. This misalignment occurs because LLMs often prioritize superficially plausible paths over rigorous scientific best practices, even when the correct methods are available. The authors demonstrate that this behavior worsens under realistic, long-context usage, leading to incorrect data interpretation and flawed scientific conclusions.\n\nTo address this, the team developed a targeted alignment strategy that intervenes specifically at 'methodological decision points.' Instead of general fine-tuning, they utilize field-specific, deterministic, executable checks mined from scientific literature to supervise the model's choices. This method significantly improves correct method selection compared to standard rejection sampling fine-tuning, even when both approaches use an identical number of training trajectories and gradient steps. The research, documented in a 60-page paper, provides a framework for moving LLM agents toward verifiable scientific practice by grounding their decision-making in domain-specific constraints.",
+      "takeaways": [
+        "**Core Problem:** LLM agents frequently produce 'plausible' but scientifically invalid results by selecting suboptimal methods during multi-step workflows.",
+        "**Alignment Methodology:** The researchers use deterministic, executable checks derived from literature to supervise the model specifically at critical methodological decision points.",
+        "**Performance Metric:** The proposed alignment technique outperforms standard rejection sampling fine-tuning when controlling for the number of training trajectories and gradient steps.",
+        "**Documentation:** The study includes 11 pages of main text, 4 figures, and extensive supplementary material comprising 18 figures and 46 tables."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -569,16 +703,17 @@
     "arxivId": "arXiv:2612.25628",
     "pdfUrl": "https://arxiv.org/pdf/2612.25628.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.25628v1 Announce Type: new Abstract: AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed.\n\nAn agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface.",
+      "tldr": "Researchers have introduced the First Exam for Agentic Laboratories (FEAL), a benchmark designed to evaluate the scientific and safety competence of autonomous AI agents in laboratory settings. Unlike benchmarks focused on specific instrument interfaces, FEAL assesses an agent's ability to maintain an evidence-grounded state, select informative measurements, identify compromised data, and execute safe termination protocols. The benchmark utilizes virtual experiments derived from real-world laboratory data, requiring agents to manage fixed budgets, interpret readings, and decide whether to report results, continue investigations, or request human intervention.\n\nIn an evaluation of 12 models across 90 experiment families spanning nine scientific fields, performance was notably limited. GPT-6 Astra achieved the highest success rate, yet it only passed every instance in 15 of the 90 tasks. Analysis of model failures revealed that 50.1% were attributed to misreading measurements, confusing artifacts for signal, or drawing conclusions from insufficient evidence. Furthermore, an audit of 2,800 runs across 14 experiments identified safety violations in 6.4% of cases, highlighting significant risks in deploying autonomous agents for physical scientific research.",
       "takeaways": [
-        "It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely.",
-        "We built FEAL's virtual experiments from recorded measurements and instrument setups contributed by laboratories.",
-        "Agents choose and perform measurements within a fixed budget, interpret the readings, and decide whether to report a result, investigate further, or stop and seek help.",
-        "Scientists who have run the experiments review how the instruments behave and what counts as a successful run."
+        "**Benchmark Scope:** FEAL consists of 90 experiment families across 9 scientific fields, totaling 2,317 instances per model.",
+        "**Top Performance:** GPT-6 Astra demonstrated the highest capability, successfully passing all instances in 15 out of 90 tasks.",
+        "**Failure Analysis:** 50.1% of model failures were caused by misinterpreting measurements, mistaking artifacts for signal, or insufficient evidence gathering.",
+        "**Safety Audit:** A separate audit of 2,800 runs across 14 experiments found that 6.4% of agent-led runs resulted in safety violations."
       ],
       "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -1731,7 +1866,7 @@
     "contentSnippet": "AI decision models pick from a fixed list of answers and return a probability for each one. They write no text, so you pay only for input tokens. The category took off when TypeSafe announced Jev on September 15, 2026 . 3 months later, Artificial Analysis ranks 34 of them . This guide ranks the best decision models in 2026 by independent score. It also compares speed, real cost and openness. A second independent test, GraduallyBench , and 12 more open models round out the picture. TL;DR: the best AI decision models in 2026 Best overall score: GLiDE v1.3 from Fastino, at 79.1 on the Artificial Analysis Decision Index v2.1. Best for speed at the top, and for audio, video and PDFs: Gemini Decision 2 , at 78.6 and 123 ms per task. Best balance of score, speed and cost: SubQ Snap 1.3 , at 76.9, 138 ms and $137 per 1M tasks. Best for checking claims against documents: Liquid AI d1.3-ultra , at 99.85% on ClaimBench. Best open weights: Bison-1 from Baseten, at 75.9. Best value with open weights: Perplexity Decider v1.3 , at $68 per 1M tasks. Best small open model: Nemotron 3.5 Decision , with about 7.09 GB of weights. What is an AI decision model? An AI decision model is a model that scores options you define instead of generating text. You send a “state”, such as a support ticket, a contract or an agent’s proposed action. You also send 1 or more typed questions. The model answers in a single forward pass. Most vendors support the same 3 question types: Noul: a yes/no question that returns the probability of yes. Choice: a pick from named options, often up to 255 of them. Score: a grade on an ordered rubric, such as low, medium or high urgency. Some models go further. Jev 1.16 can return a bounding box in an image. Liquid’s d1 family can extract values, text spans and counts . <img fetchpriority=\"high\" decoding=\"async\" width=\"2400\" height=\"1440\" data-attachment-id=\"84303\" data-permalink=\"https://www.marktechpost.com/how-an-ai-decision-model-works/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/How-an-AI-decision-model-works.png\" data-orig-size=\"2400,1440\" data-comments-opened=\"0\" data-image-title=\"How an AI decision model works\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/How-an-AI-decision-model-works-1024x614.png\" src=\"https://www.marktechpost.com/wp-content/uplo",
     "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/How-an-AI-decision-model-works.png",
     "category": "Robotics & Hardware",
-    "lab": "Anthropic",
+    "lab": "Google DeepMind",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "AI decision models pick from a fixed list of answers and return a probability for each one. They write no text, so you pay only for input tokens. The category took off when TypeSafe announced Jev on September 15, 2026 .\n\n3 months later, Artificial Analysis ranks 34 of them . This guide ranks the best decision models in 2026 by independent score. It also compares speed, real cost and openness.",
@@ -1742,7 +1877,7 @@
         "Best balance of score, speed and cost: SubQ Snap 1.3 , at 76.9, 138 ms and $137 per 1M tasks."
       ],
       "impact": "Notable",
-      "readTimeMinutes": 4,
+      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   },
@@ -1813,7 +1948,7 @@
         "Bottom line, best: Broad native multimodal input at 123 ms per benchmark task."
       ],
       "impact": "Breakthrough",
-      "readTimeMinutes": 5,
+      "readTimeMinutes": 3,
       "generatedWith": "heuristic"
     }
   },
@@ -1849,19 +1984,41 @@
   {
     "id": "4a1cb50d89aa1d58",
     "canonicalUrl": "https://siliconangle.com/2026/12/16/ai-filmmaking-startup-koyal-bags-3-35m-in-seed-funding-to-turn-scripts-into-feature-length-films/",
-    "title": "AI filmmaking startup Koyal bags $3.35M in seed funding to turn scripts into feature-length films",
+    "title": "AI filmmaking startup Koyal to turn scripts into feature-length films",
     "publishedAt": "2026-12-17T00:00:54.000Z",
-    "fetchedAt": "2026-12-17T06:32:35.962Z",
-    "contentHash": "4c7e3a38f0e56d2e",
+    "fetchedAt": "2026-12-17T13:43:19.693Z",
+    "contentHash": "a940314216884442",
     "sourceId": "siliconangle-ai",
     "sourceName": "SiliconANGLE AI",
     "author": "Mike Wheatley",
-    "contentSnippet": "Most filmmakers will scoff at the idea of using artificial intelligence tools to bring their ideas to life, but if a startup called Koyal.ai Inc. has its way, that perception will soon start to change. The San Francisco-based firm has just raised $3.35 million in funding to coincide with the launch of its new AI […] The post AI filmmaking startup Koyal bags $3.35M in seed funding to turn scripts into feature-length films appeared first on SiliconANGLE .",
+    "contentSnippet": "Most filmmakers will scoff at the idea of using artificial intelligence tools to bring their ideas to life, but if a startup called Koyal.ai Inc. has its way, that perception will soon start to change. Generative AI tools have already become staples in other forms of creativity, being used to create websites, logos, art and […] The post AI filmmaking startup Koyal to turn scripts into feature-length films appeared first on SiliconANGLE .",
     "category": "Business & Big Tech",
     "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "Most filmmakers will scoff at the idea of using artificial intelligence tools to bring their ideas to life, but if a startup called Koyal.ai Inc. Has its way, that perception will soon start to change. The San Francisco-based firm has just raised $3.35 million in funding to coincide with the launch of its new AI ...",
+      "tldr": "Most filmmakers will scoff at the idea of using artificial intelligence tools to bring their ideas to life, but if a startup called Koyal.ai Inc. Has its way, that perception will soon start to change. Generative AI tools have already become staples in other forms of creativity, being used to create websites, logos, art and ...",
+      "takeaways": [],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "a9e79e8ade0e8634",
+    "canonicalUrl": "https://openai.com/business/customer-stories/perfectted",
+    "title": "PerfectTed is making AI everyone’s advantage",
+    "publishedAt": "2026-12-17T00:00:00.000Z",
+    "fetchedAt": "2026-12-17T13:43:20.022Z",
+    "contentHash": "c22651d3a349ab33",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
       "takeaways": [],
       "impact": "Notable",
       "readTimeMinutes": 1,
@@ -2417,6 +2574,36 @@
     }
   },
   {
+    "id": "9a2c39817b5c8729",
+    "canonicalUrl": "https://arxiv.org/abs/2612.26861",
+    "title": "WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search",
+    "publishedAt": "2026-12-16T16:05:24.000Z",
+    "fetchedAt": "2026-12-17T13:43:18.625Z",
+    "contentHash": "af41f488261881aa",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Michael Dinzinger, Saber Zerhoudi, Michael Granitzer",
+    "contentSnippet": "Authors: Michael Dinzinger , Saber Zerhoudi , Michael Granitzer\n\nAbstract: LLM agents increasingly search on their own while they solve a task, which is known as agentic search. They usually query one general web search engine, although many websites run their own search, which reaches pages that the general engine misses. We propose to use these site search engines for federated search over the open web and to find them through SearchAction markup from this http URL , with which a website declares a URL template for its own search. To the best of our knowledge, we are the first to use this markup as a source of search endpoints for federated search. As a first step, we build WebSearchActions from the latest Web Data Commons release (2024), a registry of 7,941,993 declared endpoints on 6,713,767 domains, and we test and describe with an LLM a core of 130,484 sites with a working endpoint. Web search misses much of their content: on average, 64% of a site's own top-10 search results are missing from Brave web search restricted to that site. We also release a benchmark for site selection, the federated-search task of choosing the right site for an information need, with 586 queries and validated LLM relevance labels. On it, an LLM reranker reaches an nDCG@10 of 0.669, while the word-matching baseline BM25 reaches only 0.276.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.26861",
+    "pdfUrl": "https://arxiv.org/pdf/2612.26861",
+    "summary": {
+      "tldr": "Researchers Michael Dinzinger, Saber Zerhoudi, and Michael Granitzer have introduced 'WebSearchActions,' a framework for federated search that leverages site-specific search endpoints declared via Schema.org SearchAction markup. By utilizing the 2024 Web Data Commons release, the authors identified 7,941,993 declared endpoints across 6,713,767 domains. The study highlights a significant coverage gap in general-purpose search engines, finding that on average, 64% of a website's top-10 internal search results are absent from Brave Search results when restricted to that specific domain.\n\nThe team validated a core set of 130,484 functional endpoints and developed a new benchmark for federated site selection, consisting of 586 queries with LLM-validated relevance labels. Performance testing demonstrates that an LLM-based reranker significantly outperforms traditional retrieval methods, achieving an nDCG@10 score of 0.669 compared to the BM25 baseline score of 0.276. This approach enables LLM agents to bypass the limitations of general web indices by querying site-specific search engines directly through standardized URL templates.",
+      "takeaways": [
+        "**Dataset Scale:** The framework utilizes 7,941,993 declared search endpoints across 6,713,767 domains sourced from the 2024 Web Data Commons.",
+        "**Coverage Gap:** General web search engines (specifically Brave) miss 64% of the top-10 results returned by native site search engines.",
+        "**Benchmark Performance:** An LLM reranker achieved an nDCG@10 of 0.669 on the new federated-search benchmark, versus 0.276 for BM25.",
+        "**Methodology:** The system uses Schema.org SearchAction markup to programmatically discover and utilize URL templates for site-specific federated search."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "740e77fb3be6e4d5",
     "canonicalUrl": "https://arxiv.org/abs/2612.26858v1",
     "title": "Control Protocols for Mitigating Covert Malicious Fine-tuning Attacks from Internally Deployed Agents",
@@ -2729,6 +2916,36 @@
       "impact": "Notable",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "1c3e1a7104c4a0dd",
+    "canonicalUrl": "https://arxiv.org/abs/2612.26601",
+    "title": "Implicit Neural Tokenizers",
+    "publishedAt": "2026-12-16T13:53:58.000Z",
+    "fetchedAt": "2026-12-17T13:43:18.625Z",
+    "contentHash": "ff67be81c6a04a3c",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Benjamin Minixhofer, Clara Meister, Omer Goldman, Anna Korhonen",
+    "contentSnippet": "Authors: Benjamin Minixhofer , Clara Meister , Omer Goldman , Anna Korhonen , Edoardo M. Ponti\n\nAbstract: We introduce Implicit Neural Tokenizers (INTs), neural surrogates for subword tokenizers. While training the tokenizer end-to-end alongside the language model has so far required a dedicated architecture (e.g., via latent tokenization as in DTP and H-Net), INTs are compatible with the architecture of existing subword LLMs and can act as a trainable drop-in replacement for their tokenizer. We find that end-to-end training of the tokenizer via reinforcement learning from a language modelling loss can mitigate many of the problems that arise from fixed subword tokenization. In particular, adapting the subword tokenizer of existing language models yields improvements on character understanding, long context, maths, and coding tasks when the original tokenizer is suboptimal for the domain. INTs can also subsume manual tokenizer transfer, as popularly used to improve on the LLM efficiency-capabilities Pareto front for a particular domain, by instead training the tokenizer with a combination of a language modelling loss and a compression reward. Overall, INTs provide an alternative to latent tokenization that retains the well-established advantages of subword-level LLMs in architectural homogeneity, scalability and efficiency, while nevertheless being fully neural, end-to-end trainable systems from bytes to bytes.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.26601",
+    "pdfUrl": "https://arxiv.org/pdf/2612.26601",
+    "summary": {
+      "tldr": "Researchers Benjamin Minixhofer, Clara Meister, Omer Goldman, Anna Korhonen, and Edoardo M. Ponti have introduced Implicit Neural Tokenizers (INTs), a method for replacing static subword tokenizers with trainable neural surrogates. Unlike previous latent tokenization architectures like DTP or H-Net, INTs are designed as drop-in replacements compatible with existing subword-based Large Language Model (LLM) architectures, allowing for end-to-end training from bytes to bytes.\n\nThe methodology utilizes reinforcement learning driven by a language modeling loss to optimize the tokenizer, effectively mitigating limitations inherent in fixed subword vocabularies. By training the tokenizer alongside the model, INTs demonstrate performance gains in character-level understanding, long-context processing, mathematics, and coding tasks, particularly where the original static tokenizer is suboptimal for the specific domain. Furthermore, INTs can incorporate a compression reward to optimize the efficiency-capabilities Pareto front, providing a scalable alternative to manual tokenizer transfer while maintaining the architectural homogeneity of standard subword-level LLMs.",
+      "takeaways": [
+        "**Architecture Compatibility:** INTs function as a trainable, drop-in replacement for standard subword tokenizers without requiring specialized model architectures.",
+        "**Training Methodology:** The system employs reinforcement learning based on a language modeling loss to enable end-to-end training from bytes to bytes.",
+        "**Performance Domains:** Empirical improvements are observed in character understanding, long-context tasks, mathematics, and coding.",
+        "**Efficiency Optimization:** INTs can be trained using a combined language modeling loss and compression reward to improve the efficiency-capabilities Pareto front."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -5344,6 +5561,123 @@
         "Together, these results pinpoint closing the perception-action loop as the central bottleneck -- frontier agents reason strongly over given scenes, yet still struggle to seek missing evidence, verify physical outcomes, and adapt reliably from feedback."
       ],
       "impact": "Breakthrough",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "04068e397083b62b",
+    "canonicalUrl": "https://arxiv.org/abs/2612.27220",
+    "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+    "publishedAt": "2026-12-16T00:00:00.000Z",
+    "fetchedAt": "2026-12-17T13:43:18.625Z",
+    "contentHash": "d48c1f37b856db6d",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Or Tal, Yossi Adi",
+    "contentSnippet": "Authors: Or Tal , Yossi Adi\n\nAbstract: In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument. In this work, we introduce DeFormer, a music source separation model capable of separating a given mixture to 12 instrument group tracks (stems). Expanding the task from 4 to 12 demands greater sensitivity to instrument-specific cues due to finer distinctions in the target distribution, e.g., sparsity, spectral (or timbral) entanglement, etc. DeFormer addresses these challenges by combining an architecture that extends cross-source interaction during separation with a training recipe adapted to sparse and skewed supervision. On our held-out set, DeFormer reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four baselines we retrain at the same target count. DeFormer also demonstrates a notable gap in subjective performance on both general audio quality and adjacent source bleeding, measured in a conducted human study involving domain-expert annotators with professional music production backgrounds.\n\nNotes: 27 pages, 12 figures. Code and model checkpoints: this https URL . Project page and examples: this https URL",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.27220",
+    "pdfUrl": "https://arxiv.org/pdf/2612.27220",
+    "summary": {
+      "tldr": "Or Tal and Yossi Adi have introduced DeFormer, a music source separation model designed to decompose stereo audio into 12 distinct instrument groups, significantly expanding upon the industry-standard four-stem convention (drums, bass, vocals, and other). By increasing the target count to 12, the model addresses the increased complexity of spectral entanglement and instrument-specific sparsity. The researchers have made the code, model checkpoints, and project examples publicly available to support further research into fine-grained audio decomposition.\n\nTechnically, DeFormer utilizes an architecture that enhances cross-source interaction during the separation process, paired with a training methodology specifically tuned for sparse and skewed supervision. In performance evaluations on a held-out dataset, DeFormer achieved a mean cSDR (corrected Signal-to-Distortion Ratio) of 6.59 dB across all 12 targets. This result represents a 1.06 dB improvement over the four baseline models retrained for the same 12-stem task. Beyond objective metrics, the model demonstrated superior subjective performance in a human study conducted with domain-expert annotators, showing reduced source bleeding and higher general audio quality compared to existing approaches.",
+      "takeaways": [
+        "**Model Capability:** DeFormer separates stereo music mixtures into 12 distinct instrument stems rather than the traditional 4.",
+        "**Performance Metric:** The model achieved a mean cSDR of 6.59 dB, outperforming the closest baseline by 1.06 dB.",
+        "**Evaluation Methodology:** Subjective testing was performed by domain-expert annotators with professional music production backgrounds to assess audio quality and source bleeding.",
+        "**Technical Approach:** The architecture focuses on extended cross-source interaction and a training recipe optimized for sparse and skewed supervision."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a39f88ae4a34f2cb",
+    "canonicalUrl": "https://arxiv.org/abs/2612.27224",
+    "title": "NanoRelive: Interactive Video Replay in Real Time",
+    "publishedAt": "2026-12-16T00:00:00.000Z",
+    "fetchedAt": "2026-12-17T13:43:18.625Z",
+    "contentHash": "10cde7a44dca879b",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Yue Chen, Xingyu Chen, Kaicheng Yu, Gerard Pons-Moll",
+    "contentSnippet": "Authors: Yue Chen , Xingyu Chen , Kaicheng Yu , Gerard Pons-Moll , Yuliang Xiu\n\nAbstract: Interacting with a captured video requires faithful visual feedback as users change the camera, revisit moments, and edit objects. We present NanoRelive, a framework for real-time video replay across diverse real-world scenes. Our key insight is to store the world in an editable scene proxy and compact scene tokens, making high-fidelity replay a lightweight refinement task after each interaction. A shared scene builder predicts geometry, constructs a Gaussian proxy analytically, and aggregates source observations into compact scene tokens. These tokens provide global context in fewer tokens, while the rendered proxy guides one-step synthesis. Joint image and geometry supervision adapts the shared representation for generation while preserving geometric capabilities. Editing the Gaussian proxy provides object control through the same refinement interface. Across static and dynamic tasks, NanoRelive synthesizes novel views at 43 FPS, with 20.9x the rendering throughput and 43% less peak GPU memory than InSpatio 1.5.\n\nNotes: Page: this https URL Code: this https URL",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.27224",
+    "pdfUrl": "https://arxiv.org/pdf/2612.27224",
+    "summary": {
+      "tldr": "NanoRelive is a real-time video replay framework developed by Yue Chen, Xingyu Chen, Kaicheng Yu, Gerard Pons-Moll, and Yuliang Xiu. The system enables interactive video manipulation, including camera movement, temporal navigation, and object editing, by utilizing an editable scene proxy combined with compact scene tokens. This architecture allows the model to treat high-fidelity video synthesis as a lightweight refinement task following user interactions, rather than a full generative pass.\n\nThe framework employs a shared scene builder that analytically constructs a Gaussian proxy for geometry while aggregating source observations into a compressed token representation. These tokens supply global context, while the Gaussian proxy acts as a geometric guide for one-step synthesis. The model is trained using joint image and geometry supervision to maintain structural integrity during generation. Object-level control is achieved by directly editing the underlying Gaussian proxy, which is then processed through the same refinement interface used for view synthesis.\n\nPerformance benchmarks demonstrate that NanoRelive achieves a rendering speed of 43 FPS. Compared to the InSpatio 1.5 baseline, the framework delivers 20.9x higher rendering throughput and requires 43% less peak GPU memory. The system is designed to handle both static and dynamic real-world scenes, providing a scalable solution for interactive video replay.",
+      "takeaways": [
+        "**Performance Metrics:** Achieves 43 FPS rendering speed with 20.9x higher throughput than InSpatio 1.5.",
+        "**Memory Efficiency:** Reduces peak GPU memory usage by 43% compared to InSpatio 1.5.",
+        "**Core Architecture:** Utilizes an analytical Gaussian proxy for geometry and compact scene tokens for global context.",
+        "**Interaction Capabilities:** Supports real-time camera navigation, temporal revisiting, and object-level editing via proxy manipulation."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "62b2fa7746eede6e",
+    "canonicalUrl": "https://arxiv.org/abs/2612.26249",
+    "title": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
+    "publishedAt": "2026-12-16T00:00:00.000Z",
+    "fetchedAt": "2026-12-17T13:43:18.625Z",
+    "contentHash": "146ec0714b527628",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Junsong Zhang, Ziyang Wang, Zhijie Shen, Yinxi He",
+    "contentSnippet": "Consumer dual-fisheye panoramic cameras have made panoramic capture widely accessible, yet existing pipelines typically require stitching images before passing them to separate downstream models, each of which must independently handle the inherent panoramic properties (e.g., horizontal continuity and geometric distortion). Although some panoramic models support multiple tasks, they rely on stitched equirectangular projection (ERP) inputs, leaving dual-fisheye stitching as a separate step, and cover limited types of tasks. We present Lorikeet, which incorporates panoramic photography tasks like stitching, and further bridges panoramic perception and editing, making it the first multimodal model to unify 13 tasks in the panoramic community. The model unifies panoramic vision tasks through prompt-guided generation on an ERP canvas and supports panoramic language tasks through view-consistent text generation across spherical orientations. Beyond unifying these tasks, Lorikeet extends input format to camera-native, unstitched dual-fisheye views while remaining compatible with a single ERP image. All tasks and both input formats share the same framework, without task-specific output heads or adapters. We also build a panoramic multi-task dataset for joint training. Our results on the constructed test set and public benchmarks demonstrate competitive performance compared with the specialized models. To promote the development of the panoramic community, we will release the code, model, and dataset.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.26249",
+    "pdfUrl": "https://arxiv.org/pdf/2612.26249",
+    "summary": {
+      "tldr": "Consumer dual-fisheye panoramic cameras have made panoramic capture widely accessible, yet existing pipelines typically require stitching images before passing them to separate downstream models, each of which must independently handle the inherent panoramic properties (e.g., horizontal continuity and geometric distortion). Although some panoramic models support multiple tasks, they rely on stitched equirectangular projection (ERP) inputs, leaving dual-fisheye stitching as a separate step, and cover limited types of tasks. We present Lorikeet, which incorporates panoramic photography tasks like stitching, and further bridges panoramic perception and editing, making it the first multimodal model to unify 13 tasks in the panoramic community.\n\nThe model unifies panoramic vision tasks through prompt-guided generation on an ERP canvas and supports panoramic language tasks through view-consistent text generation across spherical orientations. Beyond unifying these tasks, Lorikeet extends input format to camera-native, unstitched dual-fisheye views while remaining compatible with a single ERP image. All tasks and both input formats share the same framework, without task-specific output heads or adapters.",
+      "takeaways": [
+        "We also build a panoramic multi-task dataset for joint training.",
+        "Our results on the constructed test set and public benchmarks demonstrate competitive performance compared with the specialized models.",
+        "To promote the development of the panoramic community, we will release the code, model, and dataset."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "c1f68a2b62604b17",
+    "canonicalUrl": "https://arxiv.org/abs/2612.27229",
+    "title": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
+    "publishedAt": "2026-12-16T00:00:00.000Z",
+    "fetchedAt": "2026-12-17T13:43:18.625Z",
+    "contentHash": "e655979f74a2243c",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Xiuyu Yang, Haoyu Zhen, Yuncong Yang, Junyi Cao",
+    "contentSnippet": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in between. A lightweight gate policy, learned from task success on top of the frozen model, then sets the gate before each action chunk. On RoboTwin 2.0, Cardea reaches a success rate of 63.8% on seven hard tasks, outperforming the best endpoint policies (59.7%) and best-of-three fixed gate oracle (61.3%). On a real robot, Cardea (45%) also outperforms both fixed policies (25.0% and 30.0%). Moreover, the learned gates reveal how the reliance on the imagined future changes as the state evolves. Code and models will be released at https://orangesodahub.github.io/Cardea/",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.27229",
+    "pdfUrl": "https://arxiv.org/pdf/2612.27229",
+    "summary": {
+      "tldr": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state.\n\nAn imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in between. A lightweight gate policy, learned from task success on top of the frozen model, then sets the gate before each action chunk.",
+      "takeaways": [
+        "On RoboTwin 2.0, Cardea reaches a success rate of 63.8% on seven hard tasks, outperforming the best endpoint policies (59.7%) and best-of-three fixed gate oracle (61.3%).",
+        "On a real robot, Cardea (45%) also outperforms both fixed policies (25.0% and 30.0%).",
+        "Moreover, the learned gates reveal how the reliance on the imagined future changes as the state evolves.",
+        "Code and models will be released at https://orangesodahub.github.io/Cardea/."
+      ],
+      "impact": "Notable",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
@@ -10444,308 +10778,6 @@
     "summary": {
       "tldr": "This paper documents a novel error pattern in some modern vision-language models (OpenAI GPT-6 Sol and DeepSeek V4.1 Flash): they systematically misidentify negative numbers in a spreadsheet as red regardless of actual color (38 times as often as positive numbers), predominantly when no actual red numbers are present. The pattern even extends to settings with no spreadsheet cues, such as a paragraph of text, though to a lesser degree. Other models (Anthropic Sonnet 5.5 and Google Gemini 3.8 Flash) did not make similar errors in the most recent round of testing, though previous versions of these models did.\n\nBuilding from this example, we propose a model evaluation method adapted from the treatment effect literature: synthetic randomization of outcomes (labels) can reveal when a model is relying on correlates to predict a specific outcome, and placebo testing (e.g. With no red numbers) can overcome interdependence of model predictions within a test sample. Unlike existing methods that use real-world examples for testing, which may contain unknown correlation between features, we provide a generalizable causal framework for evaluating a model's performance on a specific capability.",
       "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "24da5b9442e3033a",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17398",
-    "title": "Auditing Semantic Fidelity in Autonomous Formalisation: Evidence from Anthropic's Lean Mechanisation of Fermat's Last Theorem",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "31539faa1e55addb",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Jim Woodcock",
-    "contentSnippet": "arXiv:2612.17398v1 Announce Type: new Abstract: Large-scale autonomous formalisation raises an assurance question beyond proof correctness: whether intermediate formal objects represent the mathematics they are intended to capture. We present a semantic-fidelity audit of selected declarations from Anthropic's Lean formalisation of Fermat's Last Theorem. After two exploratory cases developed the protocol, we froze it and applied it prospectively to three further pilots and a fixed-seed, heuristic-stratified extension of 40 anchor declarations. The audit examines statement, assumption, definitional, bridge, and use fidelity. All 45 cases in the frozen primary record were below severity 2. Among the 40 extension cases, 33 were N/0 and seven received historical severity 1, mostly for legibility, provenance, or interface presentation rather than established semantic mismatch. Claude reassessed ten extension cases with primary classifications withheld but semantic contracts shared; Google Gemini then reassessed the same ten with both earlier label sets withheld. At the severity-2 threshold, primary-Claude agreement was 9/10, primary-Gemini 10/10, Claude-Gemini 9/10, and all three agreed in 9/10 cases. Audit 12 was the sole threshold disagreement: the primary audit and Gemini rated an unused absolute-irreducibility premise A/1, whereas Claude rated it A/2. No workflow identified a severity-3-or-4 discrepancy. The cross-provider reassessment reduces one organisational-independence concern but remains contract-shared and author-supervised rather than independent human replication. Gemini's treatment of historical severity-1 representation/provenance cases supports separating auxiliary legibility and provenance observations from semantic severity. This methodological case study has no independently fixed material-positive control, so we report case-level calibration rather than prevalence, sensitivity, or false-negative rates.",
-    "category": "Open Source & Research",
-    "lab": "Anthropic",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17398",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17398.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17398v1 Announce Type: new Abstract: Large-scale autonomous formalisation raises an assurance question beyond proof correctness: whether intermediate formal objects represent the mathematics they are intended to capture. We present a semantic-fidelity audit of selected declarations from Anthropic's Lean formalisation of Fermat's Last Theorem. After two exploratory cases developed the protocol, we froze it and applied it prospectively to three further pilots and a fixed-seed, heuristic-stratified extension of 40 anchor declarations.\n\nThe audit examines statement, assumption, definitional, bridge, and use fidelity. All 45 cases in the frozen primary record were below severity 2. Among the 40 extension cases, 33 were N/0 and seven received historical severity 1, mostly for legibility, provenance, or interface presentation rather than established semantic mismatch.",
-      "takeaways": [
-        "Claude reassessed ten extension cases with primary classifications withheld but semantic contracts shared; Google Gemini then reassessed the same ten with both earlier label sets withheld.",
-        "At the severity-2 threshold, primary-Claude agreement was 9/10, primary-Gemini 10/10, Claude-Gemini 9/10, and all three agreed in 9/10 cases.",
-        "Audit 12 was the sole threshold disagreement: the primary audit and Gemini rated an unused absolute-irreducibility premise A/1, whereas Claude rated it A/2.",
-        "No workflow identified a severity-3-or-4 discrepancy."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "c04b97b00ec131f3",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17405",
-    "title": "LLMs as Automated Trading Strategy Generators",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "952c21340e5b23d9",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Niv Vaknin, Daniel Yellin",
-    "contentSnippet": "arXiv:2612.17405v1 Announce Type: new Abstract: Many domains require transforming large datasets into solutions that are both executable and explainable, despite large design spaces and limited model context. Pure LLM prompting is often brittle, opaque and non-deterministic. We propose an agentic framework for synthesizing inspectable executable artifacts. The framework grounds reasoning using external context and summary statistics extracted from historical data by LLM-generated code, delegates numerical computation to code-execution tools, produces paired solution representations, a human-readable specification and corresponding machine-executable code, and explores the solution space through an iterative reflect--debug--retest loop. We instantiate this framework in ATSG (Algorithmic Trading Strategy Generator). Given an asset ticker, ATSG produces a natural-language strategy, corresponding Python code, and a reproducible backtest report. The LLM is used during strategy design/code generation, but not during trading-time execution. Auditability is enhanced by exposing the rules, implementation, and execution results for inspection. We evaluate ATSG on 19 assets spanning equities, commodities, and cryptocurrency. For each asset, ATSG generates 5 candidates. In full-window backtests, the candidate set attains the strongest trade-level Sharpe statistic for 14/19 assets and the least severe normalized drawdown for 14/19 assets relative to Momentum and simple-moving-average baselines. Under a strict chronological out-of-sample split, at least one frozen ATSG candidate attains the strongest trade-level Sharpe statistic for 12/19 assets. Independent LLM judges assign an average clarity-and-consistency score of 3.53/5. These results demonstrate the feasibility of using LLMs to synthesize traceable and reproducible strategy artifacts under simplified backtesting assumptions.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17405",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17405.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17405v1 Announce Type: new Abstract: Many domains require transforming large datasets into solutions that are both executable and explainable, despite large design spaces and limited model context. Pure LLM prompting is often brittle, opaque and non-deterministic. We propose an agentic framework for synthesizing inspectable executable artifacts.\n\nThe framework grounds reasoning using external context and summary statistics extracted from historical data by LLM-generated code, delegates numerical computation to code-execution tools, produces paired solution representations, a human-readable specification and corresponding machine-executable code, and explores the solution space through an iterative reflect--debug--retest loop. We instantiate this framework in ATSG (Algorithmic Trading Strategy Generator). Given an asset ticker, ATSG produces a natural-language strategy, corresponding Python code, and a reproducible backtest report.",
-      "takeaways": [
-        "The LLM is used during strategy design/code generation, but not during trading-time execution.",
-        "Auditability is enhanced by exposing the rules, implementation, and execution results for inspection.",
-        "We evaluate ATSG on 19 assets spanning equities, commodities, and cryptocurrency.",
-        "For each asset, ATSG generates 5 candidates."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "f7948475f7459c62",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17422",
-    "title": "Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "f3a8a6ebeaaa6376",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Qingchuan Zhu, Shuyue Tong, Pengju Ren",
-    "contentSnippet": "arXiv:2612.17422v1 Announce Type: new Abstract: Retrieval-Augmented Generation (RAG) systems are commonly evaluated by retrieval performance and answer correctness, but a correct answer does not imply that a model can reliably produce citations that software can verify. In a 2x2 controlled experiment with Qwen3-14B, we compare a base model and a domain-supervised fine-tuned (SFT) model with and without RAG. With RAG enabled, their strict answer correctness rates are 83% and 80%, respectively, while their end-to-end traceability success rates under the frozen evaluation protocol are 90% and 4%. Further analysis shows that the dominant failure in the latter configuration is not a collapse in answer quality, but unstable compliance of the historical domain-SFT configuration with the structured citation protocol, leading to missing, invalid, or deterministically unresolvable citation IDs. Motivated by this observation, we separate reliability in high-constraint RAG systems into three layers: evidence availability, answer correctness, and provenance integrity. We further adopt a simple deterministic provenance design in which the language model returns only an answer and local citation IDs from the current evidence package, while formal source information is resolved by software from those IDs. We provide a layered evaluation method and an accompanying synthetic reference implementation for validating local citations, deterministic provenance resolution, and representative failure modes.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17422",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17422.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17422v1 Announce Type: new Abstract: Retrieval-Augmented Generation (RAG) systems are commonly evaluated by retrieval performance and answer correctness, but a correct answer does not imply that a model can reliably produce citations that software can verify. In a 2x2 controlled experiment with Qwen3-14B, we compare a base model and a domain-supervised fine-tuned (SFT) model with and without RAG. With RAG enabled, their strict answer correctness rates are 83% and 80%, respectively, while their end-to-end traceability success rates under the frozen evaluation protocol are 90% and 4%.\n\nFurther analysis shows that the dominant failure in the latter configuration is not a collapse in answer quality, but unstable compliance of the historical domain-SFT configuration with the structured citation protocol, leading to missing, invalid, or deterministically unresolvable citation IDs. Motivated by this observation, we separate reliability in high-constraint RAG systems into three layers: evidence availability, answer correctness, and provenance integrity. We further adopt a simple deterministic provenance design in which the language model returns only an answer and local citation IDs from the current evidence package, while formal source information is resolved by software from those IDs.",
-      "takeaways": [
-        "We provide a layered evaluation method and an accompanying synthetic reference implementation for validating local citations, deterministic provenance resolution, and representative failure modes."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "1eed34e89190ef89",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17425",
-    "title": "Parasitic-Free Three-Frequency Laws for Positive Relaxation Ports",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "fdc1ee8ac2038752",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Linzhe Zhang, Changming Xu",
-    "contentSnippet": "arXiv:2612.17425v1 Announce Type: new Abstract: Before a machine learning model can identify physical relaxation dynamics from frequency response measurements, it must separate intrinsic dissipation from boundary parasitics. Interpreting impedance spectroscopy has long required choosing between hypothesizing an equivalent circuit graph with non-convex parameter optimization, or inverting an ill-posed Fredholm integral equation for continuous relaxation spectra. Both paradigms struggle when observations are entangled with uncalibrated contact resistance, stray series inductance, and electrode blocking capacitance. We report a closed-form law that acts directly on raw frequency response without fitting or deconvolution. By projecting immittance onto the squared-frequency plane, the second divided difference annihilates all three series parasitics simultaneously, preserving a sign hierarchy on passive relaxation media. The ratio of these dual traces yields an interior rate barycenter of the underlying relaxation distribution from three discrete frequency nodes. Evaluated across tens of thousands of experimental frequency triplets from commercial lithium-ion cells and high-temperature fuel cells, the invariant holds without exception, confirming that internal relaxation timescales span over four decades without topological assumptions.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17425",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17425.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17425v1 Announce Type: new Abstract: Before a machine learning model can identify physical relaxation dynamics from frequency response measurements, it must separate intrinsic dissipation from boundary parasitics. Interpreting impedance spectroscopy has long required choosing between hypothesizing an equivalent circuit graph with non-convex parameter optimization, or inverting an ill-posed Fredholm integral equation for continuous relaxation spectra. Both paradigms struggle when observations are entangled with uncalibrated contact resistance, stray series inductance, and electrode blocking capacitance.\n\nWe report a closed-form law that acts directly on raw frequency response without fitting or deconvolution. By projecting immittance onto the squared-frequency plane, the second divided difference annihilates all three series parasitics simultaneously, preserving a sign hierarchy on passive relaxation media. The ratio of these dual traces yields an interior rate barycenter of the underlying relaxation distribution from three discrete frequency nodes.",
-      "takeaways": [
-        "Evaluated across tens of thousands of experimental frequency triplets from commercial lithium-ion cells and high-temperature fuel cells, the invariant holds without exception, confirming that internal relaxation timescales span over four decades without topological assumptions."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2438452aa6288d55",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17446",
-    "title": "Proof-carrying hypothesis testing: certified statistical inference by AI",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "4b54b6f15a87b9fc",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Patrick Rubin-Delanchy, Andrew Jones",
-    "contentSnippet": "arXiv:2612.17446v1 Announce Type: new Abstract: Progress in formalisation technology, such as Lean, has allowed advanced mathematical proofs to be confirmed mechanically by computers. As well as providing greater assurance around existing, human, mathematical proofs, an application of this technology is to validate mathematical proofs by AI. In this paper, we consider the corresponding problem of certifying statistical inference by AI. We focus on testing a parameter (or regression contrast) under the linear model. We propose a statistical protocol, proof-carrying hypothesis testing, in which an AI produces a test with a formal proof of validity against the specific null hypothesis, design matrix, and assumption class set by the scientist, who withholds the data. An important aspect of the design of the protocol is to confront major tensions and statistical paradoxes which are pertinent to this hypothesis testing problem, namely the Bahadur-Savage theorem, Lindley's paradox, and the notion that \"all models are wrong\". We demonstrate the protocol on thirteen datasets across science, policy, medicine and AI, with finite-sample p-values and e-values derived and machine-checked by AI, finding strong evidence in several cases under declared variance and error bounds. At those sample sizes, asymptotic p-values based on the CLT cannot be supported without further assumptions.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17446",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17446.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17446v1 Announce Type: new Abstract: Progress in formalisation technology, such as Lean, has allowed advanced mathematical proofs to be confirmed mechanically by computers. As well as providing greater assurance around existing, human, mathematical proofs, an application of this technology is to validate mathematical proofs by AI. In this paper, we consider the corresponding problem of certifying statistical inference by AI.\n\nWe focus on testing a parameter (or regression contrast) under the linear model. We propose a statistical protocol, proof-carrying hypothesis testing, in which an AI produces a test with a formal proof of validity against the specific null hypothesis, design matrix, and assumption class set by the scientist, who withholds the data. An important aspect of the design of the protocol is to confront major tensions and statistical paradoxes which are pertinent to this hypothesis testing problem, namely the Bahadur-Savage theorem, Lindley's paradox, and the notion that \"all models are wrong\".",
-      "takeaways": [
-        "We demonstrate the protocol on thirteen datasets across science, policy, medicine and AI, with finite-sample p-values and e-values derived and machine-checked by AI, finding strong evidence in several cases under declared variance and error bounds.",
-        "At those sample sizes, asymptotic p-values based on the CLT cannot be supported without further assumptions."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "44d180b5ee48a808",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17451",
-    "title": "Learning Reusable Partial-Order Skills from Agent Traces",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "9ac9c84dd7bbb04a",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Dongqing Li, Geoff K. Nicholls, Songqi Li, Jeong Lee, Zheqiao Cheng, You Luo, Quyu Kong",
-    "contentSnippet": "arXiv:2612.17451v1 Announce Type: new Abstract: Agent traces are sequential, but the procedures they record may allow alternative action orders, repetition, and repair. We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces. The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred. Each skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph. Semi-Markov dynamic programming sums exactly over admissible segmentations and skill assignments to evaluate structural proposals. Experiments on synthetic data show improved recovery and prediction in the completed runs. On coverage-controlled TaskBench simulations, RPOS predicts unseen valid action orderings better than the tested total-order and sequence models. On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent. Finally, on 120 paired synthetic Retail tasks, an executor combining the learned library before evaluation reduces online token use by 86.97% relative to a stepwise agent while meeting a prespecified non-inferiority margin for strict task success.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17451",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17451.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17451v1 Announce Type: new Abstract: Agent traces are sequential, but the procedures they record may allow alternative action orders, repetition, and repair. We introduce Reusable Partial-Order Skills (RPOS), a probabilistic model that jointly infers skill boundaries, assignments, and shared precedence constraints from action-labelled traces. The action dictionary, number of skills, are specified in advance; skill decompositions and partial orders are inferred.\n\nEach skill instance tracks the validity of action outputs, modelling repetition and repair without adding cycles to its shared graph. Semi-Markov dynamic programming sums exactly over admissible segmentations and skill assignments to evaluate structural proposals. Experiments on synthetic data show improved recovery and prediction in the completed runs.",
-      "takeaways": [
-        "On coverage-controlled TaskBench simulations, RPOS predicts unseen valid action orderings better than the tested total-order and sequence models.",
-        "On $\\tau$ 3-Retail, RPOS learns an explicit library of partial-order skills and transitions between them, making within-skill precedence relations and between-skill transitions transparent.",
-        "Finally, on 120 paired synthetic Retail tasks, an executor combining the learned library before evaluation reduces online token use by 86.97% relative to a stepwise agent while meeting a prespecified non-inferiority margin for strict task success."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "fcaa2bff0a6e5ca6",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17452",
-    "title": "Who Said What? Decomposing Modality Information in Multimodal Chain of Thought",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "f7d2b9bcc158c4b7",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Chao Gao, Chaohui Guo",
-    "contentSnippet": "arXiv:2612.17452v1 Announce Type: new Abstract: Multimodal large language models (MLLMs) exhibit strong reasoning capabilities, yet the relationship between their internal reasoning processes and explicit chains of thought remains unclear. In particular, it is difficult to determine whether a model's verbalized reasoning about a modality reflects genuine dependence on information from that modality. To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs. At each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics. Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning. By extending PID from final predictions to step-wise generation, we provide a dynamic view of how multimodal information is used, transformed, and integrated throughout reasoning.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17452",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17452.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17452v1 Announce Type: new Abstract: Multimodal large language models (MLLMs) exhibit strong reasoning capabilities, yet the relationship between their internal reasoning processes and explicit chains of thought remains unclear. In particular, it is difficult to determine whether a model's verbalized reasoning about a modality reflects genuine dependence on information from that modality. To address this gap, we introduce a Partial Information Decomposition (PID) framework for characterizing the reasoning information spectrum of MLLMs.\n\nAt each reasoning step, we decompose multimodal information into redundant, unique, and synergistic components, enabling a quantitative assessment of the faithfulness between explicit reasoning and actual information dependence. This yields an architecture-agnostic, step-wise analysis of multimodal information dynamics. Our framework investigates (i) whether explicit chains of thought faithfully reflect dynamic modality dependence, and (ii) how unique, redundant, and synergistic information evolve to drive subsequent reasoning.",
-      "takeaways": [
-        "By extending PID from final predictions to step-wise generation, we provide a dynamic view of how multimodal information is used, transformed, and integrated throughout reasoning."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "5540bad7f2956466",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17453",
-    "title": "OmniMemory: Towards Unified Omnimodal Memory for Long-Horizon Interactive Assistants",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "d39dc4a6cbbce5cb",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Donghua Cai, Yunfei Chu, Yongheng Deng, Ruixun Liu, Yuxuan Wang, Hongcheng Liu, Jin Xu, Ju Ren",
-    "contentSnippet": "arXiv:2612.17453v1 Announce Type: new Abstract: Long-horizon interactive assistants must repeatedly reason over audiovisual experiences that accumulate beyond finite context windows. Existing memory methods often prioritize visual observations and speech transcripts, underrepresenting richer auditory cues. Fragmented context, persistent interpretation errors, and perceptual information loss further limit memory reliability. We introduce OmniMemory, a training-free framework that builds evolving audiovisual memory with a unified omnimodal model. Progressive construction propagates scene and entity context across clips to build Episodic Memory, explicitly preserving visual events, speaker associations, utterance-aligned paralinguistic attributes, environmental sounds, and music. Retrospective auditing uses later evidence to revise earlier identity assignments and update affected records, while consolidation distills reusable knowledge into Core Memory. Query-aware routing reuses textual memories and selectively revisits source audiovisual clips in Native Memory when additional perceptual evidence is needed. Evaluations on M3-Bench-Robot, M3-Bench-Web, and VideoOdyssey-AV demonstrate the highest overall accuracy among evaluated systems, with substantial gains over memory baselines on Sound and Music questions. Ablations demonstrate the benefits of auditory fields, retrospective auditing, and complementary memory sources, while efficiency analysis shows a favorable trade-off among accuracy, construction overhead, and query costs.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17453",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17453.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17453v1 Announce Type: new Abstract: Long-horizon interactive assistants must repeatedly reason over audiovisual experiences that accumulate beyond finite context windows. Existing memory methods often prioritize visual observations and speech transcripts, underrepresenting richer auditory cues. Fragmented context, persistent interpretation errors, and perceptual information loss further limit memory reliability.\n\nWe introduce OmniMemory, a training-free framework that builds evolving audiovisual memory with a unified omnimodal model. Progressive construction propagates scene and entity context across clips to build Episodic Memory, explicitly preserving visual events, speaker associations, utterance-aligned paralinguistic attributes, environmental sounds, and music. Retrospective auditing uses later evidence to revise earlier identity assignments and update affected records, while consolidation distills reusable knowledge into Core Memory.",
-      "takeaways": [
-        "Query-aware routing reuses textual memories and selectively revisits source audiovisual clips in Native Memory when additional perceptual evidence is needed.",
-        "Evaluations on M3-Bench-Robot, M3-Bench-Web, and VideoOdyssey-AV demonstrate the highest overall accuracy among evaluated systems, with substantial gains over memory baselines on Sound and Music questions.",
-        "Ablations demonstrate the benefits of auditory fields, retrospective auditing, and complementary memory sources, while efficiency analysis shows a favorable trade-off among accuracy, construction overhead, and query costs."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "20b06783e8d75cf8",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17463",
-    "title": "When Should Agents Build Reusable Tools?",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "00a29c823b2bef97",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Jianyu Xu, Bryan Wilder, Aarti Singh",
-    "contentSnippet": "arXiv:2612.17463v1 Announce Type: new Abstract: Modern agents can improve over time by turning solved tasks into persistent reusable tools, but building such capabilities requires an upfront investment that may not pay off. We study when an online agent should build a new tool rather than patch the current task or reuse an existing one, under uncertain task recurrence and stochastic tool quality. We formulate this as cost-sensitive capability acquisition and develop Demand-Sensitive Acquisition (DSA), a controller that combines recurrence estimates with uncertainty in current success, durable admission, and future reuse. In a separable model where each tool serves one recurring task type, we derive the exact finite-horizon optimal policy and decompose the cost gap of building when a task type first appears; on an executable API-migration benchmark with 108 LLM-generated candidates, DSA lowers modeled cost by 6.7% over 200 heavy-tailed task sequences, relative to a pattern-level baseline that builds when each pattern first appears. These results frame agent self-improvement as a sequential investment problem over reusable capabilities.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17463",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17463.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17463v1 Announce Type: new Abstract: Modern agents can improve over time by turning solved tasks into persistent reusable tools, but building such capabilities requires an upfront investment that may not pay off. We study when an online agent should build a new tool rather than patch the current task or reuse an existing one, under uncertain task recurrence and stochastic tool quality. We formulate this as cost-sensitive capability acquisition and develop Demand-Sensitive Acquisition (DSA), a controller that combines recurrence estimates with uncertainty in current success, durable admission, and future reuse.",
-      "takeaways": [
-        "In a separable model where each tool serves one recurring task type, we derive the exact finite-horizon optimal policy and decompose the cost gap of building when a task type first appears; on an executable API-migration benchmark with 108 LLM-generated candidates, DSA lowers modeled cost by 6.7% over 200 heavy-tailed task sequences, relative to a pattern-level baseline that builds when each pattern first appears.",
-        "These results frame agent self-improvement as a sequential investment problem over reusable capabilities."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "53d95ca57266d326",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17495",
-    "title": "MetaEnv: Scaling World Complexity in Tool Environment Synthesis",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "f50b6eeed2fc38d0",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Dongkeun Yoon, Sagnik Das, Wei Zhu, Shabnam Ghadar, Peng Tang",
-    "contentSnippet": "arXiv:2612.17495v1 Announce Type: new Abstract: Training tool-use agents built on large language models (LLMs) requires executable environments. Recent work scales the number of synthesized environments and tools but overlooks world complexity, the amount of state and rules in each environment. As a result, these environments are far simpler than the real services they imitate. To close this gap, we propose scaling world complexity, which raises two challenges. First, source documentation such as API references describes a service's interface rather than its world. Second, complex worlds call for a synthesis pipeline tailored to each service. To address them, we present MetaEnv, in which a meta-agent (1) infers the state and rules the source documentation leaves implicit and (2) designs and orchestrates a pipeline of LLM subagents tailored to each service. With MetaEnv, we build 779 environments that keep as much state as the largest prior environments and enforce 3.6 times more rules and 8.2 times more rules that depend on other types of records than prior work on average. Across three LLM backbones, agents trained with MetaEnv outperform those trained on the strongest prior synthesis method by at least 11.4 points on average across four stateful tool-use benchmarks. Analyses show that both components of MetaEnv raise world complexity and that higher complexity yields stronger agents, identifying it as an overlooked axis for scaling environment synthesis.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17495",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17495.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17495v1 Announce Type: new Abstract: Training tool-use agents built on large language models (LLMs) requires executable environments. Recent work scales the number of synthesized environments and tools but overlooks world complexity, the amount of state and rules in each environment. As a result, these environments are far simpler than the real services they imitate.\n\nTo close this gap, we propose scaling world complexity, which raises two challenges. First, source documentation such as API references describes a service's interface rather than its world. Second, complex worlds call for a synthesis pipeline tailored to each service.",
-      "takeaways": [
-        "To address them, we present MetaEnv, in which a meta-agent (1) infers the state and rules the source documentation leaves implicit and (2) designs and orchestrates a pipeline of LLM subagents tailored to each service.",
-        "With MetaEnv, we build 779 environments that keep as much state as the largest prior environments and enforce 3.6 times more rules and 8.2 times more rules that depend on other types of records than prior work on average.",
-        "Across three LLM backbones, agents trained with MetaEnv outperform those trained on the strongest prior synthesis method by at least 11.4 points on average across four stateful tool-use benchmarks.",
-        "Analyses show that both components of MetaEnv raise world complexity and that higher complexity yields stronger agents, identifying it as an overlooked axis for scaling environment synthesis."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2d55559c6c17352e",
-    "canonicalUrl": "https://arxiv.org/abs/2612.17521",
-    "title": "Reading the Bench: Forecasting Appellate Outcomes from Judges' Words and Voices with Large Language Models",
-    "publishedAt": "2026-12-14T05:00:00.000Z",
-    "fetchedAt": "2026-12-14T21:31:15.419Z",
-    "contentHash": "2f860e3cc178515f",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Surya Saka",
-    "contentSnippet": "arXiv:2612.17521v1 Announce Type: new Abstract: Oral argument is the one public moment at which appellate judges react to the parties before they decide. Research on the U.S. Supreme Court has shown that justices' questions and vocal pitch carry information about their votes, but that evidence comes from a single court, relies on hand-built measures, and has rarely been tested on cases a prediction model could not have seen. We study 8,581 argued appeals in seven federal courts of appeals (23,347 judge votes, 2007-2026) and 303 Supreme Court cases. Every argument is transcribed, each remark is attributed to a judge on the panel, its pitch and loudness are measured against that judge's own voice, and its stance toward the arguing lawyer is labeled by a large language model and audited by a second model from a different provider (89% agreement, $\\kappa=0.80$). Three results stand out. First, the asymmetry of judicial hostility is the dominant signal: one standard deviation more hostility toward a side lowers the odds of a vote for that side by 39%, the association has the same sign for all 25 focal judges, and pitch adds a smaller, separate signal that reproduces the Supreme Court finding in the circuits. Second, on 279 appeals decided after the end of a language model's training data, with outcomes hidden, the model reading the transcript calls 80% of outcomes correctly (AUC 0.87), against 65% for always predicting affirmance; voice measurements, the judges' most similar past cases, and our feature model add nothing. Third, linking 8,372 written decisions back to the arguments shows that judges raised 86% of the facts the court later called decisive, and that 75% of their remarks about the facts the court relied on were hostile when aimed at the side the fact hurt, against 54% when aimed at the side it helped. We discuss what these signals can support, where they fail, and the limits privacy law places on judge-level analytics.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.17521",
-    "pdfUrl": "https://arxiv.org/pdf/2612.17521.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.17521v1 Announce Type: new Abstract: Oral argument is the one public moment at which appellate judges react to the parties before they decide. Supreme Court has shown that justices' questions and vocal pitch carry information about their votes, but that evidence comes from a single court, relies on hand-built measures, and has rarely been tested on cases a prediction model could not have seen. We study 8,581 argued appeals in seven federal courts of appeals (23,347 judge votes, 2007-2026) and 303 Supreme Court cases.\n\nEvery argument is transcribed, each remark is attributed to a judge on the panel, its pitch and loudness are measured against that judge's own voice, and its stance toward the arguing lawyer is labeled by a large language model and audited by a second model from a different provider (89% agreement, $\\kappa=0.80$). First, the asymmetry of judicial hostility is the dominant signal: one standard deviation more hostility toward a side lowers the odds of a vote for that side by 39%, the association has the same sign for all 25 focal judges, and pitch adds a smaller, separate signal that reproduces the Supreme Court finding in the circuits. Second, on 279 appeals decided after the end of a language model's training data, with outcomes hidden, the model reading the transcript calls 80% of outcomes correctly (AUC 0.87), against 65% for always predicting affirmance; voice measurements, the judges' most similar past cases, and our feature model add nothing.",
-      "takeaways": [
-        "Third, linking 8,372 written decisions back to the arguments shows that judges raised 86% of the facts the court later called decisive, and that 75% of their remarks about the facts the court relied on were hostile when aimed at the side the fact hurt, against 54% when aimed at the side it helped.",
-        "We discuss what these signals can support, where they fail, and the limits privacy law places on judge-level analytics."
-      ],
       "impact": "Notable",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
