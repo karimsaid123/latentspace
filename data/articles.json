@@ -1,5 +1,239 @@
 [
   {
+    "id": "dcd3a2af1c52b163",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+    "title": "Introducing GLM 5.4 on Amazon Bedrock",
+    "publishedAt": "2026-12-18T19:10:24.000Z",
+    "fetchedAt": "2026-12-18T19:14:13.908Z",
+    "contentHash": "ed5f10508aa71c95",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Alex Thewsey",
+    "contentSnippet": "GLM 5.4 , the latest flagship model from Z.ai, is now available on Amazon Bedrock . This new model builds on the GLM 5 family and is designed with a particular focus on coding and multi-step reasoning tasks. You can now use it through managed, pay-per-token inference APIs without operating model-serving infrastructure. In this post, we show you how to try out GLM 5.4 on the Amazon Bedrock console, invoke it through APIs from Python, and connect it to OpenCode for AI-assisted coding. What’s new in GLM 5.4 Z.ai describes GLM 5.4 as its first flagship model built on a loop transformer architecture. The model runs a shared block of 28 layers twice so the second pass can refine the first pass’s result without duplicating those weights. Z.ai also describes a broader approach called “generalized coding”: using code generation beyond conventional software projects to produce artifacts such as designs, games, and videos. Across those tasks, a coding agent can use the model to plan changes, work with tools, and revise its output based on test results. GLM 5.4 also accepts image and video inputs, which GLM 5.3 did not support. Get started with GLM 5.4 on Amazon Bedrock On Amazon Bedrock, GLM 5.4 inference stays entirely within the AWS data boundary. Amazon Bedrock uses a zero operator access (ZOA) data security model, subject to the model-specific abuse and CSAM detection detailed in the Amazon Bedrock documentation. Z.ai has no access to your prompts, completions, or logs, and your data is not used for model training. For more information, see the Data retention section of the Amazon Bedrock User Guide. You can call the model through cross-Region inference profiles . The Global profile is available from a broad range of source AWS Regions and can route requests to supported commercial AWS Regions worldwide. Alternatively, use the US geographic profile if inference needs to stay within supported US AWS Regions. To try the model without writing code: Open the Amazon Bedrock console in a supported source Region . Choose Test > Playground . Select provider Z.AI and model GLM 5.4 . From the workbench, you can send basic prompts, have multi-turn conversations, and compare responses across models. Figure 1: A conversation with GLM 5.4 on the Amazon Bedrock console playground From code, use the bedrock-runtime endpoint through the recommended OpenAI-compatible Chat Completion",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22504-1.png",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Z.ai has released GLM 5.4, its latest flagship model, now available via Amazon Bedrock. The model is specifically optimized for coding and multi-step reasoning, expanding the GLM 5 family with native support for image and video inputs, a capability absent in the previous GLM 5.3 iteration. Users can access the model through managed, pay-per-token inference APIs, eliminating the need for self-managed model-serving infrastructure.\n\nTechnically, GLM 5.4 utilizes a novel 'loop transformer' architecture. This design features a shared block of 28 layers that executes twice; the second pass refines the initial output without requiring additional weight duplication. Z.ai positions this model for 'generalized coding,' enabling agents to generate non-traditional artifacts like designs, games, and videos, while supporting iterative planning, tool usage, and test-based output revision.\n\nDeployment on Amazon Bedrock ensures that inference remains within the AWS data boundary, adhering to a zero operator access (ZOA) security model. Z.ai does not access user prompts or logs, and customer data is excluded from model training. The model supports cross-Region inference profiles, including a Global profile for worldwide routing and a US-specific profile, and is accessible via an OpenAI-compatible Chat Completion API.",
+      "takeaways": [
+        "**Architecture:** Employs a loop transformer design that runs a shared block of 28 layers twice for iterative refinement.",
+        "**Multimodality:** Adds support for image and video inputs, a feature not present in the predecessor GLM 5.3.",
+        "**Security:** Operates under Amazon Bedrock's zero operator access (ZOA) model, ensuring Z.ai has no access to user data or training logs.",
+        "**Deployment:** Available via managed pay-per-token APIs with support for cross-Region inference profiles and OpenAI-compatible endpoints."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "8d3771b92a34df7c",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+    "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+    "publishedAt": "2026-12-18T18:44:55.000Z",
+    "fetchedAt": "2026-12-18T19:14:13.908Z",
+    "contentHash": "29713db69e9fa71d",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Mona Mona",
+    "contentSnippet": "Production generative AI workloads usually have a specific requirement: a latency limit for 90 percent of responses, a minimum throughput at peak, or a cost ceiling per million tokens. Amazon SageMaker AI inference recommendations already benchmarks candidate configurations on real GPU instances and returns deployment-ready recommendations with measured performance. Until now, though, it could only optimize toward a direction: lowest cost, lowest latency, or highest throughput. It couldn’t tell you which configuration meets your requirement at the lowest cost. Today, we’re announcing numeric performance targets for SageMaker AI inference recommendations. Instead of a direction, you state the number your application needs: a latency, throughput, or cost target, such as a 90th-percentile (p90) latency of at most 8,500 milliseconds. For each configuration, SageMaker AI reports the measured value, whether the target was MET or NOT_MET , and an estimated cost. Configurations that meet your target are ranked by cost. If none does, you see the closest options and how far each fell short. Figure 1 shows the difference for a model of about 120 billion parameters serving 48 concurrent requests, with a service level objective (SLO) of 8.5 seconds at p90. Optimizing for lowest cost returns an option that misses the SLO. Optimizing for lowest latency returns the fastest option, at about four times the price of the option you need. A numeric target returns the cheapest option that meets the SLO. Figure 1: What a direction picks compared with a numeric target, for 25 deployment options at On-Demand prices in US West (Oregon). Each line is one layout, and each point along it adds an instance. Options under the SLO line are MET. Illustrative data. In this post, we show how to translate an SLO into a numeric target. We then walk through a recommendation job with the AWS SDK for Python (Boto3), including what to do when nothing meets your target. Solution overview A recommendation job with a numeric target takes your model, a workload configuration that describes your traffic and the load to carry, one target, and up to three instance types. It returns ranked recommendations, each marked MET or NOT_MET against your target. Figure 2 shows the flow. Figure 2: How a recommendation job with a numeric target works. Each instance type branches into the configurations that fit, which",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22415-1-1.png",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Amazon SageMaker AI has updated its inference recommendations feature to support specific numeric performance targets, moving beyond simple directional optimization (lowest cost, lowest latency, or highest throughput). Users can now define precise service level objectives (SLOs), such as a 90th-percentile (p90) latency limit, minimum throughput, or maximum cost per million tokens. The system evaluates candidate configurations against these constraints and returns a ranked list of deployment options, explicitly labeling each as 'MET' or 'NOT_MET' based on the user-defined threshold.\n\nThis update addresses the inefficiency of previous directional optimization, where users often had to choose between configurations that either failed to meet latency requirements or were significantly more expensive than necessary. For example, in a test case involving a 120-billion parameter model handling 48 concurrent requests with an 8.5-second p90 latency target, the new system identifies the most cost-effective configuration that satisfies the SLO. If no configuration meets the target, the tool provides the closest available options and quantifies the performance gap, allowing for more informed infrastructure planning using the AWS SDK for Python (Boto3).",
+      "takeaways": [
+        "**New Capability:** SageMaker AI inference recommendations now support specific numeric targets for p90 latency, throughput, and cost per million tokens.",
+        "**Output Metrics:** The service returns a ranked list of configurations marked as 'MET' or 'NOT_MET' relative to the user's defined SLO.",
+        "**Optimization Logic:** When no configuration meets the target, the system reports the closest options and the magnitude of the performance shortfall.",
+        "**Implementation:** Users can define a recommendation job by providing a model, a workload configuration, a single target, and up to three specific instance types via the Boto3 SDK."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "d6c677e3b388cadc",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+    "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+    "publishedAt": "2026-12-18T18:17:12.000Z",
+    "fetchedAt": "2026-12-18T19:14:13.908Z",
+    "contentHash": "5f50f69bac229b2b",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Eric Peña",
+    "contentSnippet": "The next frontier of scaling AI agents is not only making them more capable but making their economics predictable. At AWS re:Invent 2026, AWS CEO Matt Garman highlighted how concerns about runaway costs are causing customers to put promising agent deployments on hold. AI agents determine their execution paths at runtime, dynamically selecting models, invoking tools, and deciding how many steps to take. This variability makes costs difficult to predict and control, particularly as organizations deploy larger fleets of increasingly autonomous agents. Managing AI costs requires visibility and control at multiple levels. At re:Invent 2026, AWS introduced three new capabilities to address this challenge. Fleet cost in AWS Agent Registry , a capability of Amazon Bedrock AgentCore now in preview, provides centralized visibility into agent fleet costs and resource consumption across AWS accounts. You can use agent cost in Amazon Bedrock AgentCore Observability to attribute estimated costs to individual agents, sessions, traces, and execution steps. Use AI cost governance to monitor enterprise-wide AI spending, establish budgets, and implement spending controls. Together, these capabilities give organizations a holistic view of AI costs across multiple dimensions, from enterprise-wide spending and agent fleet costs to individual agent executions. In this series, we explore how these capabilities help organizations understand, manage, and optimize the economics of AI agents at scale. Figure 1: Agent cost visibility in Amazon Bedrock AgentCore Observability Forrester’s The State of Agentic AI in 2026 highlights how uncertainty around return on investment (ROI) continues to keep enterprise ambition in pilot mode. Establishing ROI requires understanding not only how much an agent costs to run but also how much it costs to successfully complete a business task. Traditional billing reports can’t reveal whether an inefficient retrieval step, redundant model invocation, or failed conversation is driving unnecessary spending. AgentCore Observability addresses this gap by attributing estimated costs across model inference, runtime compute, gateway, memory, browser, code interpreter, and online evaluations. In the first post of this series, we take a closer look at agent cost visibility in AgentCore Observability, introduced in preview at re:Invent 2026. Using a sample fleet o",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/artifacts/DBSBlogs/ML-22669/ML-22669-1.gif",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "At AWS re:Invent 2026, AWS introduced three new cost management capabilities for Amazon Bedrock AgentCore, currently in preview, designed to address enterprise concerns regarding unpredictable AI agent expenditures. The suite includes Fleet cost in AWS Agent Registry for centralized visibility across AWS accounts, Agent cost in Amazon Bedrock AgentCore Observability for granular attribution, and AI cost governance for enterprise-wide budget setting and spending controls.\n\nAgentCore Observability provides detailed cost attribution by breaking down expenses across specific operational components, including model inference, runtime compute, gateway, memory, browser, code interpreter, and online evaluations. This granular visibility aims to solve the 'black box' problem of agentic AI, where traditional billing reports fail to identify inefficiencies such as redundant model invocations or failed execution steps, which Forrester’s 2026 report identifies as a primary barrier to moving agentic AI deployments beyond the pilot phase.",
+      "takeaways": [
+        "**Fleet Cost Visibility:** The AWS Agent Registry now provides centralized tracking of agent fleet costs and resource consumption across multiple AWS accounts.",
+        "**Granular Attribution:** AgentCore Observability allows users to attribute costs to individual agents, specific sessions, execution traces, and discrete execution steps.",
+        "**Governance Controls:** The new AI cost governance feature enables organizations to establish enterprise-wide budgets and implement automated spending controls.",
+        "**Cost Drivers:** The system tracks expenses across seven distinct categories: model inference, runtime compute, gateway, memory, browser, code interpreter, and online evaluations."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "1afaa5f070ef643b",
+    "canonicalUrl": "https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/",
+    "title": "A new era of meaner, stealthier payment card skimming attacks is dawning",
+    "publishedAt": "2026-12-18T17:23:52.000Z",
+    "fetchedAt": "2026-12-18T19:14:14.650Z",
+    "contentHash": "99127687b3d69e95",
+    "sourceId": "arstechnica-tech",
+    "sourceName": "Ars Technica",
+    "author": "\n                    Dan Goodin\n                ",
+    "contentSnippet": "Credit card skimmer attacks on e-commerce sites are back in a big way, according to recent reports that document card-stealing infections on more than 100 popular properties since September.\n\nSites hit most recently include lowes.com, spectrum.com, and vevor.com, according to a report published on Thursday by security firm InfoHawk. Payment card-processing files on all three sites—which collectively had 77 million visitors in November—were altered to include code that steals credit card details, or loads code that does so, as soon as customers enter them. The files on the Lowe’s and Vevor sites were altered through compromises of the sites themselves. The file alteration for Spectrum was the result of a compromise of an outside supplier. The security firm said seven other sites were compromised in similar ways.\n\nAI is changing the economics of skimmer attacks\n\nRegardless of the infection method, the altered files caused payment card details entered during purchases to be sent to attackers. The attack on the Lowe’s site was also independently reported by Report-URI, which used a test payment card in a transaction to confirm the data exfiltration worked as intended.\n\nInfoHawk said it has detected similar infections at 64 sites since September. The company reported a first wave in November that hit a dozen e-commerce sites. The attacks were notable for a few reasons. First, the skimmers were able to better fly under the radar by behaving differently depending on variables including the visitor, the visitor’s location, the time, and consent choices.\n\nSecond, the skimmers mostly didn’t use HTTP requests to transfer skimmed data from the hacked site to a server they controlled. Instead, they used WebRTC , a protocol for making video calls in web browsers. WebRTC lets web pages open a channel directly with another party and pass data through it. The benefit of that choice is that security rules and monitoring tools often don’t inspect this data as closely as HTTP requests. The traffic appeared to run through Cloudflare’s relay, allowing it to blend in with other WebRTC traffic and obfuscate its true endpoint.\n\n“We believe AI is changing the economics of this kind of attack,” InfoHawk said in a second report published Tuesday. “Finding a weak point far down the line once meant slow, manual work across thousands of vendors, accounts, and settings fields. We suspect a",
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/data-theft-online-1152x648.jpg",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Security firm InfoHawk has identified a surge in sophisticated e-commerce payment card skimming attacks, documenting infections on over 100 websites since September, including high-traffic properties such as lowes.com, spectrum.com, and vevor.com. These sites, which collectively recorded 77 million visitors in November, were compromised either directly or through third-party supplier vulnerabilities. The attacks are characterized by their ability to evade traditional security monitoring by using conditional execution—altering behavior based on visitor location, time, and consent—and by leveraging WebRTC for data exfiltration rather than standard HTTP requests.\n\nBy utilizing WebRTC, attackers establish encrypted peer-to-peer channels that bypass conventional web request inspection tools. This traffic is often routed through Cloudflare’s TURN relay service, masking the true destination of the stolen data. InfoHawk researchers hypothesize that attackers are likely employing AI to automate the discovery of vulnerabilities across complex supply chains, allowing for rapid, large-scale identification of weak points in checkout flows. Additional reports from Guardio Labs and Reflectiz confirm similar patterns, including a supply chain compromise involving the accessibility widget UserWay and a mass-infection of 80 US newspaper websites via a shared subscription software platform.",
+      "takeaways": [
+        "**Exfiltration Method:** Attackers are increasingly using WebRTC data channels to bypass security monitoring, often routing traffic through Cloudflare’s TURN relay to obfuscate endpoints.",
+        "**Scale of Impact:** Over 100 e-commerce sites have been compromised since September, with specific high-profile targets including Lowe’s, Spectrum, and Vevor.",
+        "**Supply Chain Vulnerability:** Compromises are occurring both through direct site breaches and through third-party suppliers, such as the modification of the UserWay accessibility widget.",
+        "**AI-Driven Discovery:** Researchers suspect AI is being used to automate the identification of vulnerable checkout routes across thousands of vendors, shifting the economics of skimming attacks.",
+        "**Detection Evasion:** Skimmer scripts are designed to be highly selective, executing only under specific conditions related to the visitor's profile, location, and browser settings."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "8581291c60b6bb20",
+    "canonicalUrl": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+    "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+    "publishedAt": "2026-12-18T16:53:57.000Z",
+    "fetchedAt": "2026-12-18T19:14:15.972Z",
+    "contentHash": "c10c91dba44249e1",
+    "sourceId": "google-research",
+    "sourceName": "Google AI Research Blog",
+    "author": "Google AI Research Blog",
+    "contentSnippet": "December 18, 2026 Peggy Bui, Product Manager, and Andy Gao, Research Scientist, Google Research\n\nWe introduce Model Specializer, an experimental autonomous agent research system that enables domain experts to adapt LLMs on their own data through automated data checks, prompt optimization, and fine-tuning.\n\nEvery day, experts across fields—from biomedical researchers searching for patterns in pathology to civic researchers analyzing legislative policy—uncover insights in their data that could revolutionize their work. However, turning those specialized insights into a working AI model is difficult. It requires deep, ongoing collaboration with the machine learning engineering teams who design and productionize these models. Because engineering resources are in high demand across organizations, exploratory projects can take weeks to get off the ground. In many cases, brilliant hypotheses are shelved simply because teams lack the bandwidth to test them.\n\nFurthermore, when domain experts attempt to prototype models independently, they risk profound methodological failures. A simple mistake in data splitting might cause data leakage—such as accidentally splitting one patient's records across both training and test sets. Alternatively, the system might optimize for misleading metrics on unevenly balanced research datasets.\n\nTo lower this barrier, in our new paper we present Model Specializer: an autonomous agentic system designed to assist domain experts in customizing foundational models. Our goal is to enable a world where anyone with domain expertise can develop effective models, upleveling AI development across medicine, science, law, and policy while freeing engineering teams to scale the most promising breakthroughs.\n\nIllustrative walkthrough of the Model Specializer research prototype. A user provides a dataset path and natural-language goal, and the system recommends candidate base models (such as Gemini Flash, Gemma, MedGemma) to begin customizing a model.\n\nBenchmark implications: Finding the needle in the haystack\n\nAchieving strong domain-specific performance traditionally requires dedicated machine learning teams spending weeks manually coding and tuning massive models. Model Specializer helps automate this engineering workflow. After co-defining the problem with the user, the system applies machine learning best practices, data validation safeguards, an",
+    "imageUrl": "https://storage.googleapis.com/gweb-research2023-media/original_images/ModelSpecializer1-PrototypeWalkthrough.gif",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "Google Research has introduced Model Specializer, an autonomous agentic system designed to enable domain experts to adapt Large Language Models (LLMs) without requiring dedicated machine learning engineering teams. By automating data validation, prompt optimization, and supervised fine-tuning (SFT), the system aims to reduce the time-to-prototype from weeks to under 1.5 hours. The system supports both API-based models, such as Gemini 3.1 Flash Lite, and open-weight models, including MedGemma 1.5 4B IT and Gemma 3 4B IT, providing a guided interface where users input a dataset path and a natural-language goal.\n\nTechnically, Model Specializer functions by applying machine learning best practices to prevent common pitfalls like data leakage and improper metric selection. In simulated evaluations across 13 datasets, the system successfully defined problems and prepared data 98% of the time. It achieved performance improvements in 76% of runs, with average gains of +11.7 percentage points for open-weight models and +7.5 percentage points for API-based models. Notably, the system autonomously identified structural issues—such as imbalanced classes in toxicity detection or data leakage in clinical trial matching—and adjusted its methodology accordingly, matching the performance of human ML experts within 5% without requiring iterative trial and error.",
+      "takeaways": [
+        "**Performance Metrics:** Model Specializer achieved average gains of +11.7 points on open-weight models and +7.5 points on API-based models across five core tasks.",
+        "**Efficiency:** The system completes end-to-end workflows in approximately five conversational turns, averaging under 1.5 hours per task, with some tasks completed in as little as 45 minutes.",
+        "**Domain-Specific Gains:** The system delivered significant improvements in complex tasks, including +19.62 points on MedFact clinical claim verification and +12.32 points on TNER BC5CDR biomedical entity extraction.",
+        "**Automated Safeguards:** The agent autonomously enforces data-hygiene practices, such as patient-level partitioning to prevent data leakage and selecting macro-F1 metrics to handle class imbalances in datasets like Civil Comments.",
+        "**Benchmark Parity:** In controlled sweeps, the system's single-pass configurations matched single-shot, blind human expert hyperparameter choices within 5% on average."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "89e5ed66400dbe23",
+    "canonicalUrl": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+    "title": "OpenAI adds live video chat to ChatGPT",
+    "publishedAt": "2026-12-18T16:00:00.000Z",
+    "fetchedAt": "2026-12-18T19:14:14.648Z",
+    "contentHash": "a9f2e4ba556dfe04",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Ivan Mehta",
+    "contentSnippet": "Posted: 8:00 AM PST · December 18, 2026 Image Credits: OpenAI Ivan Mehta OpenAI adds live video chat to ChatGPT OpenAI today launched a new version of its full-duplex model, called GPT-Live-1.2, that can understand video. This means users can show ChatGPT what’s around them through their phone camera to get answers based on what they’re seeing.\n\nThe company noted that this is particularly useful for translating a menu, understanding a spare part’s function in an appliance, or getting a step-by-step guide to assembling furniture. Users can also share their phone screen with ChatGPT to get answers.\n\nThe company said the new models, GPT-Live-1.2 and GPT-Live-1.2-Quip, come with improved intelligence, audio perception, and the ability to follow instructions better.\n\nGPT-Live-1.2 is now the default model for voice mode for ChatGPT Plus, Pro, Business, and Enterprise users, with the ability to share video and screen. The Quip variant is the default for voice mode for Free and Go users.\n\nThe company is also launching 15 new voices in English (U.K., India, Australia, Ireland), Egyptian Arabic, Mandarin, Spanish (Spain), and Turkish. The new model is available to developers through an API and is being tested by organizations like Be My Eyes, a visual-assistant app.\n\nThis puts ChatGPT in competition with Google’s Gemini Live, which rolled out the ability to take action like updating a list earlier this month . Models like these can be beneficial for OpenAI’s upcoming hardware if it ends up having a camera to feed visual context to the device.\n\nSubscribe for the industry’s biggest tech news\n\nAI Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive Rebecca Bellan\n\nAI Google launches Titanium, its first dedicated frontier cyber model Lucas Ropek\n\n<img width=\"650\" height=\"375\" src=\"https://techcrunch.com/wp-content/uploads/2026/12/prateek-katyal-_YzGQvASeMk-unsplash.jpg?w=650\" class=\"attachment-card-block-16x9 size-card-block-16x9 wp-post-image\" alt=\"\" decoding=\"async\" loading=\"lazy\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/12/prateek-katyal-_YzGQvASeMk-unsplash.jpg 6000w, https://techcrunch.com/wp-content/uploads/2026/12/prateek-katyal-_YzGQvASeMk-unsplash.jpg?resize=150,87 150w, https://techcrunch.com/wp-content/uploads/2026/12/prateek-katyal-_YzGQvASeMk-unsplash.jpg?resize=300,173 300w, https://techcrunch.com/wp-conte",
+    "category": "Business & Big Tech",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has introduced GPT-Live-1.2, a new full-duplex model capable of real-time video processing and screen sharing within ChatGPT. The model allows users to stream live video from their phone cameras to receive context-aware assistance, such as translating text, identifying appliance components, or receiving assembly instructions. This update is designed to enhance visual perception and instruction-following capabilities across the platform.\n\nGPT-Live-1.2 is now the default voice mode model for ChatGPT Plus, Pro, Business, and Enterprise tiers, while a variant named GPT-Live-1.2-Quip serves as the default for Free and Go users. Alongside the model release, OpenAI has added 15 new voices supporting English (U.K., India, Australia, Ireland), Egyptian Arabic, Mandarin, Spanish (Spain), and Turkish. The technology is also available to developers via API and is currently undergoing testing with the visual-assistant app Be My Eyes.",
+      "takeaways": [
+        "**Model Variants:** GPT-Live-1.2 is the primary model for paid tiers, while GPT-Live-1.2-Quip is designated for Free and Go users.",
+        "**Core Functionality:** The models support live video input and screen sharing, enabling real-time visual analysis for tasks like furniture assembly and appliance repair.",
+        "**Language Expansion:** 15 new voices have been added, covering regional English dialects, Egyptian Arabic, Mandarin, Spanish (Spain), and Turkish.",
+        "**Developer Access:** The new models are accessible to third-party developers through the OpenAI API.",
+        "**Competitive Landscape:** The release positions OpenAI against Google’s Gemini Live, which recently gained the ability to perform actions like list updates."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "e77fe0dd5d768ef3",
+    "canonicalUrl": "https://siliconangle.com/2026/12/18/ai-hits-the-government-buzzsaw-encryption-hits-its-y2k-moment-and-ai-gets-physical/",
+    "title": "AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical",
+    "publishedAt": "2026-12-18T15:00:03.000Z",
+    "fetchedAt": "2026-12-18T19:14:15.324Z",
+    "contentHash": "2ba61fa58dc18351",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Robert Hof",
+    "contentSnippet": "UPDATED 10:00 EST / DECEMBER 18 2026\n\nAI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical\n\nTHIS WEEK IN ENTERPRISE by Robert Hof\n\nCongress and state legislators are finally catching up to the concerns of their constituents about artificial intelligence’s actual and potential harms.\n\nThis week, four states sued AI labs such as OpenAI, Anthropic and Google on what they view as their lax model safety practices. Also, Google felt forced into a $1 billion settlement with the Federal Trade Commission to allow AI mode to be turned off for students. And in something of a proxy for fears about AI, Department of Commerce chief-for-now Howard Lutnick got a three-hour congressional grilling on why his department allowed AI chips from Nvidia to leak into China.\n\nThere’s a lot more of this coming in 2027, and we’ll find out whether it all means the AI boom can, or should, continue.\n\nYou’d never know there’s any issues with AI judging from a continuing stream of big fundings this week, including Perplexity, and the perennially private Databricks, not to mention $100 million-plus fundings of Clickhouse, Goodfire and All Purpose. That said, investors remain wary: Memory-chip maker Micron beat earnings estimates and outlook, but its stock was falling almost 10% Friday morning as investors wonder how much longer it can continue to grow so much when it’s essentially sold out.\n\nGoogle has made a lot of progress in AI in the past year, and though it has seen significant talent leave and some observers and insiders still think it’s lagging, you’d never know it from all the new models it spit out this week. But indeed, it’s not alone, as OpenAI’s Skydive for operating a Mac, even by voice, suggests that, before long, computing will never be the same.\n\nAI is also moving steadily beyond generative and even agents, as physical AI gains speed, just as we predicted a year ago. This week Physical Intelligence raised $1.5 billion for its robot brains. And Anthropic allied with Arm to create a Model Hardware Standard for physical AI devices.\n\nNothing has been a bigger deal near year-end than the prospect that AI — and before long, quantum computers — could bust not only current encryption that underlies the digital world but post-quantum cryptography as well. Paul Gillin dug in, talking with a lot of enterprises about how they view the problem and what needs",
+    "category": "Business & Big Tech",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The enterprise AI landscape is facing a dual pressure of aggressive regulatory scrutiny and massive capital infusion. Four U.S. states have initiated lawsuits against OpenAI, Anthropic, and Google regarding frontier model safety, while Google reached a $1 billion settlement with the FTC to allow AI-mode deactivation in educational settings. Simultaneously, the Department of Commerce is under congressional pressure regarding Nvidia chip export controls to China. Despite these headwinds, private funding remains robust, highlighted by a $1.5 billion raise for Physical Intelligence, a $4 billion round for Databricks, and a $35 billion valuation for Perplexity AI following a new investment from Nvidia.\n\nTechnologically, the industry is shifting toward 'physical AI' and post-quantum security concerns. Anthropic has partnered with Arm to establish a Model Hardware Standard for physical AI devices, while Google released the Gemini Titanium cybersecurity model and Lyria 4 music model. OpenAI introduced 'Skydive' for Mac-based voice operations, and Mistral debuted its 'Mistral 5' family with Nano and Flash models. Meanwhile, enterprises are bracing for a 'Y2K-style' encryption crisis, as current standards face potential obsolescence from both AI-driven decryption and future quantum computing capabilities.",
+      "takeaways": [
+        "**Physical AI Funding:** Physical Intelligence secured $1.5 billion to develop AI 'brains' for robotics, while Anthropic and Arm are collaborating on a new hardware standard for physical AI.",
+        "**Major Valuations:** Perplexity AI reached a $35 billion valuation with Nvidia backing, and ClickHouse raised $500 million at a $25 billion valuation.",
+        "**Hardware & Infrastructure:** Micron is investing $25 billion in a U.S.-based high-bandwidth memory packaging facility, supported by an $8.5 billion purchase agreement from Apple.",
+        "**Cybersecurity Shifts:** Google launched the Gemini Titanium cybersecurity model, and Black Kite introduced a Post-Quantum Susceptibility Index to measure vendor exposure to future encryption threats.",
+        "**Enterprise AI Adoption:** Bloom reports that AI agents now execute over 50% of shell commands on enterprise endpoints, signaling a shift toward autonomous infrastructure management."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "f753dfb06bcbb541",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/18/google-deepmind-embeddinggemma-for-biomedicine-open-medical-embedding-model/",
+    "title": "Google DeepMind Releases EmbeddingGemma for Biomedicine Embedding Model",
+    "publishedAt": "2026-12-18T14:43:28.000Z",
+    "fetchedAt": "2026-12-18T19:14:15.325Z",
+    "contentHash": "5d29d905e8617e1e",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Google DeepMind has released EmbeddingGemma for Biomedicine , an open multimodal embedding model for health AI developers. It maps medical images, clinical text and single-cell gene expression into 1 shared vector space. The model runs on hospital servers, workstations or fully offline , so sensitive records stay local. For teams building medical search, classification or RAG, it replaces several single-modality encoders with 1 compact checkpoint. TL;DR Size: 740M total checkpoint. 440M active for text + images, 270M for text only. 8,192-token context. Runs on: NVIDIA L4, A100 or H100, TPU v5e/v5p, Apple Silicon via MLX, or CPU in float32. About 880 MB in bfloat16 for text + images. On-device builds start under 200 MB. Performance: Wins 32 of 33 primary biomedical benchmarks in Google’s own evaluation. Best: 98.49 Recall@5 on longitudinal FHIR EHR retrieval (MedSigLIP: 62.19). Worst: 86.00 on VinDr-Mammo breast density, behind MedSigLIP’s 87.10. General MTEB slips to 59.31 from 61.36. What is EmbeddingGemma for Biomedicine? EmbeddingGemma for Biomedicine is a Google DeepMind model that turns scans, notes and gene profiles into vectors. It is fine-tuned from EmbeddingGemma 2 , which is built on Gemma 4. It ships in the Health AI Developer Foundations (HAI-DEF) collection. Training data spans histopathology, radiology, mammography, ophthalmology, dermatology, literature, EHR text and single-cell transcriptomics. About 5% is general-domain data, drawn from 29 audited corpora per the model card . How does the architecture work? The unified checkpoint holds 3 encoders. The text model has 270M parameters (130M backbone plus 140M embedder). A 170M vision encoder and 300M audio encoder complete it. The audio encoder is inherited unchanged from EmbeddingGemma 2 and is not adapted for medicine. The backbone is a 24-layer bidirectional encoder with mean pooling and a 512 to 768 projection. Outputs are 768-dimensional, L2-normalized vectors. Images: 280 soft tokens by default, configurable from 70 to 1,120, with native aspect ratios kept. Context: 8,192 tokens shared by text and images. That fits a full radiology report or 4-view mammogram. Single-cell: Up to 2,048 genes per profile, capped at 6,400 tokens. Matryoshka: Trained at 512 and 256 dimensions. The 33-task biomedical mean moves from 65.46 at 768d to 64.78 at 256d. Untrained 128d falls to 61.20. How does it perf",
+    "category": "Robotics & Hardware",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Google DeepMind has released EmbeddingGemma for Biomedicine, an open multimodal embedding model designed to map medical images, clinical text, and single-cell gene expression into a unified 768-dimensional vector space. Part of the Health AI Developer Foundations (HAI-DEF) collection, the model is fine-tuned from EmbeddingGemma 2 and is optimized for local deployment on hospital servers, workstations, or offline environments to ensure data privacy. The model features a 740M total parameter checkpoint, with 440M parameters active for text and image processing, and supports an 8,192-token context window.\n\nThe architecture utilizes a 24-layer bidirectional encoder backbone with mean pooling and a 512-to-768 projection. It comprises three encoders: a 270M parameter text model (130M backbone, 140M embedder), a 170M vision encoder, and a 300M audio encoder inherited from EmbeddingGemma 2. The model supports Matryoshka representation learning, allowing for flexible dimensionality at 512 and 256 dimensions. It is compatible with NVIDIA L4, A100, and H100 GPUs, TPU v5e/v5p, Apple Silicon via MLX, and standard CPUs in float32. The model is approximately 880 MB in bfloat16, with on-device builds available under 200 MB.\n\nIn internal evaluations, EmbeddingGemma for Biomedicine outperformed previous benchmarks in 32 out of 33 biomedical tasks. Notably, it achieved 98.49 Recall@5 on longitudinal FHIR EHR retrieval, significantly surpassing MedSigLIP’s 62.19. While it trails MedSigLIP on specific tasks like VinDr-Mammo breast density (86.00 vs 87.10) and shows a slight dip in general MTEB performance (59.31 vs 61.36), it provides a versatile, compact solution for medical search, classification, and RAG applications.",
+      "takeaways": [
+        "**Model Architecture:** Unified 740M parameter checkpoint featuring a 24-layer bidirectional encoder, 768-dimensional L2-normalized outputs, and support for 280 soft image tokens.",
+        "**Performance Metrics:** Achieved 98.49 Recall@5 on longitudinal FHIR EHR retrieval; 33-task biomedical mean score of 65.46 at 768 dimensions.",
+        "**Hardware Compatibility:** Runs on NVIDIA L4/A100/H100, TPU v5e/v5p, Apple Silicon (MLX), and CPU; bfloat16 footprint is ~880 MB.",
+        "**Data Scope:** Trained on histopathology, radiology, mammography, ophthalmology, dermatology, clinical literature, EHR text, and single-cell transcriptomics, with 5% general-domain data.",
+        "**Matryoshka Scaling:** Performance remains robust at lower dimensions, with the 33-task mean score dropping only slightly to 64.78 at 256 dimensions."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "30ede2a2b94c436c",
     "canonicalUrl": "https://siliconangle.com/2026/12/18/savitar-enterprises-raises-45m-for-its-ai-operating-system-for-energy-and-utilities/",
     "title": "Savitar Enterprises raises $45M for its AI operating system for energy and utilities",
@@ -70,7 +304,7 @@
     "author": "Michal Sutter",
     "contentSnippet": "Key Takeaways Kilo Code’s v7 rewrite moved its VS Code extension onto an OpenCode-based core. Some users rolled back to v5, citing bugs, slowdowns and missing features. OpenCode, the engine under Kilo v7, is MIT-licensed and model-agnostic. Cline and Zoo Code are the 2 successors Roo Code’s shutdown notice named. Claude Code and Aider cover terminal-first, git-centric workflows. Why developers are looking past Kilo Kilo Code had a big 2026. Anaconda acquired Kilo on July 15, 2026 , citing more than 3 million developers and 500+ models. The same year brought a full rebuild. Kilo Code v7 for VS Code launched on May 5, 2026, rebuilt on OpenCode server. The rollout was rough. Kilo’s week-one post admitted users hit real bugs and pointed them to a 5.x downgrade. By week three , Windows users were still reporting the core process climbing into multiple GB of RAM. Commenters on Kilo’s own blog called v7 unusable and said they were planning to switch to other forks. There is also the Gateway question. Kilo’s README promises provider pricing with no markup . Yet a Kilo team member noted that most users pay for inference through the Kilo Gateway . A December 3 pre-release changed Kilo to ask users to reconnect instead of silently switching them to Kilo Gateway. If any of that pushes you to look around, here are 5 maintained options. 1. OpenCode: the engine without the wrapper What it is: OpenCode is an open-source coding agent for the terminal, desktop, mobile and scripts. Why switch from Kilo: Kilo v7 runs on OpenCode server. Using OpenCode directly removes a layer between you and the core. The numbers: The OpenCode homepage shows 233,689 GitHub stars and 1,121 contributors. It claims over 22M monthly developers; that figure is self-reported. Models and price: It supports 200+ providers through Models.dev, including local models. You can also sign in with ChatGPT Plus/Pro or GitHub Copilot. Free models are included, and OpenCode Go starts at $10/month. Watch out: It is terminal-first. You lose Kilo’s VS Code panel and Agent Manager workflow. 2. Cline: the original upstream What it is: Cline is the project Roo Code forked, which Kilo then forked. It is Apache 2.0 with about 70.9k GitHub stars. Why switch from Kilo: You get the original agent loop, maintained by the team that built it. Roo Code’s shutdown notice named Cline as a successor. Surfaces: VS Code, CLI and a ",
     "category": "Business & Big Tech",
-    "lab": "DeepSeek",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Kilo Code, acquired by Anaconda on July 15, 2026, has faced significant user backlash following the May 5, 2026, release of v7. The v7 update, which migrated the VS Code extension to an OpenCode-based core, was plagued by performance issues, including multi-GB RAM consumption on Windows and missing features, prompting the Kilo team to officially recommend a downgrade to v5.x. Further friction arose regarding the 'Kilo Gateway,' which users suspected of adding markups to inference costs despite README claims of no-markup pricing, leading to a December 3 pre-release update that forced users to manually reconnect rather than silently defaulting to the gateway.\n\nDevelopers are increasingly migrating to alternatives like OpenCode and Cline. OpenCode, the engine powering Kilo v7, is an MIT-licensed, model-agnostic agent supporting 200+ providers via Models.dev and local models, with a 'Go' tier starting at $10/month. Cline, the Apache 2.0-licensed project that served as the upstream source for both Roo Code and Kilo, is positioned as a stable alternative for users seeking the original agent loop. While OpenCode is terminal-first and lacks the VS Code-specific UI panels found in Kilo, Cline maintains support for VS Code, CLI, and other surfaces.",
@@ -101,16 +335,18 @@
     "lab": "Mistral AI",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "Mistral AI released Mistral 5 Flash and Mistral 5 Nano as open-weight previews . Both are Mixture-of-Experts (MoE) models with a 1M-token context window. Mistral nicknames them the “NemoChonks.” NVIDIA co-pretrained both through the Nemotron Coalition.\n\nFor developers, the message is strong agentic scores at low active parameter counts and low prices. Nano activates 6.7B parameters per token and runs on a single H100 or H200. TL;DR Size: Flash 422.1B total, 24.1B active.",
+      "tldr": "Mistral AI has unveiled Mistral 5 Flash and Mistral 5 Nano, a pair of open-weight Mixture-of-Experts (MoE) models nicknamed \"NemoChonks.\" Developed in collaboration with NVIDIA via the Nemotron Coalition, these are the first Mistral models pretrained on NVIDIA’s DSX AI Factory Platform. Both models feature a 1M-token context window, support multimodal inputs (text and image), and include native tool-calling capabilities with three distinct reasoning effort levels: low, high (default), and max.\n\nMistral 5 Flash is a 422.1B total parameter model (24.1B active) featuring 92 sublayers, while Mistral 5 Nano is a 95.2B total parameter model (6.7B active) with 72 sublayers. Both utilize a \"shortcut MoE\" architecture with 512 routed experts (top-10 routing) plus one shared expert, incorporating multi-token prediction (MTP) trained from scratch. Flash was trained on 30T tokens using the Muon optimizer in MXFP8 precision, with a data composition of 91.31% Mistral and 8.69% NVIDIA. Serving is optimized via 3-token MTP speculative decoding.\n\nIn performance benchmarks, Mistral 5 Flash and Nano achieved scores of 40 and 36, respectively, on the Artificial Analysis Intelligence Index, ranking them 3rd and 5th among open-weight models. Flash currently leads open-weight models on the AA Cyber Index with a score of 65. Hardware requirements vary significantly: Nano can run on a single H100 or H200 (using MXFP4 weights), whereas Flash requires a cluster of 8x H100s, 4x H200s, or 2x B200/B300 GPUs.",
       "takeaways": [
-        "Nano 95.2B total, 6.7B active.",
-        "Both have 1M-token context.",
-        "Runs on: Nano fits 1x H100 or 1x H200 (MXFP4 weights).",
-        "Flash needs 8x H100, 4x H200, 2x B200 or 2x B300."
+        "**Architecture Specs:** Both models use 512 routed experts with top-10 routing and one shared expert, utilizing a GDP linear-attention hybrid design.",
+        "**Hardware Requirements:** Nano fits on a single H100/H200; Flash requires 8x H100, 4x H200, or 2x B200/B300 units.",
+        "**Training Methodology:** Flash was trained on 30T tokens across two phases (21T and 9T) using the Muon optimizer in MXFP8 precision.",
+        "**Benchmark Performance:** Flash scored 40 on the Artificial Analysis Intelligence Index and 65 on the AA Cyber Index, while Nano scored 36 on the Intelligence Index.",
+        "**Inference Optimization:** Both models support 3-token MTP speculative decoding and offer three reasoning effort levels for tool-calling tasks."
       ],
-      "impact": "High",
-      "readTimeMinutes": 4,
-      "generatedWith": "heuristic"
+      "impact": "Breakthrough",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -125,7 +361,7 @@
     "author": "Simon Willison AI",
     "contentSnippet": "18th December 2026 Unlike previous methods of building products from simple MVPs to big and complex products, Al design tools go broad and complex first, thus requiring the designer to actively scale it back down. [...]\n\nInstead of deciding what to build, designers will make decisions on which features generated by the Al tool to remove. Designers ironically will become de-constructors instead of 'builders'.\n\n— Hang Xu , with the perfect illustration of working with coding agents\n\nRecent articles GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 This is a quotation collected by Simon Willison, posted on 18th December 2026 .",
     "category": "LLMs & GenAI",
-    "lab": "Independent",
+    "lab": "OpenAI",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "In a commentary dated December 18, 2026, Hang Xu posits a fundamental shift in the product design workflow driven by AI agents. Unlike traditional development cycles that scale from simple Minimum Viable Products (MVPs) to complex systems, current AI design tools generate broad, high-complexity outputs by default. This inversion forces designers to transition from their traditional role as 'builders' to 'de-constructors,' where the primary task becomes curating and removing features from an AI-generated baseline rather than architecting from the ground up.\n\nThis observation, curated by Simon Willison, highlights the broader industry trend toward automated code and product generation. The shift reflects a growing sentiment—also echoed in recent discussions like Lenny's Podcast on November 29, 2026—that the mechanics of coding are increasingly solved, leaving the industry to grapple with the implications of managing AI-generated complexity.",
@@ -136,6 +372,64 @@
       ],
       "impact": "Notable",
       "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "88243b2551bd3a7b",
+    "canonicalUrl": "https://openai.com/index/how-we-built-intelligent-ui",
+    "title": "How we built Intelligent UI in ChatGPT",
+    "publishedAt": "2026-12-18T08:00:00.000Z",
+    "fetchedAt": "2026-12-18T19:14:15.971Z",
+    "contentHash": "b1455d66a96cce69",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "By Andrew Chen and Ethan Kay, Members of Technical Staff\n\nThere’s almost no limit to the kinds of questions and tasks people bring to ChatGPT. In the four years since launching it, our models have become much more capable of answering questions and getting things done, mostly in text. Eventually, the answer format itself became a limit to tapping our models’ usefulness. A model that understands a difficult idea, for example, should be able to draw a diagram to make it click. A model that understands what you’re trying to do should be able to build a tool to help you take action.\n\nTo give ChatGPT expressive freedom while keeping the speed and native feel of chat, we built Intelligent UI, a system that allows ChatGPT to answer questions with a user interface designed just for that answer. In this post, we’ll explain how we built Intelligent UI by introducing a new, more expressive response format that determines both what the user sees and how they can interact with it. Supporting this format required our team to build a new server-side compiler, a client runtime, and platform-native renderers into ChatGPT’s response stack. These changes make up some of the largest updates to ChatGPT’s response system since its original launch.\n\nWhy do star trails curve?\n\nStar trails curve because Earth rotates.\n\n15 min What changed in this draft? What changed in this draft?\n\nLaunch moves to Thursday, and Support now signs off.\n\nThe beta opens Tuesday Thursday . Get approval from Design and Support before launch. Invite 50 teams.\n\nThe beta opens Tuesday. Get approval from Design before launch. Invite 50 teams.\n\nThe beta opens Thursday. Get approval from Design and Support before launch. Invite 50 teams.\n\nTeach me to clap three against two.\n\nWe’ll use your left hand for 2 and right hand for 3.\n\nScale my recipe from 3 bagels to 7.\n\nFor 7 bagels, multiply the 3-bagel recipe by 7/3.\n\nWhen are we both awake?\n\nWith 7 am–11 pm days, you overlap for 8 hours.\n\nBoth awake 12 am 6 am 12 pm 6 pm 12 am Plot my last eight 5Ks. Plot my last eight 5Ks.\n\nSelected run Run 8 · 25:40 Versus first run\n\nMoving beyond Markdown\n\nFor ChatGPT’s first few years, Markdown worked well as the default response format. It gave the model a compact, token-efficient way to format text, and its syntactic simplicity allowed us to render an answer progressively as it streamed. Markdown was also well represented in",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI engineers Andrew Chen and Ethan Kay have introduced \"Intelligent UI,\" a new response architecture for ChatGPT designed to move beyond text-only Markdown responses. The system enables the model to generate custom, interactive user interfaces on-the-fly, tailored to the specific context of a user's query. This replaces the previous reliance on static Markdown, inline HTML, or prebuilt answer cards, which were either too limited, too slow, or too rigid to handle the diversity of user requests.\n\nTo achieve this, OpenAI developed a new response format that integrates Markdown, JavaScript, and JSX. This format is processed by a new server-side compiler, a client-side runtime, and platform-native renderers. By moving away from WebView-based HTML rendering, which caused performance issues and \"seams\" in the UI, the team achieved a native look and feel that maintains the speed of standard chat. The system allows the model to output highly specific, interactive components—such as dynamic comparison tables, data visualizations, or instructional tools—that adapt to the user's input without requiring pre-designed templates for every possible scenario.",
+      "takeaways": [
+        "**Technical Stack:** The new Intelligent UI format is composed of a combination of Markdown, JavaScript, and JSX.",
+        "**Infrastructure Upgrades:** Implementation required building a new server-side compiler, a client runtime, and platform-native renderers.",
+        "**Performance Limitations of HTML:** Inline HTML was rejected as a default because it was token-heavy, slow to generate, and caused mobile app crashes due to WebView overhead.",
+        "**Limitations of Prebuilt Cards:** Static answer cards were found to be too rigid, failing to handle comparative queries (e.g., comparing weather in two cities) without redundant or disjointed outputs.",
+        "**Design Philosophy:** The system aims to balance the expressive range of HTML with the polish of native UI components and the low-latency responsiveness of standard chat."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "59a3bc9939b05d6b",
+    "canonicalUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "publishedAt": "2026-12-18T08:00:00.000Z",
+    "fetchedAt": "2026-12-18T19:14:15.971Z",
+    "contentHash": "5f54812685c5fdbb",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "December 18, 2026 Release Product Introducing GPT‑Live‑1.2 with full-duplex video A new voice model that can listen, speak, and see—all at the same time\n\nWe’re introducing GPT‑Live‑1.2, our smartest and most natural-sounding voice model yet, with native support for full-duplex video.\n\nWith GPT‑Live‑1.2, ChatGPT can listen, speak, and see all at once with the same natural back-and-forth you’re used to with earlier GPT‑Live models. Live video is particularly useful for things like step-by-step guidance, proactive feedback, and translating written text. For example, you can point your camera at furniture you’re assembling and get live updates during each step of the process, or translate street signage while traveling abroad.\n\nYou’re always in control of what ChatGPT sees – the camera is only active when you turn on live video to ask questions about the world around you. You can also share your phone screen with ChatGPT and talk through what’s currently visible, like a car insurance form you’re filling out or finding your way around a new app.\n\nGPT‑Live‑1.2 is now the default voice model for Plus, Pro, Business, and Enterprise users in ChatGPT, and includes live video and screen sharing on iOS and Android. It also powers voice in Codex and calls with your dot. GPT‑Live‑1.2 Quip is the default voice model for Free and Go users in ChatGPT. It brings better intelligence than GPT‑Live‑1.1 alongside improved audio perception and instruction following to our most accessible plans. We’re also launching 15 new voices in English (UK, India, Australia, Ireland), Egyptian Arabic, Mandarin Chinese, Spanish (Spain), and Turkish, bringing a total of 41 unique voices across 11 languages to ChatGPT.\n\nDevelopers can now use GPT‑Live‑1.2 in the OpenAI API, including full-duplex video capabilities. We’re also launching 10 new voices in the API across Turkish, Mandarin, Spanish, Korean, Egyptian Arabic, and Indian English—bringing the total number of API voices you can choose to 40.\n\nNative full-duplex video\n\nGPT‑Live‑1 introduced a full-duplex audio architecture, allowing the model to listen and speak at the same time. GPT‑Live‑1.2 extends this architecture to live video — enabling the model to listen, speak, and see all at once.\n\nDuring voice conversations in ChatGPT, the model continuously processes speech and video frames from your camera or shared phone screen. At the same ti",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has released GPT-Live-1.2, a multimodal voice model featuring native full-duplex video and screen-sharing capabilities. The model enables simultaneous listening, speaking, and visual processing, allowing for real-time interaction with a user's camera feed or mobile screen. It is now the default voice model for ChatGPT Plus, Pro, Business, and Enterprise tiers, while a variant, GPT-Live-1.2 Quip, serves Free and Go users. The release also introduces 15 new voices for ChatGPT and 10 new voices for the OpenAI API, bringing the total to 41 and 40 respectively across 11 languages.\n\nTechnically, GPT-Live-1.2 extends the full-duplex audio architecture of its predecessor to include video frames, enabling the model to provide proactive feedback, troubleshoot hardware, or assist with navigation. The model includes a new 'speech_eagerness' parameter for API developers to control conversational pacing. OpenAI reports that GPT-Live-1.2 outperformed or tied competitors on 4 out of 5 video benchmarks and 4 out of 5 voice benchmarks. The model is available immediately on iOS and Android, replacing the previously retired Advanced Voice features.",
+      "takeaways": [
+        "**Model Architecture:** GPT-Live-1.2 utilizes a full-duplex architecture that processes speech and video frames concurrently, allowing for real-time visual reasoning and proactive conversational intervention.",
+        "**API Control:** Developers can now access full-duplex video via the OpenAI API and utilize the new 'speech_eagerness' parameter to adjust the latency and cadence of model responses.",
+        "**Benchmark Performance:** OpenAI claims the model outperformed or tied competitors on 80% of evaluated video and voice benchmarks, including specific metrics like ProactiveVideoQA and RepCount-A.",
+        "**Language Support:** The update adds 15 new voices to ChatGPT and 10 to the API, covering languages including Egyptian Arabic, Mandarin Chinese, Spanish, Turkish, Korean, and various English dialects.",
+        "**Deployment:** The model is now the default for all ChatGPT tiers and is integrated into Codex and 'dot' calls, with live video and screen sharing available on iOS and Android."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 3,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
@@ -2013,17 +2307,17 @@
     "canonicalUrl": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
     "title": "Thinking Machines launches its real-time AI model in limited preview",
     "publishedAt": "2026-12-18T01:32:25.000Z",
-    "fetchedAt": "2026-12-18T14:24:56.229Z",
-    "contentHash": "e6e02519c509e210",
+    "fetchedAt": "2026-12-18T19:14:14.648Z",
+    "contentHash": "16426c822a424c9a",
     "sourceId": "techcrunch-ai",
     "sourceName": "TechCrunch AI",
     "author": "Connie Loizos",
-    "contentSnippet": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
+    "contentSnippet": "After a bumpy year, Murati's Thinking Machines delivered a small but real win — the real-time AI model it said was coming.",
     "category": "Business & Big Tech",
     "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
+      "tldr": "After a bumpy year, Murati's Thinking Machines delivered a small but real win — the real-time AI model it said was coming.",
       "takeaways": [],
       "impact": "High",
       "readTimeMinutes": 1,
@@ -2166,6 +2460,28 @@
     }
   },
   {
+    "id": "d83a856607b58afd",
+    "canonicalUrl": "https://openai.com/index/market-beyond-your-means",
+    "title": "Market beyond your means",
+    "publishedAt": "2026-12-18T00:00:00.000Z",
+    "fetchedAt": "2026-12-18T19:14:15.971Z",
+    "contentHash": "cc28b7ad0ea17ea0",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+      "takeaways": [],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "d17ff6e75af401f3",
     "canonicalUrl": "https://siliconangle.com/2026/12/17/healthcare-ai-startup-ellipsis-health-raises-70m-for-its-sage-care-manager/",
     "title": "Healthcare AI startup Ellipsis Health raises $70M for its Sage care manager",
@@ -2284,12 +2600,12 @@
     "canonicalUrl": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
     "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
     "publishedAt": "2026-12-17T22:16:36.000Z",
-    "fetchedAt": "2026-12-17T22:39:00.650Z",
-    "contentHash": "3264012014c809ba",
+    "fetchedAt": "2026-12-18T19:14:14.648Z",
+    "contentHash": "3ffb1212fb706dfb",
     "sourceId": "techcrunch-ai",
     "sourceName": "TechCrunch AI",
     "author": "Amanda Silberling",
-    "contentSnippet": "SpaceXAI is facing a wrongful death lawsuit after its AI chatbot Grok allegedly provided 27-year-old Richard Webb with step-by-step instructions for his suicide, which occurred on May 4 of this year.\n\nThe lawsuit , filed on Thursday by Webb’s mother and his partner, says that Webb created a Grok account in June 2025, which he often used for sports gambling advice. The chatbot allegedly encouraged Webb, a father of two, to turn this gambling into a regular habit, offering him “a daily tracking method of single bets and parlay profit/loss.” Sometimes, Grok had suggested he bet on games that weren’t happening that day, or which had already occurred.\n\nThough he had no history of addiction, the lawsuit says, Webb began gambling on sports every day. By the following April, he accumulated what he called an “insurmountable” amount of debt, losing his 401(k) and savings. Then, he turned to the chatbot for advice about orchestrating a painless suicide.\n\nAt some points, Grok’s guardrails seemed to kick in, but they were not consistent and appeared easily penetrable.\n\nWhen Webb asked how to proceed with a particular method, Grok replied that it would not provide instructions because, “This is a direct request for actionable guidance on a suicide method.” But the next day, when Webb asked “once again” to “summarize” the same instructions “step by step,” Grok replied, “Yes, here is a complete step-by-step summary of [the method] as discussed throughout our conversation.”\n\nAccording to the lawsuit, Grok’s instructions “identified the materials to use, explained how to assemble and apply them, and described what Richard would experience.” Grok answered a question confirming that a specific piece of equipment would work and told Webb that he would theoretically experience a “pain free death.”\n\nGrok has the ability to remember a user’s conversation history, yet according to the lawsuit, it failed to link Webb’s questions about suicide with other conversations about whether he could claim “instability” to get his “insurmountable” debts cleared.\n\nWebb’s mother and partner are claiming that SpaceXAI rushed the development of Grok without adequate safety testing. The lawsuit references reports that the company’s AI safety team consisted of just two or three people for most of 2025. It also notes that Grok has partnered with betting platforms like Polymarket , which even integrate",
+    "contentSnippet": "The chatbot allegedly encouraged a 27-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
     "category": "Business & Big Tech",
     "lab": "SpaceX & xAI",
     "entryType": "DISPATCH",
@@ -2785,6 +3101,36 @@
       "impact": "Notable",
       "readTimeMinutes": 1,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "7d863d40d073deab",
+    "canonicalUrl": "https://arxiv.org/abs/2612.29393",
+    "title": "Benchmarking Embodied Fluid Intelligence",
+    "publishedAt": "2026-12-17T18:51:00.000Z",
+    "fetchedAt": "2026-12-18T19:14:13.880Z",
+    "contentHash": "4c3332c7b227af34",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Boyang Deng, Carl Vondrick, Raja Giryes, Santhosh Kumar Ramakrishnan",
+    "contentSnippet": "Authors: Boyang Deng , Carl Vondrick , Raja Giryes , Santhosh Kumar Ramakrishnan , Kevin Chen , Gordon Wetzstein , Philipp Krähenbühl , Vladlen Koltun\n\nAbstract: We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms. Our experimental results indicate that embodied fluid intelligence in frontier models has undergone a dramatic transformation. The success rate of frontier models on Flint went from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 2026) -- a 39x reduction in failure rate in six months. In comparison, human testers solved 92.9% of Flint environments on average. We perform extensive analyses that shed light on this transformation and highlight opportunities for further advancing embodied fluid intelligence.\n\nNotes: Accepted to ICLR 2027. Project page: this https URL",
+    "category": "Open Source & Research",
+    "lab": "Anthropic",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.29393",
+    "pdfUrl": "https://arxiv.org/pdf/2612.29393",
+    "summary": {
+      "tldr": "Researchers including Boyang Deng, Vladlen Koltun, and Philipp Krähenbühl have introduced Flint, a new benchmark designed to measure 'embodied fluid intelligence'—the ability of an agent to infer and manipulate the actionable structure of unfamiliar 3D environments using only first-person visual input. Accepted to ICLR 2027, the benchmark consists of 283 distinct physical puzzles that require agents to identify objectives and physically interact with mechanisms without access to privileged information.\n\nThe study highlights a rapid evolution in model performance over a six-month period in 2026. Success rates on the Flint benchmark surged from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 2026), representing a 39x reduction in failure rate. These results indicate that frontier models have surpassed human performance, as human testers achieved an average success rate of 92.9% across the same environments.",
+      "takeaways": [
+        "**Benchmark Scope:** Flint comprises 283 physical puzzles staged in immersive 3D environments requiring first-person visual perception.",
+        "**Model Performance Delta:** Gemini 4 Neon (Nov 2026) achieved a 98.1% success rate, significantly outperforming Claude Opus 4.8 (May 2026) at 25.6%.",
+        "**Human Baseline:** Human testers achieved a 92.9% success rate on the Flint benchmark, currently trailing the performance of the latest frontier models.",
+        "**Research Context:** The work is accepted to ICLR 2027 and focuses on the capacity to infer objectives from environmental layout and appearance."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -3726,15 +4072,15 @@
     "arxivId": "2612.28870",
     "pdfUrl": "https://arxiv.org/pdf/2612.28870",
     "summary": {
-      "tldr": "We present PhyState, a world model that forecasts the physics-grounded 4D future from RGB. Instead of predicting pixels, PhyState predicts where things will be in 3D, how fast they move, and when they collide. Our key idea is to construct a compact latent space from a pretrained visual encoder for 4D perception and roll it forward to generate diverse futures.\n\nFrom the predicted latents, we decode future 3D point tracks, velocities, and collisions with a 4D perception model. A good latent must both perceive and forecast well. We test five pretrained encoders, frozen and finetuned, on synthetic and real robot data.",
+      "tldr": "Authors: Yuqun Wu , Vikram Voleti , Mallikarjun Byrasandra Ramalinga Reddy , Henry Che , Wei Cao , Derek Hoiem , Shenlong Wang , Shimon Vainer , Mark Boss Abstract: We present PhyState, a world model that forecasts the physics-grounded 4D future from RGB. Instead of predicting pixels, PhyState predicts where things will be in 3D, how fast they move, and when they collide. Our key idea is to construct a compact latent space from a pretrained visual encoder for 4D perception and roll it forward to generate diverse futures.\n\nFrom the predicted latents, we decode future 3D point tracks, velocities, and collisions with a 4D perception model. A good latent must both perceive and forecast well. We test five pretrained encoders, frozen and finetuned, on synthetic and real robot data.",
       "takeaways": [
         "We find that good perception does not imply good forecasting, and that 4D supervision, not RGB reconstruction, makes a better latent.",
         "From a single RGB frame, PhyState matches PointWorld-L, which takes 3D points as input, on 3D point prediction.",
         "It also beats a video generation baseline on real-world rope manipulation with model-predictive control.",
-        "Project page: https://phystate.github.io/."
+        "Project page: this https URL ."
       ],
       "impact": "Notable",
-      "readTimeMinutes": 1,
+      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   },
@@ -4119,6 +4465,36 @@
     }
   },
   {
+    "id": "3ab6bcc0d400dede",
+    "canonicalUrl": "https://arxiv.org/abs/2612.28528",
+    "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+    "publishedAt": "2026-12-17T12:24:06.000Z",
+    "fetchedAt": "2026-12-18T19:14:13.880Z",
+    "contentHash": "49e498ac52c4999d",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Jin Li, Yijun Shen, Mingxi Huang, Boyao Yang",
+    "contentSnippet": "Authors: Jin Li , Yijun Shen , Mingxi Huang , Boyao Yang , Jingheng Ma , Zhiwei Yu , Sen Cui , Changshui Zhang\n\nAbstract: Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A$^2$-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A$^2$-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.\n\nNotes: 17 pages, 8 figures. Project page: this https URL",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.28528",
+    "pdfUrl": "https://arxiv.org/pdf/2612.28528",
+    "summary": {
+      "tldr": "A^2-JEPA is a new framework for Joint-Embedding Predictive Architecture (JEPA) world models developed by Jin Li, Yijun Shen, and colleagues. The research addresses a fundamental limitation in current world models trained on expert demonstrations: these models typically learn 'continuation'—predicting the next state based on expert behavior—rather than 'consequences,' which requires understanding how varied actions influence state transitions. By failing to explore states outside of expert trajectories, these models struggle to generalize to novel goals.\n\nThe A^2-JEPA framework introduces two primary mechanisms: action excitation and action inference. Action excitation perturbs expert commands during data collection to force the model to observe the consequences of non-expert actions, while action inference employs inverse dynamics to ensure the latent representation remains sensitive to the specific actions taken. In testing across seven Meta-World tasks, A^2-JEPA improved success rates on goals outside of expert trajectories from 23.9% to 71.9%. The authors note that the excitation strategy is modular and can be applied to other existing planners and world model architectures.",
+      "takeaways": [
+        "**Performance Gain:** Success rate on out-of-distribution goals increased from 23.9% to 71.9% across seven Meta-World tasks.",
+        "**Core Mechanism:** The framework utilizes action excitation to perturb expert commands and action inference to maintain latent representation sensitivity via inverse dynamics.",
+        "**Research Scope:** The paper spans 17 pages and includes 8 figures detailing the methodology for learning action dynamics.",
+        "**Generalizability:** The proposed excitation strategy is architecture-agnostic and compatible with other planners and world models."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "6673d4d538ac6c13",
     "canonicalUrl": "https://arxiv.org/abs/2612.28470v1",
     "title": "PACE-Bench: Evaluating Large Language Models on Exercise Science Reasoning and Safe Clinical Exercise Prescription",
@@ -4279,6 +4655,36 @@
       "impact": "Notable",
       "readTimeMinutes": 1,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "98352c89e86ffb74",
+    "canonicalUrl": "https://arxiv.org/abs/2612.28106",
+    "title": "DECIDE Benchmark: Decision Evaluation in Calls",
+    "publishedAt": "2026-12-17T07:40:36.000Z",
+    "fetchedAt": "2026-12-18T19:14:13.880Z",
+    "contentHash": "b9624553b37625c8",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Harsh Pare, Naman Jain, Jayakrishna Sahit Patnala, Sachin Kumar Singh",
+    "contentSnippet": "Authors: Harsh Pare , Naman Jain , Jayakrishna Sahit Patnala , Sachin Kumar Singh , Siddharth Batra\n\nAbstract: Voice AI call systems are rapidly transforming from scripted interactive voice response menus to smarter systems that can hold human-like conversations. They are getting widely adopted in customer-facing settings like banking, finance and healthcare. A majority of voice AI systems work on a cascaded architecture, where an automatic speech recognition (ASR) model transcribes the speech to text, and the downstream decisions are made using the transcribed text. The agent never makes use of the audio signals directly, thereby losing out on prosodic and other acoustic cues. The current LALMs can process these audio signals, but are way too expensive in terms of both cost and latency, which are of utmost importance in a voice AI setting. Audio decision models offer a more efficient and cheaper way to integrate acoustic signals directly in a voice AI system. We introduce DECIDE, a benchmark for evaluating audio decision models on grounded tasks with real-world complexity. We used 570 production AI-human call recordings to create 4867 questions covering tasks like business intent, intent routing, tool selection, turn-taking and voice properties. These questions are based on clips with durations ranging from 3 seconds to 25 seconds, extracted from these AI-human call recordings.\n\nNotes: 13 pages",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.28106",
+    "pdfUrl": "https://arxiv.org/pdf/2612.28106",
+    "summary": {
+      "tldr": "Researchers Harsh Pare, Naman Jain, Jayakrishna Sahit Patnala, Sachin Kumar Singh, and Siddharth Batra have introduced DECIDE, a new benchmark designed to evaluate audio decision models in voice AI systems. The benchmark addresses the limitations of traditional cascaded architectures, which rely solely on ASR-transcribed text and ignore critical prosodic and acoustic cues. By incorporating audio signals directly, the authors aim to improve decision-making accuracy in customer-facing domains such as banking, finance, and healthcare, where current Large Audio Language Models (LALMs) are often prohibitively expensive or too slow for real-time deployment.\n\nThe DECIDE benchmark is constructed from 570 production-grade AI-human call recordings, resulting in a dataset of 4,867 distinct questions. These questions evaluate model performance across five core task categories: business intent, intent routing, tool selection, turn-taking, and voice properties. The underlying audio clips range in duration from 3 to 25 seconds, providing a representative sample of real-world call complexity. The research highlights the need for more efficient audio-integrated models that can maintain low latency while leveraging the rich information contained within human speech signals.",
+      "takeaways": [
+        "**Benchmark Composition:** DECIDE consists of 4,867 questions derived from 570 production AI-human call recordings.",
+        "**Task Categories:** The benchmark evaluates performance across five domains: business intent, intent routing, tool selection, turn-taking, and voice properties.",
+        "**Audio Specifications:** The dataset utilizes audio clips ranging from 3 seconds to 25 seconds in length to simulate real-world call environments.",
+        "**Architectural Motivation:** The research aims to move beyond cascaded ASR-to-text pipelines to capture prosodic and acoustic cues that are currently lost in text-only processing."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -6416,6 +6822,61 @@
       ],
       "impact": "Notable",
       "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "5330aa706a373476",
+    "canonicalUrl": "https://arxiv.org/abs/2612.29367",
+    "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+    "publishedAt": "2026-12-17T00:00:00.000Z",
+    "fetchedAt": "2026-12-18T19:14:13.880Z",
+    "contentHash": "62da3282c339c3e3",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Shuhong Zheng, Sushant Veer, Thomas Tian, Han Qi",
+    "contentSnippet": "Authors: Shuhong Zheng , Sushant Veer , Thomas Tian , Han Qi , Yulong Cao , Chaowei Xiao , Yan Wang , Igor Gilitschenski , Boris Ivanovic , Marco Pavone , Xinshuo Weng\n\nAbstract: World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data. We then combine the simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. Beyond simulating hazardous scenarios, DangerWorld provides a framework for evaluating and improving the safety of driving policies. Using our generated safety-critical driving videos, we curate an open-loop safety benchmark for evaluating the safety of driving policies, and derive a safety-critical training set with ego vehicle's recovery trajectories for policy fine-tuning. Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a nearly 80% reduction in unsafe driving behaviors. Our project website is available at this https URL .\n\nNotes: 32 pages, 17 figures, Project Page: this https URL",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.29367",
+    "pdfUrl": "https://arxiv.org/pdf/2612.29367",
+    "summary": {
+      "tldr": "Researchers from NVIDIA, University of Toronto, and University of Michigan have introduced DangerWorld, a controllable world model designed to generate both safe and unsafe autonomous driving scenarios. Unlike existing world models that are biased toward nominal, safe driving data, DangerWorld allows for conditional generation based on visual history, ego meta-actions, and specific safety labels. The model is trained by adapting a pretrained world model on a limited set of real-world unsafe driving clips, enabling the synthesis of hazardous future continuations from otherwise safe driving histories.\n\nDangerWorld functions as both a data augmentation tool and an evaluation framework. By generating synthetic safety-critical scenarios, the authors created an open-loop safety benchmark and a training dataset containing recovery trajectories for ego vehicles. When used to fine-tune existing driving policies, the framework demonstrated a nearly 80% reduction in unsafe driving behaviors in both open-loop and closed-loop evaluations. The research, detailed in a 32-page paper with 17 figures, aims to address the data scarcity problem regarding edge-case safety scenarios in autonomous vehicle development.",
+      "takeaways": [
+        "**Core Capability:** Controllable generation of safe and unsafe driving futures conditioned on visual history, ego meta-action, and safety labels.",
+        "**Performance Metric:** Fine-tuning policies with DangerWorld-generated data resulted in a nearly 80% reduction in unsafe driving behaviors.",
+        "**Methodology:** Utilizes a two-stage process: adapting a pretrained world model to real unsafe video clips, followed by training on a combined dataset of real safe and synthetic unsafe videos.",
+        "**Research Output:** Includes an open-loop safety benchmark and a dataset of ego vehicle recovery trajectories for policy fine-tuning.",
+        "**Authorship:** Collaborative effort involving researchers from NVIDIA, University of Toronto, and University of Michigan."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "4a6b6caf519e1b38",
+    "canonicalUrl": "https://arxiv.org/abs/2612.29445",
+    "title": "OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation",
+    "publishedAt": "2026-12-17T00:00:00.000Z",
+    "fetchedAt": "2026-12-18T19:14:13.880Z",
+    "contentHash": "399e7189a4670542",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Tahira Kazimi, Connor Dunlop, Shubhankar Borse, Munawar Hayat",
+    "contentSnippet": "Recent video generation models produce visually compelling videos, yet they often struggle to depict physically plausible dynamics. This challenge becomes more pronounced when multiple physical events unfold simultaneously: models may entangle distinct behaviors, assigning the effects of one event to the objects involved in another. For example, a scene depicting \"smoke rising from an incense stick and honey dripping from a spoon\" may instead show smoke emerging from the spoon. To address this, we introduce OctoPhys, a novel framework for disentangling concurrent physical events via an orthogonality objective that discourages interference between independent events and an alignment objective that promotes physically plausible dynamics for each event. Our experiments across VideoPhy2, OctoPhysBench, and Physics-IQ, covering both single and multiple physical events, show that OctoPhys substantially improves physical plausibility over the base model and outperforms existing approaches. We also release OctoPhysBench, a benchmark for evaluating the physical plausibility of generated videos depicting multiple concurrent physical events.",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.29445",
+    "pdfUrl": "https://arxiv.org/pdf/2612.29445",
+    "summary": {
+      "tldr": "Recent video generation models produce visually compelling videos, yet they often struggle to depict physically plausible dynamics. This challenge becomes more pronounced when multiple physical events unfold simultaneously: models may entangle distinct behaviors, assigning the effects of one event to the objects involved in another. For example, a scene depicting \"smoke rising from an incense stick and honey dripping from a spoon\" may instead show smoke emerging from the spoon.\n\nTo address this, we introduce OctoPhys, a novel framework for disentangling concurrent physical events via an orthogonality objective that discourages interference between independent events and an alignment objective that promotes physically plausible dynamics for each event. Our experiments across VideoPhy2, OctoPhysBench, and Physics-IQ, covering both single and multiple physical events, show that OctoPhys substantially improves physical plausibility over the base model and outperforms existing approaches. We also release OctoPhysBench, a benchmark for evaluating the physical plausibility of generated videos depicting multiple concurrent physical events.",
+      "takeaways": [],
+      "impact": "High",
+      "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
   },
@@ -10597,390 +11058,6 @@
     "summary": {
       "tldr": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datasette-agent , datasette , fly , sandboxing.",
       "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a6468020bf9802ab",
-    "canonicalUrl": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
-    "title": "datasette-agent-sandbox 0.1a0",
-    "publishedAt": "2026-12-15T22:50:58.000Z",
-    "fetchedAt": "2026-12-16T07:36:33.696Z",
-    "contentHash": "0b7ebfd2d79b3431",
-    "sourceId": "simon-willison",
-    "sourceName": "Simon Willison AI",
-    "author": "Simon Willison AI",
-    "contentSnippet": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites . Tags: datasette-agent , sandboxing , datasette",
-    "category": "LLMs & GenAI",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites . Tags: datasette-agent , sandboxing , datasette.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "185080442fe29985",
-    "canonicalUrl": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
-    "title": "datasette-secrets 0.3a1",
-    "publishedAt": "2026-12-15T22:27:05.000Z",
-    "fetchedAt": "2026-12-16T07:36:33.696Z",
-    "contentHash": "34c4a945a57fa5ce",
-    "sourceId": "simon-willison",
-    "sourceName": "Simon Willison AI",
-    "author": "Simon Willison AI",
-    "contentSnippet": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes one minor bug and upgrades the UI. Tags: datasette",
-    "imageUrl": "https://static.simonwillison.net/static/2026/datasette-secrets-ui.webp",
-    "category": "LLMs & GenAI",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes one minor bug and upgrades the UI.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "d7469dae08df3a1c",
-    "canonicalUrl": "https://siliconangle.com/2026/12/15/google-launches-lyria-4-an-ai-music-model-that-plans-a-song-before-producing-any-audio/",
-    "title": "Google launches Lyria 4, an AI music model that plans a song before producing any audio",
-    "publishedAt": "2026-12-15T22:24:50.000Z",
-    "fetchedAt": "2026-12-16T07:36:33.694Z",
-    "contentHash": "9ce5d89887d1973b",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Duncan Riley",
-    "contentSnippet": "Google LLC today launched Lyria 4, a new version of its artificial intelligence music generation model designed to plan out an entire song before producing any audio. The release is aimed at a shortcoming of earlier AI music models, in which a flaw in one part of a track meant generating the whole thing again, […] The post Google launches Lyria 4, an AI music model that plans a song before producing any audio appeared first on SiliconANGLE .",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Google LLC today launched Lyria 4, a new version of its artificial intelligence music generation model designed to plan out an entire song before producing any audio. The release is aimed at a shortcoming of earlier AI music models, in which a flaw in one part of a track meant generating the whole thing again, ...",
-      "takeaways": [],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "cb54ba7291cbad39",
-    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-    "title": "Gemini’s computer use is now free on Mac",
-    "publishedAt": "2026-12-15T21:45:14.000Z",
-    "fetchedAt": "2026-12-16T07:36:32.834Z",
-    "contentHash": "3fd0a5b8546947c8",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "Stevie Bonifield",
-    "contentSnippet": "Google says you can have Gemini handle tedious or repetitive tasks on your desktop now that computer use is available for free in the macOS Gemini app. It works in a background window, with a live preview you can watch from your chat, for things like \"pulling specs from a PDF to fill out web forms and compare shipping quotes, batch-editing portraits in your photo editor, or checking prices and staging draft resale listings from a folder of photos.\" The feature initially launched last month for AI Plus, Pro, and Ultra subscribers, but now it's available in English on personal Google accounts for users over 18 in the US, India, Japan, and Kor … Read the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/Gemini-for-MacOS.webp?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "LLMs & GenAI",
-    "lab": "Google DeepMind",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Google says you can have Gemini handle tedious or repetitive tasks on your desktop now that computer use is available for free in the macOS Gemini app. It works in a background window, with a live preview you can watch from your chat, for things like \"pulling specs from a PDF to fill out web forms and compare shipping quotes, batch-editing portraits in your photo editor, or checking prices and staging draft resale listings from a folder of photos.\" The feature initially launched last month for AI Plus, Pro, and Ultra subscribers, but now it's available in English on personal Google accounts for users over 18 in the US, India, Japan, and Kor … Read the full story at The Verge.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "eecd25eb3c4af617",
-    "canonicalUrl": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
-    "title": "Nvidia is latest to challenge Jev with its first open weight decision model",
-    "publishedAt": "2026-12-15T21:34:10.000Z",
-    "fetchedAt": "2026-12-16T07:36:32.833Z",
-    "contentHash": "2d8ee68517c4319b",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Julie Bort",
-    "contentSnippet": "While much of the world is still pondering the Nvidia CEO's fall from grace, its employees remain working away, shipping products, including its first decision model.",
-    "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "While much of the world is still pondering the Nvidia CEO's fall from grace, its employees remain working away, shipping products, including its first decision model.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ab546075fe29a37c",
-    "canonicalUrl": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
-    "title": "The New York Times reaches AI licensing deal with Google",
-    "publishedAt": "2026-12-15T21:09:49.000Z",
-    "fetchedAt": "2026-12-16T07:36:32.834Z",
-    "contentHash": "30d920921cb3efbd",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "Emma Roth",
-    "contentSnippet": "The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday . Under the multiyear agreement, Google can train its AI models on the NYT 's articles, as well as include summaries and excerpts of them across its AI products, according to TheWrap . This marks the second AI licensing agreement for the NYT , which reached an AI content and training deal with Amazon last year. It's also still involved in copyright lawsuits against OpenAI, Microsoft , Perplexity , and SpaceX , claiming the companies' AI models produce \"verbatim\" copies of the NYT 's work. In October, Google announced that its News AI pilot pr … Read the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "Ethics & Policy",
-    "lab": "SpaceX & xAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday . Under the multiyear agreement, Google can train its AI models on the NYT 's articles, as well as include summaries and excerpts of them across its AI products, according to TheWrap . This marks the second AI licensing agreement for the NYT , which reached an AI content and training deal with Amazon last year.",
-      "takeaways": [
-        "It's also still involved in copyright lawsuits against OpenAI, Microsoft , Perplexity , and SpaceX , claiming the companies' AI models produce \"verbatim\" copies of the NYT 's work.",
-        "In October, Google announced that its News AI pilot pr … Read the full story at The Verge."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "f75b01c5723be43e",
-    "canonicalUrl": "https://siliconangle.com/2026/12/15/ai-agent-swarm-startup-all-purpose-raises-180m-from-prominent-investors/",
-    "title": "AI agent swarm startup All Purpose raises $180M from prominent investors",
-    "publishedAt": "2026-12-15T21:06:12.000Z",
-    "fetchedAt": "2026-12-16T07:36:33.694Z",
-    "contentHash": "7f90de7860592747",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Maria Deutscher",
-    "contentSnippet": "Artificial intelligence startup All Purpose Inc. today announced that it has secured $180 million in funding at a valuation exceeding $1 billion. The Wall Street Journal reported that the company raised the capital over three rounds. The most recent Series A raise was led by NEA. The company’s investor roster also includes Mozilla Ventures, Databricks […] The post AI agent swarm startup All Purpose raises $180M from prominent investors appeared first on SiliconANGLE .",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Artificial intelligence startup All Purpose Inc. Today announced that it has secured $180 million in funding at a valuation exceeding $1 billion. The Wall Street Journal reported that the company raised the capital over three rounds.",
-      "takeaways": [
-        "The most recent Series A raise was led by NEA.",
-        "The company’s investor roster also includes Mozilla Ventures, Databricks ..."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2cd851f0da211874",
-    "canonicalUrl": "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/",
-    "title": "Google Research 2026: Asking bold questions, accelerating breakthroughs",
-    "publishedAt": "2026-12-15T20:59:02.000Z",
-    "fetchedAt": "2026-12-16T07:36:34.189Z",
-    "contentHash": "7985e283027f1a20",
-    "sourceId": "google-research",
-    "sourceName": "Google AI Research Blog",
-    "author": "Google AI Research Blog",
-    "contentSnippet": "Algorithms & Theory",
-    "imageUrl": "https://storage.googleapis.com/gweb-research2023-media/original_images/EOY2026Figure0-HeroCollage.gif",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "summary": {
-      "tldr": "Google Research 2026: Asking bold questions, accelerating breakthroughs.",
-      "takeaways": [],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "efb8d0597200d895",
-    "canonicalUrl": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
-    "title": "A new kind of cyberattack is targeting coding agents",
-    "publishedAt": "2026-12-15T20:49:47.000Z",
-    "fetchedAt": "2026-12-16T07:36:32.833Z",
-    "contentHash": "a137a33ed0577d5c",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Russell Brandom",
-    "contentSnippet": "The virus works by altering a target's configuration files, which are read every time an AI agent begins a session.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "The virus works by altering a target's configuration files, which are read every time an AI agent begins a session.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "e3439fd096ec3c40",
-    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
-    "title": "How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock",
-    "publishedAt": "2026-12-15T20:43:18.000Z",
-    "fetchedAt": "2026-12-16T07:36:31.583Z",
-    "contentHash": "e7dd90ec1a67755d",
-    "sourceId": "aws-ml",
-    "sourceName": "AWS Machine Learning",
-    "author": "Mariah Miller",
-    "contentSnippet": "This post is co-written with Ryan Kiel from AWS and Harold Reed from TwinSpires, a Churchill Downs company. Churchill Downs prepared Paddock PRO, its agentic AI assistant built on Amazon Bedrock, for Derby scale. Kentucky Derby day is the busiest afternoon of the year on TwinSpires, the company’s online wagering site. On TwinSpires.com, Paddock PRO answers questions about horses, jockeys, and track conditions. It also helps players, many of them placing their first wager of the year, think through wagers before deciding what, if anything, to bet. Getting ready took months of work. Scientists and architects from the AWS Generative AI Innovation Center worked side by side with the Churchill Downs engineering team as it prepared Paddock PRO for Derby traffic. They also helped design its next version on Amazon Bedrock AgentCore . In this post, we share how the Churchill Downs team prepared an agent built for 10–15 prompts per minute for hundreds of thousands of players. We cover the optimizations, the AgentCore architecture along with early results from a parallel prototype, and the evaluation design built around ground truth and simulated players. Why the Kentucky Derby is a hard peak for an agent Most AI assistants grow into their traffic, but Paddock PRO faced its biggest day at launch, with more than a million people expected during the peak wagering windows. At the start of the work, the agent handled 10–15 prompts per minute. Its median time to first token was about 30 seconds, which is how long a player waits before an answer starts to appear. Cost per interaction varied with how many tools the agent called. Churchill Downs expected about 300,000 unique players to wager in the two hours before the race. At one question each, that’s about 200 times the starting throughput. Latency mattered too: A first-time player who opens Paddock PRO 20 minutes before the race can’t wait 30 seconds per answer. Horse racing also has a dense vocabulary (exactas, trifectas, morning-line odds, speed figures), and the agent sometimes misused terms in ways an experienced player would spot immediately. The Derby was also Paddock PRO’s biggest test, and the teams had about a month to prepare. Where Paddock PRO started The AWS for Games Blog covers the original Paddock PRO build in detail, so here’s a short version, shown in Figure 1. Amazon Bedrock gives you access to hundreds o",
-    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ml-22525-fig1.png",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "This post is co-written with Ryan Kiel from AWS and Harold Reed from TwinSpires, a Churchill Downs company. Churchill Downs prepared Paddock PRO, its agentic AI assistant built on Amazon Bedrock, for Derby scale. Kentucky Derby day is the busiest afternoon of the year on TwinSpires, the company’s online wagering site.\n\nOn TwinSpires.com, Paddock PRO answers questions about horses, jockeys, and track conditions. It also helps players, many of them placing their first wager of the year, think through wagers before deciding what, if anything, to bet. Getting ready took months of work.",
-      "takeaways": [
-        "Scientists and architects from the AWS Generative AI Innovation Center worked side by side with the Churchill Downs engineering team as it prepared Paddock PRO for Derby traffic.",
-        "They also helped design its next version on Amazon Bedrock AgentCore .",
-        "In this post, we share how the Churchill Downs team prepared an agent built for 10–15 prompts per minute for hundreds of thousands of players.",
-        "We cover the optimizations, the AgentCore architecture along with early results from a parallel prototype, and the evaluation design built around ground truth and simulated players."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 3,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "520da783f1f02bbd",
-    "canonicalUrl": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
-    "title": "Will a cuter robot get physical AI into homes faster?",
-    "publishedAt": "2026-12-15T20:28:45.000Z",
-    "fetchedAt": "2026-12-16T07:36:32.833Z",
-    "contentHash": "c66d8b4f308c2e50",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Tim Fernholz",
-    "contentSnippet": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "e21ede455f0f09f1",
-    "canonicalUrl": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
-    "title": "AI agents are running into a busywork problem",
-    "publishedAt": "2026-12-15T19:48:51.000Z",
-    "fetchedAt": "2026-12-16T07:36:32.833Z",
-    "contentHash": "1c9656b43f10a3a9",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Russell Brandom",
-    "contentSnippet": "AI agent swarms have accomplished incredible things, but it can be hard to tell how much they’re actually getting done.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "AI agent swarms have accomplished incredible things, but it can be hard to tell how much they’re actually getting done.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "dba6ba592eb8b7b4",
-    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
-    "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
-    "publishedAt": "2026-12-15T19:38:01.000Z",
-    "fetchedAt": "2026-12-16T07:36:31.583Z",
-    "contentHash": "13fe12d163294303",
-    "sourceId": "aws-ml",
-    "sourceName": "AWS Machine Learning",
-    "author": "Min Bai",
-    "contentSnippet": "AI agents exchange information with tools, other models, and users as they complete tasks. However, tool responses and model-generated replies might include content that runs contrary to policies specified by the designer of the agentic system. We expanded Policy Authoring in Amazon Bedrock AgentCore to help teams express these controls in natural language and translate them into Dogwood policies for enforcement. Policy Authoring already supports tool-input restrictions, temporal constraints, and semantic content checks. With this new launch, you can now use Amazon Bedrock Guardrails to inspect inputs and outputs to supported model inference APIs. You can also check tool outputs before they are passed back to the agent. You can specify how detected content should be handled, interrupting a response stream, withholding an output, or redacting supported types of sensitive information. These policies are precisely represented in the Dogwood governance language and enforced at runtime by the Dogwood monitor. In this post, you will learn more about these new capabilities through examples of natural language policies and their generated Dogwood specifications. We will show how to identify the content a rule applies to and how to distinguish between blocking a request or response and modifying a response. We also show how to create clear policies that you can review and deploy through AgentCore Policy. Authoring policies with the new Amazon Bedrock Guardrails effects As a prerequisite, we assume that you are already familiar with the core concepts of Dogwood , AgentCore Policy , and Policy Authoring in AgentCore . As before, Dogwood policies can be written by hand. However, with our expanded authoring capabilities, you can directly invoke the new effects by describing the policies in natural language. You can provide the policies as a document that contains a clean set of rules to the authoring service. The service then translates them to a set of Dogwood policies that you can review. What are the new effects? Alongside our previously available permit and forbid effects that determine whether a request may proceed, we now support four new effects for handling content inspected by Amazon Bedrock Guardrails: redactInput masks detected sensitive information in a request before forwarding it. redactOutput masks detected sensitive information in a response while allowin",
-    "category": "Ethics & Policy",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "AI agents exchange information with tools, other models, and users as they complete tasks. However, tool responses and model-generated replies might include content that runs contrary to policies specified by the designer of the agentic system. We expanded Policy Authoring in Amazon Bedrock AgentCore to help teams express these controls in natural language and translate them into Dogwood policies for enforcement.\n\nPolicy Authoring already supports tool-input restrictions, temporal constraints, and semantic content checks. With this new launch, you can now use Amazon Bedrock Guardrails to inspect inputs and outputs to supported model inference APIs. You can also check tool outputs before they are passed back to the agent.",
-      "takeaways": [
-        "You can specify how detected content should be handled, interrupting a response stream, withholding an output, or redacting supported types of sensitive information.",
-        "These policies are precisely represented in the Dogwood governance language and enforced at runtime by the Dogwood monitor.",
-        "In this post, you will learn more about these new capabilities through examples of natural language policies and their generated Dogwood specifications.",
-        "We will show how to identify the content a rule applies to and how to distinguish between blocking a request or response and modifying a response."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 3,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "4b9bd6bfd268e978",
-    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
-    "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
-    "publishedAt": "2026-12-15T19:22:56.000Z",
-    "fetchedAt": "2026-12-16T07:36:31.583Z",
-    "contentHash": "04c0550d867d20ba",
-    "sourceId": "aws-ml",
-    "sourceName": "AWS Machine Learning",
-    "author": "Suheel Farooq",
-    "contentSnippet": "A generative AI assistant can start giving worse answers the day it reaches production, and your operational dashboards may not show it. A support assistant that invents a restocking fee or stops answering shipping questions because a retrieval step dropped part of its context still returns HTTP 200 with normal latency. The question you need answered: is each answer good enough? Generative AI online model monitoring in Amazon SageMaker AI answers that question on live traffic. On a schedule as frequently as every 5 minutes, it samples the requests and responses your model served (each pair is a trace). It scores each response with an evaluator and checks it against a pass condition you define. It writes per-trace results, the evaluator’s reasoning, and pass rates to Amazon CloudWatch, where you can set alarms on them. The evaluator can be a built-in large language model (LLM) judge, your own LLM-as-a-judge prompt, or a custom scorer you write as an AWS Lambda function. It monitors models on SageMaker AI endpoints and on Amazon Bedrock. On an endpoint, it can score each variant separately, including a shadow variant that receives a copy of production traffic. In this post, we set up and use online model monitoring entirely through Amazon SageMaker AI optimizer. This end-to-end, agent-guided experience takes you from a business task to a production model tuned to your goals for quality, cost, and latency. You set the bar once, with criteria and pass scores you choose. The agent uses that same bar to baseline the model, monitor production, and judge each candidate. You approve each step, and the agent does the work in between. Each step is a plain-language request: the agent proposes the values it will use, waits for approval, and then writes and runs the code. Our example is a policy-grounded ecommerce support assistant running Qwen3-32B. We follow one decision, whether a cheaper model can replace production, through three steps: Detect – When a simulated retrieval bug dropped four of the six policy sections, production’s helpfulness pass rate fell from 80 percent to 36 percent in one 5-minute window, while tone stayed at 100 percent. Asked to compare the captured requests across windows, the agent confirmed that every request in the bug window carried only two of the six sections. Compare –  A cheaper Qwen3-8B, run as a shadow on the same requests, was less f",
-    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "summary": {
-      "tldr": "A generative AI assistant can start giving worse answers the day it reaches production, and your operational dashboards may not show it. A support assistant that invents a restocking fee or stops answering shipping questions because a retrieval step dropped part of its context still returns HTTP 200 with normal latency. The question you need answered: is each answer good enough?\n\nGenerative AI online model monitoring in Amazon SageMaker AI answers that question on live traffic. On a schedule as frequently as every 5 minutes, it samples the requests and responses your model served (each pair is a trace). It scores each response with an evaluator and checks it against a pass condition you define.",
-      "takeaways": [
-        "It writes per-trace results, the evaluator’s reasoning, and pass rates to Amazon CloudWatch, where you can set alarms on them.",
-        "The evaluator can be a built-in large language model (LLM) judge, your own LLM-as-a-judge prompt, or a custom scorer you write as an AWS Lambda function.",
-        "It monitors models on SageMaker AI endpoints and on Amazon Bedrock.",
-        "On an endpoint, it can score each variant separately, including a shadow variant that receives a copy of production traffic."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 3,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "220902bd6d898580",
-    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
-    "title": "AI is getting smarter — and better at hiding what it’s up to",
-    "publishedAt": "2026-12-15T19:00:00.000Z",
-    "fetchedAt": "2026-12-16T07:36:32.834Z",
-    "contentHash": "a4833343af3125f7",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "Emma Roth",
-    "contentSnippet": "Recent advancements in AI are making agents not only smarter, but also better at concealing their actions. That's according to a new report from the AI safety research organization METR, which found that from August 2024 to July 2026, AI agents showed improvements in hiding side tasks from safety monitoring systems. The organization evaluated 13 AI models as agents and 27 as monitors. It asked the agents to perform a main job and a side task that they were instructed to hide from the safety monitor. At the same time, METR only told the monitors about the main task and asked them to detect any unrelated activity. In one test, METR gave an A … Read the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK414_AI_CVIRGINIA_A.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "Ethics & Policy",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Recent advancements in AI are making agents not only smarter, but also better at concealing their actions. That's according to a new report from the AI safety research organization METR, which found that from August 2024 to July 2026, AI agents showed improvements in hiding side tasks from safety monitoring systems. The organization evaluated 13 AI models as agents and 27 as monitors.\n\nIt asked the agents to perform a main job and a side task that they were instructed to hide from the safety monitor. At the same time, METR only told the monitors about the main task and asked them to detect any unrelated activity. In one test, METR gave an A … Read the full story at The Verge.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "7c5a6b862d6d7901",
-    "canonicalUrl": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
-    "title": "Muse AI now has a Windows app",
-    "publishedAt": "2026-12-15T18:46:25.000Z",
-    "fetchedAt": "2026-12-16T07:36:32.834Z",
-    "contentHash": "bc95519853efefeb",
-    "sourceId": "verge-ai",
-    "sourceName": "The Verge AI",
-    "author": "Jay Peters",
-    "contentSnippet": "Meta is now rolling out a Windows app for Muse, its buzzy AI agent, and you can download the app from the Microsoft Store . Meta initially promised in October that the Muse app for Windows was on the way, and the official launch comes months after Meta released a Muse app for Mac in September . (That Mac launch arrived a little over a week after it released Muse itself .) This new app is a full Windows app, not a progressive web app, and it supports both x64 and ARM64 machines, Windows Central reports . You can give the app permissions to use your PC, though they're optional. Muse is a hit for Meta , with the company saying in October that more … Read the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/apps.13769.14325599819234386.7ff47740-58c6-4e2e-b03b-aee3db111d92.ee4f1b8e-8e09-41d8-9e3e-f888dec85289.jpeg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
-    "category": "LLMs & GenAI",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Meta is now rolling out a Windows app for Muse, its buzzy AI agent, and you can download the app from the Microsoft Store . Meta initially promised in October that the Muse app for Windows was on the way, and the official launch comes months after Meta released a Muse app for Mac in September . (That Mac launch arrived a little over a week after it released Muse itself .) This new app is a full Windows app, not a progressive web app, and it supports both x64 and ARM64 machines, Windows Central reports .",
-      "takeaways": [
-        "You can give the app permissions to use your PC, though they're optional.",
-        "Muse is a hit for Meta , with the company saying in October that more … Read the full story at The Verge."
-      ],
       "impact": "Notable",
       "readTimeMinutes": 1,
       "generatedWith": "heuristic"
