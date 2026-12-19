@@ -1,5 +1,150 @@
 [
   {
+    "id": "a9e9a7296dfae188",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/",
+    "title": "Meta Releases Muse Realtime Voice: Speech-to-Speech Model at $0.02 per Minute",
+    "publishedAt": "2026-12-19T01:33:27.000Z",
+    "fetchedAt": "2026-12-19T01:50:45.143Z",
+    "contentHash": "4752d95a145e8e24",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Meta Superintelligence Labs released Muse Realtime Voice . It is a speech-to-speech model for building voice agents. The model keeps talking while a reasoning model or your own agent works in the background. Developers get it through the Meta Model API at $0.02 per minute. TL;DR Size: Meta publishes no parameter count or context length. Sessions last up to 60 minutes. Runs on: Hosted only, on Meta’s Cosmos inference platform, over a WebSocket. No weights released. Performance: 87 on the AA Speech-to-Speech Index, 4 points behind Gemini Live Duplex 1 (91). Best: 98.4% on Big Bench Audio speech reasoning. Worst: 82.7% task success rate, the lowest of any model scoring 86 or higher. What is Muse Realtime Voice? Muse Realtime Voice is a speech-to-speech model from Meta that hands hard work to a text agent. It already powers voice in the Muse app , Meta’s personal AI agent . The developer model ID is muse-realtime-voice-1.0 . It offers more than 200 preset voices. Meta trained it on 70+ languages but verified only 11. Those are English, Spanish, French, German, Italian, Portuguese, Mandarin, Japanese, Korean, Hindi and Malay. Meta recommends building only with these 11 for now. How does delegation work? The voice model answers simple turns itself. For deeper reasoning or tool use, it emits a delegation to a text backend. That backend runs while the conversation continues. The developer guide describes 2 modes: Client-side: your own agent runs in your app. You describe its skills in delegation instructions and return results as text. Server-side: a Muse model runs through the Responses API. You supply function tools, and built-in web search is available. Delegation is asynchronous. The voice model can run several tool calls at once and receive quiet progress notes. Results enter at the next turn, so the model does not talk over the user. Developers decide which queries get delegated, such as account lookups or multi-constraint planning. How does it perform on benchmarks? Meta cites the Artificial Analysis Speech-to-Speech Index . It averages 4 evaluations: Big Bench Audio, τ-Voice 2.0, Arena preference and task success. Meta’s results use the Muse Ember 1.0 (Max) backend. Index: 87, tied with Gemini 4 Live (High) and 2 Inkling models. Big Bench Audio: 98.4%. Conversational dynamics: 94.3%. Arena Elo: 1052. Task success: 82.7%. Time to first audio: 0.88 seconds. Me",
+    "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f399.png",
+    "category": "Robotics & Hardware",
+    "lab": "SpaceX & xAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Meta Superintelligence Labs has launched Muse Realtime Voice, a speech-to-speech model designed for building voice agents, accessible via the Meta Model API at a cost of $0.02 per minute. The model, identified as muse-realtime-voice-1.0, is currently available only as a hosted service on Meta’s Cosmos inference platform via WebSocket, with no public model weights or parameter counts disclosed. It supports sessions up to 60 minutes and features over 200 preset voices, with official support for 11 languages including English, Spanish, French, German, Italian, Portuguese, Mandarin, Japanese, Korean, Hindi, and Malay.\n\nThe architecture utilizes an asynchronous delegation system, allowing the voice model to handle simple turns while offloading complex reasoning or tool use to a text-based backend. This backend can operate in either client-side mode, where developers manage their own agent, or server-side mode, which integrates with the Responses API for built-in web search and function calling. The system is designed to process multiple tool calls simultaneously while providing quiet progress updates, ensuring the model does not interrupt the user during conversation. Results are integrated at the next turn, maintaining a fluid interaction flow.\n\nOn the Artificial Analysis Speech-to-Speech Index, Muse Realtime Voice achieved a score of 87, trailing Gemini Live Duplex 1 by four points. Performance metrics include a 98.4% score on Big Bench Audio, a 1052 Arena Elo, and a time-to-first-audio of 0.88 seconds. Despite high marks in audio reasoning, the model recorded an 82.7% task success rate, which Meta notes is the lowest among models scoring 86 or higher on the index.",
+      "takeaways": [
+        "**Pricing and Access:** Available via Meta Model API at $0.02 per minute, hosted exclusively on the Cosmos inference platform.",
+        "**Delegation Architecture:** Supports asynchronous tool calls and multi-constraint planning, allowing the voice model to remain active while a text backend processes complex queries.",
+        "**Benchmark Performance:** Achieved an 87 on the Artificial Analysis Speech-to-Speech Index, with a 0.88-second time-to-first-audio and 98.4% on Big Bench Audio.",
+        "**Language Support:** Trained on 70+ languages but officially verified and recommended for use in 11 specific languages.",
+        "**Operational Limits:** Sessions are capped at 60 minutes, and the model currently exhibits an 82.7% task success rate."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "1232c5b6641f048e",
+    "canonicalUrl": "https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/",
+    "title": "Foundation Friday: Google, OpenAI and Meta release new AI models",
+    "publishedAt": "2026-12-19T00:17:40.000Z",
+    "fetchedAt": "2026-12-19T01:50:45.142Z",
+    "contentHash": "373b5ccccefc2da0",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Maria Deutscher",
+    "contentSnippet": "UPDATED 19:17 EST / DECEMBER 18 2026\n\nFoundation Friday: Google, OpenAI and Meta release new AI models\n\nThree of the artificial intelligence market’s leading players today released new models that set performance records in their respective categories.\n\nGemini Helium is a midrange, general-purpose AI from Google LLC. OpenAI Group PBC, in turn, introduced a model called GPT‑Live‑1.2 that can ingest video footage and generate prompt responses at the same time. The new algorithm lineup is rounded out by Meta Platforms Inc.’s Muse Glimmer 1.5, which is designed to run on consumer desktops.\n\nGemini Helium\n\nGoogle’s newest large language model is geared towards use cases that require a balance of output quality and cost-efficiency. Gemini Helium can, for example, power a swarm of bug detection agents. Developers can use a pricier, more capable frontier model to coordinate those agents’ work.\n\nGoogle says Gemini Helium can perform some coding tasks up to 30% more cost-efficiently than its previous midrange LLM. The cost reduction partly stems from the fact that the model makes fewer unnecessary code changes, which avoids the associated token consumption. Google measured a more than 50% reduction in “unrequested actions” during internal tests along with fewer file reads.\n\n“Beyond single-file edits, Helium supports multi-step engineering workflows like debugging, root-cause investigation, SQL and API tasks, and multi-tool deliverables, batching tool calls in parallel with structured tool and schema outputs,” Koray Kavukcuoglu, the senior vice president of Google DeepMind and Google’s chief AI architect, wrote in a blog post .\n\nGemini Helium is also better at automating non-technical tasks. It scored 52% on the AutomationBench v1.5 benchmark, which measures LLMs’ ability to perform business tasks that span multiple applications. That score put it ahead of not only Google’s previous midrange LLM but also GPT-6.1 Terra, Claude Sonnet 5.5 and several unspecified “larger frontier models.”\n\nThe application programming interface through which developers can access Gemini Helium is receiving a new “minimal thinking level.” According to Google, the setting trades off some output quality for faster response times and lower inference costs. The mode will enable the LLM to efficiently complete tasks that developers historically automated with entry-level models.\n\nGPT‑Live‑1.2\n\nO",
+    "category": "Business & Big Tech",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "On December 18, 2026, Google, OpenAI, and Meta released new AI models targeting distinct market segments: midrange enterprise automation, real-time multimodal interaction, and local consumer-grade deployment. Google introduced Gemini Helium, a midrange LLM optimized for cost-efficient agentic workflows, such as bug detection and multi-step engineering tasks. OpenAI launched GPT-Live-1.2, an update to ChatGPT’s voice mode featuring full-duplex video processing, allowing the model to analyze screen-shared footage while simultaneously generating synthetic speech. Meta released Muse Glimmer 1.5, a 30-billion parameter open-source model designed specifically for local execution on consumer hardware.\n\nGemini Helium focuses on reducing token consumption by minimizing unnecessary code edits, achieving a 30% increase in coding cost-efficiency and a 50% reduction in \"unrequested actions\" compared to Google's previous midrange models. It scored 52% on the AutomationBench v1.5 benchmark, outperforming GPT-6.1 Terra and Claude Sonnet 5.5. OpenAI’s GPT-Live-1.2 improves audio processing in noisy environments and enables real-time navigation assistance via screen sharing. Meta’s Muse Glimmer 1.5 is available in standard and quantized versions, with the latter capable of processing 1 million tokens using 32 gigawatts of RAM. Meta also released supporting tools, including the 'muse-inference' engine and 'DFlash-2' drafters, to optimize performance on consumer GPUs.",
+      "takeaways": [
+        "**Gemini Helium Performance:** Achieved a 52% score on AutomationBench v1.5, surpassing GPT-6.1 Terra and Claude Sonnet 5.5 in multi-application business task automation.",
+        "**GPT-Live-1.2 Capability:** Features full-duplex video processing, allowing the model to observe screen-shared interactions and provide real-time guidance while simultaneously generating speech.",
+        "**Muse Glimmer 1.5 Architecture:** A 30-billion parameter model available in standard and quantized formats, optimized for local execution on consumer PCs with a single GPU.",
+        "**Meta Optimization Tools:** Released 'muse-inference' for hardware efficiency and 'DFlash-2' drafters to offload tasks and reduce hardware overhead for the Glimmer 1.5 model.",
+        "**Google API Update:** Introduced a 'minimal thinking level' setting for the Gemini Helium API, allowing developers to trade output quality for lower latency and reduced inference costs."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "d28fc1877bc1c49f",
+    "canonicalUrl": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+    "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+    "publishedAt": "2026-12-18T23:43:27.000Z",
+    "fetchedAt": "2026-12-19T01:50:44.773Z",
+    "contentHash": "00e4159eb548c535",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Julie Bort",
+    "contentSnippet": "It is an undeniable fact that the AI labs have spent their billions upon billions of dollars in development money to build, among other things, the world’s most dangerous hacker.\n\nWe are currently in the midst of an AI cybersecurity apocalypse that is running corporate chief information security officers ragged over a rise in AI-powered attacks and has them terrified about what is yet to come.\n\nBut Andreessen Horowitz’s star AI investor Martin Casado said that, of all the things that bother him about AI (and he has his list ), cybersecurity doesn’t scare him.\n\n“Cybersecurity is generally a very real concern,” Casado told TechCrunch in a recent interview. “With AI, to your point, anybody can be the world’s best hacker, but anybody can also be the world’s best defender. And so I would say the following: cybersecurity is a very low risk. Cybersecurity is something we’re very well prepared to handle. We’re very well equipped as an industry.”\n\nCasado is in a unique position to know. Not only was he an early investor in some of the most successful AI startups to date, like Cursor, OpenRouter and World Labs, his background before becoming a VC was in distributed computing systems and cybersecurity for the DoD.\n\nHis work as a computer scientist includes inventing software-defined computer networking as a new category, and he has earned an ACM Grace Murray Hopper Award and a place in Lawrence Livermore National Laboratory’s Entrepreneurs’ Hall of Fame. (That’s one of his former employers and the national lab that works on cybersecurity.)\n\nIt’s that history that has given him this “it’s-all-going-to-be-OK” belief, at least as far as hackers are concerned.\n\n“I remember the early internet,” he said. “By this time [of development] in the early internet, there had been tens of billions of dollars of economic damage caused — tens of billions — and unlike with AI, the internet basically made every sociopath your next door neighbor, but it didn’t like make every defender your next door neighbor, so it was almost asymmetric.”\n\nHe pointed to, for example, the Morris Worm in 1988 which took down universities, hospitals, police stations, and even NASA, and Lawrence Livermore National Laboratory.\n\nIn recent months, the tech industry, as well as general corporate America has seen a spate of companies admitting to being attacked by AI hackers. Casado subscribes to the Y2K theory fo",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Andreessen Horowitz (a16z) general partner Martin Casado argues that the perceived threat of an 'AI cybersecurity apocalypse' is overstated, asserting that the industry is well-equipped to handle AI-driven threats. Casado, a former computer scientist known for inventing software-defined networking and holding a background in cybersecurity at the Department of Defense and Lawrence Livermore National Laboratory, contends that while AI lowers the barrier for attackers, it simultaneously empowers defenders. He views current AI-related security incidents as analogous to the Y2K era—a period of necessary, short-term 'growing pains' where vulnerabilities are exposed and subsequently patched, ultimately leading to more robust system architectures.\n\nCasado contrasts the current AI landscape with the early internet, which he describes as an asymmetric environment where attackers gained significant advantages without a corresponding rise in defensive capabilities. He cites the 1988 Morris Worm as a historical example of the internet's early vulnerability. While he remains optimistic regarding digital security, he explicitly excludes physical risks, such as AI-powered bioweapons, from his assessment, noting he lacks expertise in those domains. He acknowledges that while labs like Anthropic are conducting AI-driven biology experiments, these currently maintain a 'human in the loop' protocol to prevent autonomous physical execution.",
+      "takeaways": [
+        "**Expertise Background:** Martin Casado is an ACM Grace Murray Hopper Award recipient and former Lawrence Livermore National Laboratory researcher who pioneered software-defined networking.",
+        "**Investment Portfolio:** Casado is an early investor in AI-focused startups including Cursor, OpenRouter, and World Labs.",
+        "**Defensive Asymmetry:** Casado argues that unlike the early internet, which favored attackers, AI provides a symmetric advantage that allows defenders to scale their capabilities alongside threats.",
+        "**Bioweapon Caveat:** Casado explicitly states he has no opinion on the risks of AI-powered bioweapons, noting that current AI biology research, such as that at Anthropic, still requires human oversight."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a6e5a764e5dc6f4a",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+    "title": "ChatGPT’s Skydive voice control is now on Windows",
+    "publishedAt": "2026-12-18T23:04:08.000Z",
+    "fetchedAt": "2026-12-19T01:50:44.774Z",
+    "contentHash": "a9e3aadd36f9147f",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Jay Peters",
+    "contentSnippet": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it’s now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive access to more affordable ChatGPT plans, at least temporarily; the feature initially launched for Pro plans (which start at $100 per month) and Business Premium users, but until January 2nd, subscribers to the ChatGPT Plus ($20 per month) and Business Standard plans can try Skydive for free for one hour per week. Skydive lets you use your voice to control what you’re doing on your computer, and OpenAI has touted its speed. My colleague Allison Johnson tested Skydive this week, saying it’s “quick and almost eerie how good it is.” If you want to try Skydive yourself, you’ll have to give it permission to be able to record audio and what’s on your screen, though OpenAI claims it doesn’t save images or audio of your screen.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04475_processed.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has expanded its 'Skydive' voice control feature to the ChatGPT desktop application for Windows, following its initial release on macOS earlier this week. The tool enables users to control computer operations via voice commands, with OpenAI emphasizing the system's low-latency performance. To utilize the feature, users must grant the application permissions to record audio and capture screen content, though the company states that it does not retain images or audio recordings of the user's screen.\n\nIn a move to broaden accessibility, OpenAI is temporarily extending Skydive access beyond its high-tier Pro ($100/month) and Business Premium plans. Until January 2, 2025, subscribers to ChatGPT Plus ($20/month) and Business Standard plans are granted one hour of Skydive usage per week. Early testing of the feature has been characterized by its high responsiveness and accuracy in executing voice-driven desktop commands.",
+      "takeaways": [
+        "**Platform Availability:** Skydive is now available on both macOS and Windows desktop ChatGPT applications.",
+        "**Temporary Access Expansion:** ChatGPT Plus ($20/month) and Business Standard users receive one hour of weekly Skydive access until January 2, 2025.",
+        "**Permission Requirements:** Users must authorize audio recording and screen capture permissions to enable the voice control functionality.",
+        "**Data Privacy Claim:** OpenAI asserts that it does not save audio or visual data captured from the user's screen during Skydive sessions."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a24cd2b82a0086e6",
+    "canonicalUrl": "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
+    "title": "PBS station learned “important lessons” after losing access to 50TB of data",
+    "publishedAt": "2026-12-18T22:55:08.000Z",
+    "fetchedAt": "2026-12-19T01:50:44.775Z",
+    "contentHash": "6e3ad6d7a6269187",
+    "sourceId": "arstechnica-tech",
+    "sourceName": "Ars Technica",
+    "author": "\n                    Scharon Harding\n                ",
+    "contentSnippet": "A PBS affiliate has successfully retrieved decades’ worth of data it was about to lose access to after its cloud service provider went out of business.\n\nIn July, St. Louis affiliate Nine PBS sued Iron Mountain Data Centers in Denver District Court for access to 50TB of shows, videos, and other data, some of which was 70 years old. Nine PBS’s former cloud storage provider Open Source Storage (OSS) used an Iron Mountain data center to store the data in question. But after its contract expired, Nine PBS said it couldn’t contact OSS to renew the contract or retrieve its data. OSS, it turned out, was delinquent with the Colorado Secretary of State and was no longer operating.\n\nAlthough a judge ruled in May that Nine PBS had the “immediate right to possess the data,” Iron Mountain didn’t want to hand it over, and a spokesperson previously told Ars Technica that Iron Mountain didn’t have access to the data because the hardware/servers stored in its facilities belong to its customers.\n\nIn August, a judge ruled that Iron Mountain must give PBS Nine any devices containing the data and that the TV station must find a third party to help retrieve the data without corrupting the data of other OSS clients.\n\nArs learned today that Nine PBS got its archival materials, which include the station’s coverage of things like “ The Great Flood of 1993 “and East St. Louis’ history, plus over 11,000 files, back.\n\nIn a statement shared by Nine PBS’ VP and chief communications officer Leah Freeman, the company said:\n\nNine PBS is pleased to share that we have successfully recovered our archival footage following a lengthy legal process. These materials, which document more than 70 years of St. Louis history, are now back in our care, where they rightfully belong. We’re grateful for the Court’s role in making this possible and look forward to continuing to preserve and share these important stories with our community for generations to come.\n\nFreeman didn’t directly answer follow-up questions about any technical challenges involved in getting the data back. The company also didn’t specify whether it backed up the data in the past.\n\nFreeman shared a follow-up statement reading;\n\nWe’ve learned important lessons from this experience and have strengthened how we manage, protect, and preserve our archival collection. Our archival collection is now securely stored in a digital environment, an",
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2269291981-1024x648.jpg",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Nine PBS, a St. Louis-based public television affiliate, has successfully recovered 50TB of archival footage spanning 70 years of local history after a protracted legal battle. The data had been rendered inaccessible following the collapse of the station's cloud storage provider, Open Source Storage (OSS), which had ceased operations while hosting the station's assets within an Iron Mountain data center. The recovery process required a Denver District Court intervention, which ultimately mandated that Iron Mountain release the physical hardware containing the files to Nine PBS, provided the station employed a third party to extract the data without compromising the integrity of other OSS clients' stored information.\n\nThe legal dispute highlighted the complexities of colocation and cloud service provider insolvency, as Iron Mountain initially refused to grant access, citing that the hardware and servers belonged to the defunct OSS rather than the station itself. Following the court's May ruling affirming Nine PBS's \"immediate right to possess the data\" and the subsequent August order for physical device turnover, the station successfully retrieved over 11,000 files, including historical coverage of the Great Flood of 1993. Nine PBS has since stated it has migrated its archives to a new digital environment and is implementing strategies to mitigate risks associated with single points of failure, though the station declined to disclose specific technical details regarding the recovery process or its previous backup protocols.",
+      "takeaways": [
+        "**Data Volume:** Nine PBS recovered 50TB of archival media, including over 11,000 individual files.",
+        "**Legal Precedent:** A Denver District Court judge ruled in May that the station held the \"immediate right to possess the data,\" despite the storage provider (OSS) being defunct and the data residing on hardware owned by a third-party facility (Iron Mountain).",
+        "**Recovery Methodology:** The court mandated that Nine PBS hire a third-party entity to extract the data from the physical hardware to ensure the security and integrity of other clients' data stored on the same infrastructure.",
+        "**Strategic Shift:** Nine PBS has publicly committed to the 3-2-1 backup rule and diversifying its storage architecture to eliminate reliance on a single point of failure."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "459b9f1e320ff2ad",
     "canonicalUrl": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
     "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
@@ -91,12 +236,12 @@
     "canonicalUrl": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
     "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
     "publishedAt": "2026-12-18T21:31:00.000Z",
-    "fetchedAt": "2026-12-18T22:51:03.991Z",
-    "contentHash": "9f43dec2ae17a67f",
+    "fetchedAt": "2026-12-19T01:50:45.144Z",
+    "contentHash": "5ad9fceada4e25ed",
     "sourceId": "simon-willison",
     "sourceName": "Simon Willison AI",
     "author": "Simon Willison AI",
-    "contentSnippet": "Search open data portals and import data into Datasette (Datasette Advent Day 18) . Two new plugins for Datasette Advent today:\n\ndatasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table\n\ndatasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form t kick off those imports.\n\nYou can try them out directly in Datasette Lite in your browser.\n\nRecent articles GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 This is a link post by Simon Willison, posted on 18th December 2026 .\n\nPart of series Datasette Advent 2026\n\nUsing Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) - Dec. 15, 2026, 11:54 p.m.\n\nDatasette Enrichments (Datasette Advent Day 16) - Dec. 16, 2026, 11:54 p.m.\n\nDatasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17) - Dec. 17, 2026, 9:14 p.m.\n\nSearch open data portals and import data into Datasette (Datasette Advent Day 18) - Dec. 18, 2026, 9:31 p.m.\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "contentSnippet": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports. You can try them out directly in Datasette Lite in your browser. Tags: open-data , youtube , datasette , datasette-lite",
     "category": "LLMs & GenAI",
     "lab": "Independent",
     "entryType": "DISPATCH",
@@ -168,6 +313,61 @@
       ],
       "impact": "High",
       "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "d4285496f8e413a4",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/",
+    "title": "datasette-import-from-url 0.1a1",
+    "publishedAt": "2026-12-18T19:58:31.000Z",
+    "fetchedAt": "2026-12-19T01:50:45.144Z",
+    "contentHash": "63027c6c7850fc45",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "18th December 2026 Release datasette-import-from-url 0.1a1 — Import CSV, TSV and JSON into Datasette from a URL The other of the two new plugins demonstrated in today's advent video .\n\nRecent articles GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 This is a beat by Simon Willison, posted on 18th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison has released datasette-import-from-url version 0.1a1, a new plugin designed to facilitate the direct ingestion of data into Datasette instances. The tool enables users to import CSV, TSV, and JSON files directly from a specified URL, streamlining the process of populating SQLite databases within the Datasette ecosystem.\n\nThis release is one of two plugins showcased in Willison's December 2026 advent video series. The plugin is currently in an alpha state (0.1a1) and is intended to simplify data workflows by removing the need for manual file downloads before importing into the Datasette platform.",
+      "takeaways": [
+        "**Plugin Version:** The release is designated as version 0.1a1.",
+        "**Supported Formats:** The tool supports importing CSV, TSV, and JSON data formats.",
+        "**Core Functionality:** Enables direct data ingestion into Datasette from a remote URL.",
+        "**Release Context:** The plugin was released on December 18, 2026, as part of a series of advent demonstrations."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "dfed14ff9fe8d32f",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/18/datasette-open-data-search/",
+    "title": "datasette-open-data-search 0.1a0",
+    "publishedAt": "2026-12-18T19:54:46.000Z",
+    "fetchedAt": "2026-12-19T01:50:45.144Z",
+    "contentHash": "e848c39f24f585e2",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "18th December 2026 Release datasette-open-data-search 0.1a0 — Search Socrata open data portals and import datasets into Datasette One of the two new plugins demonstrated in today's advent video .\n\nRecent articles GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 This is a beat by Simon Willison, posted on 18th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison has released datasette-open-data-search version 0.1a0, a new plugin designed to integrate Socrata-based open data portals directly into the Datasette ecosystem. The tool enables users to search across various public open data repositories and import selected datasets directly into a local Datasette instance for analysis and exploration.\n\nThe release was announced on December 18, 2026, as part of a series of advent-themed demonstrations. It follows a recent trend of specialized Datasette tooling, including the December 9, 2026, release of dbshare.town, which facilitates the publication of SQLite databases via the AT Protocol and Bluesky.",
+      "takeaways": [
+        "**Plugin Functionality:** datasette-open-data-search 0.1a0 allows for searching Socrata open data portals and importing datasets into Datasette.",
+        "**Release Date:** The software was officially released on December 18, 2026.",
+        "**Related Ecosystem Tools:** The release coincides with other recent Datasette-related developments, such as dbshare.town for AT Protocol-based database sharing."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
@@ -290,6 +490,34 @@
     }
   },
   {
+    "id": "d93f4de4d095be2d",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
+    "title": "ijson-pyodide 3.6.0.post1",
+    "publishedAt": "2026-12-18T17:30:39.000Z",
+    "fetchedAt": "2026-12-19T01:50:45.144Z",
+    "contentHash": "154f5f27f84dcc10",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "18th December 2026 Release ijson-pyodide 3.6.0.post1 — ijson with the YAJL C backend compiled to WebAssembly for Pyodide See alse re2-pyodide the other day - the ijson Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until they have their own.\n\nYou can use it in pyproject.toml like this:\n\nNow that Datasette plugins work in Datasette Lite I keep finding dependencies like this that need a Pyodide wheel.\n\nRecent articles GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 This is a beat by Simon Willison, posted on 18th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "On December 18, 2026, Simon Willison released ijson-pyodide version 3.6.0.post1, a WebAssembly-compiled wheel of the ijson streaming JSON parser library. This package integrates the YAJL C backend for use within Pyodide environments, addressing the current lack of official Pyodide-compatible wheels for ijson on PyPI.\n\nThe release serves as a stop-gap solution for developers requiring high-performance streaming JSON parsing in browser-based Python environments, specifically to support Datasette plugins running within Datasette Lite. The package is installable via standard dependency management tools like pyproject.toml.",
+      "takeaways": [
+        "**Package Version:** ijson-pyodide 3.6.0.post1",
+        "**Core Technology:** YAJL C backend compiled to WebAssembly for Pyodide compatibility.",
+        "**Primary Use Case:** Enabling Datasette plugins to function within Datasette Lite by providing missing Pyodide wheels.",
+        "**Distribution:** Published to PyPI as a temporary measure until official upstream support is available."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "1afaa5f070ef643b",
     "canonicalUrl": "https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/",
     "title": "A new era of meaner, stealthier payment card skimming attacks is dawning",
@@ -374,6 +602,34 @@
       ],
       "impact": "High",
       "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a1d5156aea52d709",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+    "title": "datasette-unsafe-root-for-all 0.1a0",
+    "publishedAt": "2026-12-18T15:33:37.000Z",
+    "fetchedAt": "2026-12-19T01:50:45.144Z",
+    "contentHash": "3be47cf782548162",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "18th December 2026 Release datasette-unsafe-root-for-all 0.1a0 — Extremely unsafe Datasette plugin that treats every request as root, including anonymous requests A really simple Datasette plugin - here's the full implementation:\n\nI found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins:\n\nRecent articles GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 This is a beat by Simon Willison, posted on 18th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison released datasette-unsafe-root-for-all version 0.1a0, a specialized plugin for the Datasette ecosystem designed exclusively for local development environments. The plugin functions by overriding standard authentication and authorization protocols, granting 'root' access privileges to every incoming request, including those made anonymously.\n\nThe implementation is minimal, intended to streamline the testing of new plugins by removing permission barriers during the development phase. The author explicitly warns that the plugin is 'extremely unsafe' and should not be deployed in any production or public-facing environment, as it bypasses all security controls for the underlying SQLite databases managed by Datasette.",
+      "takeaways": [
+        "**Plugin Name:** datasette-unsafe-root-for-all version 0.1a0.",
+        "**Core Functionality:** Grants root-level permissions to all requests, including anonymous traffic.",
+        "**Primary Use Case:** Local development and testing of new Datasette plugins.",
+        "**Security Warning:** The author classifies the tool as 'extremely unsafe' and advises against production use."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
@@ -2736,6 +2992,50 @@
     }
   },
   {
+    "id": "5bd559d3620895a8",
+    "canonicalUrl": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+    "publishedAt": "2026-12-18T00:00:00.000Z",
+    "fetchedAt": "2026-12-19T01:50:45.387Z",
+    "contentHash": "91c332cdd220da50",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+    "category": "Open Source & Research",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+      "takeaways": [],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "cafa28babd98a68f",
+    "canonicalUrl": "https://openai.com/business/customer-stories/qodo",
+    "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+    "publishedAt": "2026-12-18T00:00:00.000Z",
+    "fetchedAt": "2026-12-19T01:50:45.387Z",
+    "contentHash": "b18a768aeecc31f1",
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "author": "OpenAI News",
+    "contentSnippet": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+      "takeaways": [],
+      "impact": "High",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "d17ff6e75af401f3",
     "canonicalUrl": "https://siliconangle.com/2026/12/17/healthcare-ai-startup-ellipsis-health-raises-70m-for-its-sage-care-manager/",
     "title": "Healthcare AI startup Ellipsis Health raises $70M for its Sage care manager",
@@ -3666,12 +3966,12 @@
     "canonicalUrl": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
     "title": "Claude will now let you trigger tasks and write emails by voice",
     "publishedAt": "2026-12-17T18:00:08.000Z",
-    "fetchedAt": "2026-12-17T18:47:54.632Z",
-    "contentHash": "adeaace07d0dd4a9",
+    "fetchedAt": "2026-12-19T01:50:44.773Z",
+    "contentHash": "58e5270226646f26",
     "sourceId": "techcrunch-ai",
     "sourceName": "TechCrunch AI",
     "author": "Ivan Mehta",
-    "contentSnippet": "Every company is in a race to release voice-based features and models before the holidays. OpenAI launched its Skydive computer use feature , Google launched its first full-duplex model , and today, Meta released its Muse Realtime Speech-to-speech model. Anthropic is making its own move by giving voice mode new powers in Claude, while adding translations in 60 languages.\n\nClaude already had a voice mode, but that was largely for conversations. With this new update, users can give the assistant tasks like making a presentation, writing a document, or updating a spreadsheet. They can even keep talking while Claude works on the request.\n\nAnthropic is also letting users dictate using the Claude app, similar to services like Wispr Flow, Granola, Willow, and hordes of other apps on Mac, Windows, and Linux. The company is also adding a new feature called Quick Write, which lets users draft a message through a command and then refine it.\n\nFor instance, you can say “Tell him Thursday’s fine, but could we do 2?” in a reply to an email, and Claude will draft a response in a suitable tone. Users can select the generated text and ask it to change the style or make it shorter.\n\nAnthropic mentioned that Claude doesn’t take screenshots for this feature and asks for permission if it needs to view the text on the screen, unless you always allow it for an app or a website. What’s more, it noted that no audio is stored and that the data is not used to train models.\n\nThe dictation feature works on the Free, Pro, Max, and Ultra plans, while the task triggers with Claude work on Pro, Max, Ultra, and Team plans.\n\nAnthropic said that users can now dictate in 60 languages and talk in voice mode in 50 languages. Users can also use the Live Translate feature, where they can hold the phone and go back and forth with another person on Android and iOS in beta for Pro, Max, and Ultra users.\n\nTopics AI , Anthropic , Apps , Claude , voice AI When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.\n\nIvan covers global consumer tech developments at TechCrunch. He is based out of India and has previously worked at publications including Huffington Post and The Next Web.\n\nYou can contact or verify outreach from Ivan by emailing [email protected] or via encrypted message at ivan.42 on Signal.\n\nOracle said it immediately sold",
+    "contentSnippet": "Claude can also now live translate a conversation with another person.",
     "category": "Business & Big Tech",
     "lab": "Anthropic",
     "entryType": "DISPATCH",
@@ -10770,306 +11070,6 @@
       "takeaways": [],
       "impact": "Notable",
       "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "21f8014500f758da",
-    "canonicalUrl": "https://huggingface.co/blog/tokenizers-v1-release",
-    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-16T18:21:29.868Z",
-    "contentHash": "0988a58f27456a3e",
-    "sourceId": "huggingface",
-    "sourceName": "Hugging Face Blog",
-    "author": "Hugging Face Blog",
-    "contentSnippet": "",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Tokenizers v1.0.0: Faster. Correct. Everywhere.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "e4013570bfe49a9a",
-    "canonicalUrl": "https://arxiv.org/abs/2612.26213",
-    "title": "Digital World Models: Foresight on Cloud by Learning the Physics of Infrastructure",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "bb1e8695db8619aa",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Annah Augier, Arthur Chevalier, Benjamin Rey, Tony Tung",
-    "contentSnippet": "Authors: Annah Augier , Arthur Chevalier , Benjamin Rey , Tony Tung\n\nAbstract: We introduce Digital World Models (DWMs), a family of novel world models that learn the physics of clouds. Cloud infrastructure downtime already costs hundreds of billions of dollars a year, while AI agents are increasing system failures and security breaches at machine speed, making maintenance challenging. Existing solutions rely on observability and are reactive. They detect incidents only after they happen. World models let physical AI predict consequences of actions, in the real world (e.g., robotics and self-driving cars). In the cloud, we model system load, API calls and telemetry as a dynamical system. We present two DWMs: (1) cloud-1, a latent predictive model, designed to learn how an environment responds to users and agents, predicts events ahead of time to prevent incidents and maintain systems in a healthy state. (2) cloud-g, a diffusion model that generates realistic cloud scenarios and serves as a simulator. We evaluate them, in a first study, on scenario workloads run on real infrastructure, always on environments or sessions unseen in training. Both DWMs, with 1.3M and 8.0M parameters respectively, outperform 29 forecasting models run in more than 50 configurations, including state-of-the-art time-series foundation models (up to 2.5B parameters) given covariates and fine-tuned when possible. The specificity of infrastructure data makes this problem uncharted. DWMs are paving the way with next-gen intelligence to provide foresight to clouds.\n\nNotes: 21 pages, 5 figures, 14 tables",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.26213",
-    "pdfUrl": "https://arxiv.org/pdf/2612.26213",
-    "summary": {
-      "tldr": "Researchers Annah Augier, Arthur Chevalier, Benjamin Rey, and Tony Tung have introduced Digital World Models (DWMs), a framework designed to predict cloud infrastructure behavior by treating system load, API calls, and telemetry as a dynamical system. The research presents two specific models: cloud-1, a latent predictive model designed to forecast environment responses to user and agent actions to prevent downtime, and cloud-g, a diffusion model used to generate realistic cloud scenarios for simulation purposes.\n\nDespite their compact size—with cloud-1 at 1.3M parameters and cloud-g at 8.0M parameters—the models outperformed 29 existing forecasting models across more than 50 configurations. This performance advantage held even when compared against state-of-the-art time-series foundation models containing up to 2.5B parameters. The study evaluated these models on real-world infrastructure workloads, specifically testing against environments and sessions that were entirely unseen during the training phase.",
-      "takeaways": [
-        "**Model Architecture:** The DWM family consists of cloud-1 (1.3M parameters, latent predictive) and cloud-g (8.0M parameters, diffusion-based).",
-        "**Performance Benchmark:** DWMs outperformed 29 forecasting models, including foundation models with up to 2.5B parameters, in predicting cloud system states.",
-        "**Core Methodology:** The approach models cloud infrastructure as a dynamical system, focusing on telemetry, API calls, and system load to move from reactive observability to predictive incident prevention.",
-        "**Evaluation Scope:** The research is documented in a 21-page paper featuring 5 figures and 14 tables, with validation conducted on real-world infrastructure workloads."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "2438cd0035164d9e",
-    "canonicalUrl": "https://arxiv.org/abs/2612.25958",
-    "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "53e59f4eb3cd5bf4",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Lionel Deng, Muyuan Lin, Jason Chen, Muyao Chen",
-    "contentSnippet": "We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models. PixVerse Omni-One, our multimodal architecture, runs on the OmniCore computational engine. For spatiotemporal contexts exceeding one million tokens, Flow-Adaptive Sparse Attention controls which tokens exchange information, while Pix-MoE selects experts for each visual token. A dual-branch design preserves local detail and global coherence at up to 99% video attention sparsity. Progressive multimodal training improves compositional control, perceptual fidelity, and preference alignment. A co-designed inference stack integrates hardware-native sparse kernels, statistically calibrated NVFP4 expert execution, and overlapped sequence parallelism, reducing serving compute cost by approximately 60% relative to the full-precision baseline while maintaining audiovisual quality. PixVerse-Omni supports up to 40 shots with sub-second temporal control and accepts up to 30 images, 5 video clips, and 5 audio clips as references. These controls combine detailed instruction following, character and product consistency, text rendering, and joint audiovisual generation with multilingual speech for cinematic and commercial creation. On the December 15, 2026 Artificial Analysis leaderboards, PixVerse-Omni, listed as PixVerse V7, ranks first in both text-to-video tracks and in the top two across all four video tracks. We introduce V-Pitfalls to evaluate physical plausibility and causal event progression. PixVerse-Omni ranks first on all six V-Pitfalls dimensions under the three-judge aggregate and achieves the highest overall score in the reported RBench comparison.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.25958",
-    "pdfUrl": "https://arxiv.org/pdf/2612.25958",
-    "summary": {
-      "tldr": "PixVerse-Omni, also known as PixVerse V7, is a native omni-modal video generation model capable of producing 90-second, 2K resolution videos from a single unified backbone. Unlike systems that route tasks to specialist models, PixVerse-Omni utilizes the OmniCore computational engine and a multimodal architecture called Omni-One to handle text, image, and video inputs simultaneously. The model supports complex inputs including up to 30 images, 5 video clips, and 5 audio clips, enabling high-fidelity character consistency, text rendering, and multilingual speech generation for cinematic applications.\n\nTechnically, the model manages spatiotemporal contexts exceeding one million tokens through Flow-Adaptive Sparse Attention and Pix-MoE expert selection, achieving up to 99% video attention sparsity while maintaining global coherence. The inference stack features hardware-native sparse kernels, NVFP4 expert execution, and overlapped sequence parallelism, which collectively reduce serving compute costs by 60% compared to full-precision baselines. On the December 15, 2026, Artificial Analysis leaderboards, PixVerse V7 secured the top rank in text-to-video tracks and placed in the top two across all four video categories.\n\nTo address evaluation gaps, the researchers introduced V-Pitfalls, a benchmark measuring physical plausibility and causal event progression. PixVerse-Omni ranked first across all six dimensions of V-Pitfalls and achieved the highest overall score in the RBench comparison, demonstrating superior compositional control and preference alignment compared to existing state-of-the-art models.",
-      "takeaways": [
-        "**Model Capacity:** Generates 90-second, 2K resolution videos using a unified backbone supporting up to 40 shots with sub-second temporal control.",
-        "**Efficiency Gains:** Inference stack utilizes NVFP4 expert execution and sparse kernels to reduce compute costs by 60% relative to full-precision baselines.",
-        "**Architecture:** Employs Flow-Adaptive Sparse Attention and Pix-MoE to manage context windows exceeding one million tokens with 99% attention sparsity.",
-        "**Benchmark Performance:** Ranked first in text-to-video tracks on the December 15, 2026, Artificial Analysis leaderboards and topped all six dimensions of the new V-Pitfalls evaluation suite."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "9069eb158a852fcb",
-    "canonicalUrl": "https://arxiv.org/abs/2612.27231",
-    "title": "Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "5d49bd4c0cdaaab3",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Shilong Zhang, Shoufa Chen, Yatai Ji, Hui Ding",
-    "contentSnippet": "Authors: Shilong Zhang , Shoufa Chen , Yatai Ji , Hui Ding , Wei Peng , Fanny Yang , Lu Guo , Mindi Yuan , Wei Liu , Ping Luo\n\nAbstract: The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean latents with pretrained representations mitigates this tension. We further argue that improving the representations of noisy latents is the key to pushing the reconstruction-diffusability frontier. Guided by this insight, we design noisy semantic learning, which uses a semantic denoiser to align noisy latents with pretrained representations. We identify and overcome four obstacles (information hacking, high-noise bias, clean-target confusion, and channel imbalance), unlocking its potential to shift the trade-off. Moreover, we establish a principle for choosing and even combining representation targets: a target that excels at an understanding task (e.g., text, motion, faces, or hands) helps improve the corresponding diffusability. With these designs, our NoLA (Noisy Latent Alignment) VAEs substantially raise the reconstruction-diffusability upper bound for both images and videos against community-released VAEs. The approach also extends naturally to other modalities such as speech.\n\nNotes: 20 pages, 19 figures, 15 tables",
-    "category": "Ethics & Policy",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.27231",
-    "pdfUrl": "https://arxiv.org/pdf/2612.27231",
-    "summary": {
-      "tldr": "Researchers led by Shilong Zhang et al. have introduced Noisy Latent Alignment (NoLA), a method designed to resolve the reconstruction-diffusability dilemma inherent in Variational Autoencoders (VAEs) used in latent diffusion models. By shifting focus from aligning clean latents to improving the representations of noisy latents, the team developed a semantic denoiser that aligns noisy latents with pretrained representations. This approach addresses four specific technical obstacles: information hacking, high-noise bias, clean-target confusion, and channel imbalance.\n\nThe study establishes a principle for selecting representation targets, noting that targets excelling in specific understanding tasks—such as text, motion, facial features, or hand gestures—directly enhance the diffusability of the corresponding modality. The authors demonstrate that NoLA VAEs significantly outperform existing community-released VAEs in both image and video synthesis tasks. The methodology is presented as a generalizable framework, with the paper noting its successful extension to speech synthesis across its 20-page technical analysis.",
-      "takeaways": [
-        "**Methodology:** The NoLA framework utilizes a semantic denoiser to align noisy latents with pretrained representations, overcoming four identified failure modes: information hacking, high-noise bias, clean-target confusion, and channel imbalance.",
-        "**Performance:** NoLA VAEs demonstrate a higher reconstruction-diffusability frontier compared to standard community-released VAEs for image and video generation.",
-        "**Modality Versatility:** The research confirms the approach is applicable beyond visual data, extending to speech synthesis and other modalities.",
-        "**Design Principle:** The authors propose that diffusability is improved by selecting representation targets that are specialized for specific understanding tasks, such as motion or facial recognition."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "5c80972f26323250",
-    "canonicalUrl": "https://arxiv.org/abs/2612.26075",
-    "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "931a9010d42b8182",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Junwei Chen, Jinrui Zhang, Zhiyuan Qi, Lei Zhang",
-    "contentSnippet": "Streaming video understanding (SVU) requires multimodal large language models (MLLMs) to answer queries over an unbounded video stream under a fixed memory budget. While most methods rely on compressing and retrieving historical information, a simple baseline using only recent frames can match these complex memory systems, questioning the effectiveness of historical memory. We revisit this issue and uncover an intrinsic conflict between past and present: retaining visual history improves long-term recall but interferes with real-time perception. Through systematic analysis, we find that compact clip captions effectively distill past event semantics without diluting attention, while raw recent frames preserve fine-grained visual cues for present perception. Such complementary input representations naturally provide two orthogonal sources of privileged information for self-improvement. To harmonize past and present, we introduce StreamDuo, a complementary on-policy self-distillation framework for streaming video understanding. Specifically, StreamDuo constructs two views of privileged information: a History teacher conditioned on compact semantic captions for explicit past recall, and a Realtime teacher conditioned on recent frames for focused present perception. We then distill their specialized guidance into a unified student via evidence-based routing. Experiments demonstrate that StreamDuo substantially outperforms state-of-the-art recent-frame baselines, streaming memory models, and online video agents on OVO-Bench and StreamingBench.",
-    "category": "Ethics & Policy",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.26075",
-    "pdfUrl": "https://arxiv.org/pdf/2612.26075",
-    "summary": {
-      "tldr": "Streaming video understanding (SVU) requires multimodal large language models (MLLMs) to answer queries over an unbounded video stream under a fixed memory budget. While most methods rely on compressing and retrieving historical information, a simple baseline using only recent frames can match these complex memory systems, questioning the effectiveness of historical memory. We revisit this issue and uncover an intrinsic conflict between past and present: retaining visual history improves long-term recall but interferes with real-time perception.\n\nThrough systematic analysis, we find that compact clip captions effectively distill past event semantics without diluting attention, while raw recent frames preserve fine-grained visual cues for present perception. Such complementary input representations naturally provide two orthogonal sources of privileged information for self-improvement. To harmonize past and present, we introduce StreamDuo, a complementary on-policy self-distillation framework for streaming video understanding.",
-      "takeaways": [
-        "Specifically, StreamDuo constructs two views of privileged information: a History teacher conditioned on compact semantic captions for explicit past recall, and a Realtime teacher conditioned on recent frames for focused present perception.",
-        "We then distill their specialized guidance into a unified student via evidence-based routing.",
-        "Experiments demonstrate that StreamDuo substantially outperforms state-of-the-art recent-frame baselines, streaming memory models, and online video agents on OVO-Bench and StreamingBench."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "1f32d81d448901ed",
-    "canonicalUrl": "https://arxiv.org/abs/2612.26709",
-    "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "d0b031e513efc634",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Yaqi Zhao, Zeyue Tian, Lin Wang, Mingzhe Zheng",
-    "contentSnippet": "In code-driven world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce AuraWorld, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds. Specifically, placing the agent at the center of world creation, our harness optimizes a dedicated renderer for each world so that the renderer adapts to the agent's imagination. Starting from a single reference image, agents first build an executable world with validated task proxies, then train a lightweight world-specific adapter over iterative rounds. In each round, the current renderer generates proxy-video pairs, which agents review and repair to curate training data. By tackling increasingly challenging tasks guided by diagnosed weaknesses in each round, the renderer progressively realizes the world as the agent envisions it. Extensive evaluations show that AuraWorld consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall quality.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.26709",
-    "pdfUrl": "https://arxiv.org/pdf/2612.26709",
-    "summary": {
-      "tldr": "In code-driven world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce AuraWorld, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds.\n\nSpecifically, placing the agent at the center of world creation, our harness optimizes a dedicated renderer for each world so that the renderer adapts to the agent's imagination. Starting from a single reference image, agents first build an executable world with validated task proxies, then train a lightweight world-specific adapter over iterative rounds. In each round, the current renderer generates proxy-video pairs, which agents review and repair to curate training data.",
-      "takeaways": [
-        "By tackling increasingly challenging tasks guided by diagnosed weaknesses in each round, the renderer progressively realizes the world as the agent envisions it.",
-        "Extensive evaluations show that AuraWorld consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall quality."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a1207ffb5bc1d7f6",
-    "canonicalUrl": "https://arxiv.org/abs/2612.26255",
-    "title": "JevAgent: Bringing Decision Models into Agent Systems",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "617555d6e5c7ca67",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Tao Zhang, Ziqi Zhang, Zongyang Ma, Kang Rong",
-    "contentSnippet": "Existing agent systems typically make decisions in a System 2-like manner, relying on Large Language Models to generate a chain of thought before predicting the next action, and the latency of sequential token generation restricts their applicability to tasks that demand rapid responses. To investigate whether agents can respond quickly while performing long-horizon tasks effectively, we propose JevAgent, which for the first time introduces Jev to select the next action in an interactive environment through a single forward pass, emulating System 1 decision-making. We first build Jev by replacing the vocabulary prediction head of a pretrained Vision-Language Model with a linear decision head. Then the Jev model is fine-tuned on general vision-language understanding tasks to develop preliminary decision-making capabilities, and further trained on single step decisions from expert trajectories to adapt interactive tasks. Finally, reinforcement learning is applied using task-level rewards to improve long-horizon sequential action selection, with importance sampling over decision steps to reduce the computational cost of policy updates. Extensive experiments show that JevAgent ranks first in four of the six BALROG games, and also outperforms leading mobile GUI agents in step accuracy on AndroidControl and task success rate on AndroidWorld. These results highlight the potential of Jev-based agent systems for interactive tasks.",
-    "category": "Ethics & Policy",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.26255",
-    "pdfUrl": "https://arxiv.org/pdf/2612.26255",
-    "summary": {
-      "tldr": "Existing agent systems typically make decisions in a System 2-like manner, relying on Large Language Models to generate a chain of thought before predicting the next action, and the latency of sequential token generation restricts their applicability to tasks that demand rapid responses. To investigate whether agents can respond quickly while performing long-horizon tasks effectively, we propose JevAgent, which for the first time introduces Jev to select the next action in an interactive environment through a single forward pass, emulating System 1 decision-making. We first build Jev by replacing the vocabulary prediction head of a pretrained Vision-Language Model with a linear decision head.\n\nThen the Jev model is fine-tuned on general vision-language understanding tasks to develop preliminary decision-making capabilities, and further trained on single step decisions from expert trajectories to adapt interactive tasks. Finally, reinforcement learning is applied using task-level rewards to improve long-horizon sequential action selection, with importance sampling over decision steps to reduce the computational cost of policy updates. Extensive experiments show that JevAgent ranks first in four of the six BALROG games, and also outperforms leading mobile GUI agents in step accuracy on AndroidControl and task success rate on AndroidWorld.",
-      "takeaways": [
-        "These results highlight the potential of Jev-based agent systems for interactive tasks."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "8da2d8946f0cbab1",
-    "canonicalUrl": "https://arxiv.org/abs/2612.27215",
-    "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "bd3ca5be3e1b265a",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Chao Liu, Ying Shen, Shaowei Liu, Julius Berner",
-    "contentSnippet": "Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons. While existing methods try to mitigate error accumulation by matching the distribution of a pretrained teacher on self-rollouts, they rely on additional distillation stages and trade sample diversity for quality. To tackle these, we introduce Causal Parallel Decoding Distillation (Causal PDD), a single-stage distillation framework that achieves superior quality and diversity by matching the chunk-wise trajectory of a causal teacher and the window-wise distribution of a bidirectional teacher. To bound the attention cost over long horizons while preserving distant details, we introduce a learnable KV compressor and selector that compress older frames and retrieve relevant history. Across text-to-video, camera-controlled image-to-video with viewpoint revisits, and depth-conditioned video-to-video generation, our method achieves state-of-the-art performance and long-horizon consistency in real time. Project Page: https://research.nvidia.com/labs/genair/causal-pdd",
-    "category": "Robotics & Hardware",
-    "lab": "NVIDIA",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.27215",
-    "pdfUrl": "https://arxiv.org/pdf/2612.27215",
-    "summary": {
-      "tldr": "Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons. While existing methods try to mitigate error accumulation by matching the distribution of a pretrained teacher on self-rollouts, they rely on additional distillation stages and trade sample diversity for quality.\n\nTo tackle these, we introduce Causal Parallel Decoding Distillation (Causal PDD), a single-stage distillation framework that achieves superior quality and diversity by matching the chunk-wise trajectory of a causal teacher and the window-wise distribution of a bidirectional teacher. To bound the attention cost over long horizons while preserving distant details, we introduce a learnable KV compressor and selector that compress older frames and retrieve relevant history. Across text-to-video, camera-controlled image-to-video with viewpoint revisits, and depth-conditioned video-to-video generation, our method achieves state-of-the-art performance and long-horizon consistency in real time.",
-      "takeaways": [
-        "Project Page: https://research.nvidia.com/labs/genair/causal-pdd."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "851eb151a1f5b0ee",
-    "canonicalUrl": "https://arxiv.org/abs/2612.25838",
-    "title": "Joint Hiddenness in Risk-Weighted Compute Permit Enforcement",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "b0c481c9756a55d7",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Arjhun Swaminathan, Alex Kreischer, Justin Szczepaniak, Joel Naoki Christoph",
-    "contentSnippet": "Compute thresholds are central to emerging AI regulations, yet training compute is largely estimated by the developers themselves. Risk-weighted compute permits are a proposed regulatory instrument modelled after emissions permits, in which a developer has to retire permits for each training run, and the number is determined by both the compute used and the evaluated risk of the model trained. However, the enforcement of such permits when developers can conceal both quantities remains underexplored. In this work, we model developers who strategically conceal compute, manipulate risk evaluations, or do both, and a regulator who sets an audit rate to disincentivise them from doing so. We derive the exact condition under which non-compliance is never profitable, along with a sufficient condition for a regulator who does not know how developers conceal compute or risk. We further show that capped fines, such as those in the EU AI Act, can limit deterrence to the point where no audit rate removes the incentive to cheat, if audits rarely recover both quantities and concealment is cheap. We also simulate the model and find that audit rates which deter each method of concealment separately can fail against a developer who conceals both quantities. These results indicate that audits for risk-weighted regulation need to be designed against joint concealment rather than individual concealment.",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.25838",
-    "pdfUrl": "https://arxiv.org/pdf/2612.25838",
-    "summary": {
-      "tldr": "Compute thresholds are central to emerging AI regulations, yet training compute is largely estimated by the developers themselves. Risk-weighted compute permits are a proposed regulatory instrument modelled after emissions permits, in which a developer has to retire permits for each training run, and the number is determined by both the compute used and the evaluated risk of the model trained. However, the enforcement of such permits when developers can conceal both quantities remains underexplored.\n\nIn this work, we model developers who strategically conceal compute, manipulate risk evaluations, or do both, and a regulator who sets an audit rate to disincentivise them from doing so. We derive the exact condition under which non-compliance is never profitable, along with a sufficient condition for a regulator who does not know how developers conceal compute or risk. We further show that capped fines, such as those in the EU AI Act, can limit deterrence to the point where no audit rate removes the incentive to cheat, if audits rarely recover both quantities and concealment is cheap.",
-      "takeaways": [
-        "We also simulate the model and find that audit rates which deter each method of concealment separately can fail against a developer who conceals both quantities.",
-        "These results indicate that audits for risk-weighted regulation need to be designed against joint concealment rather than individual concealment."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "68b386b7e11d65ec",
-    "canonicalUrl": "https://arxiv.org/abs/2612.26190",
-    "title": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "b3ec98c5f7794f62",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Seohyun Lee, Dohwan Ko, Jihwan Park, Jinyoung Park",
-    "contentSnippet": "Adapting Video Large Language Models (VideoLLMs) to new domains and tasks requires large-scale training data comprising relevant videos and reliable annotations, yet manually constructing such data is labor-intensive and prohibitively expensive. Recent agentic pipelines automate video annotation using LLM-based agents, but typically rely on pre-collected video pools and fixed annotation policies for quality control rather than feedback from the target VideoLLM. To address these limitations, we propose VideoFoundry, a self-evolving agentic data engine that jointly automates video collection and annotation to construct domain-relevant training data for a target benchmark with minimal human intervention. VideoFoundry comprises a video collector that retrieves videos from YouTube using benchmark descriptions and a video annotator that generates annotations for the collected videos. The collector iteratively refines search queries based on verifier feedback, while the annotator refines annotation policies based on verifier assessments of the target VideoLLM's performance. Experiments with two backbone VideoLLMs on six benchmarks covering diverse domains, including robotics, medical applications, and video anomaly detection, demonstrate that VideoFoundry substantially improves target VideoLLM performance over agentic pipelines that rely on fixed annotation policies or pre-collected videos. Moreover, VideoFoundry outperforms human annotation by 10.9% while being 10.3x cheaper and 6.9x faster. Our code is available at https://mlv.kaist.ac.kr/VideoFoundry/.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.26190",
-    "pdfUrl": "https://arxiv.org/pdf/2612.26190",
-    "summary": {
-      "tldr": "Adapting Video Large Language Models (VideoLLMs) to new domains and tasks requires large-scale training data comprising relevant videos and reliable annotations, yet manually constructing such data is labor-intensive and prohibitively expensive. Recent agentic pipelines automate video annotation using LLM-based agents, but typically rely on pre-collected video pools and fixed annotation policies for quality control rather than feedback from the target VideoLLM. To address these limitations, we propose VideoFoundry, a self-evolving agentic data engine that jointly automates video collection and annotation to construct domain-relevant training data for a target benchmark with minimal human intervention.\n\nVideoFoundry comprises a video collector that retrieves videos from YouTube using benchmark descriptions and a video annotator that generates annotations for the collected videos. The collector iteratively refines search queries based on verifier feedback, while the annotator refines annotation policies based on verifier assessments of the target VideoLLM's performance. Experiments with two backbone VideoLLMs on six benchmarks covering diverse domains, including robotics, medical applications, and video anomaly detection, demonstrate that VideoFoundry substantially improves target VideoLLM performance over agentic pipelines that rely on fixed annotation policies or pre-collected videos.",
-      "takeaways": [
-        "Moreover, VideoFoundry outperforms human annotation by 10.9% while being 10.3x cheaper and 6.9x faster.",
-        "Our code is available at https://mlv.kaist.ac.kr/VideoFoundry/."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "247e7d2b3f47be07",
-    "canonicalUrl": "https://arxiv.org/abs/2612.25663",
-    "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-17T06:32:34.164Z",
-    "contentHash": "29cfe12cf7e9bb1b",
-    "sourceId": "hf-daily-papers",
-    "sourceName": "Hugging Face Daily Papers",
-    "author": "Chengzhi Liu, Zhuo Liu, Yichen Guo, Yanqing Liu",
-    "contentSnippet": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction? (2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose NavRSI, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions. We further introduce NavSkill, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains. Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "2612.25663",
-    "pdfUrl": "https://arxiv.org/pdf/2612.25663",
-    "summary": {
-      "tldr": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction?\n\n(2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose NavRSI, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions.",
-      "takeaways": [
-        "We further introduce NavSkill, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains.",
-        "Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   }
