@@ -1,5 +1,94 @@
 [
   {
+    "id": "b90502634573b200",
+    "canonicalUrl": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+    "title": "Our favorite Installer things of 2026",
+    "publishedAt": "2026-12-19T13:00:00.000Z",
+    "fetchedAt": "2026-12-19T13:32:37.064Z",
+    "contentHash": "0c1813d64b08db46",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "David Pierce",
+    "contentSnippet": "Hi, friends! Welcome to Installer No. 156, your guide to the best and Verge-iest stuff in the world. (If you’re new here, welcome, stay warm, and also you can read all the old editions at the Installer homepage.) This week, I’ve been reading about Mira Murati and AI computers and professional stone skimmers, watching Gary Gulman’s excellent new stand-up special, becoming surprisingly emotional at an XKCD comic, turning my Xteink reader into an MP3 player with Crossfade, listening to ProPublica’s excellent Paper Trail podcast, wondering how in the world to pronounce Arqorem, and once again getting dangerously close to buying an iPhone Duo. I also have for you two of the biggest (if not necessarily best) movies of the year, a new way to not really use your own computer, some new ideas about AI agents, and a bunch more. Also, this is the last Installer of the year. I am, as always, enormously grateful for every single one of you who reads the newsletter, clicks the links, and sends me recommendations and ideas. I hope you have a wonderful holiday season, and I can’t wait to get back into it with you soon! All right, enough sappiness. Cool stuff time. Let’s go. (As always, the best part of Installer is your ideas and tips. What are you watching / reading / playing / listening to / hiding under a tree this week? Tell me everything: installer@theverge.com. And if you know someone else who might enjoy Installer, forward it to them and tell them to subscribe here.) The Drop * Dune: Part Three. I saw the first Dune on an iPad on a train, and had one of my all-time favorite theater experiences for Part Two. I loved them both, and will be seeing this movie on the biggest, loudest screen I possibly can. * Avengers: Doomsday. This appears to be something of a low point for the Marvel franchise, which is a real bummer for a movie with this good a cast and this high a budget. I’ll either catch this on a plane someday… or sneak into it after my Dune screening ends. * The Insta360 Toast. Such an adorable little photo frame with some nice-looking E Ink technology. I like seeing this, and the Alexa Frame, and all these new ideas about how to do digital photos in the real world. I want them all. * ChatGPT Skydive. I still don’t know if this is a good product or just a really wild tech demo, and I definitely don’t think you need to shell out at least $100 per month and compromis",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Installer-156.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The final 2026 edition of The Verge's 'Installer' newsletter highlights a shift toward dedicated hardware and a move away from Google-centric ecosystems. Notable product mentions include the Insta360 Toast digital photo frame, the 'ChatGPT Skydive' computer-use agent (noted for its speed but criticized for its $100/month price point and privacy concerns), and the 'Claude quick write' speech-to-text feature. The Browser Company’s 'Dia' browser is highlighted for its tempered approach to AI integration compared to previous iterations.\n\nCommunity feedback from 2026 indicates a strong trend toward single-purpose devices, such as Xteink e-readers and point-and-shoot cameras, alongside a widespread migration to services like Fastmail, Proton, and Kagi. Users reported high engagement with AI-assisted development tools like Claude Code and Codex for personal software creation. Personal hardware favorites for the year included the Pebble Index 01 and Sandbar Stream smart rings, the CMF Speaker S, and the latest iPad Mini.",
+      "takeaways": [
+        "**ChatGPT Skydive:** A computer-use agent priced at a minimum of $100 per month, noted for high performance in controlling desktop applications.",
+        "**Spotify Audiobooks Plus:** Updated to allow subscription sharing with family members and an optional upgrade for an additional 30 hours of monthly listening time.",
+        "**Browser Trends:** The Browser Company’s 'Dia' browser is noted for scaling back aggressive AI features in favor of more seamless, integrated browsing experiences.",
+        "**Community Tech Preferences:** 2026 saw a significant user shift away from Google services toward privacy-focused alternatives like Proton, Fastmail, and Kagi.",
+        "**AI-Assisted Development:** Users are increasingly utilizing Claude Code and Codex to build custom personal software applications."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "3fbbf264c926e472",
+    "canonicalUrl": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
+    "title": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
+    "publishedAt": "2026-12-19T12:51:30.000Z",
+    "fetchedAt": "2026-12-19T13:32:37.061Z",
+    "contentHash": "e58c5efb2aa0f5da",
+    "sourceId": "ahead-of-ai",
+    "sourceName": "Ahead of AI",
+    "author": "Sebastian Raschka, PhD",
+    "contentSnippet": "In between my longer Ahead of AI articles, I often post shorter write-ups on Substack Notes and other platforms discussing or sharing relatively timely LLM- and AI-related developments. I’ve collected a few of them here, including new open-weight LLM releases and some interesting developments on the proprietary LLM front. Last weekend, I joined a book club for a Q&A about Build a Reasoning Model (From Scratch) . When the discussion turned to recent developments in LLM research, quite a few of the figures I’d shared on Substack Notes and elsewhere came in handy when answering some of the attendees’ questions. So, it occurred to me that if you read my main, monthly Ahead of AI articles I sent via email, you may have missed most of these smaller yet (hopefully) interesting notes. And I thought I’d try sending out a roundup like this about once a month, in addition to my regular technical articles. (There’s also a quick poll at the end. I’m curious whether you’d like to receive more of these roundups in addition to the regular articles.) Research Notes and Experiments I’ve listed the notes in chronological order since a few of them build on each other. By the way, if you’re reading this on the Substack website view of this article , you can use the table of contents on the left to jump to the topics you’re most interested in. Open October LLM Architecture Roundup (Nov 3) Catching up on the 10 (!) open LLM architecture releases from the past month. Quite a lot happened in October. I guess we can call it “Open October”! Kolibri-1 (78B): A notable model from Germany. Features classic Grouped Query Attention (GQA) and Sliding Window Attention (SWA) attention module. Ling 3.1 Flash (560B): Uses Kimi Delta Attention and the eighth uses gated Multi-head Latent Attention (MLA) inspired by DeepSeek. Muse Spark Open (816B): Besides Muse Glimmer, the first major open weight release from Meta (since Llama). Uses classic GQA + SWA but adds a LatentMoE. Nemotron 3.5 Super VL (120B): Combines Mamba-2 layers with just eight attention layers. Also LatentMoE Dory1.0 (4B): A looped transformer design. Reflection Beam (501B): GQA+SWA architecture. Recursive Flint (40B): Note that “Recursive” is the company name; the architecture is a fairly standard MoE with GQA and SWA. MiniMax M3.1-Flash (428B): Uses their own MiniMax Sparse Attention module. LFM3 (1.7B): Hybrid architecture that",
+    "imageUrl": "https://substack-post-media.s3.amazonaws.com/public/images/1050617f-6dc3-46d0-8dec-0d3981fd9605_2912x1632.png",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The article provides a summary of 'Open October,' a period marked by the release of ten distinct open-weight LLM architectures. Notable releases include the German-developed Kolibri-1 (78B), which utilizes Grouped Query Attention (GQA) and Sliding Window Attention (SWA), and the Muse Spark Open (816B), which represents Meta's first major open-weight release since Llama, featuring LatentMoE alongside GQA and SWA.\n\nTechnical innovations across these releases vary significantly. The Nemotron 3.5 Super VL (120B) integrates Mamba-2 layers with eight attention layers and LatentMoE, while the Dory 1.0 (4B) introduces a looped transformer design. Other models include the Ling 3.1 Flash (560B), which employs Kimi Delta Attention and gated Multi-head Latent Attention (MLA) inspired by DeepSeek, and the MiniMax M3.1-Flash (428B), which utilizes a proprietary sparse attention module. The list also covers the Reflection Beam (501B), Recursive Flint (40B) MoE, and the LFM3 (1.7B) hybrid architecture.",
+      "takeaways": [
+        "**Kolibri-1 (78B):** A German-developed model featuring classic Grouped Query Attention (GQA) and Sliding Window Attention (SWA).",
+        "**Muse Spark Open (816B):** Meta's first major open-weight release since Llama, utilizing LatentMoE, GQA, and SWA.",
+        "**Nemotron 3.5 Super VL (120B):** A hybrid architecture combining Mamba-2 layers with eight attention layers and LatentMoE.",
+        "**Ling 3.1 Flash (560B):** Incorporates Kimi Delta Attention and gated Multi-head Latent Attention (MLA) based on DeepSeek designs.",
+        "**Dory 1.0 (4B):** A compact model utilizing a looped transformer architecture."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "97b002130b3ccef7",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/19/liquid-ai-parattt-parallel-test-time-training/",
+    "title": "Liquid AI’s ParaTTT Trains 7.3× Faster Than TTT-MLP With Stronger Recall",
+    "publishedAt": "2026-12-19T09:26:59.000Z",
+    "fetchedAt": "2026-12-19T13:32:37.714Z",
+    "contentHash": "139f16a200753e41",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Liquid AI has released ParaTTT, a way to parallelize test-time training (TTT) layers that use deep, nonlinear memories. ParaTTT test-time training targets an old trade-off in recurrent language models: expressive memories recall more but train slowly. TL;DR Size: 340M and 1.3B research models. Recurrent memory stays fixed in size as context grows. Runs on: Trained on 8 AMD MI325X GPUs in bf16. Decoding was timed on 1 MI325X. No pretrained checkpoints are listed. Performance: Beats Gated DeltaNet and Mamba-2 on SWDE and FDA at both sizes, with no attention layers. Best: 41.9% on SWDE at 340M, vs 32.5% for Gated DeltaNet and 25.8% for Mamba-2. Worst: 62.8% on SWDE at 1.3B, still well behind a Transformer at 75.3%. What is ParaTTT? ParaTTT is a parallel training algorithm for TTT layers from Liquid AI. A TTT layer stores context in the weights of a small neural network. Those weights update by gradient descent as each token arrives, including at inference. In ParaTTT, that memory is a 2-layer MLP whose hidden width equals the head dimension (128). The repo notes that with a linear memory, the layer reduces to Gated DeltaNet . Why is TTT-MLP slow to train? Exact TTT updates are sequential. Each token’s gradient needs the weights left by every earlier update. TTT-MLP works around this with block-wise updates. According to the research paper , these run several times slower than chunkwise-parallel linear layers and only approximate the exact recurrence. How does ParaTTT parallelize the memory updates? ParaTTT guesses the whole trajectory of memory updates at once, then refines it. Each refinement round runs 3 chunkwise-parallel passes: A forward pass through the memory MLP. An exact gated-delta-rule readout pass. A backward pass that produces a new trajectory estimate. The exact token-by-token recurrence is a fixed point of this loop. Training and prompt processing use 2 rounds (N=2). Generation applies 1 exact memory update per token. The authors prove geometric convergence for a 2-layer variant under contraction conditions. How does ParaTTT score on recall benchmarks? Liquid AI trained all models on SlimPajama : 15.7B tokens at 340M and 100B tokens at 1.3B. Baselines share the recipe, data order and seed. SWDE tests field extraction from web pages. FDA tests extraction from US Food and Drug Administration documents. At 340M, ParaTTT scored 41.9% on SWDE and 20.3",
+    "category": "Robotics & Hardware",
+    "lab": "NVIDIA",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "Liquid AI has introduced ParaTTT, a parallelized training algorithm for test-time training (TTT) layers that utilize deep, nonlinear memories. By addressing the sequential bottleneck of traditional TTT-MLP architectures—where each token update depends on the weights of all preceding updates—ParaTTT enables faster training by guessing and refining the entire trajectory of memory updates. The research models, released at 340M and 1.3B parameter scales, utilize a 2-layer MLP with a hidden width of 128 as the memory component. Training was conducted on 8 AMD MI325X GPUs in bf16 precision, with decoding performance measured on a single MI325X unit.\n\nTechnically, ParaTTT achieves parallelization through a refinement loop consisting of three chunkwise-parallel passes: a forward pass through the memory MLP, an exact gated-delta-rule readout, and a backward pass to estimate the new trajectory. The system uses two refinement rounds (N=2) for training and prompt processing, while generation relies on one exact memory update per token. On recall-heavy benchmarks like SWDE and FDA, ParaTTT outperformed Gated DeltaNet and Mamba-2 at both parameter sizes. Specifically, the 340M model achieved 41.9% on SWDE, compared to 32.5% for Gated DeltaNet and 25.8% for Mamba-2. Despite these gains, the 1.3B model's 62.8% score on SWDE remains behind standard Transformer architectures, which hit 75.3%.",
+      "takeaways": [
+        "**Architecture:** ParaTTT replaces sequential TTT updates with a parallelized refinement loop using a 2-layer MLP memory with a hidden width of 128.",
+        "**Performance:** The 340M ParaTTT model achieved 41.9% on the SWDE benchmark, significantly outperforming Gated DeltaNet (32.5%) and Mamba-2 (25.8%).",
+        "**Training Efficiency:** The algorithm is reported to train 7.3× faster than TTT-MLP by utilizing chunkwise-parallel passes rather than token-by-token sequential gradient descent.",
+        "**Data & Compute:** Models were trained on the SlimPajama dataset (15.7B tokens for 340M; 100B tokens for 1.3B) using 8 AMD MI325X GPUs.",
+        "**Inference Mechanics:** During generation, the model applies one exact memory update per token, while prompt processing utilizes two refinement rounds."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "a9e9a7296dfae188",
     "canonicalUrl": "https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/",
     "title": "Meta Releases Muse Realtime Voice: Speech-to-Speech Model at $0.02 per Minute",
@@ -11004,72 +11093,6 @@
       ],
       "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "cda69a14d84aa0d4",
-    "canonicalUrl": "https://siliconangle.com/2026/12/15/goodfire-bags-200m-in-funding-to-help-frontier-labs-understand-their-ai-models-behavior/",
-    "title": "Goodfire bags $200M in funding to help frontier labs understand their AI models’ behavior",
-    "publishedAt": "2026-12-16T00:43:26.000Z",
-    "fetchedAt": "2026-12-17T22:39:01.625Z",
-    "contentHash": "ec65d617e5f6d59c",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Mike Wheatley",
-    "contentSnippet": "Goodfire AI Inc., a startup working to advance artificial intelligence safety by reverse engineering large language models to explain how they work, said today it has raised $200 million in a Series C funding. The round was led by NEA and saw participation from Battery Ventures, Sound Ventures, Zanbato and previous investors such as Lightspeed, […] The post Goodfire bags $200M in funding to help frontier labs understand their AI models’ behavior appeared first on SiliconANGLE .",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Goodfire AI Inc., a startup working to advance artificial intelligence safety by reverse engineering large language models to explain how they work, said today it has raised $200 million in a Series C funding. The round was led by NEA and saw participation from Battery Ventures, Sound Ventures, Zanbato and previous investors such as Lightspeed, ...",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "b9e09e746230010f",
-    "canonicalUrl": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-    "title": "How Deutsche Telekom turns conversation into connection",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-16T18:21:29.865Z",
-    "contentHash": "a6bb58cfba32ac94",
-    "sourceId": "openai",
-    "sourceName": "OpenAI News",
-    "author": "OpenAI News",
-    "contentSnippet": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
-    "category": "LLMs & GenAI",
-    "lab": "OpenAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "620dd4cd8a62a45f",
-    "canonicalUrl": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-    "title": "How Brex is testing Daybreak to speed up security reviews",
-    "publishedAt": "2026-12-16T00:00:00.000Z",
-    "fetchedAt": "2026-12-16T18:21:29.865Z",
-    "contentHash": "74c2bc7a8dd9479c",
-    "sourceId": "openai",
-    "sourceName": "OpenAI News",
-    "author": "OpenAI News",
-    "contentSnippet": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
-    "category": "LLMs & GenAI",
-    "lab": "OpenAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
   }
