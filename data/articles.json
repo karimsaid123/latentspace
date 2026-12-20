@@ -1,5 +1,63 @@
 [
   {
+    "id": "3c082445b1f6569b",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/",
+    "title": "Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra",
+    "publishedAt": "2026-12-20T15:20:41.000Z",
+    "fetchedAt": "2026-12-20T15:26:00.705Z",
+    "contentHash": "1a7ad58b147e6b09",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Michal Sutter",
+    "contentSnippet": "Key Takeaways LangGraph (1.3.5, MIT) is the most mature option for durable, checkpointed, human-in-the-loop graphs. OpenAI Agents SDK (0.28.0, MIT) is the leanest multi-agent loop, now with sandbox agents in Python and TypeScript. Pydantic AI (2.83.0, MIT) gives end-to-end type safety and plugs into 10 durable execution engines. Mastra (1.91.0, Apache 2.0 core) is the strongest TypeScript-first framework, with workflows, memory and a local Studio. Comparison table: the 10 best AI agent frameworks in 2026 # Framework Best for Languages License Latest release GitHub stars Durable state / HITL MCP A2A 1 LangGraph Stateful, long-running agents Python, TypeScript MIT 1.3.5 (Dec 18) 46,546 Checkpointers + interrupt() Via langchain-mcp-adapters Via LangSmith Agent Server 2 OpenAI Agents SDK Lean multi-agent loops, sandboxes Python, TypeScript MIT 0.28.0 (Dec 18) 31,405 Sessions, HITL; durable via Temporal Yes Not in core concepts 3 Pydantic AI Type-safe Python agents Python MIT 2.83.0 (Dec 19) 21,812 10 durable engines + approvals Yes Via external fasta2a 4 Mastra TypeScript apps and agents TypeScript Apache 2.0 (+ ee/ ) 1.91.0 (Dec 18) 30,300 Suspend/resume workflows Yes Yes (v0.3 and v1.0) 5 CrewAI Role-based multi-agent teams Python MIT 1.15.54 (Dec 19) 62,079 Flows with state Yes Yes 6 Google ADK Gemini, Google Cloud Python, TypeScript, Go, Java, Kotlin Apache 2.0 2.17.1 (Dec 17) 22,746 Workflow Runtime + HITL Yes Yes (some languages experimental) 7 Microsoft Agent Framework .NET and Azure shops Python, .NET (Go in preview) MIT 1.29.0 (Dec 18) See note* Checkpointing, HITL, time-travel Yes Hosting samples 8 Strands Agents AWS and Bedrock Python, TypeScript Apache 2.0 1.70.0 (Dec 15) 9,539 Sessions, hooks Yes Yes 9 Claude Agent SDK Claude Code-style agents Python, TypeScript MIT 0.2.200 (Dec 18) 8,828 Hooks, permission modes Yes (in-process servers) Not covered here 10 smolagents Minimal code-writing agents Python Apache 2.0 1.26.1 (Dec 16) 30,910 Basic Yes Not covered here How we picked We did not run a head-to-head benchmark, because no standard one exists for frameworks. Agent quality depends mostly on the model, the tools and the prompts. A framework mainly changes reliability, control and developer speed. So we scored each option on 6 checks: Stability: a stable major version and a steady release cadence. State and durability: can a run pause, survive a cra",
+    "category": "Open Source & Research",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The 2026 landscape for AI agent frameworks is dominated by four primary tools: LangGraph (v1.3.5), OpenAI Agents SDK (v0.28.0), Pydantic AI (v2.83.0), and Mastra (v1.91.0). LangGraph remains the industry standard for stateful, long-running agents with 46,546 GitHub stars, utilizing checkpointers and interrupt() functionality. OpenAI’s SDK focuses on lean multi-agent loops with integrated sandbox environments, while Pydantic AI emphasizes type safety by integrating with 10 distinct durable execution engines. Mastra stands out as the leading TypeScript-first framework, offering native support for workflows, memory, and a local development Studio.\n\nFramework selection in 2026 is driven by reliability, control, and developer velocity rather than raw model performance, as agent quality remains contingent on underlying LLMs, toolsets, and prompt engineering. The top-tier frameworks generally prioritize durable state, human-in-the-loop (HITL) capabilities, and Model Context Protocol (MCP) support. Other notable frameworks include CrewAI (v1.15.54) for role-based teams, Google ADK (v2.17.1) for multi-language enterprise support, and Microsoft Agent Framework (v1.29.0) for .NET-centric environments. The evaluation criteria for these tools focus on release cadence, stability, and the ability to pause or resume execution during long-running tasks.",
+      "takeaways": [
+        "**LangGraph Leadership:** Maintains the highest adoption with 46,546 GitHub stars, specializing in complex, stateful, and human-in-the-loop agentic workflows.",
+        "**Mastra TypeScript Focus:** The leading TypeScript-first framework (v1.91.0) features a local Studio and native support for suspend/resume workflows under an Apache 2.0 license.",
+        "**Pydantic AI Integration:** Offers end-to-end type safety for Python agents and supports 10 different durable execution engines for production reliability.",
+        "**OpenAI Agents SDK:** Provides a lean architecture for multi-agent loops and sandboxed execution, with durability achieved through integration with Temporal.",
+        "**Evaluation Methodology:** Frameworks are assessed on six core metrics, primarily prioritizing stability, state management, and durability over model-specific performance benchmarks."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "8eb530568dbecf8e",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+    "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+    "publishedAt": "2026-12-20T11:59:15.000Z",
+    "fetchedAt": "2026-12-20T15:26:00.288Z",
+    "contentHash": "b518fec264719435",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Robert Hart",
+    "contentSnippet": "OpenAI says it has solved one of mathematics’ most fiendish open problems, overcoming a challenge that has eluded some of the world’s best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up. In a casually worded X post, OpenAI scientist Dan Roberts said the company had made a “millennial update” to its online repository of mathematics results, claiming to have found a solution to the Birch and Swinnerton-Dyer conjecture. The conjecture is one of seven Millennium Prize problems that are widely considered some of the most formidable open challenges in the field. The Birch and Swinnerton-Dyer conjecture has stood for roughly 60 years and concerns the solutions to equations describing elliptic curves. As with many scientific announcements from AI labs, OpenAI’s claimed solution has yet to be independently verified. It includes a 900 page manuscript that credits an unnamed internal OpenAI model and computational proof written in the Lean programming language, which allows results to be checked without following the underlying mathematical reasoning. The result has yet to be publicly accepted by the Clay Mathematics Institute, which administers the Millennium Prize and offers a $1 million bounty for each problem solved. Under the institute’s rules, a proposed solution must be published and withstand at least two years of scrutiny before it can be considered for the prize, during which time it must have “received general acceptance in the global mathematics community.” The conjecture could be the third Millennium Prize Problem to fall with the help of an unreleased frontier AI model in nearly as many months. In September, OpenAI claimed to have cracked the Navier-Stokes problem, which concerns the flow of fluids. In November, Anthropic mathematician Levent Alpöge claimed to have solved the Riemann hypothesis with the help of Claude. The Riemann hypothesis, which was first proposed in 1859, concerns the distribution of prime numbers, was widely regarded as one of the most important and difficult unsolved problems in mathematics. The consensus among mathematicians I’ve spoken to, and those who have weighed in publicly, is that the earlier results appear to hold up. Whether AI-assisted solutions qualify for the Millennium Prize, how",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI scientist Dan Roberts announced via X that the company has produced a solution to the Birch and Swinnerton-Dyer conjecture, one of the seven Millennium Prize problems. The claim is supported by a 900-page manuscript and a computational proof written in the Lean programming language, generated by an unnamed internal OpenAI model. The conjecture, which has remained unsolved for approximately 60 years, relates to the solutions of equations describing elliptic curves. The Clay Mathematics Institute, which manages the $1 million prize for each problem, requires that any proposed solution undergo at least two years of scrutiny and gain general acceptance within the global mathematics community before eligibility is considered.\n\nThis announcement follows a recent trend of AI labs claiming solutions to long-standing mathematical challenges. In September, OpenAI claimed to have solved the Navier-Stokes problem, and in November, Anthropic mathematician Levent Alpöge claimed to have solved the Riemann hypothesis using the Claude model. These developments have sparked debate regarding the eligibility of AI-assisted proofs for the Millennium Prize, as the Clay Institute’s rules were established in a pre-AI era. Clay Institute president Martin Bridson has previously noted uncertainty regarding whether AI-generated results qualify for the award. The current announcement has been characterized by a lack of formal documentation or press releases, drawing criticism from the scientific community regarding the transparency of AI-generated research and the burden of verification placed on external mathematicians.",
+      "takeaways": [
+        "**Conjecture Scope:** The Birch and Swinnerton-Dyer conjecture involves the solutions to equations describing elliptic curves and has been an open problem for roughly 60 years.",
+        "**Verification Methodology:** The proof is provided via a 900-page manuscript and a computational proof in the Lean programming language, designed for automated verification.",
+        "**Prize Eligibility:** The Clay Mathematics Institute requires a two-year period of public scrutiny and general community acceptance for any Millennium Prize submission, with current rules predating AI-assisted research.",
+        "**Recent AI Milestones:** This claim follows OpenAI's reported solution to the Navier-Stokes problem in September and Anthropic's reported solution to the Riemann hypothesis in November."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "d5317bd4f7a4d2ca",
     "canonicalUrl": "https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/",
     "title": "Google Research Unveils Model Specializer for Agentic LLM Fine-Tuning",
@@ -11058,57 +11116,6 @@
         "Search decisions belong to an LLM router: at each step it reads the profiles and lineages of the candidate kernels, selects one from the dynamic pool, and hands it off across directions to the experts that address its measured bottleneck.",
         "A rule-based progress monitor controls the exploration mode.",
         "On KernelBench with an NVIDIA A100 GPU, under an evaluation protocol that closes known loopholes, MEAKO reaches a geometric mean speedup of 3.23x over PyTorch across all three levels, 1.28x to 1.54x that of existing agent frameworks, and it also leads them at equal cost."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "0d0a6bb7df77e9cf",
-    "canonicalUrl": "https://arxiv.org/abs/2612.23219",
-    "title": "CoCo-Alpha: Continual Co-Evolving Long-Horizon Agentic On-Policy Self-Distillation for Alpha Mining",
-    "publishedAt": "2026-12-16T05:00:00.000Z",
-    "fetchedAt": "2026-12-16T07:36:33.699Z",
-    "contentHash": "190b6a184db6a31f",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Gaochen Wu, Yuehan Jin, Junhui Liu, Dingbin Huang, Hengyu Zhang, Yu Lei, Min Yang",
-    "contentSnippet": "arXiv:2612.23219v1 Announce Type: new Abstract: Alpha mining aims to discover valuable predictive signals from financial markets, yet the high dimensionality, time-varying volatility, heavy-tailed, and low signal-to-noise ratio of markets make it challenging to find profitable alphas that remain effective beyond the period in which they are discovered. Existing LLM-based methods either orchestrate frozen, typically proprietary LLMs in multi-agent frameworks, accumulating experience in external memory rather than in model weights, or train a single agent with reinforcement learning driven solely by sparse trajectory-level rewards, which provide only coarse credit assignment over long-horizon interactions. We propose CoCo-Alpha, a continual co-evolving framework that formulates alpha mining as a long-horizon agentic task with partially observable Markov decision processes and trains a single LLM agent through interaction with the stock markets. CoCo-Alpha lets the agent analyze and summarize its own agent-market interaction histories into genuine structural alpha-skills and, conditioned on these alpha-skills, serve as its own teacher that provides token-level dense supervision through on-policy self-distillation (OPSD). Jointly optimized with group relative policy optimization (GRPO), the policy and the alpha-skill researcher share parameters and thus co-evolve, while the deployed agent requires no alpha-skill researcher, or external memory. On unseen test seeds in the CSI500 market, CoCo-Alpha-4B, trained from Qwen3-4B-Thinking, achieves an annualized excess return (AER) of 0.582 within the evolution window and retains an AER of 0.407 with an information ratio (IR) of 3.657 out of the window, where all single- and multi-agent baselines driven by frontier LLMs such as Kimi-K3 and DeepSeek-V4-Pro suffer negative AER and IR.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.23219",
-    "pdfUrl": "https://arxiv.org/pdf/2612.23219.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.23219v1 Announce Type: new Abstract: Alpha mining aims to discover valuable predictive signals from financial markets, yet the high dimensionality, time-varying volatility, heavy-tailed, and low signal-to-noise ratio of markets make it challenging to find profitable alphas that remain effective beyond the period in which they are discovered. Existing LLM-based methods either orchestrate frozen, typically proprietary LLMs in multi-agent frameworks, accumulating experience in external memory rather than in model weights, or train a single agent with reinforcement learning driven solely by sparse trajectory-level rewards, which provide only coarse credit assignment over long-horizon interactions. We propose CoCo-Alpha, a continual co-evolving framework that formulates alpha mining as a long-horizon agentic task with partially observable Markov decision processes and trains a single LLM agent through interaction with the stock markets.\n\nCoCo-Alpha lets the agent analyze and summarize its own agent-market interaction histories into genuine structural alpha-skills and, conditioned on these alpha-skills, serve as its own teacher that provides token-level dense supervision through on-policy self-distillation (OPSD). Jointly optimized with group relative policy optimization (GRPO), the policy and the alpha-skill researcher share parameters and thus co-evolve, while the deployed agent requires no alpha-skill researcher, or external memory. On unseen test seeds in the CSI500 market, CoCo-Alpha-4B, trained from Qwen3-4B-Thinking, achieves an annualized excess return (AER) of 0.582 within the evolution window and retains an AER of 0.407 with an information ratio (IR) of 3.657 out of the window, where all single- and multi-agent baselines driven by frontier LLMs such as Kimi-K3 and DeepSeek-V4-Pro suffer negative AER and IR.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ee7f9bb885be6c34",
-    "canonicalUrl": "https://arxiv.org/abs/2612.23239",
-    "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
-    "publishedAt": "2026-12-16T05:00:00.000Z",
-    "fetchedAt": "2026-12-16T07:36:33.699Z",
-    "contentHash": "2e1aa6d2dd314446",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Pavlo Molchanov, Ali Taghibakhshi, Gongfan Fang, Yonggan Fu, Shih-Yang Liu, Jindong Jiang, Lexington Whalen, Ruisi Cai, Marianne Arriola, Pin-Jui Ku, Hao Guo, Chenhan Yu, Nicolai Oswald, Andrii Skliar, Jan Kautz",
-    "contentSnippet": "arXiv:2612.23239v1 Announce Type: new Abstract: We show that a frozen autoregressive (AR) model can serve as its own speculative drafter. SoloSpec trains only a LoRA on the attention layers: with it on, the model drafts a block bidirectionally in one forward pass; with it off, the same weights verify the block causally, preserving the output distribution. It needs no separate draft model, no extra KV cache (reuses from verifier), and adds up to 19x fewer parameters than released external drafters. SoloSpec introduces (1) a prediction carry that seeds each draft with the verifier's distributions on rejected tokens, (2) a new training objective that maximizes the expected accepted length, (3) LiteTree, a learned head that re-scores draft candidates for tree verification, (4) lossy drafting (lower precision, fewer experts, sparse attention) under exact verification, and (5) a one-pass variant that verifies one block while drafting the next in a single forward pass. Across seven dense, MoE, hybrid, looped, and diffusion-trained targets and three GPUs, it accepts 1.3-2.3x as many tokens per verification as the fastest released drafter and, at batch size one, is up to 3.7x as fast as AR and 1.5x as fast as DFlash.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.23239",
-    "pdfUrl": "https://arxiv.org/pdf/2612.23239.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.23239v1 Announce Type: new Abstract: We show that a frozen autoregressive (AR) model can serve as its own speculative drafter. SoloSpec trains only a LoRA on the attention layers: with it on, the model drafts a block bidirectionally in one forward pass; with it off, the same weights verify the block causally, preserving the output distribution. It needs no separate draft model, no extra KV cache (reuses from verifier), and adds up to 19x fewer parameters than released external drafters.",
-      "takeaways": [
-        "SoloSpec introduces (1) a prediction carry that seeds each draft with the verifier's distributions on rejected tokens, (2) a new training objective that maximizes the expected accepted length, (3) LiteTree, a learned head that re-scores draft candidates for tree verification, (4) lossy drafting (lower precision, fewer experts, sparse attention) under exact verification, and (5) a one-pass variant that verifies one block while drafting the next in a single forward pass.",
-        "Across seven dense, MoE, hybrid, looped, and diffusion-trained targets and three GPUs, it accepts 1.3-2.3x as many tokens per verification as the fastest released drafter and, at batch size one, is up to 3.7x as fast as AR and 1.5x as fast as DFlash."
       ],
       "impact": "Notable",
       "readTimeMinutes": 2,
