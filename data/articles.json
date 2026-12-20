@@ -1,5 +1,33 @@
 [
   {
+    "id": "09f4f39bbaa4d32c",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+    "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+    "publishedAt": "2026-12-19T23:56:01.000Z",
+    "fetchedAt": "2026-12-20T03:18:16.834Z",
+    "contentHash": "cd1b75211ec68d41",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) . A behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also The Baked Data architectural pattern and the simonw/datasette.io repository on GitHub.\n\nRecent articles GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 This is a link post by Simon Willison, posted on 19th December 2026 .\n\nPart of series Datasette Advent 2026\n\nDatasette Enrichments (Datasette Advent Day 16) - Dec. 16, 2026, 11:54 p.m.\n\nDatasette Paper, collaborative markdown documents inside of Datasette (Datasette Advent Day 17) - Dec. 17, 2026, 9:14 p.m.\n\nSearch open data portals and import data into Datasette (Datasette Advent Day 18) - Dec. 18, 2026, 9:31 p.m.\n\nHow datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) - Dec. 19, 2026, 11:56 p.m.\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison’s 'Datasette Advent 2026' series, specifically Day 19, details the architectural implementation of datasette.io and the associated Advent calendar site. The infrastructure relies on the 'Baked Data' pattern, where static SQLite databases serve as the primary data source for the web application. This approach allows for high-performance, read-only data delivery by pre-processing information into SQLite files that the Datasette engine then serves directly.\n\nThe technical stack for the Advent calendar and video transcript pages integrates MacWhisper for audio transcription and Claude Code for automated content generation and page construction. These tools facilitate the rapid creation of structured, searchable content from raw media inputs, which are then indexed and served via the Datasette framework. The source code for the site is maintained in the public 'simonw/datasette.io' GitHub repository, providing a reference implementation for developers looking to deploy similar data-driven static sites.",
+      "takeaways": [
+        "**Architectural Pattern:** The site utilizes the 'Baked Data' pattern, relying on static SQLite databases to power dynamic web content.",
+        "**Content Pipeline:** Video transcript pages are generated using MacWhisper for transcription and Claude Code for automated page construction.",
+        "**Source Availability:** The implementation details and codebase for datasette.io are publicly accessible via the simonw/datasette.io GitHub repository.",
+        "**Series Context:** The article is part of the 'Datasette Advent 2026' series, which includes recent coverage of Datasette Enrichments, collaborative markdown documents, and open data portal integration."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "c67c8d9b0a496c7d",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
     "title": "Quoting Maciej Cegłowski",
@@ -11,7 +39,7 @@
     "author": "Simon Willison AI",
     "contentSnippet": "19th December 2026 There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrote code or massaged data with AI help was completely persuaded that AI was a transformative technology, while participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine for turning mass copyright violations into bad student writing.\n\nIt was hard to argue across this code/text divide without sounding condescending or like a cult member.\n\n— Maciej Cegłowski , Notes From Atop the AI Summit\n\nRecent articles GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 Lenny's Podcast: Coding is solved—now what do we do? - 29th November 2026 This is a quotation collected by Simon Willison, posted on 19th December 2026 .",
     "category": "Ethics & Policy",
-    "lab": "Independent",
+    "lab": "OpenAI",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "In a December 19, 2026 entry from 'Notes From Atop the AI Summit,' Maciej Cegłowski identifies a stark dichotomy in perceptions of artificial intelligence based on professional domain. He observes that practitioners who utilize AI for coding and data manipulation view the technology as fundamentally transformative, whereas those working in humanities and social sciences frequently characterize it as an overhyped tool reliant on copyright infringement and prone to generating low-quality prose.\n\nCegłowski notes that this 'code/text divide' creates significant friction in discourse, often rendering cross-disciplinary debate difficult without participants appearing either condescending or dogmatic. The observation highlights the growing gap between the utility-driven experience of technical users and the critical, often skeptical, perspective of those observing AI's impact on creative and academic fields.",
@@ -11078,34 +11106,6 @@
       "tldr": "ArXiv:2612.23252v1 Announce Type: new Abstract: Operational global forecasts preserve synoptic evolution but do not resolve kilometer- scale regional structure. We introduce AnaMorph, an analog-initialized transport model that retrieves complete historical regional residuals from similar global states and adapts them to the current conditions. Atmospheric residuals are represented on a compressed latent space, where the generative model is trained, then a shared decoder reconstructs fields on the native grid using high-resolution terrain and land-cover information, including elevation, roughness, water, vegetation and urban fractions.\n\nWe train the same model over several regional analysis datasets across Europe with different geometries, resolutions and update frequencies. Individual members sampled from the analog bank recover organized frontal, orographic and convective structures while remaining consistent with the large-scale circulation. The complete training chain uses 3840 GPU-hours over approximately 30 accumulated hours of wall time, and a 20-member regional ensemble takes less than five minutes to generate on one GPU.",
       "takeaways": [
         "AnaMorph provides a fast route from operational global forecasts to probabilistic, analysis-like regional fields across heterogeneous European domains."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "003339632299acd4",
-    "canonicalUrl": "https://arxiv.org/abs/2612.23267",
-    "title": "AlphaCast: A Diffusion-Based Probabilistic Weather Forecasting System",
-    "publishedAt": "2026-12-16T05:00:00.000Z",
-    "fetchedAt": "2026-12-16T07:36:33.699Z",
-    "contentHash": "c8d8a4ddec3cef6b",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Gyeonghoon Ko, Yegon Kim, Jeongjun Lee, Giung Nam, Sunyoung Kim, Jeong Hoon Cho, Hyesook Lee, Juho Lee",
-    "contentSnippet": "arXiv:2612.23267v1 Announce Type: new Abstract: We present AlphaCast, a diffusion-based probabilistic weather forecasting system developed from GenCast. AlphaCast-v0 implements the reference forecasting task in PyTorch with block-wise sparse attention, while AlphaCast-v1 increases processor capacity, expands the variable set, jointly predicts 6- and 12-h states, and changes fine-tuning loss weights. We pool complete forecast trajectories from separately trained models, combining stochastic variability within models with differences between their predictive distributions. We also adapt AlphaCast-v1 to operational GDAPS-KIM analyses and introduce a joint global--regional architecture that couples separate grid--mesh transfers through a shared processor, forecasting globally at \\(0.25^\\circ\\) and over East Asia at \\(0.125^\\circ\\). On 24 ERA5 initialization dates from the 2019 validation year, v1 achieves mean relative reductions of 3.0\\% in ensemble-mean root-mean-square error and 3.7\\% in continuous ranked probability score against v0, averaged over 83 shared non-precipitation channels and 30 common 12-h lead times. These gains accompany greater underdispersion at short lead times. Three-model v1 pools reduce underdispersion and improve day-5 scores for four representative variables in both 2019 and 2023 with 50 members in total. KIM adaptation reduces errors associated with dataset mismatch; day-5 scores remain higher than with ERA5 training and evaluation, possibly reflecting the shorter KIM fine-tuning record. The regional branch reduces wind and temperature errors in the tested fine-scale band relative to the same forecasts reconstructed from a \\(0.25^\\circ\\) grid.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.23267",
-    "pdfUrl": "https://arxiv.org/pdf/2612.23267.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.23267v1 Announce Type: new Abstract: We present AlphaCast, a diffusion-based probabilistic weather forecasting system developed from GenCast. AlphaCast-v0 implements the reference forecasting task in PyTorch with block-wise sparse attention, while AlphaCast-v1 increases processor capacity, expands the variable set, jointly predicts 6- and 12-h states, and changes fine-tuning loss weights. We pool complete forecast trajectories from separately trained models, combining stochastic variability within models with differences between their predictive distributions.\n\nWe also adapt AlphaCast-v1 to operational GDAPS-KIM analyses and introduce a joint global--regional architecture that couples separate grid--mesh transfers through a shared processor, forecasting globally at \\(0.25^\\circ\\) and over East Asia at \\(0.125^\\circ\\). On 24 ERA5 initialization dates from the 2019 validation year, v1 achieves mean relative reductions of 3.0\\% in ensemble-mean root-mean-square error and 3.7\\% in continuous ranked probability score against v0, averaged over 83 shared non-precipitation channels and 30 common 12-h lead times. These gains accompany greater underdispersion at short lead times.",
-      "takeaways": [
-        "Three-model v1 pools reduce underdispersion and improve day-5 scores for four representative variables in both 2019 and 2023 with 50 members in total.",
-        "KIM adaptation reduces errors associated with dataset mismatch; day-5 scores remain higher than with ERA5 training and evaluation, possibly reflecting the shorter KIM fine-tuning record.",
-        "The regional branch reduces wind and temperature errors in the tested fine-scale band relative to the same forecasts reconstructed from a \\(0.25^\\circ\\) grid."
       ],
       "impact": "Notable",
       "readTimeMinutes": 2,
