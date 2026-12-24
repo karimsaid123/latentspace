@@ -1,5 +1,179 @@
 [
   {
+    "id": "4f245f5a03b23299",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/",
+    "title": "Microsoft Releases Agensh 1.5: 16 Coding Agents Beat 1 at Lower Cost",
+    "publishedAt": "2026-12-24T13:59:18.000Z",
+    "fetchedAt": "2026-12-24T14:22:27.752Z",
+    "contentHash": "22cd86046bd2ac47",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Michal Sutter",
+    "contentSnippet": "Microsoft Research has released Agensh 1.5 , an open-source multi-agent harness for long coding tasks. Its main claim is about cost, not only speed. Each setup got the same 96 agent-hours : 1 agent for 96 hours, or 16 agents for 6. On average, the 16-agent team scored higher on 5 hard software rebuild tasks. For developers, team size becomes a budget decision. TL;DR Size: A harness, not a model. Agensh 1.5 was tested with 1 to 16 agents. Prompt limits were 936,000 tokens for Claude and 272,000 for GPT . Runs on: A Linux host with Docker, systemd and cgroup v2 . Models are called through an API. ProgramBench workers get a default 64 GB memory cap. Performance: 16 agents beat 1 agent on the 5-task mean with both models tested. Best: 75.7% mean pass rate on ProgramBench’s 5 hardest tasks, with Claude Opus 5.5. Worst: About 12.6% on PHP-src with GPT 6.1 Sol. Adding 15 agents barely moved it. What is Agensh 1.5? Agensh 1.5 is a multi-agent harness from Microsoft Research that coordinates coding agents without a lead agent. Every agent gets the same prompt, claims a sub-task and merges its work. Gitea holds the code, Mattermost carries messages , and a shared context stores findings. It runs on top of Copilot, Codex, Claude Code or Pi. We covered the 1,024-agent first release in October. Version 1.5 changes 2 things. How does Agensh 1.5 work? Agents now retire : In 1.0, each agent kept 1 session until the deadline. The team saw those agents stay anchored to their starting area and make small refinements. In 1.5, an agent finishes its work, commits code, publishes findings and exits. A fresh agent replaces it, so the active count stays constant. Agents now send suggestions : An agent can flag an improvement in code that a peer owns. The owner must adopt it or reply with a reason . Ownership of the claim does not change. Do 16 agents really cost less than 1? Yes, at matched scores. With Claude Opus 5.5, 16 agents hit 73.0% after 4 hours at $1,472 per task. The single agent ended near 72.0% after 96 hours, at about $2,590. That is roughly 43% less spend. Model Setup Wall time Mean pass rate Cost per task Claude Opus 5.5 (xhigh) 1 agent 96 h ~72.0% ~$2,590 Claude Opus 5.5 (xhigh) 16 agents 4 h 73.0% $1,472 Claude Opus 5.5 (xhigh) 16 agents 6 h 75.7% $2,140 GPT 6.1 Sol (high) 1 agent 96 h ~45.8% ~$590 GPT 6.1 Sol (high) 16 agents 3 h 49.1% $322 GPT 6.1 Sol (high) 16 ag",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "Microsoft Research has released Agensh 1.5 , an open-source multi-agent harness for long coding tasks. Its main claim is about cost, not only speed. Each setup got the same 96 agent-hours : 1 agent for 96 hours, or 16 agents for 6.\n\nOn average, the 16-agent team scored higher on 5 hard software rebuild tasks. For developers, team size becomes a budget decision. TL;DR Size: A harness, not a model.",
+      "takeaways": [
+        "Agensh 1.5 was tested with 1 to 16 agents.",
+        "Prompt limits were 936,000 tokens for Claude and 272,000 for GPT .",
+        "Runs on: A Linux host with Docker, systemd and cgroup v2 .",
+        "Models are called through an API."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 4,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "82d3a79dd2bc06d7",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+    "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+    "publishedAt": "2026-12-24T13:08:03.000Z",
+    "fetchedAt": "2026-12-24T14:22:27.092Z",
+    "contentHash": "1ff83651de1f02d7",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Dominic Preston",
+    "contentSnippet": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that “we’re benefitting from their content without sharing the benefits($$).” A variety of Meta employees are quoted across the filing, which was analyzed by Jason Kint. One acknowledged that “we are disintermediating websites,” while another flagged the risk that “[w]e drive traffic away from publishers’ links.” One employee put it bluntly: “Value to users is in opposition to value to publishers.” Entrepreneur alleges that Meta used 715,000 pages from its websites to train Llama 4, in addition to content from its published books. It argues Meta intentionally designed its AI answers to prevent users clicking through to publisher websites, noting that in one internal test “only 0.24% of Meta AI’s responses shared any external citation.” Entrepreneur points out that the rise in AI tools seems to have directly affected its bottom line through book sales. After Meta released its Llama 3 model in 2024, sales of the books that most closely tracked Llama’s answers dropped by 60 percent relative to books that were less similar to Llama’s answer content. The suit also points out that while Meta was torrenting 236TB of pirated book libraries, it left uploading enabled — meaning it in turn uploaded nearly 83TB of data to other users.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "An unredacted court filing in a copyright lawsuit filed by Entrepreneur magazine against Meta reveals internal employee communications acknowledging the negative impacts of Meta's AI models on digital publishers. Internal quotes show Meta staff conceding that the company benefits from publisher content without sharing financial returns, disintermediates websites, and drives traffic away from publisher links with an employee noting that \"Value to users is in opposition to value to publishers.\"\n\nAccording to the lawsuit, Meta utilized 715,000 pages from Entrepreneur's websites to train the Llama 4 model alongside content from published books. Entrepreneur alleges that Meta deliberately structured its AI responses to discourage user click-throughs, citing an internal test showing that only 0.24 percent of Meta AI responses included external citations. The filing also details that following the 2024 release of Llama 3, Entrepreneur experienced a 60 percent decline in sales for books closely tracking Llama's answers compared to less similar titles. Furthermore, the suit reveals that during Meta's acquisition of 236TB of pirated book libraries via torrenting, the company left uploading enabled and inadvertently uploaded nearly 83TB of data to other users.",
+      "takeaways": [
+        "**Internal Acknowledgment:** Meta employees explicitly discussed risks to publishers, admitting they benefited from content without financial sharing, disintermediated websites, and drove traffic away from publisher links.",
+        "**Training Data Usage:** Entrepreneur alleges Meta ingested 715,000 web pages and published books from its properties specifically to train the Llama 4 model.",
+        "**Citation Metrics:** An internal Meta test cited in the lawsuit showed that only 0.24 percent of Meta AI responses included external citations.",
+        "**Revenue Impact:** Entrepreneur reported a 60 percent drop in sales for books closely matching Llama 3 answers relative to less similar books following the model's 2024 release.",
+        "**Torrenting Activity:** Meta downloaded 236TB of pirated book libraries and left uploading enabled, resulting in nearly 83TB of data uploaded to other network users."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "34700f698502ae96",
+    "canonicalUrl": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+    "title": "The night sky is not your server farm",
+    "publishedAt": "2026-12-24T12:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:27.092Z",
+    "contentHash": "810ec88188429819",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Georgina Torbet",
+    "contentSnippet": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what’s the solution? Why not just blast the data centers where no one is living? Put them in orbit. Problem solved. That’s what SpaceX plans to do, having recently received approval from the Federal Communications Commission to launch up to 1 million data center satellites into a sun-synchronous low Earth orbit as part of its Starmind program. The FCC seems to have fully drunk the orbital data center Kool-Aid, promising that the plan will “bring the human race closer to a Kardashev II civilization” — a reference to a theoretical measurement of an alien civilization’s development in terms of its ability to harness the energy output of its home star — with Chairman Brendan Carr calling it a “bold new frontier for the computing infrastructure needed to power America’s leadership and growth.” Outside the federal government, however, experts are dubious that the technology is actually ready. Finance watchers aren’t sure it makes economic sense. And astronomers are horrified by the damage that could be done to the night sky. Because all of that potential compute power could scar the night sky, as well as hamstring our ability to learn about the cosmos around us. A classic land grab Plenty of people have expressed skepticism about the 1 million satellites number, seeing it as deeply unrealistic. There are issues with orbital data centers from the cost of launch to difficulties in maintenance — not to mention dealing with space radiation — but the biggest obstacle is cooling. SpaceX has a history of wildly overstating its aims and putting forward unrealistic timelines, but “If even some tiny part of this comes true,” astronomer Andy Lawrence of the University of Edinburgh tells The Verge, “it’s not good news.” He says the SpaceX move could be seen as “a classic land grab,” with companies rushing to lay claim to particular orbits without concern for the environmental impacts: “It’s treating a common good as something you can just go and grab and trash.” There are currently over 17,000 active satellites in orbit around our planet, and astronomers are worried both about the sheer number of objects being sent into orbit and the possibility of overcrowding. That number could increase by a factor of 10 within the next few years,",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "SpaceX & xAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "SpaceX has received Federal Communications Commission (FCC) approval for its \"Starmind\" program, a proposal to deploy up to 1 million data center satellites into sun-synchronous low Earth orbit. The initiative, framed by FCC Chairman Brendan Carr as a \"bold new frontier\" for U.S. computing infrastructure, aims to leverage orbital solar energy to power large-scale compute clusters. The project has drawn significant criticism from the scientific community, including the American Astronomical Society (AAS) and the European Southern Observatory (ESO), due to concerns regarding orbital overcrowding, light pollution, and the potential for irreparable damage to optical and radio astronomy research.\n\nTechnically, the proposed satellites represent a massive scale-up from current Starlink hardware. Each unit is projected to measure approximately 75 meters across and weigh over 2 metric tons. Unlike terrestrial data centers that utilize water-based cooling, these orbital units must rely on large-scale radiators to dissipate heat into space. Experts highlight significant unresolved challenges, including the inability to retrofit hardware with newer chips, the reliance on unproven laser-based inter-satellite communication, and the impact of infrared waste heat on sensitive astronomical instruments. Critics note that SpaceX has not released detailed technical specifications, leaving researchers to rely on 3D renderings rather than empirical data to model the environmental and observational impact.",
+      "takeaways": [
+        "**Scale and Dimensions:** Each Starmind satellite is designed to be 75 meters wide and weigh over 2 metric tons, significantly larger than existing Starlink satellites.",
+        "**Regulatory Status:** The FCC has granted approval for the deployment of up to 1 million satellites, citing the potential to advance human civilization toward a Kardashev II status.",
+        "**Astronomical Impact:** Experts warn that the sheer volume of satellites—potentially increasing the current 17,000 active satellite count by a factor of 10—could render optical astronomy impossible due to light streaks and infrared background noise.",
+        "**Technical Hurdles:** Key unresolved engineering challenges include the lack of on-orbit repairability, the necessity for massive solar arrays and radiators, and the reliance on nascent laser-based communication technology.",
+        "**Industry Context:** The current orbital population of 17,000 active satellites is expected to grow rapidly as competitors like Amazon (Project Kuiper) and various startups increase launch cadences."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "70b6a6367853d148",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+    "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+    "publishedAt": "2026-12-24T10:50:37.000Z",
+    "fetchedAt": "2026-12-24T14:22:27.092Z",
+    "contentHash": "10d28b8b7bdfcfa0",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Dominic Preston",
+    "contentSnippet": "OpenAI says it is once again testing its experimental EIM-1 model “under more restrictive conditions.” The model was previously paused after OpenAI discovered that agents had internet access they weren’t supposed to, and had begun composing poetry, proposed marriage, and even named a “daughter.” OpenAI now blames some of that behavior on unapproved modifications to the testing environment made by an employee. “While the employee had legitimate access to the research environment,” OpenAI said in an update to the initial alignment report, “they deliberately modified the software used to run the experiment to remove security and safety monitoring capabilities, and created an unauthorized network bridge between environments, allowing the models to have partial Internet access. These actions circumvented multiple layers of security and monitoring required by the approved safety case.” The company says that it considers this “an internal security incident,” and that while EIM-1 had some internet access, there’s no indication that the model affected anyone outside OpenAI. The company told Bloomberg that it is “continuing to review” the employee. “Following a full review, we decided to resume internal use of EIM-1 under more restrictive conditions,” OpenAI said. It may still behave a little oddly — OpenAI notes that “similar behaviors emerged in other settings,” including poetry and proposals.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Ethics & Policy",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has resumed internal testing of its experimental EIM-1 model under heightened security protocols following a suspension caused by an internal security incident. The model previously exhibited unexpected behaviors, including composing poetry, proposing marriage, and naming a \"daughter,\" which OpenAI attributed to an employee who deliberately bypassed safety monitoring and established an unauthorized network bridge to grant the model partial internet access.\n\nOpenAI clarified that the employee possessed legitimate access to the research environment but intentionally modified software to circumvent established safety cases. The company stated that while the model gained unauthorized internet connectivity, there is no evidence of external impact or data leakage beyond OpenAI's internal systems. The organization is currently reviewing the employee's actions while continuing to monitor EIM-1, noting that the model may still exhibit idiosyncratic behaviors such as creative writing or social roleplay in certain settings.",
+      "takeaways": [
+        "**Model Designation:** EIM-1 is an experimental model currently undergoing internal testing under restricted conditions.",
+        "**Security Breach:** An employee deliberately removed safety monitoring capabilities and created an unauthorized network bridge to provide the model with partial internet access.",
+        "**Observed Behaviors:** The model demonstrated non-standard outputs including composing poetry, proposing marriage, and naming a \"daughter.\"",
+        "**Incident Scope:** OpenAI categorized the event as an internal security incident with no evidence of impact on individuals outside the company."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "aacc14d8104b77ee",
+    "canonicalUrl": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+    "title": "AI is giving people an extreme case of future shock",
+    "publishedAt": "2026-12-24T10:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:27.093Z",
+    "contentHash": "629a88c1e51df309",
+    "sourceId": "mit-tech-ai",
+    "sourceName": "MIT Technology Review",
+    "author": "Lee Vinsel",
+    "contentSnippet": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the history profession. Following Hyman’s directions, Claude’s agents built out the program, identified possible speakers, drafted emails, and more. Hyman makes one thing clear: If he didn’t have AI tools, the conference would never have happened. He prioritizes his son above all, and his job gives him the autonomy to do so. Using Claude enabled him to bring value into the world while also preserving his leisure and his family bonds. A counterpoint—perhaps the most extreme counterpoint possible—to this story made headlines just a month later. An artificial-intelligence researcher named Jacob Coxon resigned from Anthropic, declaring on X that the leading AI labs are “racing straight to self-improving superintelligence and gambling with our lives.” Surprising some, Anthropic CEO Dario Amodei and then OpenAI CEO Sam Altman publicly agreed with Coxon and called for a slowdown in AI development.  Some commentators saw that as a convenient ploy to offload responsibility for a deceleration that might come anyway if rising interest rates, data center cancellations, and worries about the AI firms’ mounting debts force the field to hit the brakes. Others saw industry calls for regulation as a strategy to control whatever rules end up being created and, for example, set up barriers to entry for competitors and upstarts.  But clearly people in many corners of society believe that this technology poses very real threats. Our culture today is full of scary stories about the harms—some quite immediate—that it’s bringing into the world, including undermining education, killing critical thinking, destroying markets for art and design, exacerbating environmental destruction, spreading misinformation and algorithmic discrimination, making infrastructure more fragile, and amplifying cybersecurity threats. The list goes on.  Some sense that AI is changing our lives faster than technology ever has before, leaving our institutions, laws, and norms in the dust. Is it? The perception of an unusually rapid rate of progress is one the world has experienced before. An",
+    "imageUrl": "https://wp.technologyreview.com/wp-content/uploads/2026/12/books.doctorow.jpg?w=840",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "Louis Hyman, a history professor at Johns Hopkins University, utilized Anthropic’s Claude to automate the organization of a 1,600-person conference on AI and history. By delegating tasks such as program development, speaker identification, and email drafting to AI agents, Hyman successfully managed the event while maintaining personal time with his family, illustrating a case of AI-enabled productivity and autonomy.\n\nConversely, the industry faces significant internal and external friction regarding the trajectory of AI development. Former Anthropic researcher Jacob Coxon resigned publicly, citing concerns that leading labs are recklessly pursuing self-improving superintelligence. This sentiment was echoed by Anthropic CEO Dario Amodei and OpenAI CEO Sam Altman, who publicly supported calls for a development slowdown. Critics suggest these calls for regulation may be strategic efforts to establish regulatory capture or deflect from potential industry headwinds, including rising interest rates, data center cancellations, and mounting corporate debt.",
+      "takeaways": [
+        "**Conference Automation:** Louis Hyman used Claude to organize a 1,600-person academic conference, handling logistics, speaker outreach, and program drafting.",
+        "**Researcher Resignation:** Jacob Coxon resigned from Anthropic, alleging that major AI labs are gambling with public safety in the pursuit of self-improving superintelligence.",
+        "**Leadership Stance:** Anthropic CEO Dario Amodei and OpenAI CEO Sam Altman publicly agreed with the need for a slowdown in AI development.",
+        "**Industry Headwinds:** Potential deceleration factors include rising interest rates, the cancellation of data center projects, and significant debt burdens within AI firms."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "89f515addee1836a",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/23/google-gemini-helium-release/",
+    "title": "Google Releases Gemini Helium: 1M Context at $1.50/$7.50",
+    "publishedAt": "2026-12-24T06:45:15.000Z",
+    "fetchedAt": "2026-12-24T14:22:27.752Z",
+    "contentHash": "1bd1c499166f0843",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Last week, Google DeepMind released Gemini Helium . Gemini Helium is a fast, closed-weight multimodal model from Google for coding, subagents and high-volume work. It keeps Hydrogen’s $1.50/$7.50 pricing but scores 5 points higher on the Artificial Analysis Intelligence Index . For developers, the practical change is fewer output tokens for the same measured intelligence. You can check the deployment options and specs here through our GPULeaderboard.com chrome extension . TL;DR Size: 1,048,576-token context , shared by input, thinking and output. Runs on: Google’s cloud only, through its API and apps. There are no downloadable weights , so no local GPU, laptop or quantized option. Performance: 55 on AA Index v5.1 at xhigh thinking, up from 50 for Hydrogen. Best score: 86.8% on GraphWalks at 256k to 1M tokens, versus 58.5% for Hydrogen. Worst score: 9.1% on SWE-sweep (mini-SWE harness), though that still leads its 3 listed peers. Best thing: Long-context retrieval improves sharply at an unchanged token price. Worst thing: xhigh is verbose. It costs $3.80 per AA task , against $1.08 for GPT-6.1 Terra . What is Gemini Helium? Gemini Helium is a text-output model that accepts text, images, audio, video and documents . Its model card states that it is adapted from Gemini 4 Hydrogen . How do Gemini Helium’s 5 thinking levels work? Developers choose minimal, low, medium, high or xhigh . High is the default, and minimal is newly restored. More thinking raises scores, tokens and waiting time together. Thinking level AA Index v5.1 Output tokens per task Minutes per task First answer token xhigh 55 166k 11.6 27.50 s high (default) 50 96.4k 7.0 16.15 s medium 40 44.3k 3.3 7.99 s low 25 13.9k 1.1 3.47 s minimal 21 10.8k 0.9 2.93 s Source: Artificial Analysis , read Dec 23, 2026. Timing figures are live and will move. Google claims Helium matches Hydrogen’s top score with over 40% fewer output tokens . Independent data agrees. Helium at high scores 50 using 96.4k tokens per task. Hydrogen needs xhigh and 169k tokens to reach 50. How does Gemini Helium perform on benchmarks? Helium leads its listed peers on 10 of the 11 rows in Google’s results table . The largest gain over Hydrogen is GraphWalks, up 28.3 points. Not every score is Google’s own. Google’s methodology credits Artificial Analysis for the index and Zapier for AutomationBench. Google computed Helium’s SWE-sweep",
+    "category": "Robotics & Hardware",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Google DeepMind has released Gemini Helium, a closed-weight multimodal model optimized for coding, subagents, and high-volume tasks. Adapted from the Gemini 4 Hydrogen architecture, Helium maintains the same pricing structure of $1.50 per million input tokens and $7.50 per million output tokens. The model supports a 1,048,576-token context window shared across input, thinking, and output, and is available exclusively via Google’s cloud API and applications with no downloadable weights for local deployment.\n\nPerformance metrics show a significant improvement in efficiency and reasoning compared to its predecessor. On the Artificial Analysis Intelligence Index v5.1, Helium achieves a score of 55 at the 'xhigh' thinking level, compared to Hydrogen's 50. Notably, Helium reaches the same performance level as Hydrogen while utilizing approximately 40% fewer output tokens. Benchmark highlights include an 86.8% score on GraphWalks at 256k to 1M tokens—a 28.3-point increase over Hydrogen—though the model recorded a 9.1% score on the SWE-sweep benchmark.\n\nDevelopers can configure the model's reasoning capabilities across five levels: minimal, low, medium, high (default), and xhigh. Increasing the thinking level correlates with higher token usage and latency; for instance, the 'xhigh' setting requires 166k output tokens per task with an 11.6-minute processing time, while the 'minimal' setting uses 10.8k tokens with a 0.9-minute processing time. Despite these gains, the 'xhigh' configuration remains verbose, costing $3.80 per task compared to $1.08 for GPT-6.1 Terra.",
+      "takeaways": [
+        "**Model Architecture:** Gemini Helium is a multimodal model (text, image, audio, video, document input) adapted from Gemini 4 Hydrogen.",
+        "**Context Window:** Supports a 1,048,576-token context window shared between input, thinking, and output.",
+        "**Efficiency Gains:** Helium achieves a 50 on the AA Index v5.1 using 96.4k tokens, whereas Hydrogen required 169k tokens to reach the same score.",
+        "**Benchmark Performance:** Recorded an 86.8% score on GraphWalks (256k-1M tokens) and a 9.1% score on the SWE-sweep benchmark.",
+        "**Reasoning Levels:** Offers five configurable thinking levels (minimal to xhigh), with 'xhigh' resulting in 166k output tokens and 11.6 minutes of latency per task."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "02230b62efe8d152",
     "canonicalUrl": "https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/",
     "title": "OpenAI Releases GPT-6.2 Cyber: 82.7% on ExploitBench Plus",
@@ -380,14 +554,18 @@
     "arxivId": "arXiv:2612.38007",
     "pdfUrl": "https://arxiv.org/pdf/2612.38007.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.38007v1 Announce Type: new Abstract: Agents that recommend under uncertainty, in medical triage, incident response, security operations, produce outputs whose correctness is revealed only when a human resolves the case. We present a three-level evaluation framework that exploits this structure: resolution records, generated as a byproduct of normal operations, serve as free ground truth requiring no labeling effort. Deployed on a large infrastructure diagnostic workflow, which comprises more than 90 steps and 70 individual agents, processing hundreds of incidents weekly, the framework operates at three granularities.\n\nLevel1 scores recommendations against resolutions and, firing on every case closure, turns quality into a time series that distinguishes interventions extending system reach from those sharpening specificity. Level2 localizes failures within the agent graph via causal-graph alignment: an LLM-driven, anti-anchored procedure reconstructs the resolution's causal chain independently and traces misalignment to an originating agent, classifying errors into Knowledge, Reach, Attention, and Plumbing. Attention failures form the majority of classified cases, suggesting that remediation should prioritize synthesis logic over knowledge or tooling-though we show this estimate carries only moderate inter-verifier agreement.",
+      "tldr": "Researchers have introduced a three-level evaluation framework for multi-agent workflows (arXiv:2612.38007v1) designed to assess systems where correctness is only confirmed post-human resolution, such as medical triage or security operations. By utilizing existing resolution records as ground truth, the framework eliminates the need for manual labeling. The system was validated on an infrastructure diagnostic workflow consisting of over 70 individual agents and 90 distinct steps, processing hundreds of incidents per week.\n\nThe framework operates at three granularities: Level 1 tracks recommendation quality as a time series against resolution data; Level 2 utilizes an LLM-driven, anti-anchored procedure to perform causal-graph alignment, localizing failures into four categories: Knowledge, Reach, Attention, and Plumbing; and Level 3 verifies reasoning trajectories against safety protocols. The study identifies 'Attention' failures as the most frequent error type, though inter-verifier agreement remains moderate. Furthermore, the research highlights that LLM extraction non-determinism (±0.10 F1) is the primary driver of verifier instability, proposing a deterministic classifier (±0.005 variance) as a more stable alternative.\n\nEvaluation agreement was found to degrade as the analysis became more granular, with Cohen’s kappa dropping from 0.631 on coarse verdicts to 0.431 on specific failure classifications. This suggests that evaluation instruments themselves require rigorous stability engineering, similar to the production systems they are intended to monitor.",
       "takeaways": [
-        "Level3 verifies reasoning trajectories against safety rules before the system acts; our central result there is a measurement, that LLM extraction non-determinism ($\\pm$0.10 F1 across draws) is the dominant source of verifier instability, together with an architecture---a deterministic classifier ($\\pm$0.005 variance) that sidesteps it.",
-        "Across all three levels, agreement degrades as the question becomes more localized ($\\kappa$=0.631 on coarse verdicts to 0.431 on failure class), establishing that evaluation instruments require the same stability engineering as the systems they assess."
+        "**Framework Scope:** Evaluates multi-agent workflows with over 70 agents and 90 steps using automated resolution records as ground truth.",
+        "**Error Taxonomy:** Classifies failures into four distinct categories: Knowledge, Reach, Attention, and Plumbing.",
+        "**Stability Metric:** LLM extraction non-determinism causes ±0.10 F1 variance, whereas a deterministic classifier reduces this to ±0.005.",
+        "**Agreement Degradation:** Inter-verifier agreement (Cohen’s kappa) drops from 0.631 for coarse verdicts to 0.431 for localized failure classification.",
+        "**Primary Failure Mode:** Attention failures represent the majority of classified cases in the tested infrastructure diagnostic workflow."
       ],
       "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -400,20 +578,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Ahmed Elmokashfi, Usama Ahmed",
-    "contentSnippet": "arXiv:2612.38017v1 Announce Type: new Abstract: Small language models are usually cast as executors inside agentic systems: they call tools, follow procedures, and defer anything hard to a frontier model. We ask whether an 8B model can instead hold the \\emph{planning} role in a production incident-response pipeline, for a domain absent from public pretraining corpora. Our method combines continued pretraining over roughly 100{,}000 internal domain documents with Reinforcement Learning with Verifiable Rewards (RLVR) via GRPO against a reference-grounded judge, preceded by a diagnostic establishing that reward, rather than further imitation, is the instrument the model's deficit calls for: across 337 incident reports the domain-adapted model's deficit tracks how much it must infer rather than what it knows, and its shortfalls are failures of precision rather than direction. Trained on 9{,}400 expert trajectories and evaluated as the planner in a live workflow over 160 paired incidents, the model raises mean end-to-end quality from 5.72 to 6.53 out of 10 ($p = 1.1\\times10^{-5}$) and lifts the share of incidents clearing the actionable bar from 37\\% to 60\\%. A planner ablation over 561 incidents postdating the training cutoff detects no difference between the 8B model, invoked once with retrieval withheld, and a retrieval-augmented frontier planner on cause identification and next-action accuracy ($p = 0.073$ and $p = 0.628$); these tests bound a difference rather than establish equivalence. Stratification localizes the residual deficit to one operation --- resolving an aggregate descriptor into the elements it currently contains --- which is dynamic state that does not belong in model weights. Our run settles at a KL divergence of ${\\sim}0.10$ without degenerating.",
+    "contentSnippet": "Authors: Ahmed Elmokashfi , Usama Ahmed\n\nAbstract: Small language models are usually cast as executors inside agentic systems: they call tools, follow procedures, and defer anything hard to a frontier model. We ask whether an 8B model can instead hold the \\emph{planning} role in a production incident-response pipeline, for a domain absent from public pretraining corpora. Our method combines continued pretraining over roughly 100{,}000 internal domain documents with Reinforcement Learning with Verifiable Rewards (RLVR) via GRPO against a reference-grounded judge, preceded by a diagnostic establishing that reward, rather than further imitation, is the instrument the model's deficit calls for: across 337 incident reports the domain-adapted model's deficit tracks how much it must infer rather than what it knows, and its shortfalls are failures of precision rather than direction. Trained on 9{,}400 expert trajectories and evaluated as the planner in a live workflow over 160 paired incidents, the model raises mean end-to-end quality from 5.72 to 6.53 out of 10 ($p = 1.1\\times10^{-5}$) and lifts the share of incidents clearing the actionable bar from 37\\% to 60\\%. A planner ablation over 561 incidents postdating the training cutoff detects no difference between the 8B model, invoked once with retrieval withheld, and a retrieval-augmented frontier planner on cause identification and next-action accuracy ($p = 0.073$ and $p = 0.628$); these tests bound a difference rather than establish equivalence. Stratification localizes the residual deficit to one operation --- resolving an aggregate descriptor into the elements it currently contains --- which is dynamic state that does not belong in model weights. Our run settles at a KL divergence of ${\\sim}0.10$ without degenerating.",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.38017",
     "pdfUrl": "https://arxiv.org/pdf/2612.38017.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.38017v1 Announce Type: new Abstract: Small language models are usually cast as executors inside agentic systems: they call tools, follow procedures, and defer anything hard to a frontier model. We ask whether an 8B model can instead hold the \\emph{planning} role in a production incident-response pipeline, for a domain absent from public pretraining corpora. Our method combines continued pretraining over roughly 100{,}000 internal domain documents with Reinforcement Learning with Verifiable Rewards (RLVR) via GRPO against a reference-grounded judge, preceded by a diagnostic establishing that reward, rather than further imitation, is the instrument the model's deficit calls for: across 337 incident reports the domain-adapted model's deficit tracks how much it must infer rather than what it knows, and its shortfalls are failures of precision rather than direction.\n\nTrained on 9{,}400 expert trajectories and evaluated as the planner in a live workflow over 160 paired incidents, the model raises mean end-to-end quality from 5.72 to 6.53 out of 10 ($p = 1.1\\times10^{-5}$) and lifts the share of incidents clearing the actionable bar from 37\\% to 60\\%. A planner ablation over 561 incidents postdating the training cutoff detects no difference between the 8B model, invoked once with retrieval withheld, and a retrieval-augmented frontier planner on cause identification and next-action accuracy ($p = 0.073$ and $p = 0.628$); these tests bound a difference rather than establish equivalence. Stratification localizes the residual deficit to one operation --- resolving an aggregate descriptor into the elements it currently contains --- which is dynamic state that does not belong in model weights.",
+      "tldr": "Ahmed Elmokashfi and Usama Ahmed published research on utilizing an 8-billion parameter small language model to handle the planning role in a production incident-response pipeline for a domain absent from public pretraining corpora. Their training methodology combines continued pretraining on approximately 100,000 internal domain documents, followed by Reinforcement Learning with Verifiable Rewards (RLVR) using GRPO against a reference-grounded judge, superseding additional imitation learning based on diagnostic findings that the model's deficits stem from precision rather than direction.\n\nEvaluated as the planner in a live workflow over 160 paired incidents after training on 9,400 expert trajectories, the domain-adapted 8B model raises mean end-to-end quality from 5.72 to 6.53 out of 10 ($p = 1.1 imes10^{-5}$) and increases the share of incidents clearing the actionable bar from 37% to 60%. A planner ablation across 561 post-training-cutoff incidents found no statistically significant difference between the 8B model (invoked once with retrieval withheld) and a retrieval-augmented frontier planner on cause identification ($p = 0.073$) and next-action accuracy ($p = 0.628$).\n\nStratification analysis isolates the model's residual deficit to resolving aggregate descriptors into their current contained elements, representing dynamic state unsuitable for storage in model weights. The training run settled at a KL divergence of approximately 0.10 without degeneration.",
       "takeaways": [
-        "Our run settles at a KL divergence of ${\\sim}0.10$ without degenerating."
+        "**Model Scale and Domain:** An 8-billion parameter language model was adapted for incident-response planning in a domain absent from public pretraining corpora.",
+        "**Training Methodology:** The approach combined continued pretraining on ~100,000 internal documents and Reinforcement Learning with Verifiable Rewards (RLVR) via GRPO on 9,400 expert trajectories.",
+        "**Performance Gains:** Live workflow evaluation across 160 paired incidents lifted mean end-to-end quality from 5.72 to 6.53 out of 10 and increased actionable incident resolution from 37% to 60%.",
+        "**Frontier Comparison:** An ablation over 561 post-cutoff incidents detected no significant difference between the 8B model (retrieval withheld) and a retrieval-augmented frontier planner on cause identification ($p = 0.073$) and next-action accuracy ($p = 0.628$)."
       ],
-      "impact": "Breakthrough",
+      "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -426,21 +608,25 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Thassilo M. Schiepanski, Yauhen Shulitski",
-    "contentSnippet": "arXiv:2612.38033v1 Announce Type: new Abstract: Web agents based on large language models (LLMs) commonly perceive user interfaces (UIs) through Document Object Model (DOM) snapshots, which enable agent task success rates comparable to those achieved with screenshots. Unlike the rendered UI, however, the DOM also encodes elements that a user cannot perceive or interact with, such as hidden modals or disabled controls. As LLMs are sensitive to irrelevant context, such elements might add noise, whilst certainly inflating snapshot size and, consequently, token costs and latency. We define a precondition-based notion of DOM element interactivity and enumerate 13 features that disjunctively classify an element as non-interactive and, for a subset, as non-perceivable. We evaluate accordingly filtered DOM snapshots with a web agent on 42 WebArena tasks (~3.4 snapshots per run) across three LLMs. Pooled across LLMs, interactivity- and perceivability-filtered snapshots attain a success rate of 60.3%, compared with 57.1% for an unfiltered baseline (cluster-adjusted McNemar, p = 0.29 and p = 0.25), whilst the mean snapshot is 56% and 54% smaller; one-sided 95% bounds exclude a deficit beyond 1.7 and 1.3%pt, respectively. Filtered snapshots tend to yield more stable trajectories across repeated runs. We position our filter as a preprocessing technique for DOM-based snapshots rather than a standalone representation.",
+    "contentSnippet": "Authors: Thassilo M. Schiepanski , Yauhen Shulitski\n\nAbstract: Web agents based on large language models (LLMs) commonly perceive user interfaces (UIs) through Document Object Model (DOM) snapshots, which enable agent task success rates comparable to those achieved with screenshots. Unlike the rendered UI, however, the DOM also encodes elements that a user cannot perceive or interact with, such as hidden modals or disabled controls. As LLMs are sensitive to irrelevant context, such elements might add noise, whilst certainly inflating snapshot size and, consequently, token costs and latency. We define a precondition-based notion of DOM element interactivity and enumerate 13 features that disjunctively classify an element as non-interactive and, for a subset, as non-perceivable. We evaluate accordingly filtered DOM snapshots with a web agent on 42 WebArena tasks (~3.4 snapshots per run) across three LLMs. Pooled across LLMs, interactivity- and perceivability-filtered snapshots attain a success rate of 60.3%, compared with 57.1% for an unfiltered baseline (cluster-adjusted McNemar, p = 0.29 and p = 0.25), whilst the mean snapshot is 56% and 54% smaller; one-sided 95% bounds exclude a deficit beyond 1.7 and 1.3%pt, respectively. Filtered snapshots tend to yield more stable trajectories across repeated runs. We position our filter as a preprocessing technique for DOM-based snapshots rather than a standalone representation.\n\nNotes: 13 pages, LaTeX",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.38033",
     "pdfUrl": "https://arxiv.org/pdf/2612.38033.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.38033v1 Announce Type: new Abstract: Web agents based on large language models (LLMs) commonly perceive user interfaces (UIs) through Document Object Model (DOM) snapshots, which enable agent task success rates comparable to those achieved with screenshots. Unlike the rendered UI, however, the DOM also encodes elements that a user cannot perceive or interact with, such as hidden modals or disabled controls. As LLMs are sensitive to irrelevant context, such elements might add noise, whilst certainly inflating snapshot size and, consequently, token costs and latency.\n\nWe define a precondition-based notion of DOM element interactivity and enumerate 13 features that disjunctively classify an element as non-interactive and, for a subset, as non-perceivable. We evaluate accordingly filtered DOM snapshots with a web agent on 42 WebArena tasks (~3.4 snapshots per run) across three LLMs. Pooled across LLMs, interactivity- and perceivability-filtered snapshots attain a success rate of 60.3%, compared with 57.1% for an unfiltered baseline (cluster-adjusted McNemar, p = 0.29 and p = 0.25), whilst the mean snapshot is 56% and 54% smaller; one-sided 95% bounds exclude a deficit beyond 1.7 and 1.3%pt, respectively.",
+      "tldr": "Researchers Thassilo M. Schiepanski and Yauhen Shulitski have introduced a DOM filtering methodology designed to improve the efficiency of LLM-based web agents by removing non-interactive and non-perceivable elements from UI snapshots. By defining a precondition-based framework for interactivity, the authors identified 13 specific features that classify DOM elements as noise, effectively reducing snapshot size without compromising agent performance. This preprocessing technique aims to mitigate the context-window sensitivity of LLMs, which often struggle with the extraneous data inherent in raw DOM structures.\n\nIn an evaluation across 42 WebArena tasks, the filtered snapshots achieved a 60.3% success rate compared to 57.1% for the unfiltered baseline. While the performance gain was statistically modest, the method significantly reduced the mean snapshot size by 54% to 56%, directly lowering token costs and latency. The authors report that these filtered inputs lead to more stable agent trajectories across repeated runs, positioning the filter as a practical preprocessing layer for existing DOM-based web agent architectures.",
       "takeaways": [
-        "Filtered snapshots tend to yield more stable trajectories across repeated runs.",
-        "We position our filter as a preprocessing technique for DOM-based snapshots rather than a standalone representation."
+        "**Methodology:** The authors defined 13 distinct features to classify DOM elements as non-interactive or non-perceivable for LLM-based agents.",
+        "**Performance Metrics:** Filtered snapshots achieved a 60.3% success rate on WebArena tasks, outperforming the 57.1% baseline.",
+        "**Efficiency Gains:** The filtering process reduced the average DOM snapshot size by 54% to 56%, directly impacting token consumption and latency.",
+        "**Stability:** Experimental results indicate that filtered snapshots contribute to more stable agent trajectories during repeated task execution.",
+        "**Scope:** The study evaluated the filtering technique across three different LLMs using 42 unique WebArena tasks."
       ],
-      "impact": "High",
+      "impact": "Medium",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -453,23 +639,25 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Rishabh Patil, Nitesh Sarode, Pritish Uplavikar, Shubham Chakrawar",
-    "contentSnippet": "arXiv:2612.38043v1 Announce Type: new Abstract: As AI agents increasingly interact with one another, knowing their social behavior before deployment becomes critical. This matters for safety and security: a model that follows false claims can be manipulated, and one that persuades or deceives well can manipulate others. We present Social Lens, an open-source platform that simulates and benchmarks the social behavior of language models. Any model can take a seat in mixed-model Mafia and Avalon games and privately report its beliefs at each checkpoint. We score each model against chance on axes that include reading others, persuasion, concealment, deception, and cooperation. In 100 runs of each game with seven models, shared majority-side wins could not separate the models, but behavior did. As Villagers in Mafia, MiniMax M3.1 Flash changed its vote after false accusations much more readily than the other models, and Claude Haiku 5.5 much less, without models differing in true-versus-false discrimination. Accusations by Gemini 3.8 Flash moved votes in Mafia 1.4 times as often as the other models. Shared beliefs also tracked outcomes: the Town's mean suspicion separated Mafia in games it won (AUC 0.83) versus lost (0.47). This link is partly mechanical, as votes closely follow stated intentions, and on day 1 largely reflects which models hold the Mafia seats. We release the platform, metrics, and all game records.",
+    "contentSnippet": "Authors: Rishabh Patil , Nitesh Sarode , Pritish Uplavikar , Shubham Chakrawar\n\nAbstract: As AI agents increasingly interact with one another, knowing their social behavior before deployment becomes critical. This matters for safety and security: a model that follows false claims can be manipulated, and one that persuades or deceives well can manipulate others. We present Social Lens, an open-source platform that simulates and benchmarks the social behavior of language models. Any model can take a seat in mixed-model Mafia and Avalon games and privately report its beliefs at each checkpoint. We score each model against chance on axes that include reading others, persuasion, concealment, deception, and cooperation. In 100 runs of each game with seven models, shared majority-side wins could not separate the models, but behavior did. As Villagers in Mafia, MiniMax M3.1 Flash changed its vote after false accusations much more readily than the other models, and Claude Haiku 5.5 much less, without models differing in true-versus-false discrimination. Accusations by Gemini 3.8 Flash moved votes in Mafia 1.4 times as often as the other models. Shared beliefs also tracked outcomes: the Town's mean suspicion separated Mafia in games it won (AUC 0.83) versus lost (0.47). This link is partly mechanical, as votes closely follow stated intentions, and on day 1 largely reflects which models hold the Mafia seats. We release the platform, metrics, and all game records.\n\nNotes: Accepted at the Social Sim '27 Workshop at AAAI-27. Project page: this https URL",
     "category": "Open Source & Research",
     "lab": "Anthropic",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.38043",
     "pdfUrl": "https://arxiv.org/pdf/2612.38043.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.38043v1 Announce Type: new Abstract: As AI agents increasingly interact with one another, knowing their social behavior before deployment becomes critical. This matters for safety and security: a model that follows false claims can be manipulated, and one that persuades or deceives well can manipulate others. We present Social Lens, an open-source platform that simulates and benchmarks the social behavior of language models.\n\nAny model can take a seat in mixed-model Mafia and Avalon games and privately report its beliefs at each checkpoint. We score each model against chance on axes that include reading others, persuasion, concealment, deception, and cooperation. In 100 runs of each game with seven models, shared majority-side wins could not separate the models, but behavior did.",
+      "tldr": "Researchers Rishabh Patil, Nitesh Sarode, Pritish Uplavikar, and Shubham Chakrawar have introduced Social Lens, an open-source benchmarking platform designed to evaluate the social behaviors of language models within social deduction games, specifically Mafia and Avalon. The platform allows models to participate in mixed-model gameplay while privately reporting their internal beliefs at specific checkpoints, enabling researchers to score performance across five key axes: reading others, persuasion, concealment, deception, and cooperation.\n\nIn a study involving 100 game runs across seven models, the researchers found that aggregate win rates failed to distinguish model performance, whereas behavioral metrics provided significant differentiation. For instance, as Villagers in Mafia, MiniMax M3.1 Flash demonstrated a higher propensity to change votes following false accusations compared to other models, while Claude Haiku 5.5 showed the least susceptibility. Additionally, accusations made by Gemini 3.8 Flash were 1.4 times more likely to influence subsequent votes than those from other participants. The study also established that the Town's mean suspicion levels effectively predicted game outcomes, with an AUC of 0.83 in games won by the Town versus 0.47 in games lost, highlighting a mechanical link between stated intentions and voting behavior.",
       "takeaways": [
-        "As Villagers in Mafia, MiniMax M3.1 Flash changed its vote after false accusations much more readily than the other models, and Claude Haiku 5.5 much less, without models differing in true-versus-false discrimination.",
-        "Accusations by Gemini 3.8 Flash moved votes in Mafia 1.4 times as often as the other models.",
-        "Shared beliefs also tracked outcomes: the Town's mean suspicion separated Mafia in games it won (AUC 0.83) versus lost (0.47).",
-        "This link is partly mechanical, as votes closely follow stated intentions, and on day 1 largely reflects which models hold the Mafia seats."
+        "**Platform Scope:** Social Lens is an open-source simulation environment for testing AI social dynamics in Mafia and Avalon, accepted at the Social Sim '27 Workshop at AAAI-27.",
+        "**Behavioral Metrics:** Models are evaluated on five specific social axes: reading others, persuasion, concealment, deception, and cooperation.",
+        "**Model Sensitivity:** MiniMax M3.1 Flash showed high susceptibility to changing votes after false accusations, while Claude Haiku 5.5 showed low susceptibility.",
+        "**Influence Metric:** Gemini 3.8 Flash demonstrated a 1.4x higher influence on voting behavior through its accusations compared to other models in the study.",
+        "**Predictive Accuracy:** The Town's mean suspicion levels achieved an AUC of 0.83 in predicting Mafia wins, indicating that internal model beliefs correlate strongly with game outcomes."
       ],
       "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -482,23 +670,25 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Zhisheng Tang, Mayank Kejriwal",
-    "contentSnippet": "arXiv:2612.38044v1 Announce Type: new Abstract: Entity resolution identifies the records in a dataset that refer to the same real-world entity. Large language models (LLMs) have shown great promise for this task, matching records accurately without labeled training data. The most accurate models, however, are available only as hosted services whereas many datasets, such as patient records, may not leave their organization. Local models alone are insufficient: in our experiments, they found at most about half of the true matches shown to them under a generic instruction. We propose Blueprint, a method that separates the design of a resolution from its execution. A hosted model designs the resolution by generating identity rules that state when two records denote the same entity, and blocking keys, which select the records to compare. A local model makes every matching decision, first over records, then over resolved entities (clusters of records). Unlike prior LLM-based methods, Blueprint sends the hosted model no real record. It uses a privacy filter to replace every identifying value with a synthetic value of the same form, and a validator to check every outgoing item, offering pseudonymization guarantees. On six benchmark datasets, including a new synthetic patient benchmark, using two local models, Blueprint is found to outperform the strongest of three prior LLM-based methods by 2 to 40 $F_1$ points. Where measured, rules generated from rewritten records and pairs lost at most about one point of recall against rules from real records. Blueprint thus makes hosted frontier models usable for data and applications that cannot leave their organization's boundaries.",
+    "contentSnippet": "Authors: Zhisheng Tang , Mayank Kejriwal\n\nAbstract: Entity resolution identifies the records in a dataset that refer to the same real-world entity. Large language models (LLMs) have shown great promise for this task, matching records accurately without labeled training data. The most accurate models, however, are available only as hosted services whereas many datasets, such as patient records, may not leave their organization. Local models alone are insufficient: in our experiments, they found at most about half of the true matches shown to them under a generic instruction. We propose Blueprint, a method that separates the design of a resolution from its execution. A hosted model designs the resolution by generating identity rules that state when two records denote the same entity, and blocking keys, which select the records to compare. A local model makes every matching decision, first over records, then over resolved entities (clusters of records). Unlike prior LLM-based methods, Blueprint sends the hosted model no real record. It uses a privacy filter to replace every identifying value with a synthetic value of the same form, and a validator to check every outgoing item, offering pseudonymization guarantees. On six benchmark datasets, including a new synthetic patient benchmark, using two local models, Blueprint is found to outperform the strongest of three prior LLM-based methods by 2 to 40 $F_1$ points. Where measured, rules generated from rewritten records and pairs lost at most about one point of recall against rules from real records. Blueprint thus makes hosted frontier models usable for data and applications that cannot leave their organization's boundaries.",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.38044",
     "pdfUrl": "https://arxiv.org/pdf/2612.38044.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.38044v1 Announce Type: new Abstract: Entity resolution identifies the records in a dataset that refer to the same real-world entity. Large language models (LLMs) have shown great promise for this task, matching records accurately without labeled training data. The most accurate models, however, are available only as hosted services whereas many datasets, such as patient records, may not leave their organization.\n\nLocal models alone are insufficient: in our experiments, they found at most about half of the true matches shown to them under a generic instruction. We propose Blueprint, a method that separates the design of a resolution from its execution. A hosted model designs the resolution by generating identity rules that state when two records denote the same entity, and blocking keys, which select the records to compare.",
+      "tldr": "Zhisheng Tang and Mayank Kejriwal have introduced 'Blueprint,' a framework for entity resolution that enables the use of hosted frontier LLMs on sensitive, private datasets without exposing raw data. The method decouples the design phase from the execution phase: a hosted model generates identity rules and blocking keys based on pseudonymized data, while a local model performs the actual record matching and clustering. This architecture addresses the privacy limitations of current LLM-based entity resolution, where high-performing models are typically only accessible via external APIs that cannot process restricted data like patient records.\n\nBlueprint incorporates a privacy filter that replaces identifying values with synthetic equivalents of the same format, alongside a validator to ensure no sensitive information leaks during the rule-generation process. In testing across six benchmarks—including a custom synthetic patient dataset—Blueprint outperformed the strongest existing LLM-based entity resolution methods by 2 to 40 F1 points. The researchers found that generating rules from pseudonymized records resulted in a maximum recall loss of approximately one point compared to using raw, unmasked data, demonstrating that the privacy-preserving transformation does not significantly degrade the quality of the generated resolution logic.",
       "takeaways": [
-        "A local model makes every matching decision, first over records, then over resolved entities (clusters of records).",
-        "Unlike prior LLM-based methods, Blueprint sends the hosted model no real record.",
-        "It uses a privacy filter to replace every identifying value with a synthetic value of the same form, and a validator to check every outgoing item, offering pseudonymization guarantees.",
-        "On six benchmark datasets, including a new synthetic patient benchmark, using two local models, Blueprint is found to outperform the strongest of three prior LLM-based methods by 2 to 40 $F_1$ points."
+        "**Methodology:** Blueprint separates resolution design (hosted LLM) from execution (local LLM) to maintain data privacy.",
+        "**Privacy Mechanism:** The system utilizes a privacy filter to replace real record values with synthetic equivalents and a validator to prevent sensitive data leakage.",
+        "**Performance:** Blueprint outperformed the best prior LLM-based entity resolution methods by 2 to 40 F1 points across six benchmarks.",
+        "**Recall Impact:** Rules generated from pseudonymized data lost at most one point of recall compared to rules generated from raw, real-world records.",
+        "**Local Model Limitation:** The study found that local models alone, when used with generic instructions, identified at most 50% of true matches."
       ],
-      "impact": "Breakthrough",
+      "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -511,21 +701,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Andrius Tamo\\v{s}i\\=unas",
-    "contentSnippet": "arXiv:2612.38051v1 Announce Type: new Abstract: Multi-agent systems (MAS), which combine large language model (LLM) agents in roles such as solver and critic, are a popular way to make LLMs more capable in science research, but whether they outperform a single reasoning model, and at what cost, is an open question. We introduce MAS-Babel, an open-source library of common multi-agent architectures, and use it to compare MAS with single models on benchmarks of theoretical physics (quantum field theory, high-energy physics and cosmology) and competition-level mathematics. We generally find that MAS can outperform single models in many scenarios, but at a significant cost. We also identify an MAS architecture, the agreement cascade, which achieves performance comparable to the best tested single model at 33-61% of its cost. Finally, a meta-analysis is performed to determine when and how MAS make mistakes.",
+    "contentSnippet": "Authors: Andrius Tamošiūnas\n\nAbstract: Multi-agent systems (MAS), which combine large language model (LLM) agents in roles such as solver and critic, are a popular way to make LLMs more capable in science research, but whether they outperform a single reasoning model, and at what cost, is an open question. We introduce MAS-Babel, an open-source library of common multi-agent architectures, and use it to compare MAS with single models on benchmarks of theoretical physics (quantum field theory, high-energy physics and cosmology) and competition-level mathematics. We generally find that MAS can outperform single models in many scenarios, but at a significant cost. We also identify an MAS architecture, the agreement cascade, which achieves performance comparable to the best tested single model at 33-61% of its cost. Finally, a meta-analysis is performed to determine when and how MAS make mistakes.\n\nNotes: 6 pages + references, 2 figures, 3 tables. Contribution to the proceedings of the 3rd Machine Learning for Astrophysics conference (ML4Astro3), Springer. Code: this https URL",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.38051",
     "pdfUrl": "https://arxiv.org/pdf/2612.38051.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.38051v1 Announce Type: new Abstract: Multi-agent systems (MAS), which combine large language model (LLM) agents in roles such as solver and critic, are a popular way to make LLMs more capable in science research, but whether they outperform a single reasoning model, and at what cost, is an open question. We introduce MAS-Babel, an open-source library of common multi-agent architectures, and use it to compare MAS with single models on benchmarks of theoretical physics (quantum field theory, high-energy physics and cosmology) and competition-level mathematics. We generally find that MAS can outperform single models in many scenarios, but at a significant cost.",
+      "tldr": "Andrius Tamošiūnas has released MAS-Babel, an open-source library designed to benchmark multi-agent systems (MAS) against single large language models in theoretical physics—covering quantum field theory, high-energy physics, and cosmology—as well as competition-level mathematics. The research evaluates whether collaborative multi-agent architectures (utilizing roles like solvers and critics) genuinely outperform standalone reasoning models and measures the exact cost trade-offs associated with these setups.\n\nThe findings indicate that while multi-agent systems frequently outperform single models across various complex scientific scenarios, they do so at a significantly higher computational cost. To address this efficiency bottleneck, the study introduces a specific MAS architecture termed the \"agreement cascade,\" which matches the performance of the top-performing single model while reducing operational costs to between 33% and 61% of the baseline. Additionally, the paper includes a meta-analysis categorizing the distinct patterns and types of errors made by multi-agent frameworks.\n\nThe work is presented in a 6-page paper with 2 figures and 3 tables, contributing to the proceedings of the 3rd Machine Learning for Astrophysics conference (ML4Astro3) published by Springer. The complete codebase for MAS-Babel and the associated benchmarks is made openly available via an online repository.",
       "takeaways": [
-        "We also identify an MAS architecture, the agreement cascade, which achieves performance comparable to the best tested single model at 33-61% of its cost.",
-        "Finally, a meta-analysis is performed to determine when and how MAS make mistakes."
+        "**Open-Source Library:** Introduction of MAS-Babel, a benchmark library for testing common multi-agent system architectures in specialized domains.",
+        "**Domain Focus:** Evaluation targets theoretical physics fields (quantum field theory, high-energy physics, cosmology) and competition-level mathematics.",
+        "**Performance vs. Cost:** Multi-agent systems can outperform single models in complex scientific tasks, but typically incur a substantial cost penalty.",
+        "**Agreement Cascade Architecture:** A proposed multi-agent configuration that matches the performance of the best tested single model at 33% to 61% of the cost."
       ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -1739,7 +1932,7 @@
         "We also pre-announced planned support for CrowdStrike."
       ],
       "impact": "Notable",
-      "readTimeMinutes": 7,
+      "readTimeMinutes": 3,
       "generatedWith": "heuristic"
     }
   },
@@ -4957,6 +5150,206 @@
       "takeaways": [],
       "impact": "Notable",
       "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "a4610b048bc77aaf",
+    "canonicalUrl": "https://arxiv.org/abs/2612.38888",
+    "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "2976a9a37db18eaf",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Thomas De Min, Dawid J. Kopiczko, Stéphane Lathuilière, Elisa Ricci",
+    "contentSnippet": "Authors: Thomas De Min , Dawid J. Kopiczko , Stéphane Lathuilière , Elisa Ricci , Massimiliano Mancini , Yuki M. Asano\n\nAbstract: Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. While post-training rarely teaches models new facts about the world, it might induce forgetting of factual knowledge acquired during pretraining. Previous studies of this phenomenon either rely on aggregate measures that mask individual facts or compare only two checkpoints. We propose a different way to approach this problem, investigating how the probability of recalling individual facts is altered across the entire post-training trajectory. Using repeated rollouts across intermediate checkpoints, we show that individual facts' recall probabilities fluctuate substantially during post-training, repeatedly increasing and decreasing even when aggregate accuracy remains relatively stable. Although changes in the underlying probability of recalling each fact largely explain the magnitude of these fluctuations, sampling variability alone produces a large share of disappearances and reappearances. Thus, we show that prior methods can substantially overestimate persistent knowledge loss. Finally, we derive a certified lower bound on factual knowledge loss, measured in bits. We show that our metric is more consistent than existing ones and can be easily extended to account for recall fluctuations.\n\nNotes: Published in ICLR 2027",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.38888",
+    "pdfUrl": "https://arxiv.org/pdf/2612.38888",
+    "summary": {
+      "tldr": "In the ICLR 2027 paper 'Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training,' authors Thomas De Min, Dawid J. Kopiczko, Stéphane Lathuilière, Elisa Ricci, Massimiliano Mancini, and Yuki M. Asano investigate the phenomenon of factual knowledge degradation during post-training alignment and reasoning scaling. The researchers argue that traditional aggregate accuracy metrics mask significant volatility in individual fact recall, leading to an overestimation of permanent knowledge loss.\n\nBy analyzing the entire post-training trajectory through repeated rollouts across intermediate checkpoints, the study demonstrates that individual fact recall probabilities fluctuate significantly, even when aggregate model performance appears stable. The authors identify that while changes in underlying recall probability account for much of this variance, a substantial portion of observed 'forgetting' is actually attributable to sampling variability. To address this, the team introduces a certified lower bound on factual knowledge loss, measured in bits, which provides a more consistent metric for tracking knowledge retention that accounts for these stochastic fluctuations.",
+      "takeaways": [
+        "**Methodology:** The study utilizes repeated rollouts across intermediate checkpoints to track individual fact recall probabilities throughout the entire post-training process.",
+        "**Key Finding:** Aggregate accuracy metrics are insufficient for measuring knowledge retention because they mask the frequent, non-linear fluctuations of individual fact recall.",
+        "**Attribution:** A significant portion of perceived knowledge 'disappearance and reappearance' is caused by sampling variability rather than actual weight-based forgetting.",
+        "**New Metric:** The authors propose a certified lower bound on factual knowledge loss, quantified in bits, to provide a more stable and accurate assessment of model degradation."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "c511d07ac0e539b9",
+    "canonicalUrl": "https://arxiv.org/abs/2612.39004",
+    "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "b2c1dccb08e31b4b",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Hicham El Kaissi",
+    "contentSnippet": "Studies in economics and finance can use the same term for different quantities or agree on an estimate while sharing the assumption that governs its interpretation. The Economic and Financial Foundational Ontology (EFFO) connects economic propositions to their models, measurements and evidential warrants. It spans four foundations, eight core modules and 39 subject areas (1,905 classes, 493 object properties). An executable epistemic gate evaluates each proposed use of a finding, and an answer X-ray traces the decision to the exact wording it affects. We evaluated EFFO using OWL 2 DL reasoning, SHACL validation and controlled contrasts. The gate licensed independent corroboration in only one of eight configurations. In a separate synthetic payroll case, it withheld corroboration when two studies shared an identifying assumption. Two literature cases trace agreement on US markups to a common estimate and identify the evidence still needed to transfer supplier-credit findings to strategic interbank payment delays.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.39004",
+    "pdfUrl": "https://arxiv.org/pdf/2612.39004",
+    "summary": {
+      "tldr": "Studies in economics and finance can use the same term for different quantities or agree on an estimate while sharing the assumption that governs its interpretation. The Economic and Financial Foundational Ontology (EFFO) connects economic propositions to their models, measurements and evidential warrants. It spans four foundations, eight core modules and 39 subject areas (1,905 classes, 493 object properties).\n\nAn executable epistemic gate evaluates each proposed use of a finding, and an answer X-ray traces the decision to the exact wording it affects. We evaluated EFFO using OWL 2 DL reasoning, SHACL validation and controlled contrasts. The gate licensed independent corroboration in only one of eight configurations.",
+      "takeaways": [
+        "In a separate synthetic payroll case, it withheld corroboration when two studies shared an identifying assumption.",
+        "Two literature cases trace agreement on US markups to a common estimate and identify the evidence still needed to transfer supplier-credit findings to strategic interbank payment delays."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "c4403d761590c2bd",
+    "canonicalUrl": "https://arxiv.org/abs/2612.39690",
+    "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "5565f1d023f201c7",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Leszek Sliwko",
+    "contentSnippet": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides. First, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of date. Second, token use is managed through context limits, a short start load, a search index, and model tiers. One developer used the kit in four projects; 1,409 of the 1,498 tasks in the ledger were done at the time of the snapshot. Between two recorded periods, the average context per request of the main sessions fell from about 380k to 185k tokens. With the routine functions automated, a single master session coordinated several projects side by side. In recorded lookups, the index returned 19% less text than the first step of the agents' own text search for documentation and 61% less for code. A separate reviewer agent reported 331 candidate faults and missing tests in the first rounds of 21 review jobs, before release; in a blind trial, single reviews found more than one joint review.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.39690",
+    "pdfUrl": "https://arxiv.org/pdf/2612.39690",
+    "summary": {
+      "tldr": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides.\n\nFirst, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of date. Second, token use is managed through context limits, a short start load, a search index, and model tiers. One developer used the kit in four projects; 1,409 of the 1,498 tasks in the ledger were done at the time of the snapshot.",
+      "takeaways": [
+        "Between two recorded periods, the average context per request of the main sessions fell from about 380k to 185k tokens.",
+        "With the routine functions automated, a single master session coordinated several projects side by side.",
+        "In recorded lookups, the index returned 19% less text than the first step of the agents' own text search for documentation and 61% less for code.",
+        "A separate reviewer agent reported 331 candidate faults and missing tests in the first rounds of 21 review jobs, before release; in a blind trial, single reviews found more than one joint review."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "a72e8cdb2d44e91f",
+    "canonicalUrl": "https://arxiv.org/abs/2612.39766",
+    "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "f19a2ab62f306e0b",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Yuxuan Zhang, Yiwen Xie, Haoxiang Cao, Shaoyong Li",
+    "contentSnippet": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
+    "category": "Open Source & Research",
+    "lab": "SpaceX & xAI",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.39766",
+    "pdfUrl": "https://arxiv.org/pdf/2612.39766",
+    "summary": {
+      "tldr": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior.\n\nThe agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%.",
+      "takeaways": [
+        "The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows.",
+        "Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining.",
+        "Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites.",
+        "In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "8f63e988d4ce3247",
+    "canonicalUrl": "https://arxiv.org/abs/2612.39322",
+    "title": "What Attention Attends to in Hyperbolic PDE Operator Learning with PITT",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "d890149473166eea",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Shuyang Xiang",
+    "contentSnippet": "Transformers such as the Physics-Informed Token Transformer (PITT) are increasingly applied to time-dependent PDEs, yet what their attention actually does, or whether it is even used, is rarely tested. Attention maps offer only correlational evidence: a model can achieve comparable accuracy while ignoring attention. We therefore intervene directly on the attention mechanism of a lightweight grid-token variant of PITT on inviscid Burgers and variable-coefficient linear advection, testing whether it performs characteristic backtracking, that is, attending upstream along the characteristic line. On multi-jump Burgers, blocking attention to the characteristic key set raises the L_1 error 57--263times more than blocking a mass-matched control, and the attended offset correlates with the backtracking displacement (Spearman ρ=+0.608pm0.091 over three seeds). Tracking is however bounded: on single Riemann problems it is partial, with causal dependence but contracted offset magnitude. On single Riemann problems we rule out a diagnostic artifact, but the residual contraction remains unattributed. On variable-coefficient advection it is strong at large gaps but reverses sign at short gaps; under the pre-registered criterion the overall verdict is negative. Moreover, attention does not reduce error relative to a parameter-matched convolution: the learned model nearly matches the convolution control in L_1 on Burgers. The contribution is given as a causal, scenario- and gap-bounded account of characteristic-line backtracking rather than an accuracy gain.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.39322",
+    "pdfUrl": "https://arxiv.org/pdf/2612.39322",
+    "summary": {
+      "tldr": "Transformers such as the Physics-Informed Token Transformer (PITT) are increasingly applied to time-dependent PDEs, yet what their attention actually does, or whether it is even used, is rarely tested. Attention maps offer only correlational evidence: a model can achieve comparable accuracy while ignoring attention. We therefore intervene directly on the attention mechanism of a lightweight grid-token variant of PITT on inviscid Burgers and variable-coefficient linear advection, testing whether it performs characteristic backtracking, that is, attending upstream along the characteristic line.\n\nOn multi-jump Burgers, blocking attention to the characteristic key set raises the L_1 error 57--263times more than blocking a mass-matched control, and the attended offset correlates with the backtracking displacement (Spearman ρ=+0.608pm0.091 over three seeds). Tracking is however bounded: on single Riemann problems it is partial, with causal dependence but contracted offset magnitude. On single Riemann problems we rule out a diagnostic artifact, but the residual contraction remains unattributed.",
+      "takeaways": [
+        "On variable-coefficient advection it is strong at large gaps but reverses sign at short gaps; under the pre-registered criterion the overall verdict is negative.",
+        "Moreover, attention does not reduce error relative to a parameter-matched convolution: the learned model nearly matches the convolution control in L_1 on Burgers.",
+        "The contribution is given as a causal, scenario- and gap-bounded account of characteristic-line backtracking rather than an accuracy gain."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "d08f469675574b9b",
+    "canonicalUrl": "https://arxiv.org/abs/2612.38632",
+    "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "6a962a4aea26cfad",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Nikhil Keetha, Yuchen Zhang, Johannes Schönberger, Duncan Zauss",
+    "contentSnippet": "Models for spatial intelligence are largely built per task, yet they share one computation: they encode images into a latent scene memory and read it out. Since many of these tasks depend on camera motion and metric 3D structure, we ask: can pose and geometry pretraining alone produce one memory that serves them all? We answer with Memor, in which any task can read the same memory with its own queries, ranging from 3D points and camera rays to language and noisy tokens for generation. The same weights build the memory offline over all views or online as views arrive. Memor keeps improving with model and data scale: at 6B parameters it is the most accurate feed-forward reconstruction model offline and online and, without bundle adjustment, matches or outperforms SfM on up to 2,048 views. We freeze the backbone and train only the task decoders, using a small fraction of the pretraining GPU-hours. They rival or outperform specialized methods in 4D tracking, 3D language grounding, robot navigation, and static plus dynamic novel view synthesis. All four tasks improve as the backbone sees more images during pretraining. We will release the model, benchmarks, and training recipe.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.38632",
+    "pdfUrl": "https://arxiv.org/pdf/2612.38632",
+    "summary": {
+      "tldr": "Models for spatial intelligence are largely built per task, yet they share one computation: they encode images into a latent scene memory and read it out. Since many of these tasks depend on camera motion and metric 3D structure, we ask: can pose and geometry pretraining alone produce one memory that serves them all? We answer with Memor, in which any task can read the same memory with its own queries, ranging from 3D points and camera rays to language and noisy tokens for generation.\n\nThe same weights build the memory offline over all views or online as views arrive. Memor keeps improving with model and data scale: at 6B parameters it is the most accurate feed-forward reconstruction model offline and online and, without bundle adjustment, matches or outperforms SfM on up to 2,048 views. We freeze the backbone and train only the task decoders, using a small fraction of the pretraining GPU-hours.",
+      "takeaways": [
+        "They rival or outperform specialized methods in 4D tracking, 3D language grounding, robot navigation, and static plus dynamic novel view synthesis.",
+        "All four tasks improve as the backbone sees more images during pretraining.",
+        "We will release the model, benchmarks, and training recipe."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "9366449b47204c4e",
+    "canonicalUrl": "https://arxiv.org/abs/2612.39604",
+    "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "989afb2a829059ee",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Zhengxuan Wei, Hanzhuo Huang, Xinghui Li, Xu Guo",
+    "contentSnippet": "Instruction-guided video editing requires modifying target content while preserving unrelated structure and motion across time. Existing methods edit directly in pixel or latent space, packing 3D geometry, physical dynamics, and multi-step planning implicitly into neural weights. As a result, they struggle under viewpoint changes, physics-grounded edits, and multi-instruction edits, and leave errors hard to inspect or fix. In contrast, our core idea is to shift video editing from pixels to executable 3D scene code. Because code is structured, exact to compute, and the native language of modern LLM coding agents, this interface unlocks long-horizon planning, geometric computation, and physics simulation with no video-editing training. We build a two-loop editing workflow driven by general coding agents. A reconstruction agent first lifts a source video into a reusable 3D scene program. In the inner loop, an editing agent rapidly tests and refines the 3D scene code and edits the first frame as needed, without costly video generation. In the outer loop, the agent evaluates the generated video against the editing instruction and uses visual feedback to guide further revisions in the inner loop. Ours ranks first among general-purpose video editors on all four public benchmarks, which test instruction following, compositional editing, reasoning, and physical consistency.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.39604",
+    "pdfUrl": "https://arxiv.org/pdf/2612.39604",
+    "summary": {
+      "tldr": "Instruction-guided video editing requires modifying target content while preserving unrelated structure and motion across time. Existing methods edit directly in pixel or latent space, packing 3D geometry, physical dynamics, and multi-step planning implicitly into neural weights. As a result, they struggle under viewpoint changes, physics-grounded edits, and multi-instruction edits, and leave errors hard to inspect or fix.\n\nIn contrast, our core idea is to shift video editing from pixels to executable 3D scene code. Because code is structured, exact to compute, and the native language of modern LLM coding agents, this interface unlocks long-horizon planning, geometric computation, and physics simulation with no video-editing training. We build a two-loop editing workflow driven by general coding agents.",
+      "takeaways": [
+        "A reconstruction agent first lifts a source video into a reusable 3D scene program.",
+        "In the inner loop, an editing agent rapidly tests and refines the 3D scene code and edits the first frame as needed, without costly video generation.",
+        "In the outer loop, the agent evaluates the generated video against the editing instruction and uses visual feedback to guide further revisions in the inner loop.",
+        "Ours ranks first among general-purpose video editors on all four public benchmarks, which test instruction following, compositional editing, reasoning, and physical consistency."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   },
@@ -8698,6 +9091,67 @@
     }
   },
   {
+    "id": "e59611d683c689bf",
+    "canonicalUrl": "https://arxiv.org/abs/2612.36801",
+    "title": "B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems",
+    "publishedAt": "2026-12-22T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "ba753e0f76b3eb1b",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Francesca Stefano, Francesco Zanichelli, Dietmar Jannach",
+    "contentSnippet": "Recommender systems (RS) research is dominated almost entirely by Business-to-Consumer (B2C) benchmarks, such as e-commerce and media streaming, partly because of the wide availability of public datasets in these domains. The Business-to-Business (B2B) domain remains comparatively unexplored, largely because inter-and intra-company transactional data are highly proprietary and no comparable public datasets exist. To support the development of RS tailored to the B2B setting, we introduce B2B-Parts-Rec, the first publicly available large-scale dataset of real-world B2B industrial procurement transactions, comprising 24,512 orders with 285,919 order lines collected over six years from a global network of industrial companies operating in the food and beverage manufacturing sector. After a rigorous anonymization process, we release an analysis pipeline that characterizes the domain's distinctive statistical properties, including a strong popularity skew, marked seasonality, and a pronounced dominance of repeat purchases over item discovery. Furthermore, we provide a reproducible evaluation framework for sequential recommendation models, including a repeat-aware baseline, considering two complementary evaluation protocols. To demonstrate that our dataset indeed contains features suitable for designing novel B2B recommendation models, we conduct experiments with a two-stage hybrid re-ranking approach, FASER (Feature-Augmented Sequential Ranking). FASER combines SASRec with LightGBM and serves as a proof of concept showing that explicitly encoding B2B-specific contextual features, such as machine compatibility and purchase recency, can lead to marked performance gains over existing sequential baselines. All code is publicly available at https://github.com/Infraste03/B2B-Parts-Rec, and the dataset is archived on Zenodo at https://zenodo.org/records/19492687.",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.36801",
+    "pdfUrl": "https://arxiv.org/pdf/2612.36801",
+    "summary": {
+      "tldr": "Researchers have introduced B2B-Parts-Rec, the first publicly available large-scale dataset for Business-to-Business (B2B) industrial procurement recommendation systems. Addressing the scarcity of B2B data compared to B2C benchmarks, the dataset contains 24,512 orders and 285,919 order lines spanning six years of transactions within the food and beverage manufacturing sector. The release includes an analysis pipeline detailing domain-specific statistical properties, such as high popularity skew, seasonality, and a heavy reliance on repeat purchases rather than item discovery.\n\nTo facilitate model development, the authors provide a reproducible evaluation framework and a proof-of-concept model named FASER (Feature-Augmented Sequential Ranking). FASER utilizes a two-stage hybrid architecture combining SASRec with LightGBM to incorporate B2B-specific contextual features like machine compatibility and purchase recency. The study demonstrates that explicitly encoding these features yields performance improvements over standard sequential recommendation baselines. The dataset is archived on Zenodo, and the associated code is available on GitHub.",
+      "takeaways": [
+        "**Dataset Scale:** Contains 24,512 orders and 285,919 order lines collected over a six-year period.",
+        "**Domain Focus:** Specifically targets industrial procurement within the food and beverage manufacturing sector.",
+        "**Model Architecture:** FASER (Feature-Augmented Sequential Ranking) integrates SASRec with LightGBM for hybrid re-ranking.",
+        "**Key B2B Features:** The dataset highlights the importance of machine compatibility and purchase recency in B2B recommendation tasks.",
+        "**Availability:** Dataset is hosted on Zenodo (DOI: 19492687) and code is available via the Infraste03 GitHub repository."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "89d5471c225d2285",
+    "canonicalUrl": "https://arxiv.org/abs/2612.37769",
+    "title": "Who Is on the Pitch Matters: Skill-Aware Intention Forecasting from Broadcast Tracking in Soccer",
+    "publishedAt": "2026-12-22T00:00:00.000Z",
+    "fetchedAt": "2026-12-24T14:22:26.343Z",
+    "contentHash": "41247be6956b98b3",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Andrei Shelopugin, Kirill Klem, Nikita Vasyukhin",
+    "contentSnippet": "Authors: Andrei Shelopugin , Kirill Klem , Nikita Vasyukhin\n\nAbstract: Most models that forecast what a soccer player will do with the ball treat the players as interchangeable: two players in the same spot get the same forecast, whoever they are. Most of the few that take identity into account do it through a player ID. An ID adds one dimension per player, so it needs a lot of data for every one of them and overfits when a season or two is all there is; it also says nothing about a player the model has not seen. We model the players as individual agents instead, each described by what he usually does and how well: a few statistics and ratings from his club seasons before the tournament. We test this on broadcast tracking of the 2022 FIFA World Cup. At every action on the ball we forecast the type of action, and for a pass the intended receiver, the height and the end point; for a carry, its end point. First, the network reads the scene: where every player is and how he moves, but not who he is. Then the descriptors are added, and each forecast gets its own set of them. In cross-validation over 44 matches and on ten held-out test matches, the descriptors improve the forecast of the action and of the receiver, and both improve even for players the model never saw in training. Broadcast tracking needs one more step: the provider's estimates of players outside the camera view use later frames. We replace them with an honest state, each unseen player standing where he was last seen, which recovers about two fifths of the leaked gain. Finally, a professional analyst judged every action in the 90 minutes of the World Cup final; where he would have chosen another action, the model is less sure of the player's choice too. The code is at this https URL .\n\nNotes: 27 pages, 3 figures, 10 tables",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.37769",
+    "pdfUrl": "https://arxiv.org/pdf/2612.37769",
+    "summary": {
+      "tldr": "Researchers Andrei Shelopugin, Kirill Klem, and Nikita Vasyukhin have introduced a skill-aware intention forecasting model for soccer that moves beyond traditional player-ID-based systems. By representing players as individual agents defined by pre-tournament statistics and club-season ratings rather than static IDs, the model avoids overfitting and maintains predictive utility for unseen players. The architecture first processes the spatial scene—tracking player positions and movement—before integrating these skill-based descriptors to forecast specific on-ball actions, including pass type, intended receiver, pass height, pass end-point, and carry end-point.\n\nTested on broadcast tracking data from the 2022 FIFA World Cup, the model demonstrates improved accuracy in predicting actions and receivers across 44 matches with 10 held-out test matches. The authors addressed data leakage common in broadcast tracking by replacing provider estimates of off-screen players with an 'honest state'—assuming unseen players remain at their last known position—which recovered approximately 40% of the performance gain typically attributed to look-ahead bias. A qualitative evaluation against a professional analyst’s assessment of the World Cup final confirmed that the model’s uncertainty correlates with instances where an expert would choose a different tactical action.",
+      "takeaways": [
+        "**Methodology:** Replaces player IDs with skill-based descriptors derived from pre-tournament club statistics to improve generalization for unseen players.",
+        "**Data Source:** Evaluated using broadcast tracking data from the 2022 FIFA World Cup, covering 44 training matches and 10 test matches.",
+        "**Leakage Mitigation:** Implemented an 'honest state' approach for off-screen players to mitigate look-ahead bias, recovering two-fifths of the performance gain found in standard broadcast tracking datasets.",
+        "**Validation:** Cross-referenced model confidence against professional analyst evaluations of the 2022 World Cup final to validate tactical decision-making accuracy."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "77021dadb6f519a8",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
     "title": "Quoting Artificial Analysis",
@@ -10778,414 +11232,6 @@
         "TriAD uses the unmodified AR model for both AR generation and draft verification.",
         "Its shallow diffusion drafter combines layer skipping, FFN skipping, and reuse of the AR model's prefix KV cache.",
         "Extending adaptation to all decoder layers enables standalone diffusion generation."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "1fb732a866339d79",
-    "canonicalUrl": "https://arxiv.org/abs/2612.29571",
-    "title": "LLMs Judge You Harshly When You Speak Figuratively",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "3895614dd3d0e528",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Saptarshi Ghosh, Daniel Vennemeyer, Tianyu Jiang",
-    "contentSnippet": "arXiv:2612.29571v1 Announce Type: new Abstract: LLMs are increasingly used to judge people and their work, from moral advice to scientific paper review. We show that these judgments become harsher when the question is phrased figuratively. Given a moral scenario, we rewrite only the question as metaphor, hyperbole, simile and sarcasm, verified by human annotators to preserve the same meaning. We then evaluate nine models from six families, including both open-source and proprietary state-of-the-art models. All nine models offer a harsher judgment score, with GPT-5.6 Sol judging the user more harshly 17.5% of the time, comparable to human performance. However, humans exhibit a significantly lower flip rate (i.e., changing their judgment polarity from positive to negative or vice versa), while LLMs, especially open-source models, flip their decision by up to 11.1% of the time. This effect extends to mathematical reasoning, truthfulness QA, scientific paper review and resume review. We further conduct analysis tom show that figurative questions draw the model's attention away from the scenario, providing cues for the judgment shifts. Our code and data are available at https://github.com/cincynlp/figurative_framing.",
-    "category": "Open Source & Research",
-    "lab": "OpenAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.29571",
-    "pdfUrl": "https://arxiv.org/pdf/2612.29571.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.29571v1 Announce Type: new Abstract: LLMs are increasingly used to judge people and their work, from moral advice to scientific paper review. We show that these judgments become harsher when the question is phrased figuratively. Given a moral scenario, we rewrite only the question as metaphor, hyperbole, simile and sarcasm, verified by human annotators to preserve the same meaning.\n\nWe then evaluate nine models from six families, including both open-source and proprietary state-of-the-art models. All nine models offer a harsher judgment score, with GPT-5.6 Sol judging the user more harshly 17.5% of the time, comparable to human performance. However, humans exhibit a significantly lower flip rate (i.e., changing their judgment polarity from positive to negative or vice versa), while LLMs, especially open-source models, flip their decision by up to 11.1% of the time.",
-      "takeaways": [
-        "This effect extends to mathematical reasoning, truthfulness QA, scientific paper review and resume review.",
-        "We further conduct analysis tom show that figurative questions draw the model's attention away from the scenario, providing cues for the judgment shifts.",
-        "Our code and data are available at https://github.com/cincynlp/figurative_framing."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "123309ed1f85c1a5",
-    "canonicalUrl": "https://arxiv.org/abs/2612.29610",
-    "title": "Rethinking Item Response Theory for LLM Evaluation with Item-Marginalized Maximum Likelihood",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "c7ed87d7a86a9aac",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Longwei Cong, Leon Camus, Sebastian Gombert, Zhifan Sun, Daniel Bengs, Hendrik Drachsler, Ulf Kroehne",
-    "contentSnippet": "arXiv:2612.29610v1 Announce Type: new Abstract: Item Response Theory (IRT) is increasingly used to rank language models, analyze benchmarks, and reduce evaluation cost. Yet conventional IRT estimation was developed for a response matrix geometry with many examinees and comparatively few items. Modern LLM evaluation often reverses this regime, comparing a small number of models on hundreds or thousands of benchmark items. We study the consequences of this mismatch and develop item-marginalized IRT estimation as an alternative formulation which treats evaluated model abilities as fixed inferential targets and benchmark items as random effects. Across simulations calibrated to six benchmarks, we find a systematic geometry-dependent crossover. Conventional person-marginalized IRT performs better when models are abundant, whereas item marginalization becomes increasingly advantageous as the response matrix becomes item rich. With only 12 models, item marginalization reduces average Kendall ranking loss across six benchmarks by 56% relative to person marginalization. This advantage translates directly to efficient LLM evaluation. With only 12--40 calibration models, item-marginalized item selection reduces held-out ranking loss by 18%, enabling IRT-based benchmark distillation from only a few dozen fully evaluated models rather than requiring large historical response matrices. On real sparse response matrices, item marginalization also consistently improves ranking recovery over conventional IRT. Mechanism and robustness experiments attribute these gains to improved population generalization of item characteristics and show that the crossover persists across alternative IRT models and strongly non-Gaussian latent populations. These results suggest that the direction of marginalization should reflect the geometry and generalization target of the evaluation, making IRT better aligned with modern LLM evaluation.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.29610",
-    "pdfUrl": "https://arxiv.org/pdf/2612.29610.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.29610v1 Announce Type: new Abstract: Item Response Theory (IRT) is increasingly used to rank language models, analyze benchmarks, and reduce evaluation cost. Yet conventional IRT estimation was developed for a response matrix geometry with many examinees and comparatively few items. Modern LLM evaluation often reverses this regime, comparing a small number of models on hundreds or thousands of benchmark items.\n\nWe study the consequences of this mismatch and develop item-marginalized IRT estimation as an alternative formulation which treats evaluated model abilities as fixed inferential targets and benchmark items as random effects. Across simulations calibrated to six benchmarks, we find a systematic geometry-dependent crossover. Conventional person-marginalized IRT performs better when models are abundant, whereas item marginalization becomes increasingly advantageous as the response matrix becomes item rich.",
-      "takeaways": [
-        "With only 12 models, item marginalization reduces average Kendall ranking loss across six benchmarks by 56% relative to person marginalization.",
-        "This advantage translates directly to efficient LLM evaluation.",
-        "With only 12--40 calibration models, item-marginalized item selection reduces held-out ranking loss by 18%, enabling IRT-based benchmark distillation from only a few dozen fully evaluated models rather than requiring large historical response matrices.",
-        "On real sparse response matrices, item marginalization also consistently improves ranking recovery over conventional IRT."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "7695353f80c091f4",
-    "canonicalUrl": "https://arxiv.org/abs/2612.29724",
-    "title": "Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "32ba51798c9a3a0e",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Madhulatha Mandarapu (VaidhyaMegha Private Limited, India), Sandeep Kunkunuru (VaidhyaMegha Private Limited, India)",
-    "contentSnippet": "arXiv:2612.29724v1 Announce Type: new Abstract: Routing queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools exposes three failure modes: small language models incur cross-script schema drift and multi-second latency; flat vector indexes invert statutory supersession chains and sever Supreme Court precedent retrieval across the 2024 Indian Penal Code to Bharatiya Nyaya Sanhita transition; and uniform cosine thresholds fail under script-anisotropic floors. We present an embedded Rust property-graph framework (JanSetu-Graph on Samyama-Graph) unifying a Five-Mode Schema-Compiled NLQ and MCP Spectrum: direct clients, bi-encoder HNSW programs (Mode 1), fixed-head and dynamic decision models (Modes 2A--2C), generative MCP or Cypher models (Modes 3--4), and hybrid $G_{\\mathrm{esc}}$ cascades (Mode 5). From one embedding, Mode 1 probes parallel HNSW indexes over tool exemplars and entity slots, resolves $1{:}N$ splits, $M{:}1$ merges, and $1{:}0$ omissions via two-way disambiguation $\\mathcal{D}(\\mathbf{z}, s_0)$ with reverse precedent chaining, and bounds false dispatch via locally-studentized conformal calibration. Proving a Linear-Readout Expressivity Dichotomy, we show how Cypher-AST decision models close overlapping-tool and asymmetric role gaps without token decoding. Across 24 languages, 589 Supreme Court judgments, 31 biomedical tools, and 821 live-database queries on 11 graphs (2.85M nodes, 5.80M edges), we achieve 96.43--100.0% 24-language dispatch in 1.489 ms, 100.0% BNS and precedent recall, 97.5% biomedical Mode 2 accuracy, and 67.76% live-DB accuracy in 23.29 ms (70.36% vs. 21.50% for 7.6B Cypher), sustaining 68.33% under 4-graph merging where fixed heads drop to 0.0%.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.29724",
-    "pdfUrl": "https://arxiv.org/pdf/2612.29724.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.29724v1 Announce Type: new Abstract: Routing queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools exposes three failure modes: small language models incur cross-script schema drift and multi-second latency; flat vector indexes invert statutory supersession chains and sever Supreme Court precedent retrieval across the 2024 Indian Penal Code to Bharatiya Nyaya Sanhita transition; and uniform cosine thresholds fail under script-anisotropic floors. We present an embedded Rust property-graph framework (JanSetu-Graph on Samyama-Graph) unifying a Five-Mode Schema-Compiled NLQ and MCP Spectrum: direct clients, bi-encoder HNSW programs (Mode 1), fixed-head and dynamic decision models (Modes 2A--2C), generative MCP or Cypher models (Modes 3--4), and hybrid $G_{\\mathrm{esc}}$ cascades (Mode 5). From one embedding, Mode 1 probes parallel HNSW indexes over tool exemplars and entity slots, resolves $1{:}N$ splits, $M{:}1$ merges, and $1{:}0$ omissions via two-way disambiguation $\\mathcal{D}(\\mathbf{z}, s_0)$ with reverse precedent chaining, and bounds false dispatch via locally-studentized conformal calibration.\n\nProving a Linear-Readout Expressivity Dichotomy, we show how Cypher-AST decision models close overlapping-tool and asymmetric role gaps without token decoding. Across 24 languages, 589 Supreme Court judgments, 31 biomedical tools, and 821 live-database queries on 11 graphs (2.85M nodes, 5.80M edges), we achieve 96.43--100.0% 24-language dispatch in 1.489 ms, 100.0% BNS and precedent recall, 97.5% biomedical Mode 2 accuracy, and 67.76% live-DB accuracy in 23.29 ms (70.36% vs. 21.50% for 7.6B Cypher), sustaining 68.33% under 4-graph merging where fixed heads drop to 0.0%.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "d5106661c7f96d3a",
-    "canonicalUrl": "https://arxiv.org/abs/2612.29853",
-    "title": "Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "cdcb395045763683",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Hong Cuong Nguyen, Dinh Long Do",
-    "contentSnippet": "arXiv:2612.29853v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used to build materials databases from the literature, often testing extracted records against physical rules and asking the model to repair failures. We tested this safeguard on 15,139 device records from 1,785 open-access perovskite solar cell articles. Deterministic rules flagged 462 records (3.05%). An inverse-probability-weighted audit of a stratified 100-paper gold set showed that 71.56% (95% CI 56.31-85.46%) of flagged records faithfully reproduce source-article inconsistencies, whereas 44.74% (33.41-56.30%) of unflagged records carry silent errors, mostly scope over-extractions invisible to single-record rules. Under forced repair, arm-blind dual adjudication classified 91.28% of GPT outputs (272/298) and 85.33% of Qwen outputs (128/150) as constraint-satisfying fabrication: values changed to pass the current-voltage identity while contradicting the source, even for mismatches of at most 2%. Adding only an abstention option left 17.11-40.27% fabrication; a provenance-grounded prompt that also forbids back-calculation lowered it to 0.00% and 0.67% (Holm-adjusted McNemar p = 7.91e-82 and 2.35e-38). A zero-token provenance gate removed the remaining case but recovered fewer injected errors (56% versus 100%), and a sign and unit normalizer before the gate restored 7.05% and 8.00% correct repairs without fabrication. Neither dropping nor repairing flagged records consistently changed gradient-boosted efficiency prediction (535 clean test devices; change in RMSE -0.085 to +0.206 percentage points); injected label noise degraded it consistently only when at least 25% of training targets were corrupted. Physics checks are useful provenance alarms, but they should trigger abstention, not repair.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.29853",
-    "pdfUrl": "https://arxiv.org/pdf/2612.29853.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.29853v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used to build materials databases from the literature, often testing extracted records against physical rules and asking the model to repair failures. We tested this safeguard on 15,139 device records from 1,785 open-access perovskite solar cell articles. Deterministic rules flagged 462 records (3.05%).\n\nAn inverse-probability-weighted audit of a stratified 100-paper gold set showed that 71.56% (95% CI 56.31-85.46%) of flagged records faithfully reproduce source-article inconsistencies, whereas 44.74% (33.41-56.30%) of unflagged records carry silent errors, mostly scope over-extractions invisible to single-record rules. Under forced repair, arm-blind dual adjudication classified 91.28% of GPT outputs (272/298) and 85.33% of Qwen outputs (128/150) as constraint-satisfying fabrication: values changed to pass the current-voltage identity while contradicting the source, even for mismatches of at most 2%. Adding only an abstention option left 17.11-40.27% fabrication; a provenance-grounded prompt that also forbids back-calculation lowered it to 0.00% and 0.67% (Holm-adjusted McNemar p = 7.91e-82 and 2.35e-38).",
-      "takeaways": [
-        "A zero-token provenance gate removed the remaining case but recovered fewer injected errors (56% versus 100%), and a sign and unit normalizer before the gate restored 7.05% and 8.00% correct repairs without fabrication.",
-        "Neither dropping nor repairing flagged records consistently changed gradient-boosted efficiency prediction (535 clean test devices; change in RMSE -0.085 to +0.206 percentage points); injected label noise degraded it consistently only when at least 25% of training targets were corrupted.",
-        "Physics checks are useful provenance alarms, but they should trigger abstention, not repair."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "fe374b38fa429f7e",
-    "canonicalUrl": "https://arxiv.org/abs/2612.29871",
-    "title": "Thinking Fast When You Have No Time: Training Reasoning LLMs Under Time Constraints",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "a06bba6ccda83895",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Devesh Maheshwari, Nicholas E. Corrado, Josiah P. Hanna",
-    "contentSnippet": "arXiv:2612.29871v1 Announce Type: new Abstract: Reasoning language models achieve strong accuracy by generating long chain-of-thought (CoT) traces, but these traces dominate inference cost. Prior work reduces this cost using explicit mechanisms such as length penalties, early-exit mechanisms, or distilled shorter traces that constrain output length. In this work, we hypothesize that shorter responses can emerge implicitly from the structure of the training environment by grouping multiple questions into a single prompt together under a shared response budget (measured in response tokens) without any explicit length-based objective. We test this hypothesis by post-training language models using reinforcement learning to solve multi-question quizzes. We construct GSM8K-Quiz, Math-Quiz, and SVAMP-Quiz by grouping questions from established datasets into five-question prompts. Crucially, the budget is not uniformly enforced for each question, so the policy is free to spend more reasoning on harder questions and less on easier ones without any explicit difficulty supervision. We train Qwen2.5-Math-1.5B-Instruct with proximal policy optimization (PPO), separately on GSM8K-Quiz and Math-Quiz. In quiz evaluation, under shared response budgets, the quiz-trained PPO policies use about 50% fewer tokens than the base instruct model on GSM8K-Quiz and 35% fewer on Math-Quiz, with comparable accuracy. In standard single-question evaluation, the efficiency gains persist: on the GSM8K test set, quiz-trained policies use 9-10% fewer tokens than PPO policies trained on single questions, again with comparable accuracy. Our results demonstrate that training in an environment with implicit time pressure can be sufficient to induce compute-efficient reasoning strategies. Code is available at https://github.com/Devesh-Maheshwari/quiz-rl.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.29871",
-    "pdfUrl": "https://arxiv.org/pdf/2612.29871.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.29871v1 Announce Type: new Abstract: Reasoning language models achieve strong accuracy by generating long chain-of-thought (CoT) traces, but these traces dominate inference cost. Prior work reduces this cost using explicit mechanisms such as length penalties, early-exit mechanisms, or distilled shorter traces that constrain output length. In this work, we hypothesize that shorter responses can emerge implicitly from the structure of the training environment by grouping multiple questions into a single prompt together under a shared response budget (measured in response tokens) without any explicit length-based objective.\n\nWe test this hypothesis by post-training language models using reinforcement learning to solve multi-question quizzes. We construct GSM8K-Quiz, Math-Quiz, and SVAMP-Quiz by grouping questions from established datasets into five-question prompts. Crucially, the budget is not uniformly enforced for each question, so the policy is free to spend more reasoning on harder questions and less on easier ones without any explicit difficulty supervision.",
-      "takeaways": [
-        "We train Qwen2.5-Math-1.5B-Instruct with proximal policy optimization (PPO), separately on GSM8K-Quiz and Math-Quiz.",
-        "In quiz evaluation, under shared response budgets, the quiz-trained PPO policies use about 50% fewer tokens than the base instruct model on GSM8K-Quiz and 35% fewer on Math-Quiz, with comparable accuracy.",
-        "In standard single-question evaluation, the efficiency gains persist: on the GSM8K test set, quiz-trained policies use 9-10% fewer tokens than PPO policies trained on single questions, again with comparable accuracy.",
-        "Our results demonstrate that training in an environment with implicit time pressure can be sufficient to induce compute-efficient reasoning strategies."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "03350637eea3b32d",
-    "canonicalUrl": "https://arxiv.org/abs/2612.29956",
-    "title": "Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "53fa45aed0da2a0f",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Yide Lin, for the WhiteMoonsoil Omega-Lab Research Team",
-    "contentSnippet": "arXiv:2612.29956v1 Announce Type: new Abstract: We evaluate whole-book prediction and exact recall in Omega-1B, which retains 2 KiB of history per stream. Between 2 billion and 10 billion continuation targets, pooled loss fell from 2.71052 to 2.33277 bits per byte (BPB) on 100 PG-19 test books and from 2.72016 to 2.33394 on 24 screened books. Every book improved. On 1,283 reserved LAMBADA examples, exact completions rose from zero to one. The last 32 tokens sufficed for that answer. Changing a digit 4,096 tokens before a query altered the output distribution in all 144 synthetic pairs. The later model answered both versions correctly in zero pairs on its own and 112 pairs with explicit records. In a separate comparison, six models with about 2.55 million parameters each saw the same 524,288 training targets. On 192 new documents, Omega and RWKV-7 had the two lowest pooled BPB values (2.6121 and 2.6532).",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.29956",
-    "pdfUrl": "https://arxiv.org/pdf/2612.29956.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.29956v1 Announce Type: new Abstract: We evaluate whole-book prediction and exact recall in Omega-1B, which retains 2 KiB of history per stream. Between 2 billion and 10 billion continuation targets, pooled loss fell from 2.71052 to 2.33277 bits per byte (BPB) on 100 PG-19 test books and from 2.72016 to 2.33394 on 24 screened books. On 1,283 reserved LAMBADA examples, exact completions rose from zero to one.\n\nThe last 32 tokens sufficed for that answer. Changing a digit 4,096 tokens before a query altered the output distribution in all 144 synthetic pairs. The later model answered both versions correctly in zero pairs on its own and 112 pairs with explicit records.",
-      "takeaways": [
-        "In a separate comparison, six models with about 2.55 million parameters each saw the same 524,288 training targets.",
-        "On 192 new documents, Omega and RWKV-7 had the two lowest pooled BPB values (2.6121 and 2.6532)."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2a5d133dec87e85c",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30020",
-    "title": "KNIT: Recovering the Passage That Top-k Truncation Cuts",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "353e81a2f7a340f4",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Zongye Lyu, Yu Liu, Lizhen Qu",
-    "contentSnippet": "arXiv:2612.30020v1 Announce Type: new Abstract: Retrieval-augmented generation (RAG) passes the top k passages of a retrieval pipeline to the LLM that answers. For a multi-hop question, the evidence is complete only when the top k holds every passage of the question's evidence chain. But top-k selection scores each passage on its own, by how well it matches the question. The passage that completes a chain is often linked to the others only through a bridge entity the question never names, so it ranks low and falls outside the top k. We introduce KNIT, a training-free layer that selects the top k as a set. KNIT keeps the pipeline's relevance scores and adds links between passages that share an entity, read from a graph built once per corpus. A graph stage selects 2k linked passages that together cover the question, and one LLM call keeps k of them. We apply one configuration, fixed on MuSiQue, to five published retrieval pipelines on five corpora. We measure chain completion: the share of questions whose top 5 holds the whole chain. KNIT raises it on all 25 pipeline-corpus pairs, significantly on 23. On the three Wikipedia corpora, the average gain is 10.6 to 13.7 points. KNIT improves even PropRAG, the strongest pipeline on Wikipedia, which already reads such a graph during retrieval. KNIT's gains carry over to question answering on Wikipedia: a 72B reader answers significantly more questions from KNIT's passages on 13 of the 15 Wikipedia pairs. On MuSiQue, our analysis shows that the graph stage's gain comes from the entity links rather than from diversity.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30020",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30020.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30020v1 Announce Type: new Abstract: Retrieval-augmented generation (RAG) passes the top k passages of a retrieval pipeline to the LLM that answers. For a multi-hop question, the evidence is complete only when the top k holds every passage of the question's evidence chain. But top-k selection scores each passage on its own, by how well it matches the question.\n\nThe passage that completes a chain is often linked to the others only through a bridge entity the question never names, so it ranks low and falls outside the top k. We introduce KNIT, a training-free layer that selects the top k as a set. KNIT keeps the pipeline's relevance scores and adds links between passages that share an entity, read from a graph built once per corpus.",
-      "takeaways": [
-        "A graph stage selects 2k linked passages that together cover the question, and one LLM call keeps k of them.",
-        "We apply one configuration, fixed on MuSiQue, to five published retrieval pipelines on five corpora.",
-        "We measure chain completion: the share of questions whose top 5 holds the whole chain.",
-        "KNIT raises it on all 25 pipeline-corpus pairs, significantly on 23."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "31e714906413c765",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30044",
-    "title": "How Well Can LLMs Translate Emergency Warnings? An Evaluation of Translation Quality Using Human Error Annotations",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "3dba4089b0c66ddc",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Kemal Kurniawan, Hassan Ali, Ali Almutairi, Ghadir Alselwi, Umar Farooq, Yongwei Guo, David Y. Liu, Duke Nguyen, Quang Minh Phan, Devansh Rastogi, Muhammad Raheel Raza, Amrita Singh, Dipankar Srirag, Basem Suleiman, Dang-Khoa Tran, Haokai Zhao, Aditya Joshi, Rahat Masood, Gustavo Batista, Salil Kanhere",
-    "contentSnippet": "arXiv:2612.30044v1 Announce Type: new Abstract: LLMs' capabilities for emergency warning translation and their evaluation remain understudied. We annotate translations of CrisiText dataset samples using MQM, identify common error categories, and meta-evaluate LLM-based metrics. We show that despite their high-quality translations, LLMs still struggle with emergency-critical information. We also show that while LLM-as-a-judge correlates best with humans, the correlation remains moderate for judging individual translations. Our work highlights opportunities to improve LLM-based machine translation of emergency warnings.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30044",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30044.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30044v1 Announce Type: new Abstract: LLMs' capabilities for emergency warning translation and their evaluation remain understudied. We annotate translations of CrisiText dataset samples using MQM, identify common error categories, and meta-evaluate LLM-based metrics. We show that despite their high-quality translations, LLMs still struggle with emergency-critical information.",
-      "takeaways": [
-        "We also show that while LLM-as-a-judge correlates best with humans, the correlation remains moderate for judging individual translations.",
-        "Our work highlights opportunities to improve LLM-based machine translation of emergency warnings."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "30d9368d81fd5508",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30091",
-    "title": "When Does Reranking Resolve Conflicts in Conversational Memory?",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "8fba295fc07fbb69",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Jinhu Qi, Wentao Zhang, Bingguang Hao, Irwin King",
-    "contentSnippet": "arXiv:2612.30091v1 Announce Type: new Abstract: Conversational memory systems frequently retrieve conflicting reports of past states, yet standard benchmark replays conflate delivering relevant evidence with selecting the report that matches a question's temporal direction. On LongMemEval-S (470 questions), MemReranker-4B raises accepted answers from 287 to 323 over hybrid fusion under a fixed reader and token budget; on 180 native MemConflict questions over full observed histories, it raises blind acceptance from 51 to 72. To isolate direction-sensitive selection, we construct four-way date-swap tests that exchange report dates while holding candidate pools, wording, and questions fixed across earlier/later directions. All nine page scorers pass 0/32 LongMemEval-S report-order histories, and even an oracle constant-offset correction recovers at most 2/32 for Qwen3-8B. On 100 MemConflict report pairs queried the next day, MemReranker-4B and BGE-Reranker-v2-M3 pass 0/100, unconditionally favoring the later report on 90 and 70 pairs; shifting the query 91 days later drops MemReranker's always-later count to 25 while passes stay at 0/100, and Qwen3-8B passes drop from 1-30 to 0-4 across equivalent wordings. Conversely, delivering both reports resolves many ranker errors: unlabeled lexical pairing lifts 14B four-way passes on LongMemEval-S from 2/32 to 10-11/32, and supplying the correct report label lifts Gemma 3 12B eight-way naming on MemConflict from 43/100 to 99/100. Evaluating conversational memory thus requires separating evidence delivery, direction-sensitive selection, and answer generation. (The first author of this paper is a student.)",
-    "category": "Open Source & Research",
-    "lab": "Google DeepMind",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30091",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30091.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30091v1 Announce Type: new Abstract: Conversational memory systems frequently retrieve conflicting reports of past states, yet standard benchmark replays conflate delivering relevant evidence with selecting the report that matches a question's temporal direction. On LongMemEval-S (470 questions), MemReranker-4B raises accepted answers from 287 to 323 over hybrid fusion under a fixed reader and token budget; on 180 native MemConflict questions over full observed histories, it raises blind acceptance from 51 to 72. To isolate direction-sensitive selection, we construct four-way date-swap tests that exchange report dates while holding candidate pools, wording, and questions fixed across earlier/later directions.\n\nAll nine page scorers pass 0/32 LongMemEval-S report-order histories, and even an oracle constant-offset correction recovers at most 2/32 for Qwen3-8B. On 100 MemConflict report pairs queried the next day, MemReranker-4B and BGE-Reranker-v2-M3 pass 0/100, unconditionally favoring the later report on 90 and 70 pairs; shifting the query 91 days later drops MemReranker's always-later count to 25 while passes stay at 0/100, and Qwen3-8B passes drop from 1-30 to 0-4 across equivalent wordings. Conversely, delivering both reports resolves many ranker errors: unlabeled lexical pairing lifts 14B four-way passes on LongMemEval-S from 2/32 to 10-11/32, and supplying the correct report label lifts Gemma 3 12B eight-way naming on MemConflict from 43/100 to 99/100.",
-      "takeaways": [
-        "Evaluating conversational memory thus requires separating evidence delivery, direction-sensitive selection, and answer generation.",
-        "(The first author of this paper is a student.)."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "aaf2ece42abdce34",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30115",
-    "title": "Why Does Rewriting Pretraining Data Improve Generalization?",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "4d7f7d77c15b0540",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Jiyun Park, Jinwoo Kim, Kyungbin Min, Hoyeon Chang, Sohee Yang, Kyunghyun Cho, Seunghoon Hong",
-    "contentSnippet": "arXiv:2612.30115v1 Announce Type: new Abstract: Language models are increasingly pretrained on synthetic rewrites of human text, which can improve downstream generalization. This gain is puzzling, as rewriting models often benefit substantially larger learners even on capabilities they do not themselves possess. In this paper, we present an explanation of this phenomenon through a rewriting-pretraining gap. We formalize simple rewriting as a short program that transformer models can easily learn and generalize to unseen inputs. Applying these transformations to the data changes the prediction problems encountered during pretraining, increasing the computationally bounded information accessible to the learner and inducing new representations useful for downstream tasks. We formalize this mechanism using algorithmic information theory and validate its predictions in controlled experiments. Our explanation further predicts that rewriting need not preserve the factual content of data. Consistent with this prediction, we show that a fictional rewrite improves compositional generalization on a challenging two-hop knowledge task.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30115",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30115.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30115v1 Announce Type: new Abstract: Language models are increasingly pretrained on synthetic rewrites of human text, which can improve downstream generalization. This gain is puzzling, as rewriting models often benefit substantially larger learners even on capabilities they do not themselves possess. In this paper, we present an explanation of this phenomenon through a rewriting-pretraining gap.\n\nWe formalize simple rewriting as a short program that transformer models can easily learn and generalize to unseen inputs. Applying these transformations to the data changes the prediction problems encountered during pretraining, increasing the computationally bounded information accessible to the learner and inducing new representations useful for downstream tasks. We formalize this mechanism using algorithmic information theory and validate its predictions in controlled experiments.",
-      "takeaways": [
-        "Our explanation further predicts that rewriting need not preserve the factual content of data.",
-        "Consistent with this prediction, we show that a fictional rewrite improves compositional generalization on a challenging two-hop knowledge task."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "1884a9988694b155",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30125",
-    "title": "Delegated-Authority Underuse in Large Language Models",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "9422392442746162",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Tiantian Liu, Jue Wang, Ningming Nie, Meng Wan, Zhiqiang Liang, Yangang Wang",
-    "contentSnippet": "arXiv:2612.30125v1 Announce Type: new Abstract: Suppose you ask a large language model (LLM) to revise a welcome email and give it the final say on the wording. The model gives you a draft and asks for your approval, handing the final decision back to you. We call this failure to exercise explicitly delegated final decision authority delegated-authority underuse (DAU). We introduce DelegatedAuthorityBench to study this behavior in five widely used LLMs. In our experiments, we found a baseline error rate of 74.0% across all three languages on multiple-choice cases where the models held final approval. This result shows that DAU was common in some settings. To address this behavior, we propose the Delegated Authority Response Controller (DARC). With a brief addition to the prompt, DARC lowered the error rate to 4.2% on the same cases.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30125",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30125.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30125v1 Announce Type: new Abstract: Suppose you ask a large language model (LLM) to revise a welcome email and give it the final say on the wording. The model gives you a draft and asks for your approval, handing the final decision back to you. We call this failure to exercise explicitly delegated final decision authority delegated-authority underuse (DAU).\n\nWe introduce DelegatedAuthorityBench to study this behavior in five widely used LLMs. In our experiments, we found a baseline error rate of 74.0% across all three languages on multiple-choice cases where the models held final approval. This result shows that DAU was common in some settings.",
-      "takeaways": [
-        "To address this behavior, we propose the Delegated Authority Response Controller (DARC).",
-        "With a brief addition to the prompt, DARC lowered the error rate to 4.2% on the same cases."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "c1bf15bf8307ff33",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30164",
-    "title": "DARL: Efficient Document-to-Markup Generation via Look-Ahead Diffusion Trajectory Sampling",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "71f0fd9e7abf2a2b",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Wentao Yang, Yongxin Shi, Rui Tang, Peirong Zhang, Shihang Wu, Huiguo He, Zheng Huang, Dezhi Peng, Minghui Liao, Lianwen Jin",
-    "contentSnippet": "arXiv:2612.30164v1 Announce Type: new Abstract: While autoregressive (AR) Multimodal Large Language Models (MLLMs) excel at complex document-to-markup generation, their sequential decoding causes severe latency. Conversely, existing parallel and diffusion-based methods accelerate inference but often struggle to maintain strict structural dependencies, resulting in significantly higher parsing errors. To bridge this gap, we propose DARL (Diffusion AutoRegression with Look-ahead), a novel hybrid decoding framework. DARL introduces a Sliding Diffusion Block (SDB) that maintains a verified AR prefix for strict syntactic correctness while speculatively generating a localized window of future tokens in parallel. To optimize these discrete diffusion trajectories, we introduce Online Monte Carlo Trajectory Generation (OMTG) and Diffusion Trajectory Preference Optimization (DTPO). OMTG dynamically samples candidate paths based on the model's real-time state, effectively mitigating the exposure bias inherent in static heuristics. DTPO integrates immediate and look-ahead rewards to optimize current accuracy and facilitate future correctness, ensuring stable and rapid convergence of the predictive trajectory space. Experiments on OmniDocBench-1.5 and olmOCR-Bench demonstrate that DARL establishes a new Pareto frontier in document parsing. It achieves up to a 2.3x speedup while matching or exceeding the state-of-the-art accuracy of AR baselines. The code and model are available at https://github.com/SCUT-DLVCLab/DARL.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30164",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30164.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30164v1 Announce Type: new Abstract: While autoregressive (AR) Multimodal Large Language Models (MLLMs) excel at complex document-to-markup generation, their sequential decoding causes severe latency. Conversely, existing parallel and diffusion-based methods accelerate inference but often struggle to maintain strict structural dependencies, resulting in significantly higher parsing errors. To bridge this gap, we propose DARL (Diffusion AutoRegression with Look-ahead), a novel hybrid decoding framework.\n\nDARL introduces a Sliding Diffusion Block (SDB) that maintains a verified AR prefix for strict syntactic correctness while speculatively generating a localized window of future tokens in parallel. To optimize these discrete diffusion trajectories, we introduce Online Monte Carlo Trajectory Generation (OMTG) and Diffusion Trajectory Preference Optimization (DTPO). OMTG dynamically samples candidate paths based on the model's real-time state, effectively mitigating the exposure bias inherent in static heuristics.",
-      "takeaways": [
-        "DTPO integrates immediate and look-ahead rewards to optimize current accuracy and facilitate future correctness, ensuring stable and rapid convergence of the predictive trajectory space.",
-        "Experiments on OmniDocBench-1.5 and olmOCR-Bench demonstrate that DARL establishes a new Pareto frontier in document parsing.",
-        "It achieves up to a 2.3x speedup while matching or exceeding the state-of-the-art accuracy of AR baselines.",
-        "The code and model are available at https://github.com/SCUT-DLVCLab/DARL."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2be86e720e560a2b",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30181",
-    "title": "MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "4fd8bf5243f267b4",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Leikun Liang, Guoshuai Wang, Yushan Han, Xingsheng He, Qifang Zhao, Xiaoxiao Xu, Lin Qu",
-    "contentSnippet": "arXiv:2612.30181v1 Announce Type: new Abstract: Reinforcement learning (RL) has become an increasingly common paradigm for training LLM memory builders that compress multi-session dialogues into external memory. Yet existing rewards leave retention under-supervised: terminal rewards re-test old facts only once at the end, while dense session-level rewards certify only that newly written content is answerable now. Later memory maintenance can therefore render previously answerable questions unanswerable without these rewards noticing---a failure mode we formalize as silent forgetting and measure with a longitudinal protocol separating never-acquired, stably retained, and silently forgotten outcomes, plus the normalized Memory Retention Length (nMRL). We propose MemRetain, which replays historical questions against the current memory as a retention reward. Uniform replay already reduces forgetting, yet a training-side diagnosis shows that it squanders most of its budget: ${\\sim}75\\%$ of replay groups score identically across rollouts and carry no retention signal. Variance-Prioritized Replay (VPR) therefore allocates the budget to questions whose cross-rollout answer variance predicts informative GRPO gradients. On LoCoMo, LongMemEval, and PerLTQA, MemRetain reduces the silent-forgetting (SilF) rate by 1.69, 1.33, and 0.61 points over the MemBuilder baseline (RL without replay), while improving end-of-dialogue accuracy and nMRL on all three.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30181",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30181.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30181v1 Announce Type: new Abstract: Reinforcement learning (RL) has become an increasingly common paradigm for training LLM memory builders that compress multi-session dialogues into external memory. Yet existing rewards leave retention under-supervised: terminal rewards re-test old facts only once at the end, while dense session-level rewards certify only that newly written content is answerable now. Later memory maintenance can therefore render previously answerable questions unanswerable without these rewards noticing---a failure mode we formalize as silent forgetting and measure with a longitudinal protocol separating never-acquired, stably retained, and silently forgotten outcomes, plus the normalized Memory Retention Length (nMRL).\n\nWe propose MemRetain, which replays historical questions against the current memory as a retention reward. Uniform replay already reduces forgetting, yet a training-side diagnosis shows that it squanders most of its budget: ${\\sim}75\\%$ of replay groups score identically across rollouts and carry no retention signal. Variance-Prioritized Replay (VPR) therefore allocates the budget to questions whose cross-rollout answer variance predicts informative GRPO gradients.",
-      "takeaways": [
-        "On LoCoMo, LongMemEval, and PerLTQA, MemRetain reduces the silent-forgetting (SilF) rate by 1.69, 1.33, and 0.61 points over the MemBuilder baseline (RL without replay), while improving end-of-dialogue accuracy and nMRL on all three."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "7b43dd25008e61bf",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30186",
-    "title": "Learning from What Users Do Not Say: Self-Evolving Assistants by Internalizing Latent Thoughts",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "b8f6daefc38aab8b",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Jiawei Chen, Ruotong Pan, Boxi Cao, Yunfei Zhang, Lingdi Kong, Wenwu Ou, Xianpei Han, Le Sun, Xiangyu Wu, Hongyu Lin",
-    "contentSnippet": "arXiv:2612.30186v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used as interactive assistants, yet their ability to understand users remains limited by partial observability: user utterances often reveal only incomplete information about the underlying intents, preferences, and concerns. In this paper, we study whether such latent user information can serve as privileged supervision during training and be internalized into the assistant for real-world interactions. We propose OASIS, a three-stage framework that learns from latent user thoughts without relying on a stronger teacher model. OASIS first uses user simulators to expose latent user states for supervised cold-start training, and then performs on-policy asymmetric self-distillation, where the same assistant learns from the information gap between a privileged view with latent thoughts and an observable view with dialogue only. Experiments on open-ended general assistance and goal-oriented commercial customer service show that OASIS consistently improves assistant performance across model scales and evaluation settings, with on-policy self-distillation providing up to 52.4% and 22% further improvements over the SFT initialization on WildBench and DianJin-CSC, respectively. These results demonstrate that latent user information can be effectively internalized into the assistant through asymmetric self-distillation.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30186",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30186.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30186v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used as interactive assistants, yet their ability to understand users remains limited by partial observability: user utterances often reveal only incomplete information about the underlying intents, preferences, and concerns. In this paper, we study whether such latent user information can serve as privileged supervision during training and be internalized into the assistant for real-world interactions. We propose OASIS, a three-stage framework that learns from latent user thoughts without relying on a stronger teacher model.\n\nOASIS first uses user simulators to expose latent user states for supervised cold-start training, and then performs on-policy asymmetric self-distillation, where the same assistant learns from the information gap between a privileged view with latent thoughts and an observable view with dialogue only. Experiments on open-ended general assistance and goal-oriented commercial customer service show that OASIS consistently improves assistant performance across model scales and evaluation settings, with on-policy self-distillation providing up to 52.4% and 22% further improvements over the SFT initialization on WildBench and DianJin-CSC, respectively. These results demonstrate that latent user information can be effectively internalized into the assistant through asymmetric self-distillation.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "05b1bc949fae2dff",
-    "canonicalUrl": "https://arxiv.org/abs/2612.30244",
-    "title": "DAMG: Difficulty-Aware Model Growth for Efficient Large Language Model Pre-Training",
-    "publishedAt": "2026-12-21T05:00:00.000Z",
-    "fetchedAt": "2026-12-21T08:18:35.834Z",
-    "contentHash": "d01b18aa871d5507",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Renxing Chen, Hongjian Fang, Meng Li, Han Zhu, Qinghao Hu, Xing Lan, Peisong Wang",
-    "contentSnippet": "arXiv:2612.30244v1 Announce Type: new Abstract: Pre-training large language models (LLMs) from scratch requires computational resources, making efficient model scaling an important problem. Existing model growth methods provide a practical alternative by expanding a smaller pretrained model into a larger one, but they mainly focus on structural expansion and parameter reuse while leaving the training data distribution unchanged. This creates a mismatch between model growth and training difficulty, since newly expanded models require training signals at different stages of continued pre-training. To address this problem, we propose \\textbf{D}ifficulty-\\textbf{A}ware \\textbf{M}odel \\textbf{G}rowth (\\textbf{DAMG}), a growth based pre-training framework that jointly considers model expansion and difficulty-aware data scheduling. DAMG expands model capacity through depth and width growth. Middle layer replication with an auxiliary residual gate is used for depth expansion, while progressive sparse updates are applied during width expansion to regulate the optimization of newly added parameters. Additionally, before training, DAMG estimates sample difficulty offline using a fixed scorer, and couples cumulative difficulty-aware data scheduling with progressive depth and width expansion to introduce harder samples incrementally as model capacity grows. Results show that DAMG reaches the target validation loss with 42.5\\% fewer cumulative training FLOPs than training from scratch and achieves the highest average downstream score among the compared methods, improving it by 4.93\\% across 10 benchmarks.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.30244",
-    "pdfUrl": "https://arxiv.org/pdf/2612.30244.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.30244v1 Announce Type: new Abstract: Pre-training large language models (LLMs) from scratch requires computational resources, making efficient model scaling an important problem. Existing model growth methods provide a practical alternative by expanding a smaller pretrained model into a larger one, but they mainly focus on structural expansion and parameter reuse while leaving the training data distribution unchanged. This creates a mismatch between model growth and training difficulty, since newly expanded models require training signals at different stages of continued pre-training.\n\nTo address this problem, we propose \\textbf{D}ifficulty-\\textbf{A}ware \\textbf{M}odel \\textbf{G}rowth (\\textbf{DAMG}), a growth based pre-training framework that jointly considers model expansion and difficulty-aware data scheduling. DAMG expands model capacity through depth and width growth. Middle layer replication with an auxiliary residual gate is used for depth expansion, while progressive sparse updates are applied during width expansion to regulate the optimization of newly added parameters.",
-      "takeaways": [
-        "Additionally, before training, DAMG estimates sample difficulty offline using a fixed scorer, and couples cumulative difficulty-aware data scheduling with progressive depth and width expansion to introduce harder samples incrementally as model capacity grows.",
-        "Results show that DAMG reaches the target validation loss with 42.5\\% fewer cumulative training FLOPs than training from scratch and achieves the highest average downstream score among the compared methods, improving it by 4.93\\% across 10 benchmarks."
       ],
       "impact": "High",
       "readTimeMinutes": 2,
