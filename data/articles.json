@@ -1,5 +1,33 @@
 [
   {
+    "id": "249103414a4ff87b",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+    "title": "Pelican brass band Christmas carols",
+    "publishedAt": "2026-12-25T15:45:33.000Z",
+    "fetchedAt": "2026-12-25T19:54:54.370Z",
+    "contentHash": "523c93268e935e0b",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "25th December 2026 For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals.\n\nDon't miss the diva pelican hidden in the gift box at the back of the scene!\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a note by Simon Willison, posted on 25th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "On December 25, 2026, Simon Willison utilized Anthropic's Claude (Opus 5.6) to generate an animated scene depicting a brass band composed of pelicans performing Christmas carols for an audience of harbor seals. The scene includes a specific hidden detail featuring a 'diva pelican' located inside a gift box at the rear of the animation.\n\nThe post serves as a personal update from Willison, who maintains a blog covering recent developments in the AI and software landscape. His recent entries highlight a rapid succession of model releases and technical tools, including Claude 5.6 Sonnet and Opus, GPT-6.3 Astra's capabilities in video creation and 3D modeling, the launch of dbshare.town for publishing SQLite databases via the AT Protocol and Bluesky, and a web application for live transcription using Cohere Transcribe 2.",
+      "takeaways": [
+        "**Model Versioning:** The author references Claude Opus 5.6 for animation generation and GPT-6.3 Astra for video and 3D modeling tasks.",
+        "**Data Infrastructure:** The project dbshare.town enables the publication of SQLite databases integrated with the AT Protocol and Bluesky.",
+        "**Transcription Tooling:** A web application was noted for executing live transcription workflows utilizing Cohere Transcribe 2.",
+        "**Content Context:** The report was authored by Simon Willison on December 25, 2026, as part of his ongoing documentation of LLM and software developments."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "ffe6db58d84e6bd3",
     "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
     "title": "Jensen Huang and the dark side of the founder myth",
@@ -769,15 +797,17 @@
     "arxivId": "arXiv:2612.39838",
     "pdfUrl": "https://arxiv.org/pdf/2612.39838.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.39838v1 Announce Type: new Abstract: Robust multimodal learning is commonly assessed by task performance under input degradation, yet similar errors can conceal different modality-use patterns. We identify this robustness-utility mismatch in multimodal sentiment analysis and introduce Robustness-Utility Matching via Interventions (RUMI). RUMI derives sample-wise supervision from the error differences between full, no-vision, and no-audio predictions of a fixed reference on the same degraded utterance.\n\nVisual-preservation and audio-restraint objectives, together with clean-path supervision, guide the backbone's native fusion predictor. On CMU-MOSI and CMU-MOSEI, RUMI improves degradation-adapted DCAF, with the largest gains under severe masking. Under matched training on three ASR transcript sources, RUMI outperforms both no-utility and randomized-selection controls.",
+      "tldr": "Researchers have introduced Robustness-Utility Matching via Interventions (RUMI), a framework designed to address the 'robustness-utility mismatch' in multimodal sentiment analysis where models exhibit similar performance drops under input degradation despite relying on different modality-use patterns. Detailed in arXiv:2612.39838v1, the method derives sample-wise supervision by calculating error differences between full, no-vision, and no-audio predictions from a fixed reference model on degraded utterances. This approach employs visual-preservation and audio-restraint objectives alongside clean-path supervision to guide the backbone's native fusion predictor, ensuring the model maintains consistent modality utility even when inputs are compromised.\n\nEvaluated on the CMU-MOSI and CMU-MOSEI datasets, RUMI demonstrates performance improvements over the degradation-adapted DCAF baseline, with the most significant gains observed under conditions of severe input masking. The researchers also validated the method using matched training across three distinct ASR transcript sources, where RUMI outperformed both no-utility and randomized-selection control groups. The implementation also extends to the MMIM architecture, utilizing route-derived supervision during training while discarding reference routes afterward to maintain the original single-pass inference graph efficiency.",
       "takeaways": [
-        "We also implement route-derived supervision on MMIM.",
-        "Reference routes are discarded after training, retaining the original single-pass inference graph.",
-        "Code: https://github.com/tqxia77/RUMI."
+        "**Methodology:** RUMI uses sample-wise supervision derived from error differences between full, no-vision, and no-audio predictions to align modality utility.",
+        "**Performance:** RUMI outperforms the degradation-adapted DCAF baseline on CMU-MOSI and CMU-MOSEI, particularly under severe masking conditions.",
+        "**Inference Efficiency:** The model retains the original single-pass inference graph by discarding reference routes after the training phase.",
+        "**Validation:** The framework was tested against no-utility and randomized-selection controls using three different ASR transcript sources."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -790,23 +820,24 @@
     "sourceId": "arxiv-cl",
     "sourceName": "arXiv cs.CL (Language & LLMs)",
     "author": "Jiaqi Xu, Xianghe Liu, Sun Tao, Siqi Wang",
-    "contentSnippet": "arXiv:2612.39864v1 Announce Type: new Abstract: When several people give the same answers on a short questionnaire, what additional information helps recover their full PHQ-9 score category? We examined a published speech score and follow-up questions in a retrospective replay of completed questionnaires from DAM. Among 152 people with identical answers about energy, self-worth and concentration, speech raised the area under the ROC curve (AUC) from 0.50 to 0.60 for a total score of at least 10. In the full test partition (4,195 people), a policy asking up to five questions averaged 4.07 items. Compared with three fixed questions plus speech, it reduced false negatives from 151 to 99 and false positives from 213 to 135. In a post hoc comparison at the same total item budget, a response-independent policy yielded an expected 189 false negatives and 125 false positives. We also tested whether highlighting these three symptoms helped classify Chinese interview transcripts from 1,275 MMPsy respondents. Participant-level cross-validation gave an AUC of 0.8410 for the full-text baseline and 0.8414 after weighting symptom-related passages (paired difference 0.0004, 95% interval -0.0019 to 0.0027). Follow-up answers helped recover questionnaire thresholds in DAM. In MMPsy, emphasizing language about the same symptoms added little to the full-text model. Both studies used questionnaire totals as their reference.",
+    "contentSnippet": "Authors: Jiaqi Xu , Xianghe Liu , Sun Tao , Siqi Wang\n\nAbstract: When several people give the same answers on a short questionnaire, what additional information helps recover their full PHQ-9 score category? We examined a published speech score and follow-up questions in a retrospective replay of completed questionnaires from DAM. Among 152 people with identical answers about energy, self-worth and concentration, speech raised the area under the ROC curve (AUC) from 0.50 to 0.60 for a total score of at least 10. In the full test partition (4,195 people), a policy asking up to five questions averaged 4.07 items. Compared with three fixed questions plus speech, it reduced false negatives from 151 to 99 and false positives from 213 to 135. In a post hoc comparison at the same total item budget, a response-independent policy yielded an expected 189 false negatives and 125 false positives. We also tested whether highlighting these three symptoms helped classify Chinese interview transcripts from 1,275 MMPsy respondents. Participant-level cross-validation gave an AUC of 0.8410 for the full-text baseline and 0.8414 after weighting symptom-related passages (paired difference 0.0004, 95% interval -0.0019 to 0.0027). Follow-up answers helped recover questionnaire thresholds in DAM. In MMPsy, emphasizing language about the same symptoms added little to the full-text model. Both studies used questionnaire totals as their reference.\n\nNotes: 7 pages, 1 figure, 2 tables. Supplement includes analysis code and aggregate results",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.39864",
     "pdfUrl": "https://arxiv.org/pdf/2612.39864.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.39864v1 Announce Type: new Abstract: When several people give the same answers on a short questionnaire, what additional information helps recover their full PHQ-9 score category? We examined a published speech score and follow-up questions in a retrospective replay of completed questionnaires from DAM. Among 152 people with identical answers about energy, self-worth and concentration, speech raised the area under the ROC curve (AUC) from 0.50 to 0.60 for a total score of at least 10.\n\nIn the full test partition (4,195 people), a policy asking up to five questions averaged 4.07 items. Compared with three fixed questions plus speech, it reduced false negatives from 151 to 99 and false positives from 213 to 135. In a post hoc comparison at the same total item budget, a response-independent policy yielded an expected 189 false negatives and 125 false positives.",
+      "tldr": "Researchers Jiaqi Xu, Xianghe Liu, Sun Tao, and Siqi Wang investigated methods to improve the classification accuracy of PHQ-9 depression screening scores using speech analysis and adaptive follow-up questioning. In a retrospective study of 4,195 participants from the DAM dataset, the team evaluated whether supplementary data could resolve ambiguity when multiple respondents provided identical answers to specific PHQ-9 items regarding energy, self-worth, and concentration. For a subset of 152 individuals with identical responses, incorporating speech scores improved the area under the ROC curve (AUC) from 0.50 to 0.60 for identifying total scores of 10 or higher.\n\nThe study compared a dynamic policy—which asked an average of 4.07 follow-up questions—against a fixed three-question baseline. The adaptive policy reduced false negatives from 151 to 99 and false positives from 213 to 135. In contrast, a response-independent policy at the same item budget resulted in 189 false negatives and 125 false positives. A secondary analysis of 1,275 MMPsy interview transcripts showed that weighting symptom-related passages yielded an AUC of 0.8414, a negligible improvement over the 0.8410 baseline, suggesting that while follow-up questions are effective for questionnaire recovery, symptom-specific text weighting provides minimal benefit in full-text interview models.",
       "takeaways": [
-        "We also tested whether highlighting these three symptoms helped classify Chinese interview transcripts from 1,275 MMPsy respondents.",
-        "Participant-level cross-validation gave an AUC of 0.8410 for the full-text baseline and 0.8414 after weighting symptom-related passages (paired difference 0.0004, 95% interval -0.0019 to 0.0027).",
-        "Follow-up answers helped recover questionnaire thresholds in DAM.",
-        "In MMPsy, emphasizing language about the same symptoms added little to the full-text model."
+        "**Performance Metric:** Speech analysis improved AUC from 0.50 to 0.60 for identifying PHQ-9 scores ≥ 10 in ambiguous respondent subsets.",
+        "**Adaptive Policy Efficiency:** An adaptive questioning policy averaged 4.07 items and reduced false negatives by 34.4% compared to a fixed three-question baseline.",
+        "**MMPsy Transcript Analysis:** Weighting symptom-related passages in 1,275 interview transcripts resulted in an AUC of 0.8414, showing no statistically significant improvement over the 0.8410 full-text baseline.",
+        "**Dataset Scope:** The study utilized a primary cohort of 4,195 participants from the DAM dataset and 1,275 respondents from the MMPsy dataset."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -819,21 +850,25 @@
     "sourceId": "arxiv-cl",
     "sourceName": "arXiv cs.CL (Language & LLMs)",
     "author": "Can Bing\\\"ol, M. Ali Bayram",
-    "contentSnippet": "arXiv:2612.39880v1 Announce Type: new Abstract: ALET evaluates when and how language models call tools in 100 human-authored Turkish conversations covering 11 domains. We analyze 13,720 predictions from 28 configurations and 4,410 predictions from nine repeated runs. The primary Decision score excludes post-result stops, retaining 298 action decisions. On the 17-entry Turkish Function Calling Leaderboard (TFCL), Gemma-4-26B-A4B-it leads at 90.94%, but its 1.01-point advantage over Nemotron has a paired 95% interval of $[-1.93,4.17]$. Removing stops and then easy decisions widens median pairwise gaps (2.76, 3.69, 4.17 points) without increasing Holm-adjusted detections (50, 44, 43 of 136). Among the 14 configurations scoring at least 80% on the filtered Main metric, none of 91 contrasts survives correction on Decision or Main. Across three runs per model, 16--24 Decision positions vary in correctness, and MiMo and Nemotron exchange rank under different scoring rules. ALET highlights why aggregate scores should be accompanied by paired uncertainty, error profiles and repeat variability.",
+    "contentSnippet": "Authors: Can Bingöl , M. Ali Bayram\n\nAbstract: ALET evaluates when and how language models call tools in 100 human-authored Turkish conversations covering 11 domains. We analyze 13,720 predictions from 28 configurations and 4,410 predictions from nine repeated runs. The primary Decision score excludes post-result stops, retaining 298 action decisions. On the 17-entry Turkish Function Calling Leaderboard (TFCL), Gemma-4-26B-A4B-it leads at 90.94%, but its 1.01-point advantage over Nemotron has a paired 95% interval of $[-1.93,4.17]$. Removing stops and then easy decisions widens median pairwise gaps (2.76, 3.69, 4.17 points) without increasing Holm-adjusted detections (50, 44, 43 of 136). Among the 14 configurations scoring at least 80% on the filtered Main metric, none of 91 contrasts survives correction on Decision or Main. Across three runs per model, 16--24 Decision positions vary in correctness, and MiMo and Nemotron exchange rank under different scoring rules. ALET highlights why aggregate scores should be accompanied by paired uncertainty, error profiles and repeat variability.\n\nNotes: 9 pages",
     "category": "Open Source & Research",
     "lab": "Google DeepMind",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.39880",
     "pdfUrl": "https://arxiv.org/pdf/2612.39880.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.39880v1 Announce Type: new Abstract: ALET evaluates when and how language models call tools in 100 human-authored Turkish conversations covering 11 domains. We analyze 13,720 predictions from 28 configurations and 4,410 predictions from nine repeated runs. The primary Decision score excludes post-result stops, retaining 298 action decisions.\n\nOn the 17-entry Turkish Function Calling Leaderboard (TFCL), Gemma-4-26B-A4B-it leads at 90.94%, but its 1.01-point advantage over Nemotron has a paired 95% interval of $[-1.93,4.17]$. Removing stops and then easy decisions widens median pairwise gaps (2.76, 3.69, 4.17 points) without increasing Holm-adjusted detections (50, 44, 43 of 136). Among the 14 configurations scoring at least 80% on the filtered Main metric, none of 91 contrasts survives correction on Decision or Main.",
+      "tldr": "Can Bingöl and M. Ali Bayram have introduced ALET, a benchmark designed to evaluate tool-calling capabilities in Turkish-language models. The study analyzes 13,720 predictions across 28 configurations and 4,410 predictions from nine repeated runs, spanning 100 human-authored conversations across 11 distinct domains. The primary metric, the Decision score, focuses on 298 specific action decisions by excluding post-result stops to isolate the model's ability to determine when and how to invoke tools.\n\nOn the 17-entry Turkish Function Calling Leaderboard (TFCL), Gemma-4-26B-A4B-it currently leads with a score of 90.94%. However, the authors note that its 1.01-point lead over Nemotron is statistically insignificant, with a paired 95% confidence interval of [-1.93, 4.17]. The research demonstrates that filtering for 'easy' decisions widens median pairwise gaps between models but fails to increase Holm-adjusted detections. Furthermore, the study reveals significant variability, with 16 to 24 decision positions changing in correctness across three runs per model, leading the authors to conclude that aggregate scores are insufficient without accompanying uncertainty metrics and error profiles.",
       "takeaways": [
-        "Across three runs per model, 16--24 Decision positions vary in correctness, and MiMo and Nemotron exchange rank under different scoring rules.",
-        "ALET highlights why aggregate scores should be accompanied by paired uncertainty, error profiles and repeat variability."
+        "**Benchmark Scope:** ALET evaluates 100 human-authored Turkish conversations across 11 domains using 13,720 total predictions.",
+        "**Leaderboard Performance:** Gemma-4-26B-A4B-it holds the top position on the TFCL with 90.94% accuracy.",
+        "**Statistical Significance:** The 1.01-point performance gap between the top-ranked Gemma model and Nemotron is not statistically significant at a 95% confidence level.",
+        "**Model Variability:** Across three repeated runs, 16 to 24 decision positions showed inconsistent correctness, indicating high sensitivity to inference variability.",
+        "**Methodological Critique:** The authors argue that aggregate scores are misleading and should be replaced or supplemented by paired uncertainty analysis and error profiling."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -846,18 +881,24 @@
     "sourceId": "arxiv-cl",
     "sourceName": "arXiv cs.CL (Language & LLMs)",
     "author": "Alexander Gerstenberger, Kazuki Irie, Pavel Golik, Eugen Beck, Hermann Ney",
-    "contentSnippet": "arXiv:2612.39947v1 Announce Type: new Abstract: Despite advances in neural language modeling, obtaining a good model on a large scale multi-domain dataset still remains a difficult task. We propose training methods for building neural language models for such a task, which are not only domain robust, but reasonable in model size and fast for evaluation. We combine knowledge distillation from pretrained domain expert language models with the noise contrastive estimation (NCE) loss. Knowledge distillation allows to train a single student model which is both compact and domain robust, while the use of NCE loss makes the model self-normalized, which enables fast evaluation. We conduct experiments on a large English multi-domain speech recognition dataset provided by AppTek. The resulting student model is of the size of one domain expert, while it gives similar perplexities as various teacher models on their expert domain; the model is self-normalized, allowing for 30% faster first pass decoding than the naive models which require the full soft- max computation, and finally it gives improvements of more than 8% relative in terms of word error rate over a large multidomain 4-gram count model trained on more than 10 B words.",
+    "contentSnippet": "Authors: Alexander Gerstenberger , Kazuki Irie , Pavel Golik , Eugen Beck , Hermann Ney\n\nAbstract: Despite advances in neural language modeling, obtaining a good model on a large scale multi-domain dataset still remains a difficult task. We propose training methods for building neural language models for such a task, which are not only domain robust, but reasonable in model size and fast for evaluation. We combine knowledge distillation from pretrained domain expert language models with the noise contrastive estimation (NCE) loss. Knowledge distillation allows to train a single student model which is both compact and domain robust, while the use of NCE loss makes the model self-normalized, which enables fast evaluation. We conduct experiments on a large English multi-domain speech recognition dataset provided by AppTek. The resulting student model is of the size of one domain expert, while it gives similar perplexities as various teacher models on their expert domain; the model is self-normalized, allowing for 30% faster first pass decoding than the naive models which require the full soft- max computation, and finally it gives improvements of more than 8% relative in terms of word error rate over a large multidomain 4-gram count model trained on more than 10 B words.\n\nNotes: this https URL copyright IEEE 2020, with permission to publish on Arxiv",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.39947",
     "pdfUrl": "https://arxiv.org/pdf/2612.39947.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.39947v1 Announce Type: new Abstract: Despite advances in neural language modeling, obtaining a good model on a large scale multi-domain dataset still remains a difficult task. We propose training methods for building neural language models for such a task, which are not only domain robust, but reasonable in model size and fast for evaluation. We combine knowledge distillation from pretrained domain expert language models with the noise contrastive estimation (NCE) loss.\n\nKnowledge distillation allows to train a single student model which is both compact and domain robust, while the use of NCE loss makes the model self-normalized, which enables fast evaluation. We conduct experiments on a large English multi-domain speech recognition dataset provided by AppTek. The resulting student model is of the size of one domain expert, while it gives similar perplexities as various teacher models on their expert domain; the model is self-normalized, allowing for 30% faster first pass decoding than the naive models which require the full soft- max computation, and finally it gives improvements of more than 8% relative in terms of word error rate over a large multidomain 4-gram count model trained on more than 10 B words.",
-      "takeaways": [],
-      "impact": "Notable",
+      "tldr": "Researchers Alexander Gerstenberger, Kazuki Irie, Pavel Golik, Eugen Beck, and Hermann Ney have introduced a training methodology for neural language models designed to achieve domain robustness, compact sizing, and high-speed evaluation. By combining knowledge distillation from pretrained domain-expert models with noise contrastive estimation (NCE) loss, the authors developed a single student model capable of matching the performance of multiple teacher models across diverse domains. The research, published in 2020 and supported by AppTek, addresses the challenge of scaling neural language models for multi-domain speech recognition tasks.\n\nThe technical approach utilizes NCE loss to create a self-normalized model, which eliminates the need for full softmax computation during inference. This architecture results in a 30% increase in first-pass decoding speed compared to standard models. When tested on a large-scale English multi-domain speech recognition dataset, the student model achieved perplexity scores comparable to individual domain experts while maintaining a significantly smaller footprint. Furthermore, the model demonstrated an 8% relative improvement in word error rate (WER) compared to a baseline 4-gram count model trained on a corpus exceeding 10 billion words.",
+      "takeaways": [
+        "**Methodology:** Integration of knowledge distillation from domain-expert models with noise contrastive estimation (NCE) loss.",
+        "**Performance Metric:** Achieved an 8% relative improvement in word error rate (WER) over a 10B+ word 4-gram count model.",
+        "**Inference Efficiency:** Self-normalized architecture enables 30% faster first-pass decoding by bypassing full softmax computation.",
+        "**Model Footprint:** The final student model maintains the size of a single domain expert while retaining multi-domain robustness."
+      ],
+      "impact": "Medium",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -4821,6 +4862,37 @@
       "impact": "High",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "4c2e7f71a6fa497f",
+    "canonicalUrl": "https://arxiv.org/abs/2507.14503",
+    "title": "Knowledge Distillation as Conditional Generation",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-25T19:54:52.725Z",
+    "contentHash": "a498d20c11ce00c7",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Jiequan Cui, Beier Zhu, Qingshan Xu, Pengguang Chen",
+    "contentSnippet": "Authors: Jiequan Cui , Beier Zhu , Qingshan Xu , Pengguang Chen , Bei Yu , Hanwang Zhang , Richang Hong\n\nAbstract: Knowledge distillation (KD) typically transfers knowledge by matching paired teacher and student representations or predictions, overlooking potential variations in the predictability of teacher knowledge from student representations. In this paper, we reformulate KD as a conditional generative problem and propose Conditional Generation for Knowledge Distillation (CondKD), which models the conditional distribution of teacher representations given student representations, providing a flexible framework for capturing conditional uncertainty in knowledge transfer. However, directly applying conditional generation to KD faces two challenges: the curse of high-dimensional optimization and the lack of semantic supervision from labels. To address these issues, we introduce a Split Tokenization (SplitTok) strategy, achieving stable and effective unsupervised KD. Additionally, we develop the Distribution Contraction technique to integrate label supervision into the conditional reconstruction process. Our theoretical analysis shows that Distribution Contraction provides a stable gradient surrogate for multi-task learning, enabling efficient supervised training without explicit classification loss on multi-step sampling image representations. With such a simplified and unified objective, our training eliminates heavy hyperparameter tuning and effectively scales to strong training schedules. Experiments demonstrate that CondKD improves over the KL baseline by 16.29\\% under unsupervised KD on CC3M. With label supervision, our method achieves 82.36\\% top-1 accuracy with ResNet-50 on ImageNet in 600 epochs without extra data, establishing a new state-of-the-art. Code is available at \\url{ this https URL }.\n\nNotes: ICLR 2027",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2507.14503",
+    "pdfUrl": "https://arxiv.org/pdf/2507.14503",
+    "summary": {
+      "tldr": "Researchers Jiequan Cui, Beier Zhu, Qingshan Xu, Pengguang Chen, Bei Yu, Hanwang Zhang, and Richang Hong introduced Conditional Generation for Knowledge Distillation (CondKD), a framework that reformulates knowledge distillation (KD) as a conditional generative problem. By modeling the conditional distribution of teacher representations given student representations, the method addresses limitations in traditional KD, which often relies on rigid matching of paired representations. The authors propose two primary technical innovations: Split Tokenization (SplitTok) to mitigate high-dimensional optimization challenges and Distribution Contraction to integrate label supervision into the conditional reconstruction process.\n\nCondKD demonstrates significant performance gains over standard Kullback-Leibler (KL) divergence baselines. In unsupervised KD experiments on the CC3M dataset, the method achieved a 16.29% improvement. When applied to supervised learning on ImageNet using a ResNet-50 architecture, CondKD reached 82.36% top-1 accuracy over a 600-epoch schedule without the use of additional data. The theoretical framework for Distribution Contraction serves as a stable gradient surrogate for multi-task learning, allowing for efficient training without requiring explicit classification loss on multi-step sampling image representations, thereby reducing the need for extensive hyperparameter tuning.",
+      "takeaways": [
+        "**Core Methodology:** CondKD models the conditional distribution of teacher representations given student representations to capture conditional uncertainty in knowledge transfer.",
+        "**Technical Innovations:** The framework utilizes Split Tokenization (SplitTok) for unsupervised stability and Distribution Contraction to incorporate label supervision into the reconstruction objective.",
+        "**Unsupervised Performance:** CondKD outperformed the KL baseline by 16.29% on the CC3M dataset.",
+        "**Supervised Benchmark:** The method achieved 82.36% top-1 accuracy on ImageNet using a ResNet-50 model over 600 epochs.",
+        "**Training Efficiency:** The unified objective eliminates the need for heavy hyperparameter tuning and scales effectively to strong training schedules."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -11219,63 +11291,6 @@
       ],
       "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "144dd7f5923605ad",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31560",
-    "title": "COFAT: Correlation-Aware Query Design for Controllable Generation",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "2a96b593d81183d5",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Mohammed Kamran, Maria Bernathova, Raoul Varga, Zsuzsanna Bago-Horvath, Yen Y. Tan, Georg Langs, Philipp Seeb\\\"ock",
-    "contentSnippet": "arXiv:2612.31560v1 Announce Type: new Abstract: Conditional generative models should not only produce realistic samples but also reliably follow the requests they are given. Evaluating this requires checking four things: whether the requested attribute combination is feasible, whether the generated sample is obedient to it, and whether it remains realistic and novel. Existing controllability evaluations score obedience, realism or novelty largely in isolation, and take feasibility for granted. The dominant query design, One-Factor-At-a-Time with non-swept attributes fixed at their marginal means (OFAT-$\\mu$), ignores dependence between attributes. On correlated attribute spaces it therefore issues requests that rarely or never occur in the data. Generators may then ignore the requested change, undermining the purpose of conditional generation. We introduce a closed-form measure of query atypicality and COFAT, a family of correlation-aware query designs that set non-swept attributes from their conditional rather than marginal distribution, within a framework that scores feasibility, obedience, realism and novelty jointly. For a synthetic generator that is perfectly obedient on feasible requests, switching from OFAT-$\\mu$ to COFAT raises measured obedience from 0.15 to 0.99: the query, not the generator, can be the bottleneck. Across three tasks (lesion inpainting, lesion insertion, molecule generation) and against seven baseline designs, COFAT raises obedience (e.g., 0.19 to 0.61 for lesion intensity) and molecule validity (0% to 59%), reduces copying of training samples, and keeps realism comparable. As the target range of the swept attribute is unchanged, these gains come from removing atypical combinations, not from easing the target. The gap between OFAT-$\\mu$ and COFAT grows with the correlation between attributes and disappears for independent ones, so it stems from the query, not the model.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31560",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31560.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31560v1 Announce Type: new Abstract: Conditional generative models should not only produce realistic samples but also reliably follow the requests they are given. Evaluating this requires checking four things: whether the requested attribute combination is feasible, whether the generated sample is obedient to it, and whether it remains realistic and novel. Existing controllability evaluations score obedience, realism or novelty largely in isolation, and take feasibility for granted.\n\nThe dominant query design, One-Factor-At-a-Time with non-swept attributes fixed at their marginal means (OFAT-$\\mu$), ignores dependence between attributes. On correlated attribute spaces it therefore issues requests that rarely or never occur in the data. Generators may then ignore the requested change, undermining the purpose of conditional generation.",
-      "takeaways": [
-        "We introduce a closed-form measure of query atypicality and COFAT, a family of correlation-aware query designs that set non-swept attributes from their conditional rather than marginal distribution, within a framework that scores feasibility, obedience, realism and novelty jointly.",
-        "For a synthetic generator that is perfectly obedient on feasible requests, switching from OFAT-$\\mu$ to COFAT raises measured obedience from 0.15 to 0.99: the query, not the generator, can be the bottleneck.",
-        "Across three tasks (lesion inpainting, lesion insertion, molecule generation) and against seven baseline designs, COFAT raises obedience (e.g., 0.19 to 0.61 for lesion intensity) and molecule validity (0% to 59%), reduces copying of training samples, and keeps realism comparable.",
-        "As the target range of the swept attribute is unchanged, these gains come from removing atypical combinations, not from easing the target."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "1d844b07c2649b88",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31563",
-    "title": "A Frequentist Analysis of Convergence and Regret in Local Bayesian Optimization",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "10788331ff979267",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Alexander von Rohr, Claire Vernade, Christian Fiedler",
-    "contentSnippet": "arXiv:2612.31563v1 Announce Type: new Abstract: Local Bayesian optimization aims to improve an existing design with few noisy function evaluations. Gradient-information Bayesian optimization (GIBO) uses Bayesian experimental design to estimate the gradient at each of its iterates. Larger batches can improve gradient accuracy but leave fewer descent steps within a fixed budget. We develop a frequentist analysis of this tradeoff for a fixed objective in a reproducing kernel Hilbert space under conditionally sub-Gaussian observation noise. We establish time-uniform confidence bounds for Gaussian process gradient estimates and derive sharper kernel-specific bounds on posterior gradient uncertainty. These yield high-probability guarantees for convergence to stationarity. Under local gradient dominance, we derive bounds on last-iterate local simple regret and introduce cumulative recommendation regret. After $T$ function evaluations, both last-iterate and average recommendation regret are $\\widetilde{\\mathcal O}(T^{-1/2})$ for sufficiently smooth Mat\\'ern kernels. For the squared-exponential kernel in fixed dimension, both are $\\widetilde{\\mathcal O}(T^{-1})$.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31563",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31563.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31563v1 Announce Type: new Abstract: Local Bayesian optimization aims to improve an existing design with few noisy function evaluations. Gradient-information Bayesian optimization (GIBO) uses Bayesian experimental design to estimate the gradient at each of its iterates. Larger batches can improve gradient accuracy but leave fewer descent steps within a fixed budget.\n\nWe develop a frequentist analysis of this tradeoff for a fixed objective in a reproducing kernel Hilbert space under conditionally sub-Gaussian observation noise. We establish time-uniform confidence bounds for Gaussian process gradient estimates and derive sharper kernel-specific bounds on posterior gradient uncertainty. These yield high-probability guarantees for convergence to stationarity.",
-      "takeaways": [
-        "Under local gradient dominance, we derive bounds on last-iterate local simple regret and introduce cumulative recommendation regret.",
-        "After $T$ function evaluations, both last-iterate and average recommendation regret are $\\widetilde{\\mathcal O}(T^{-1/2})$ for sufficiently smooth Mat\\'ern kernels.",
-        "For the squared-exponential kernel in fixed dimension, both are $\\widetilde{\\mathcal O}(T^{-1})$."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
   }
