@@ -1,5 +1,62 @@
 [
   {
+    "id": "970c01381978cd51",
+    "canonicalUrl": "https://spectrum.ieee.org/analog-ai-chips",
+    "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+    "publishedAt": "2026-12-26T15:00:02.000Z",
+    "fetchedAt": "2026-12-26T16:37:57.229Z",
+    "contentHash": "d4b062a263713554",
+    "sourceId": "ieee-spectrum-ai",
+    "sourceName": "IEEE Spectrum AI",
+    "author": "Rahul Rao",
+    "contentSnippet": "In 2027, chipmaker Mythic AI will launch Vanguard , a data-processing device designed for the hefty workloads of large language models. AI accelerators and related hardware abound these days, but Vanguard’s product isn’t like most others in one crucial regard: It does analog computation. Analog AI is not a new idea. It operates right on the computer memory, eliminating the time- and energy-consuming wait for data to move between memory and logic chips. Researchers have explored it for edge devices like wearables and autonomous vehicles , where fast, low-power inference is of the essence. Low accuracy has kept analog from handling heavy-duty LLMs. Yet chip designers like Mythic, EnCharge AI , and others are now exploring analog for tasks that formerly belonged to GPUs because data centers’ endless hunger for power makes low-power analog look temptingly attractive by comparison. If they are right, analog could run LLMs with a fraction of the power of today’s data-center systems. “The industry is at a point right now where power efficiency across the board is the binding constraint,” says Naveen Verma , EnCharge’s CEO and an electrical engineer at Princeton University. Analog Confronts the von Neumann Bottleneck Data centers are notorious gluttons for power, owing in part to a fundamental design principle. For decades, chipmakers zoned logic and memory into different neighborhoods within a computer, using data buses to shuttle information between the two. WHAT ANALOGIZATION DOES FOR COMPUTING Traditional GPUs lose energy and time moving data between memory and processors. If analog chips can keep the noise down, they could move calculations to the memory, saving energy and time. WHAT ANALOGIZATION DOES FOR COMPUTING Traditional GPUs lose energy and time moving data between memory and processors. If analog chips can keep the noise down, they could move calculations to the memory, saving energy and time. GPU or other AI accelerator Traditional GPUs have to move data between memory and processor at a high energy cost and with limited bandwidth. Early current-based analog AI chip Analog approaches perform calculations using current in the memory, saving energy. But errors accumulate, limiting the size of computation. New analog AI chip Newer analog approaches limit errors, allowing for large computations while still saving energy. Alas, modern AI has outgrown its h",
+    "imageUrl": "https://spectrum.ieee.org/media-library/abstract-colored-waves-and-translucent-rectangles-on-a-dark-textured-background.png?id=68935925&width=980",
+    "category": "Robotics & Hardware",
+    "lab": "NVIDIA",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Chipmaker Mythic AI is scheduled to launch 'Vanguard' in 2027, an analog data-processing device specifically engineered to handle the high-compute demands of large language models (LLMs). Unlike traditional GPU architectures that rely on digital logic, Vanguard utilizes analog computation to perform calculations directly within memory. This approach aims to bypass the 'von Neumann bottleneck,' where energy and time are lost shuttling data between separate memory and logic units, a process that currently accounts for significant power consumption in modern data centers.\n\nWhile analog AI has historically been relegated to low-power edge applications like wearables and autonomous vehicles due to accuracy limitations, companies including Mythic AI and EnCharge AI are now targeting data-center-scale workloads. By performing calculations using current within the memory itself, these chips seek to achieve a fraction of the power consumption of current GPU-based accelerators. Naveen Verma, CEO of EnCharge AI and Princeton electrical engineer, identifies power efficiency as the primary binding constraint for the current AI industry, positioning analog hardware as a potential solution to the escalating energy demands of large-scale model inference.",
+      "takeaways": [
+        "**Product Launch:** Mythic AI plans to release the Vanguard analog AI accelerator in 2027.",
+        "**Core Mechanism:** Analog AI chips perform computations directly within memory using current, eliminating the energy-intensive data movement between memory and logic units.",
+        "**Industry Context:** EnCharge AI and Mythic AI are shifting the focus of analog computing from edge devices to high-power data center LLM workloads.",
+        "**Technical Challenge:** Historical adoption of analog AI has been hindered by low accuracy and error accumulation, which newer designs aim to mitigate to support large-scale computations."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "f0f576325e8ad5c3",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/26/top-20-ai-technologies-of-2026/",
+    "title": "From Decision Models to World Models: Top 20 AI Technologies of 2026",
+    "publishedAt": "2026-12-26T11:16:24.000Z",
+    "fetchedAt": "2026-12-26T16:37:59.147Z",
+    "contentHash": "5dfed4d8eb8c0e24",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "In 2025, the big question was which AI model to use. In 2026, the question changed. Which parts do you need around, under and instead of that model? The numbers show the shift. On GitHub, agents now start more than 40% of pull requests , up from 17% in March. On OpenRouter, open-weight models handle 78% of tokens . In November, a proof of the Riemann Hypothesis was certified by the Lean community . Its author says he found it working with Claude . This guide covers 20 AI technologies behind that change. For each one, you get how it works, the best models and tools, and where it breaks. Key Takeaways Specialized models are replacing general-purpose LLMs for routing, tables, robots and proofs. The harness can move agent scores as much as the model does. Open weights win on volume, while closed models keep most of the spend. Skills, memory and multi-agent setups help, but none of them is a free win. Verification is the new bottleneck: code review, patches and proofs all show it. The 20 technologies at a glance # Technology In 1 line Start with 1 Decision models Probabilities instead of text Bison-1 or Gemini Decision 2 2 Agent harnesses The system around the model Codex CLI, Claude Code or OpenCode 3 Agentic coding Agents draft, people review Any top Terminal-Bench 4.1 agent 4 Open-weight MoE models Giant models, small active part DeepSeek V4.1 Flash 5 World models Simulate what happens next Cosmos 3 or PAN 2 6 World-action models Robots that predict, then move FLUX 3 Action 7 Computer-use agents Click and type like a person Holo4 35B-A3B 8 Full-duplex voice models Listen and talk together Gemini Live Duplex 1 9 Agent skills Reusable know-how in a folder 1 short, tested SKILL.md 10 Agent memory Lessons kept between jobs A text file, then Mem0 or Graphiti 11 Multi-agent systems Many agents, 1 goal LangGraph or Agensh 12 Recursive language models Models that query their own input The rlms library 13 Looped transformers Reuse layers to think longer Inkling 2 Mini 14 Diffusion LLMs Refine text in parallel ZAYA1.5-8B-Diffusion 15 Speculative decoding Guess, then verify EAGLE 3.1 in vLLM 16 Disaggregated inference Split reading from writing llm-d or Dynamo 17 AI for formal math Proofs a machine can check Lean 4 with Aristotle 18 AI vulnerability discovery Find, prove and patch flaws Google Mantis 19 Tabular foundation models Predict on tables, no training Kumo Tabula",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "The 2026 AI landscape has shifted from general-purpose LLM selection to the integration of specialized architectural components, with agents now initiating over 40% of GitHub pull requests, up from 17% in March 2025. Open-weight models currently account for 78% of token volume on OpenRouter, though closed-source models retain the majority of total industry spend. A significant milestone in formal verification occurred in November, when the Lean community certified a proof of the Riemann Hypothesis, a process the author attributed to collaboration with Claude.\n\nThe industry is moving toward specialized architectures including decision models (e.g., Bison-1), world models (e.g., Cosmos 3, PAN 2), and agentic coding frameworks that utilize Terminal-Bench metrics. Technical focus has expanded to include recursive language models, looped transformers like Inkling 2 Mini, and diffusion-based LLMs such as ZAYA1.5-8B-Diffusion. Verification has emerged as the primary bottleneck, driving adoption of formal math tools like Lean 4 with Aristotle and automated vulnerability discovery systems like Google Mantis.",
+      "takeaways": [
+        "**Agentic Adoption:** Agents now initiate over 40% of GitHub pull requests, representing a significant increase from 17% in March 2025.",
+        "**Market Distribution:** Open-weight models dominate token volume at 78% on OpenRouter, while closed-source models continue to capture the majority of financial expenditure.",
+        "**Formal Verification:** The Lean community successfully certified a proof of the Riemann Hypothesis, highlighting the growing role of AI in formal mathematical verification.",
+        "**Specialized Architectures:** The industry is pivoting toward specific technologies including world-action models (FLUX 3 Action), computer-use agents (Holo4 35B-A3B), and disaggregated inference systems (llm-d, Dynamo)."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "421042f0916d81e4",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
     "title": "Quoting Sholto Douglas, Anthropic",
@@ -138,6 +195,35 @@
       ],
       "impact": "Notable",
       "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "64ff10c9281d930c",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
+    "title": "datasette-sparklines 0.1",
+    "publishedAt": "2026-12-25T08:57:27.000Z",
+    "fetchedAt": "2026-12-26T16:37:59.148Z",
+    "contentHash": "92a834638de8e899",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "25th December 2026 Release datasette-sparklines 0.1 — Turn JSON arrays of numbers into little charts The plugin I built while recording this video .\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a beat by Simon Willison, posted on 25th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "imageUrl": "https://static.simonwillison.net/static/2026/datasette-sparklines.webp",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison has released datasette-sparklines version 0.1, a new plugin for the Datasette ecosystem designed to visualize JSON arrays of numerical data as inline sparkline charts. The tool was developed during the production of a companion video tutorial and is intended to provide lightweight, visual data representation directly within Datasette interfaces.\n\nThe release is part of a broader series of recent technical updates from Willison, which include explorations of Anthropic's Claude 5.6 Sonnet and Opus models, the video and 3D modeling capabilities of GPT-6.3 Astra, and the integration of SQLite databases with the AT Protocol via dbshare.town. The plugin is currently available for users looking to enhance their data exploration workflows within the Datasette framework.",
+      "takeaways": [
+        "**Plugin Name:** datasette-sparklines version 0.1",
+        "**Core Functionality:** Converts JSON arrays of numbers into inline sparkline charts within Datasette.",
+        "**Development Context:** Created by Simon Willison during the recording of a video tutorial.",
+        "**Release Date:** December 25, 2026"
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
@@ -11214,91 +11300,6 @@
       ],
       "impact": "Notable",
       "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "36cd2cae3bd2a128",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31495",
-    "title": "Scientifically Informed Generative AI (SIG-AI): Embedding Latent Physics in an Autoencoder for Allen-Cahn Phase Fields",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "9ecacefda86e7388",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Emil Hovad",
-    "contentSnippet": "arXiv:2612.31495v1 Announce Type: new Abstract: Generative AI models such as flow-matching generators produce plausible outputs that transform noise into data, but when used to model physical systems they typically do not enforce physical constraints. Physics-constrained generation is particularly valuable when real experimental data can be modelled by governing equations. This work investigates where physics should be placed within a flow-matching generator. Two placements are natural: explicit, a PDE residual on the generated sample; and implicit, physics inside the network's latent space, executed alongside the simulation-free flow-matching loss. The explicit (PINN-style) route requires integrating the full flow-ODE at every training step, incompatible with simulation-free training; the implicit route is adopted. Three implicit designs are proposed. Reparameterisation: a consistency loss on the predicted field, no in-network solver. Simulated latent: a frozen Stability-Aware Frozen-Euler (SAFE) solver runs in the forward pass, advancing a predicted initial condition into a physics-consistent field fused late with the top-decoder feature map. Learned latent: no solver; the network learns the physical field in its latent space. The consistency loss advances a trajectory's own initial condition under SAFE and compares against its later states; no clean-field target is required. Five physics configurations are trained, crossed with two output parameterisations: 10 models, 20 seeds each. Relative to the velocity baseline, the full-stack model (in-network solver + consistency loss + IC anchor) reduces mean generation-N1 error by 91% with 10.8% higher held-out flow-matching loss and ~9% greater inference time; the loss-only model achieves 85%.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31495",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31495.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31495v1 Announce Type: new Abstract: Generative AI models such as flow-matching generators produce plausible outputs that transform noise into data, but when used to model physical systems they typically do not enforce physical constraints. Physics-constrained generation is particularly valuable when real experimental data can be modelled by governing equations. This work investigates where physics should be placed within a flow-matching generator.\n\nTwo placements are natural: explicit, a PDE residual on the generated sample; and implicit, physics inside the network's latent space, executed alongside the simulation-free flow-matching loss. The explicit (PINN-style) route requires integrating the full flow-ODE at every training step, incompatible with simulation-free training; the implicit route is adopted. Three implicit designs are proposed.",
-      "takeaways": [
-        "Reparameterisation: a consistency loss on the predicted field, no in-network solver.",
-        "Simulated latent: a frozen Stability-Aware Frozen-Euler (SAFE) solver runs in the forward pass, advancing a predicted initial condition into a physics-consistent field fused late with the top-decoder feature map.",
-        "Learned latent: no solver; the network learns the physical field in its latent space.",
-        "The consistency loss advances a trajectory's own initial condition under SAFE and compares against its later states; no clean-field target is required."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "fd58ebfc346dac12",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31531",
-    "title": "What goals are ahead? Kerl: Kernel Mean Embedding to scale RL",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "960ca8e2ee520389",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Franki Nguimatsia Tiofack, Theotime Le Hellard, Fabian Schramm, Justin Carpentier",
-    "contentSnippet": "arXiv:2612.31531v1 Announce Type: new Abstract: Goal-conditioned reinforcement learning commonly uses hindsight relabeling to connect state-action pairs in a replay buffer with goals reached later in the same trajectory. By mixing experience from different commanded goals, this implicitly samples from a distribution over goals that is rarely made explicit. We formalize it as the posterior-averaged goal occupancy measure and introduce Kerl, an actor-critic method grounded in its kernel mean embedding. Kerl approximates this embedding in finite dimensions by regressing the critic onto random Fourier features of the relabeled goals. These approximations converge uniformly to their true counterparts and preserve the ranking of actions with high probability. Being explicit, the Kerl embedding can be decoded into the goals the critic expects to follow a single state-action pair, showing that deeper networks encode goals farther ahead, along the structure of the environment. This longer-range foresight yields up to $100\\times$ gains over shallow Kerl and unlocks new behaviors in deeper Kerl agents. Kerl outperforms scaled baselines on 7 of the 10 hardest JaxGCRL tasks and, unlike all baselines, successfully navigates humanoid-hardest-maze, where it keeps scaling with compute. Code at https://github.com/Simple-Robotics/kerl",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31531",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31531.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31531v1 Announce Type: new Abstract: Goal-conditioned reinforcement learning commonly uses hindsight relabeling to connect state-action pairs in a replay buffer with goals reached later in the same trajectory. By mixing experience from different commanded goals, this implicitly samples from a distribution over goals that is rarely made explicit. We formalize it as the posterior-averaged goal occupancy measure and introduce Kerl, an actor-critic method grounded in its kernel mean embedding.\n\nKerl approximates this embedding in finite dimensions by regressing the critic onto random Fourier features of the relabeled goals. These approximations converge uniformly to their true counterparts and preserve the ranking of actions with high probability. Being explicit, the Kerl embedding can be decoded into the goals the critic expects to follow a single state-action pair, showing that deeper networks encode goals farther ahead, along the structure of the environment.",
-      "takeaways": [
-        "This longer-range foresight yields up to $100\\times$ gains over shallow Kerl and unlocks new behaviors in deeper Kerl agents.",
-        "Kerl outperforms scaled baselines on 7 of the 10 hardest JaxGCRL tasks and, unlike all baselines, successfully navigates humanoid-hardest-maze, where it keeps scaling with compute.",
-        "Code at https://github.com/Simple-Robotics/kerl."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "d5bed50c8a07982c",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31542",
-    "title": "MESCO: Learning to Solve Large-Scale TSP with Self-Supervision via MCTS Ensembles",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "ce7a4a33cc23568f",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Jacob Buckelew, Jose Paolo Talusan, Abhishek Dubey, Aron Laszka",
-    "contentSnippet": "arXiv:2612.31542v1 Announce Type: new Abstract: Many neural methods for solving the Traveling Salesman Problem (TSP) follow the heatmap-guided Monte Carlo Tree Search (MCTS) paradigm, in which a neural network assigns a probability to each edge and MCTS uses those probabilities to guide an improvement search. The strongest of such methods train on solved TSP instances, but at scale, this supervision becomes a bottleneck: exact solvers are intractable beyond a few thousand nodes, and even heuristic solutions cost nearly an hour of CPU time per instance at 10,000 nodes. This cost of supervision, rather than model capacity, appears to be the limit, as a recent study found that at 10,000 nodes, a simple heuristic heatmap beats every neural method, including supervised methods. To address the challenge of scale, we introduce MESCO, which derives supervision from an ensemble of short MCTS rollouts run during training. Each rollout follows the model's current heatmap, samples its own search configuration, and runs for a fixed budget instead of a solve time dictated by the instance. Aggregating the edges selected by the rollouts, weighted by the quality of the solutions they produce, yields a heatmap target that is more informative than any individual rollout's tour, and improves as the model does. To our knowledge, MESCO is the first neural heatmap method whose training targets come from MCTS, the search used at test time, run inside the training loop. MESCO attains the best reported optimality gaps on TSP problems with 1,000 and 10,000 nodes, 0.51% and 1.10%, and is competitive with supervised methods at 500 nodes with a gap of 0.22%. It transfers zero-shot to non-uniform instances, and at 10,000 nodes its supervision costs 3.4x less per training instance than solver labels.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31542",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31542.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31542v1 Announce Type: new Abstract: Many neural methods for solving the Traveling Salesman Problem (TSP) follow the heatmap-guided Monte Carlo Tree Search (MCTS) paradigm, in which a neural network assigns a probability to each edge and MCTS uses those probabilities to guide an improvement search. The strongest of such methods train on solved TSP instances, but at scale, this supervision becomes a bottleneck: exact solvers are intractable beyond a few thousand nodes, and even heuristic solutions cost nearly an hour of CPU time per instance at 10,000 nodes. This cost of supervision, rather than model capacity, appears to be the limit, as a recent study found that at 10,000 nodes, a simple heuristic heatmap beats every neural method, including supervised methods.\n\nTo address the challenge of scale, we introduce MESCO, which derives supervision from an ensemble of short MCTS rollouts run during training. Each rollout follows the model's current heatmap, samples its own search configuration, and runs for a fixed budget instead of a solve time dictated by the instance. Aggregating the edges selected by the rollouts, weighted by the quality of the solutions they produce, yields a heatmap target that is more informative than any individual rollout's tour, and improves as the model does.",
-      "takeaways": [
-        "To our knowledge, MESCO is the first neural heatmap method whose training targets come from MCTS, the search used at test time, run inside the training loop.",
-        "MESCO attains the best reported optimality gaps on TSP problems with 1,000 and 10,000 nodes, 0.51% and 1.10%, and is competitive with supervised methods at 500 nodes with a gap of 0.22%.",
-        "It transfers zero-shot to non-uniform instances, and at 10,000 nodes its supervision costs 3.4x less per training instance than solver labels."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   }
