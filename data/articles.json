@@ -1,5 +1,93 @@
 [
   {
+    "id": "5abeaab08293e404",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/",
+    "title": "Meet Superintelligence 1: A 72.9M Reasoning Model",
+    "publishedAt": "2026-12-27T10:47:20.000Z",
+    "fetchedAt": "2026-12-27T11:51:42.960Z",
+    "contentHash": "3c42a9ac1a2f5a84",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Michal Sutter",
+    "contentSnippet": "CyberTofue (a developer on GitHub page) has released Superintelligence 1 , a 72.9M-parameter reasoning model with open weights. It was pretrained on 20B tokens and carries an Apache-2.0 license . The name is far bigger than the model. For developers, the value is a full small-model training recipe that is open to inspect. Version 1.1.0 reports 18.95% on GSM8K , up from 17.51% in v1.0.0. All scores are self-reported. TL;DR Size: 72.9M parameters (dense), 2,048-token context. Runs on: No official hardware requirement. GGUF files span 50.8 MB (Q4_K_M) to 146.6 MB (F16). The author suggests Q4_K_M for edge and mobile. Performance: Strong on GSM8K for its size, close to guessing on several commonsense tests. Best score: 79.40% on SciQ, where the prompt includes a supporting passage. Worst score: 4.00% on MATH-500, or 20 of 500 problems. Best thing: Training code, weights and raw results are public. Worst thing: No independent replication found, and no published command for the GSM8K run. What is Superintelligence 1? Superintelligence 1 is a 72.9M-parameter, text-only language model from CyberTofue that writes reasoning steps before answering. Weights sit on Hugging Face under the plasmova account . Version 1.0.0 shipped on December 25, 2026, and v1.1.0 followed on December 26. A system prompt sets 1 of 4 reasoning effort levels: none, low, medium or high. How does the architecture work? It is a deep, thin decoder: 20 layers with a model width of 512 . Key design choices from the README : Attention: 8 query heads share 2 key/value heads. Every 4th layer is global, and the rest use a 1,024-token window. Residuals: Block Attention Residuals span 5 depth blocks. Learned attention over depth replaces fixed residual addition. Optimizer: A Muon variant called NorMuon runs alongside AdamW. How was it trained on 20B tokens? The 20B figure covers pretraining only. 4 post-training stages follow: supervised fine-tuning, reinforcement learning (RL), a chat polish and a 2nd RL round. The fine-tuning mix gives GSM8K training data a 15% weight and SciQ training data 8%. The 1st RL round draws 80% of its prompts from GSM8K. So the headline benchmarks closely match the training targets. <iframe id=\"mtp-si1-frame\" title=\"Superintelligence 1 interactive explainer\" style=\"width:100%;height:600px;border:0;display:block;background:transparent;\" srcdoc=\"<!DOCTYPE html><html lang=\"en\"><h",
+    "imageUrl": "https://www.youtube.com/embed/b4HmgSu-SDM",
+    "category": "Robotics & Hardware",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Developer CyberTofue has released Superintelligence 1, a 72.9M-parameter, text-only reasoning model available under an Apache-2.0 license. The model, hosted on Hugging Face under the 'plasmova' account, was pretrained on 20 billion tokens and underwent four distinct post-training stages: supervised fine-tuning, two rounds of reinforcement learning, and a chat polish. Version 1.1.0, released on December 26, 2026, features a 2,048-token context window and utilizes a system prompt to toggle reasoning effort across four levels: none, low, medium, and high.\n\nThe architecture employs a deep, thin decoder design with 20 layers and a model width of 512. Technical specifications include 8 query heads sharing 2 key/value heads, with a hybrid attention mechanism where every 4th layer is global and others utilize a 1,024-token window. The model incorporates Block Attention Residuals spanning 5 depth blocks and uses a custom optimizer variant called NorMuon alongside AdamW. GGUF file sizes range from 50.8 MB for the Q4_K_M quantization to 146.6 MB for the F16 version.\n\nPerformance metrics are self-reported, with the model achieving 18.95% on GSM8K and 79.40% on SciQ, though it struggles on more complex benchmarks like MATH-500, where it scored 4.00%. The training data mix heavily favors the benchmark targets, with GSM8K data comprising 15% of the fine-tuning set and 80% of the first reinforcement learning round. While the model lacks independent replication and published command logs for its benchmark runs, the project provides full access to training code, weights, and raw results for inspection.",
+      "takeaways": [
+        "**Architecture Specs:** 72.9M parameters, 20 layers, 512 model width, and a 2,048-token context window.",
+        "**Benchmark Performance:** 18.95% on GSM8K (v1.1.0), 79.40% on SciQ, and 4.00% on MATH-500.",
+        "**Training Methodology:** Pretrained on 20B tokens with a post-training pipeline including supervised fine-tuning, two RL rounds, and chat polish.",
+        "**Quantization Options:** GGUF files range from 50.8 MB (Q4_K_M) to 146.6 MB (F16).",
+        "**Design Innovations:** Uses NorMuon optimizer, Block Attention Residuals, and a hybrid attention mechanism with shared key/value heads."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a60187ae4afbd69a",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/26/best-ai-code-review-tools/",
+    "title": "Best AI Code Review Tools in 2026: Cubic, Copilot, CodeRabbit, Qodo and more",
+    "publishedAt": "2026-12-27T06:28:19.000Z",
+    "fetchedAt": "2026-12-27T11:51:42.960Z",
+    "contentHash": "bc60b8037386dc44",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Choosing an AI code review tool is hard because most vendors publish a benchmark that they win. So we set vendor scores aside and ranked 9 tools on the same 2 independent tests. Cubic comes first, followed by GitHub Copilot and CodeRabbit. Below you will find the full ranking, then the strengths, price and limits of each tool. Key Takeaways Cubic is #1 overall, and the only tool in the top 3 of both tests. GitHub Copilot is #2, and the easiest pick if you already pay for it. CodeRabbit is #3: it leads the live test but is noisy on the fixed one. Greptile and Bugbot suit teams that want fewer, more accurate comments. Kody is the best open source and self-hosted option. The 9 best AI code review tools in 2026, ranked Every tool here was scored on the same 2 tests from Martian’s Code Review Bench . The average of its 2 positions sets the rank. Lower is better. Rank Tool Best for Live test position Fixed test position Average position Entry price 1 Cubic Best all-round results 3 2 2.5 $40 per developer/month 2 GitHub Copilot code review Teams already on Copilot 4 5 4.5 About $1.50 per Balanced review 3 CodeRabbit Thorough review on any Git host 1 11 6.0 $1 per 25 files 4 Qodo Finding known bugs 10 4 7.0 $30/month, about 19 reviews 5 Greptile Low-noise comments 6 10 8.0 $1 per Base review 6 Cursor Bugbot Precision plus autofix 5 13 9.0 $1.00 to $1.50 per review 7 Kody (Kodus) Open source and self-hosting 2 16 9.0 Free with your own API key 8 Claude Code Review Claude Team and Enterprise users 7 14 10.5 Token-based, no flat price 9 Macroscope Few false alarms on a budget 11 12 11.5 About $0.76 per review Positions come from the full boards, which include tools we did not rank. Scores and prices were checked on December 26, 2026. How we ranked them We did not run our own test. We used 2 independent ones that measure different things: Live test: real open source pull requests (PRs) from the last month. It checks whether developers acted on each comment. Fixed test: 50 PRs with known bugs , dated September 8, 2026. It checks how many of those bugs a tool finds. A good tool should do well on both. 4 rules shaped the list: Same tests for everyone. A tool needs a score on both, which excludes Augment and OpenAI Codex. Vendor benchmarks do not count. They never affect a rank. Ties go to the larger sample. That puts Bugbot ahead of Kody. Dedicated, available products only",
+    "category": "Open Source & Research",
+    "lab": "SpaceX & xAI",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "A comparative analysis of nine AI code review tools for 2026, evaluated using the Martian Code Review Bench, identifies Cubic as the top-performing solution with an average rank of 2.5. The evaluation methodology utilized two independent metrics: a 'Live test' assessing developer action rates on real open-source pull requests, and a 'Fixed test' measuring bug detection accuracy across 50 pull requests with known vulnerabilities. GitHub Copilot secured the second position (4.5 average), while CodeRabbit ranked third (6.0 average), noted for its performance in live environments despite higher noise levels in fixed testing.\n\nThe rankings highlight distinct use cases: Qodo is prioritized for bug identification, Greptile and Cursor's Bugbot are favored for precision and low-noise output, and Kody serves as the primary open-source, self-hosted alternative. Pricing models vary significantly across the cohort, ranging from flat monthly subscriptions—such as Cubic’s $40/developer/month and Qodo’s $30/month—to usage-based models like CodeRabbit ($1 per 25 files), Greptile ($1 per base review), and token-based pricing for Claude Code.",
+      "takeaways": [
+        "**Top Ranking:** Cubic holds the #1 spot as the only tool to rank in the top three across both the Live and Fixed test categories.",
+        "**Evaluation Methodology:** Rankings are based on the Martian Code Review Bench, which excludes vendor-provided benchmarks to ensure consistency across all nine tools.",
+        "**Pricing Diversity:** Tools utilize varied cost structures, including flat monthly fees (Cubic, Qodo), per-review charges (Bugbot, Macroscope), and usage-based file pricing (CodeRabbit).",
+        "**Self-Hosted Option:** Kody (Kodus) is identified as the leading open-source and self-hosted tool, available for free when using a user-provided API key.",
+        "**Performance Trade-offs:** CodeRabbit leads in the Live test category but ranks 11th in the Fixed test, illustrating a disparity between real-world developer engagement and static bug detection."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "f6b6cd154efe70a7",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/26/orion-optimization-solver-slai-autokernel/",
+    "title": "Meet Orion: A New Superhuman Optimization Software",
+    "publishedAt": "2026-12-27T05:43:54.000Z",
+    "fetchedAt": "2026-12-27T11:51:42.960Z",
+    "contentHash": "842c0a192192f9dd",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Michal Sutter",
+    "contentSnippet": "Shenzhen Loop Area Institute (SLAI) and AutoKernel have introduced Orion , a mathematical optimization solver that avoids LLMs. The Orion optimization solver targets linear, quadratic, discrete, continuous and nonlinear problems. Its research team states that it outperforms the best commercial software on 1,200 held-out problems. TL;DR Size: Parameters are not disclosed, and Orion is presented as solver software. The demo takes files up to 256 MB in 23 formats. Runs on: A hosted web demo. CPU, GPU and memory requirements are not disclosed. Performance: About 770 instances reach a 10% gap in 1 hour. The best baseline reaches about 740. Best: Linear problems at a 0.1% gap: about 158 solved, versus about 146 and 33. Worst: Quadratic problems at a 10% gap: about 356 versus 344. Orion trails from roughly 1,200 to 2,150 seconds. Best thing: Fast early progress on linear models. Worst thing: No paper, code, named baselines or hardware details found. All results are self-reported. Counts are our pixel readings of the team’s charts, which print no exact values. What is the Orion optimization solver? Orion is a mathematical optimization solver from SLAI and AutoKernel that finds the best answer under constraints. Typical uses are supply chain routing, power grid management, scheduling, airlines and network design. The research team claims such software matters to 0.5% of global GDP. How does Orion work? Orion is said to tolerate: reordered or renamed variables and constraints rescaling and reformulation extra constraints, extra variables and objective penalties noisy coefficients This matters because equivalent models can produce very different solve times in practice. How does Orion compare with commercial solvers? Orion finishes ahead on all 3 published charts after 3,600 seconds. The margin depends heavily on problem type. Held-out chart (1 hour) Gap threshold Orion Commercial 1 Commercial 2 Linear 0.1% ~158 ~146 ~33 Quadratic 10% ~356 ~344 ~203 Overall 10% ~770 ~740 ~446 Linear is the strongest result : At 300 seconds, Orion has about 121 instances within a 0.1% gap. The best baseline has about 66, and needs roughly 1,650 seconds to reach 120. Quadratic is close : The best baseline leads for roughly the first 2 minutes. It leads again from about 1,200 to 2,150 seconds, before Orion pulls ahead. <iframe id=\"mtp-orion-frame\" title=\"Orion optimization solver interact",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The Shenzhen Loop Area Institute (SLAI) and AutoKernel have unveiled Orion, a mathematical optimization solver designed to address linear, quadratic, discrete, continuous, and nonlinear problems without the use of Large Language Models. The software is positioned for high-stakes industrial applications such as supply chain routing, power grid management, and airline scheduling, which the developers estimate impact 0.5% of global GDP. Orion is currently available via a hosted web demo that accepts input files up to 256 MB across 23 different formats.\n\nPerformance claims are based on self-reported data from 1,200 held-out problem instances. In a one-hour benchmark, Orion reportedly solved 770 instances to a 10% gap, compared to 740 for the leading commercial baseline and 446 for the second commercial baseline. Orion shows particular strength in linear problems, reaching a 0.1% gap on 158 instances versus 146 for the top competitor. While Orion outperforms commercial alternatives in total solved instances after 3,600 seconds, it exhibits a performance lag in quadratic problem solving between the 1,200 and 2,150-second marks.\n\nTechnical transparency remains limited, as the research team has not disclosed parameter counts, hardware requirements, or the specific names of the commercial baselines used for comparison. Furthermore, no formal research paper or source code has been released, and the reported metrics are derived from pixel-based analysis of the team's provided charts rather than raw data tables.",
+      "takeaways": [
+        "**Performance Benchmark:** Orion solved 770 instances to a 10% gap within one hour, outperforming the top commercial baseline which solved 740.",
+        "**Linear Optimization Strength:** In linear problems at a 0.1% gap, Orion solved 158 instances compared to 146 for the best commercial baseline and 33 for the second.",
+        "**Input Capabilities:** The web-based solver supports file uploads up to 256 MB and accepts 23 distinct file formats.",
+        "**Robustness Claims:** The solver is designed to handle model variations including reordered variables, constraint rescaling, noisy coefficients, and objective penalties.",
+        "**Transparency Limitations:** The project lacks a published research paper, open-source code, hardware specifications, and explicit identification of the commercial software used for benchmarking."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "0f9f14b037ed8a61",
     "canonicalUrl": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
     "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
@@ -11222,89 +11310,6 @@
       ],
       "impact": "High",
       "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "829daeb24b93f009",
-    "canonicalUrl": "https://arxiv.org/abs/2612.32137",
-    "title": "Uncertainty and Granularity: How Supervision Shapes Model Calibration",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "a3e9ec41034af810",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Leixin Zhang, Cagri Coltekin",
-    "contentSnippet": "arXiv:2612.32137v1 Announce Type: new Abstract: Model calibration measures how well model-predicted probabilities align with empirical correctness. Existing work has largely attributed miscalibration (the mismatch between predicted and empirical probabilities) to model architecture, optimization, and training dynamics, while the role of supervision signals has received less attention in calibration research. Standard machine learning pipelines typically discard information about multi-annotator uncertainty and label-space granularity, aggregating annotator judgments into a so-called ground truth label or collapsing fine-grained ordinal annotations into yes or no decisions to fit downstream applications. This obscures annotator disagreement, ambiguity, and the distinction between prototypical and borderline cases. In this study, we investigate how supervision target construction affects calibration along two dimensions: multi-annotator uncertainty and label-space granularity. Our experiments across six NLP datasets and eight models demonstrate that soft supervision, which captures empirical multi-annotator uncertainty, improves predictive performance and calibration. Furthermore, compared to binary soft supervision, full ordinal soft supervision provides additional calibration gains and improves prediction consistency across independent runs. Reliability diagrams and temperature-scaling analyses reveal that hard supervision produces overly concentrated predictive distributions. Although temperature scaling reduces this sharpness, it does not match the calibration achieved by ordinal soft supervision. Ultimately, these findings highlight that supervision representation is a foundational design choice that shapes the calibration of NLP systems, rather than a mere preprocessing step.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.32137",
-    "pdfUrl": "https://arxiv.org/pdf/2612.32137.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.32137v1 Announce Type: new Abstract: Model calibration measures how well model-predicted probabilities align with empirical correctness. Existing work has largely attributed miscalibration (the mismatch between predicted and empirical probabilities) to model architecture, optimization, and training dynamics, while the role of supervision signals has received less attention in calibration research. Standard machine learning pipelines typically discard information about multi-annotator uncertainty and label-space granularity, aggregating annotator judgments into a so-called ground truth label or collapsing fine-grained ordinal annotations into yes or no decisions to fit downstream applications.\n\nThis obscures annotator disagreement, ambiguity, and the distinction between prototypical and borderline cases. In this study, we investigate how supervision target construction affects calibration along two dimensions: multi-annotator uncertainty and label-space granularity. Our experiments across six NLP datasets and eight models demonstrate that soft supervision, which captures empirical multi-annotator uncertainty, improves predictive performance and calibration.",
-      "takeaways": [
-        "Furthermore, compared to binary soft supervision, full ordinal soft supervision provides additional calibration gains and improves prediction consistency across independent runs.",
-        "Reliability diagrams and temperature-scaling analyses reveal that hard supervision produces overly concentrated predictive distributions.",
-        "Although temperature scaling reduces this sharpness, it does not match the calibration achieved by ordinal soft supervision.",
-        "Ultimately, these findings highlight that supervision representation is a foundational design choice that shapes the calibration of NLP systems, rather than a mere preprocessing step."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "89446ebd4c1de278",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31380",
-    "title": "Is Human Mathematics Learnable Because It Is Compressible?",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "a7ad4f1f3b69d968",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Masahito Yamazaki",
-    "contentSnippet": "arXiv:2612.31380v1 Announce Type: new Abstract: Human mathematics uses definitions and lemmas to state long formal deductions concisely. We ask whether this compressibility helps neural networks learn mathematics, training about 12,000 networks, mostly small transformers, on synthetic tasks. (1) At fixed entropy, excess loss on flat controls is up to 34 times that on hierarchical corpora for small training sets. (2) In group word problems, growth degree and the number of possible answers predict sample complexity poorly; among nilpotent groups, higher nilpotency class generally requires more data in models with 0.8M to 85M parameters. (3) In UT_4, a model trained to predict the lower-weight coordinates learns the highest-weight coordinate more reliably, even when it predicts that coordinate first; given them as input instead, it needs eight times as many examples at L=8. (4) In a synthetic corpus calibrated on Mathlib's dependency graph, training on intermediate statements lowers the negative log-likelihood of novel compositions by up to 36%; at 25M parameters the gain is less consistent. Stating reusable intermediate results in training data may therefore help models learn mathematics.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31380",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31380.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31380v1 Announce Type: new Abstract: Human mathematics uses definitions and lemmas to state long formal deductions concisely. We ask whether this compressibility helps neural networks learn mathematics, training about 12,000 networks, mostly small transformers, on synthetic tasks. (1) At fixed entropy, excess loss on flat controls is up to 34 times that on hierarchical corpora for small training sets.\n\n(2) In group word problems, growth degree and the number of possible answers predict sample complexity poorly; among nilpotent groups, higher nilpotency class generally requires more data in models with 0.8M to 85M parameters. (3) In UT_4, a model trained to predict the lower-weight coordinates learns the highest-weight coordinate more reliably, even when it predicts that coordinate first; given them as input instead, it needs eight times as many examples at L=8. (4) In a synthetic corpus calibrated on Mathlib's dependency graph, training on intermediate statements lowers the negative log-likelihood of novel compositions by up to 36%; at 25M parameters the gain is less consistent.",
-      "takeaways": [
-        "Stating reusable intermediate results in training data may therefore help models learn mathematics."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "271aba343c0a902d",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31430",
-    "title": "UniTra: Learning Unified Transition Representations for Latent World Models",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "9ffd130481772616",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Chensheng Wang, Yunfan Li, Boyun Li, Peng Hu, Yuanbiao Gou, Xi Peng",
-    "contentSnippet": "arXiv:2612.31430v1 Announce Type: new Abstract: World models commonly learn forward dynamics by predicting future states from current states and actions. Yet the same interaction can also be formulated through inverse dynamics, which infers the action from the initial and resulting states, and backward dynamics, which infers the initial state from the action and resulting state. These formulations capture different environment dynamics underlying the same interaction, raising the question of whether they reveal a shared underlying dynamical structure. To answer this question, we propose UniTra, a transition-centric representation learning framework for latent world models. UniTra represents an interaction as a state transition and learns a unified representation across different dynamical formulations. By combining masked-transition prediction with cross-formulation consistency, UniTra encourages the learned representations to capture the underlying dynamical structure shared across different formulations. The resulting representation supports multiple dynamics readouts, including forward prediction, inverse action inference, and backward state inference. Extensive experiments provide empirical evidence for a shared, learnable dynamical structure across these formulations and demonstrate the effectiveness of UniTra in latent world modeling and goal-conditioned planning. Code will be available on GitHub.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31430",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31430.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31430v1 Announce Type: new Abstract: World models commonly learn forward dynamics by predicting future states from current states and actions. Yet the same interaction can also be formulated through inverse dynamics, which infers the action from the initial and resulting states, and backward dynamics, which infers the initial state from the action and resulting state. These formulations capture different environment dynamics underlying the same interaction, raising the question of whether they reveal a shared underlying dynamical structure.\n\nTo answer this question, we propose UniTra, a transition-centric representation learning framework for latent world models. UniTra represents an interaction as a state transition and learns a unified representation across different dynamical formulations. By combining masked-transition prediction with cross-formulation consistency, UniTra encourages the learned representations to capture the underlying dynamical structure shared across different formulations.",
-      "takeaways": [
-        "The resulting representation supports multiple dynamics readouts, including forward prediction, inverse action inference, and backward state inference.",
-        "Extensive experiments provide empirical evidence for a shared, learnable dynamical structure across these formulations and demonstrate the effectiveness of UniTra in latent world modeling and goal-conditioned planning.",
-        "Code will be available on GitHub."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   }
