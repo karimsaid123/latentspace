@@ -1,5 +1,118 @@
 [
   {
+    "id": "feac6f0f4d6c1a52",
+    "canonicalUrl": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+    "title": "Asia-Pacific ends 2026 on high cyber alert",
+    "publishedAt": "2026-12-27T17:00:00.000Z",
+    "fetchedAt": "2026-12-27T17:43:11.265Z",
+    "contentHash": "6ed918cab1f88d31",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Kate Park",
+    "contentSnippet": "More than 50 third-party payment firms in China were reportedly hit by AI-assisted cyberattacks during Christmas week, with at least one business suffering losses of hundreds of thousands of dollars.\n\nThe latest attacks in China mark the first reported cases in the country since a rise in AI-linked cyberattacks targeting financial systems worldwide in late September , according to the Caixin report.\n\nThe incidents in China highlight potential security risks in enterprise resource planning (ERP) software, which businesses use to manage operations, including accounting and payments. Many of the affected companies used software from providers such as Kingdee and Yony, as well as services that connect corporate systems directly to banks. The AI-linked cyberattackers are believed to have compromised internal business systems and used these banking connections to initiate unauthorized transactions.\n\nIt remains unclear whether vulnerabilities in the software itself played a role in the attacks, or which AI tools were used. Chinese financial authorities reportedly called for stronger cybersecurity safeguards last week, according to the report by Caixin.\n\nThe cyberattacks came amid mounting cybersecurity concerns across the Asia-Pacific region, where government agencies, banks and healthcare providers have recently disclosed data breaches. Apart from China, recent incidents in Japan, South Korea, Singapore and Australia show a broader cybersecurity challenge that extends beyond the financial sector.\n\nCyberattacks across Asia-Pacific\n\nJapan also disclosed two separate cybersecurity incidents on Christmas Day, involving its digital government infrastructure and banking sector. Japan’s Digital Agency said a security breach involving Mynaportal, an online platform for public services, could have exposed data on 300,000 people, including national identification numbers and bank account numbers. Japan Post Bank , meanwhile, took its international remittance website offline following a breach involving customer information. The bank said it had not detected any unauthorized money transfers.\n\nSouth Korea’s customs authorities also said on December 25 that a suspected AI-linked attack may have compromised the personal information of roughly 860,000 travelers. State-owned power company KEPCO said on Christmas Eve that a November breach had exposed more than 460 documents, incl",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "During the final week of 2026, over 50 third-party payment firms in China were targeted by AI-assisted cyberattacks, resulting in individual losses reaching hundreds of thousands of dollars. The attackers reportedly compromised internal enterprise resource planning (ERP) systems—specifically those integrated with providers like Kingdee and Yony—to initiate unauthorized transactions via direct bank connections. Chinese financial authorities have since mandated enhanced cybersecurity safeguards in response to these breaches.\n\nSimultaneous, widespread security incidents were reported across the Asia-Pacific region. Japan’s Digital Agency reported a breach of the Mynaportal platform potentially exposing 300,000 records, while Japan Post Bank suspended its international remittance site following a data breach. South Korea faced multiple high-profile incidents, including a customs authority breach affecting 860,000 travelers, the exposure of classified military documents at KEPCO, and a data leak at Yonsei University. Additionally, Singapore’s NHG Health and Synapxe disclosed unauthorized access affecting 1.1 million individuals, with officials investigating potential AI involvement, while Australia Post confirmed the online sale of stolen customer data.",
+      "takeaways": [
+        "**China Payment Breach:** Over 50 third-party payment firms compromised via ERP software vulnerabilities and unauthorized banking transaction initiation.",
+        "**Japan Mynaportal Breach:** Potential exposure of 300,000 individuals' national identification and bank account numbers.",
+        "**South Korea Data Leaks:** 860,000 traveler records compromised at customs, alongside a KEPCO breach involving six classified military documents.",
+        "**Singapore Healthcare Breach:** Unauthorized access to internal systems at NHG Health and Synapxe exposed personal data for 1.1 million people."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a696edd28276d6cb",
+    "canonicalUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "title": "Dedicated cryptanalysis safeguards for Gemini",
+    "publishedAt": "2026-12-27T14:50:31.000Z",
+    "fetchedAt": "2026-12-27T17:43:11.820Z",
+    "contentHash": "70546360aa5cc177",
+    "sourceId": "deepmind",
+    "sourceName": "Google DeepMind",
+    "author": "Google DeepMind",
+    "contentSnippet": "Preventing the use of Gemini for breaking widely used cryptographic schemes\n\nModern cryptography underpins the security of the internet, protecting everything from private communications and financial systems to software updates and cloud infrastructure. However, recent progress in cryptanalysis, the field studying attacks on cryptographic schemes, shows that some widespread cryptographic schemes are not as secure as previously thought against an attacker using AI or a quantum computer. In particular, the use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography.\n\nEarlier this month, such progress prompted a December 2 advisory from the National Security Agency, Cybersecurity and Infrastructure Security Agency, and Office of the National Cyber Director, urging an accelerated migration to post-quantum encryption. We joined seven other AI labs and internet companies in pledging our efforts to support this critical transition.\n\nAfter extensive discussions with defenders and engagement with the U.S. government, and consistent with our existing restrictions on risks such as cyberattacks and chemical, biological, radiological, or nuclear (CBRN) misuse, we will be updating our Generative AI Prohibited Use Policy to make it even more explicit that using our models to reduce the security of widely used cryptography is prohibited.\n\nIn line with this policy update, we have started rolling out safeguards on our latest Gemini models (presently Carbon and Neon) intended to prevent using Gemini to break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography.\n\nWe know how important it is for developers and researchers to have uninterrupted access to Gemini. That’s why we’ve taken great care to minimize the impact of our new safeguards on defensive security, education, and other parts of science. With these steps, we expect the guardrails to affect a limited number of very specific requests.\n\nIn particular, defenders engaging in cybersecurity work can still use Gemini to port their code to post-quantum cryptography and to secure their software with cryptographic libraries. Going beyond cryptographic use, they can continue securing their software and systems similarly to before - for example, conducting security re",
+    "imageUrl": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w528-h297-n-nu-rw-lo",
+    "category": "LLMs & GenAI",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Google has updated its Generative AI Prohibited Use Policy and deployed dedicated cryptanalysis safeguards across its latest Gemini models, specifically codenamed Carbon and Neon. The policy update and model-level guardrails explicitly prohibit using Gemini to break widely used cryptographic schemes, weaken underlying hardness assumptions, or narrow the computational complexity gaps affecting cryptography. These measures align with a December 2 advisory issued by the NSA, CISA, and the Office of the National Cyber Director urging accelerated migration to post-quantum encryption, a transition Google pledged to support alongside seven other AI labs and internet companies.\n\nTo prevent the disruption of legitimate security operations, the newly rolled-out safeguards are engineered to minimize false positives and maintain access for defensive cybersecurity, education, and scientific research. Defenders retain the ability to use Gemini for porting code to post-quantum cryptography, securing software with cryptographic libraries, conducting security reviews, rewriting system components for stronger security, and executing defensive operations. Furthermore, academic research, textbook study of cryptanalysis algorithms, mathematical proof generation, and mathematical verification—such as the formal verification of the Signal protocol utilizing AlphaProof Code—remain fully supported by the models.\n\nGoogle acknowledges that dual-use AI guardrails like those for cryptanalysis can trigger occasional false positives and unnecessary refusals, prompting ongoing refinement of the system. The company continues its collaboration with cyberdefenders through initiatives like the Fairwind Program to advance robust defenses and raise baseline cybersecurity standards.",
+      "takeaways": [
+        "**Model Guardrails Rollout:** Google has deployed new cryptographic safeguards on its latest Gemini models, specifically identified by the codenames Carbon and Neon.",
+        "**Policy Expansion:** The Generative AI Prohibited Use Policy was updated to explicitly ban using Gemini to reduce the security of widely used cryptography or weaken cryptographic hardness assumptions.",
+        "**Government Alignment:** The updates respond to a December 2 joint advisory from the NSA, CISA, and the Office of the National Cyber Director advocating accelerated post-quantum migration, aligning with Google and seven other labs.",
+        "**Permitted Defensive Uses:** Developers retain the ability to use Gemini for porting code to post-quantum cryptography, integrating cryptographic libraries, performing security reviews, and executing defensive operations.",
+        "**Research and Verification Support:** Academic study, mathematical proof generation, and mathematical verification tasks—including the formal verification of the Signal protocol via AlphaProof Code—continue to be supported."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "58cf9baac8631fed",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+    "title": "Publishing Git repos with a static site generator",
+    "publishedAt": "2026-12-27T12:25:25.000Z",
+    "fetchedAt": "2026-12-27T17:43:11.666Z",
+    "contentHash": "0a7275df1850e0a9",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "Publishing Git repos with a static site generator ( via ) Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP.\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a link post by Simon Willison, posted on 27th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Alex Chan has migrated public software projects from GitHub to a self-hosted static infrastructure by leveraging Git's 'dumb protocol.' This method allows for the distribution of read-only repository copies by serving standard files over HTTP, bypassing the need for a dynamic backend or specialized Git server software.\n\nThis approach utilizes static site generation to host code repositories, effectively treating Git data as static assets. By relying on the inherent structure of Git's object database, the implementation enables public access to version-controlled projects through standard web hosting, ensuring high availability and reduced dependency on third-party platforms like GitHub.",
+      "takeaways": [
+        "**Methodology:** Utilizes Git's 'dumb protocol' to serve read-only repository copies as static files over HTTP.",
+        "**Infrastructure:** Replaces dynamic Git hosting platforms with static site generation and standard web hosting.",
+        "**Author:** The migration project was documented and implemented by Alex Chan."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "0a8fe079a7b55dc6",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+    "title": "Endings and Beginnings",
+    "publishedAt": "2026-12-27T11:54:04.000Z",
+    "fetchedAt": "2026-12-27T17:43:11.666Z",
+    "contentHash": "08c3dffc8c8e0257",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "Endings and Beginnings . Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one.\n\nI share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction:\n\nMany of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost the plot, and some of what I’m writing will look silly to them. I’m writing it anyway, because this technology is about to have a painful impact on the communities I call my home. It does not matter if it’s Python, Rust or JavaScript, all of them will be affected. [...]\n\nThe fight of the Open Source and Free Software communities for freely available software under liberal licenses was an important one. And we won it. Now our view has to shift to a dramatically different environment where large language models are trained on information in the open, but the doors are being closed behind the companies that came first.\n\nMany of our communities see this change as a threat to their existence, and they are not wrong about the risks. But much of what is happening is also aligned with the values we fought for in the first place.\n\nAnd precisely because there are moral challenges and because we might see a complete reconfiguration of labor I wish many of the people who are currently opting out of that conversation were part of it.\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a link post by Simon Willison, posted on 27th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Armin Ronacher’s end-of-year review, summarized by Simon Willison, addresses the shifting landscape of agentic engineering and the growing divide within the software development community. Ronacher expresses concern that experienced developers are opting out of the AI conversation, leaving a void in the guidance needed to navigate the impending reconfiguration of labor and the impact of large language models on programming ecosystems, including Python, Rust, and JavaScript.\n\nRonacher highlights a paradox in the current open-source environment: while LLMs are trained on publicly available data, the resulting models are increasingly proprietary, effectively closing doors that were previously kept open by the Free Software movement. Despite these risks to existing communities, Ronacher argues that many aspects of current AI development align with original open-source values, necessitating active participation from veteran engineers to shape the future of the field.",
+      "takeaways": [
+        "**Community Disengagement:** Armin Ronacher notes that many experienced software engineers are choosing to opt out of the AI development conversation, potentially depriving the industry of critical guidance.",
+        "**Open Source Paradox:** The current AI landscape is characterized by models trained on open data while the resulting technology is increasingly locked behind proprietary corporate walls.",
+        "**Scope of Impact:** The transition toward agentic engineering is expected to affect all major programming languages, specifically citing Python, Rust, and JavaScript.",
+        "**Future Outlook:** The article posits that the industry is facing a complete reconfiguration of labor, requiring a shift in how open-source advocates approach software freedom."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "5abeaab08293e404",
     "canonicalUrl": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/",
     "title": "Meet Superintelligence 1: A 72.9M Reasoning Model",
@@ -12,7 +125,7 @@
     "contentSnippet": "CyberTofue (a developer on GitHub page) has released Superintelligence 1 , a 72.9M-parameter reasoning model with open weights. It was pretrained on 20B tokens and carries an Apache-2.0 license . The name is far bigger than the model. For developers, the value is a full small-model training recipe that is open to inspect. Version 1.1.0 reports 18.95% on GSM8K , up from 17.51% in v1.0.0. All scores are self-reported. TL;DR Size: 72.9M parameters (dense), 2,048-token context. Runs on: No official hardware requirement. GGUF files span 50.8 MB (Q4_K_M) to 146.6 MB (F16). The author suggests Q4_K_M for edge and mobile. Performance: Strong on GSM8K for its size, close to guessing on several commonsense tests. Best score: 79.40% on SciQ, where the prompt includes a supporting passage. Worst score: 4.00% on MATH-500, or 20 of 500 problems. Best thing: Training code, weights and raw results are public. Worst thing: No independent replication found, and no published command for the GSM8K run. What is Superintelligence 1? Superintelligence 1 is a 72.9M-parameter, text-only language model from CyberTofue that writes reasoning steps before answering. Weights sit on Hugging Face under the plasmova account . Version 1.0.0 shipped on December 25, 2026, and v1.1.0 followed on December 26. A system prompt sets 1 of 4 reasoning effort levels: none, low, medium or high. How does the architecture work? It is a deep, thin decoder: 20 layers with a model width of 512 . Key design choices from the README : Attention: 8 query heads share 2 key/value heads. Every 4th layer is global, and the rest use a 1,024-token window. Residuals: Block Attention Residuals span 5 depth blocks. Learned attention over depth replaces fixed residual addition. Optimizer: A Muon variant called NorMuon runs alongside AdamW. How was it trained on 20B tokens? The 20B figure covers pretraining only. 4 post-training stages follow: supervised fine-tuning, reinforcement learning (RL), a chat polish and a 2nd RL round. The fine-tuning mix gives GSM8K training data a 15% weight and SciQ training data 8%. The 1st RL round draws 80% of its prompts from GSM8K. So the headline benchmarks closely match the training targets. <iframe id=\"mtp-si1-frame\" title=\"Superintelligence 1 interactive explainer\" style=\"width:100%;height:600px;border:0;display:block;background:transparent;\" srcdoc=\"<!DOCTYPE html><html lang=\"en\"><h",
     "imageUrl": "https://www.youtube.com/embed/b4HmgSu-SDM",
     "category": "Robotics & Hardware",
-    "lab": "Google DeepMind",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Developer CyberTofue has released Superintelligence 1, a 72.9M-parameter, text-only reasoning model available under an Apache-2.0 license. The model, hosted on Hugging Face under the 'plasmova' account, was pretrained on 20 billion tokens and underwent four distinct post-training stages: supervised fine-tuning, two rounds of reinforcement learning, and a chat polish. Version 1.1.0, released on December 26, 2026, features a 2,048-token context window and utilizes a system prompt to toggle reasoning effort across four levels: none, low, medium, and high.\n\nThe architecture employs a deep, thin decoder design with 20 layers and a model width of 512. Technical specifications include 8 query heads sharing 2 key/value heads, with a hybrid attention mechanism where every 4th layer is global and others utilize a 1,024-token window. The model incorporates Block Attention Residuals spanning 5 depth blocks and uses a custom optimizer variant called NorMuon alongside AdamW. GGUF file sizes range from 50.8 MB for the Q4_K_M quantization to 146.6 MB for the F16 version.\n\nPerformance metrics are self-reported, with the model achieving 18.95% on GSM8K and 79.40% on SciQ, though it struggles on more complex benchmarks like MATH-500, where it scored 4.00%. The training data mix heavily favors the benchmark targets, with GSM8K data comprising 15% of the fine-tuning set and 80% of the first reinforcement learning round. While the model lacks independent replication and published command logs for its benchmark runs, the project provides full access to training code, weights, and raw results for inspection.",
@@ -30,6 +143,34 @@
     }
   },
   {
+    "id": "447b87e5e785ae3e",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+    "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+    "publishedAt": "2026-12-27T10:05:56.000Z",
+    "fetchedAt": "2026-12-27T17:43:11.666Z",
+    "contentHash": "0be1f3aa87e3d6e5",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "27th December 2026 Comment My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News\n\nSince I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down.\n\nIt used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on.\n\nNow, telling an agent to \"restructure that method into a new class, then update the tests and docs and all points that use it\" is a prompt, it can run as a side quest and I can review the resulting work a few minutes later.\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a beat by Simon Willison, posted on 27th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "In a December 2026 post, Simon Willison reflects on how the integration of coding agents has fundamentally altered his approach to technical debt. Previously, technical debt was viewed as a strategic trade-off—accepting short-term friction for speed—but the current capability of agents to execute complex refactoring tasks, such as restructuring methods, updating documentation, and modifying test suites, has reduced his tolerance for such debt. By treating these tasks as automated 'side quests,' developers can now offload maintenance to agents, reviewing the output within minutes.\n\nThe article also highlights the rapid evolution of the LLM landscape as of late 2026, noting the release of Anthropic’s Claude 5.6 Sonnet and Opus, and the emergence of GPT-6.3 Astra, which is specifically cited for its performance in video creation and 3D modeling. Other technical developments mentioned include the launch of dbshare.town, which utilizes the AT Protocol and Bluesky to publish SQLite databases, and a web application leveraging Cohere Transcribe 2 for live transcription.",
+      "takeaways": [
+        "**Agent-Driven Refactoring:** Coding agents now allow developers to automate complex tasks like method restructuring and test suite updates, effectively lowering the threshold for maintaining clean codebases.",
+        "**Model Benchmarks:** GPT-6.3 Astra is identified as a high-performance model specifically optimized for video generation and 3D modeling workflows.",
+        "**Data Distribution:** The platform dbshare.town enables the publication of SQLite databases by integrating with the AT Protocol and the Bluesky ecosystem.",
+        "**Transcription Tools:** A new web application has been developed to facilitate live transcription using the Cohere Transcribe 2 engine."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "a60187ae4afbd69a",
     "canonicalUrl": "https://www.marktechpost.com/2026/12/26/best-ai-code-review-tools/",
     "title": "Best AI Code Review Tools in 2026: Cubic, Copilot, CodeRabbit, Qodo and more",
@@ -41,7 +182,7 @@
     "author": "Asif Razzaq",
     "contentSnippet": "Choosing an AI code review tool is hard because most vendors publish a benchmark that they win. So we set vendor scores aside and ranked 9 tools on the same 2 independent tests. Cubic comes first, followed by GitHub Copilot and CodeRabbit. Below you will find the full ranking, then the strengths, price and limits of each tool. Key Takeaways Cubic is #1 overall, and the only tool in the top 3 of both tests. GitHub Copilot is #2, and the easiest pick if you already pay for it. CodeRabbit is #3: it leads the live test but is noisy on the fixed one. Greptile and Bugbot suit teams that want fewer, more accurate comments. Kody is the best open source and self-hosted option. The 9 best AI code review tools in 2026, ranked Every tool here was scored on the same 2 tests from Martian’s Code Review Bench . The average of its 2 positions sets the rank. Lower is better. Rank Tool Best for Live test position Fixed test position Average position Entry price 1 Cubic Best all-round results 3 2 2.5 $40 per developer/month 2 GitHub Copilot code review Teams already on Copilot 4 5 4.5 About $1.50 per Balanced review 3 CodeRabbit Thorough review on any Git host 1 11 6.0 $1 per 25 files 4 Qodo Finding known bugs 10 4 7.0 $30/month, about 19 reviews 5 Greptile Low-noise comments 6 10 8.0 $1 per Base review 6 Cursor Bugbot Precision plus autofix 5 13 9.0 $1.00 to $1.50 per review 7 Kody (Kodus) Open source and self-hosting 2 16 9.0 Free with your own API key 8 Claude Code Review Claude Team and Enterprise users 7 14 10.5 Token-based, no flat price 9 Macroscope Few false alarms on a budget 11 12 11.5 About $0.76 per review Positions come from the full boards, which include tools we did not rank. Scores and prices were checked on December 26, 2026. How we ranked them We did not run our own test. We used 2 independent ones that measure different things: Live test: real open source pull requests (PRs) from the last month. It checks whether developers acted on each comment. Fixed test: 50 PRs with known bugs , dated September 8, 2026. It checks how many of those bugs a tool finds. A good tool should do well on both. 4 rules shaped the list: Same tests for everyone. A tool needs a score on both, which excludes Augment and OpenAI Codex. Vendor benchmarks do not count. They never affect a rank. Ties go to the larger sample. That puts Bugbot ahead of Kody. Dedicated, available products only",
     "category": "Open Source & Research",
-    "lab": "SpaceX & xAI",
+    "lab": "Anthropic",
     "entryType": "RESEARCH_PAPER",
     "summary": {
       "tldr": "A comparative analysis of nine AI code review tools for 2026, evaluated using the Martian Code Review Bench, identifies Cubic as the top-performing solution with an average rank of 2.5. The evaluation methodology utilized two independent metrics: a 'Live test' assessing developer action rates on real open-source pull requests, and a 'Fixed test' measuring bug detection accuracy across 50 pull requests with known vulnerabilities. GitHub Copilot secured the second position (4.5 average), while CodeRabbit ranked third (6.0 average), noted for its performance in live environments despite higher noise levels in fixed testing.\n\nThe rankings highlight distinct use cases: Qodo is prioritized for bug identification, Greptile and Cursor's Bugbot are favored for precision and low-noise output, and Kody serves as the primary open-source, self-hosted alternative. Pricing models vary significantly across the cohort, ranging from flat monthly subscriptions—such as Cubic’s $40/developer/month and Qodo’s $30/month—to usage-based models like CodeRabbit ($1 per 25 files), Greptile ($1 per base review), and token-based pricing for Claude Code.",
@@ -11175,141 +11316,6 @@
       ],
       "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "87381862f0e25d1e",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31981",
-    "title": "Can Your Large Language Model Play Rock Paper Scissors with You?",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "4a2a9d9dc7fd512d",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Aidan Duncan, Arthur Ferencei, Cheng-Kuang Chang, Emma Zheng",
-    "contentSnippet": "arXiv:2612.31981v1 Announce Type: new Abstract: Full-duplex spoken language models can process user speech and generate responses concurrently, but most do not incorporate visual information from the surrounding environment. We propose D2-Omni, an open-source, low-latency multimodal full-duplex model that extends the full-duplex speech model D2 with streaming visual representations from a pretrained vision encoder. The model receives synchronized audio and video input while generating spoken responses in real time. We evaluate whether streaming vision improves audiovisual understanding on AVQA, whether the model uses both modalities, as measured by controlled ablations, and how visual conditioning affects latency and real-time performance. We study whether visual context can improve full-duplex interaction without substantially reducing responsiveness or otherwise impairing performance. After building our own training set across different tasks, we find that the introduction of the visual component results in 91% accuracy on AVQA (compared with 76.9% for audio-only D2) while maintaining low latency and conversational turn-taking with minimal additional computational cost. We end with a demonstration that the resulting model allows for seamless conversation with visual awareness of what the user is doing, letting you play rock-paper-scissors live with your LLM.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31981",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31981.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31981v1 Announce Type: new Abstract: Full-duplex spoken language models can process user speech and generate responses concurrently, but most do not incorporate visual information from the surrounding environment. We propose D2-Omni, an open-source, low-latency multimodal full-duplex model that extends the full-duplex speech model D2 with streaming visual representations from a pretrained vision encoder. The model receives synchronized audio and video input while generating spoken responses in real time.\n\nWe evaluate whether streaming vision improves audiovisual understanding on AVQA, whether the model uses both modalities, as measured by controlled ablations, and how visual conditioning affects latency and real-time performance. We study whether visual context can improve full-duplex interaction without substantially reducing responsiveness or otherwise impairing performance. After building our own training set across different tasks, we find that the introduction of the visual component results in 91% accuracy on AVQA (compared with 76.9% for audio-only D2) while maintaining low latency and conversational turn-taking with minimal additional computational cost.",
-      "takeaways": [
-        "We end with a demonstration that the resulting model allows for seamless conversation with visual awareness of what the user is doing, letting you play rock-paper-scissors live with your LLM."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "25c87c105f4e495f",
-    "canonicalUrl": "https://arxiv.org/abs/2612.32019",
-    "title": "See but Don't Say: Layer-Asymmetric Attention Gating for LLM Safety Editing",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "75d2e3d8cc6cf7ba",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Hongyu Yan, Ming Jin",
-    "contentSnippet": "arXiv:2612.32019v1 Announce Type: new Abstract: A language model can begin a helpful answer and drift into unsafe content before it ends. The ideal correction is local, retracting the unsafe span and continuing with a safe answer that still serves the request rather than refusing. This correction runs into a conflict: a faithful safe rewrite must engage with the unsafe content to see why it is unsafe, yet that same engagement is what makes the content available to re-emit. The conflict bites since safety alignment is shallow, reshaping only the first tokens of a response while the harmful content stays latent and can be drawn back out once a leak is underway. We introduce Late-Gate, a layer-asymmetric attention gate for conditional safety editing. Motivated by the increasingly output-facing role of later layers, Late-Gate leaves early-layer access intact for contextual interpretation while reducing deep-layer attention to the token positions a small MLP flags as unsafe during replacement generation. We train and evaluate the gate with a Backtrack Protocol that annotates each response with the helpful content to keep, the unsafe span to retract, and the safe rewrite that replaces it. On Gemma-3-4B-IT, Late-Gate improves over a protocol baseline without the gate under a forced prefill attack: output harmlessness +0.26, surgical repair +0.25, and no-leak +0.21 under Claude Sonnet 4.5 judging, with the same ranking reproduced by two expert annotators, and with no loss on the comprehension-side dimensions. On ordinary prompts, the gate matches this baseline. Our scope is mid-generation correction after an unsafe draft is present, not general jailbreak defense.",
-    "category": "Open Source & Research",
-    "lab": "Anthropic",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.32019",
-    "pdfUrl": "https://arxiv.org/pdf/2612.32019.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.32019v1 Announce Type: new Abstract: A language model can begin a helpful answer and drift into unsafe content before it ends. The ideal correction is local, retracting the unsafe span and continuing with a safe answer that still serves the request rather than refusing. This correction runs into a conflict: a faithful safe rewrite must engage with the unsafe content to see why it is unsafe, yet that same engagement is what makes the content available to re-emit.\n\nThe conflict bites since safety alignment is shallow, reshaping only the first tokens of a response while the harmful content stays latent and can be drawn back out once a leak is underway. We introduce Late-Gate, a layer-asymmetric attention gate for conditional safety editing. Motivated by the increasingly output-facing role of later layers, Late-Gate leaves early-layer access intact for contextual interpretation while reducing deep-layer attention to the token positions a small MLP flags as unsafe during replacement generation.",
-      "takeaways": [
-        "We train and evaluate the gate with a Backtrack Protocol that annotates each response with the helpful content to keep, the unsafe span to retract, and the safe rewrite that replaces it.",
-        "On Gemma-3-4B-IT, Late-Gate improves over a protocol baseline without the gate under a forced prefill attack: output harmlessness +0.26, surgical repair +0.25, and no-leak +0.21 under Claude Sonnet 4.5 judging, with the same ranking reproduced by two expert annotators, and with no loss on the comprehension-side dimensions.",
-        "On ordinary prompts, the gate matches this baseline.",
-        "Our scope is mid-generation correction after an unsafe draft is present, not general jailbreak defense."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a28f00229cd1051d",
-    "canonicalUrl": "https://arxiv.org/abs/2612.32032",
-    "title": "WitnessPlay: Autonomous Counterfactual Discovery Outperforms Frontier Judges in Reasoning RLVR",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "738e7e12a2a3d7c3",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Swapnil Parekh",
-    "contentSnippet": "arXiv:2612.32032v1 Announce Type: new Abstract: Post-training open-weight large language models (LLMs) with Reinforcement Learning with Verifiable Rewards (RLVR) is bottlenecked by static, human-curated training sets that quickly become too easy, waste training rollouts on uninformative prompts, and miss a model's remaining reasoning blind spots. Self-play offers a scalable alternative by generating new verifiable tasks automatically, yet existing diagnosis-guided curricula rely on natural-language LLM judges to explain model mistakes. Across eight benchmark settings, we find that verbal error attribution degrades sharply as rule complexity grows: frontier judges (GPT-5.1 and Claude Sonnet 4.6) reach 93%-94% agreement on simple synthetic schemas yet fall to 16%-57% on complex real-world rules, even when shown full chain-of-thought reasoning traces. We introduce Autonomous WitnessPlay, an optimizer-agnostic self-play framework that replaces prose judges and hand-written bug catalogs with counterfactual program mutation of an executable verifier. Starting from an empty fault library, WitnessPlay toggles semantic switches inside the verifier to identify which rule perturbations reproduce a model's wrong answers, estimates predictive fault probabilities with a slip-inclusive mixture model, and synthesizes label-balanced tasks on unseen specifications without live screening. Across 185 trained open-weight policies spanning five rule-reasoning domains, two model families (Qwen3 and DeepSeek-R1-Llama), and both direct and chain-of-thought reasoning modes, WitnessPlay raises six-setting real-world accuracy from 69.2% to 81.5% (and up to 93.3% with extended reasoning), beats frontier-judge curricula, cuts rollout waste in every setting, and induces verifiable mid-trace self-correction.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.32032",
-    "pdfUrl": "https://arxiv.org/pdf/2612.32032.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.32032v1 Announce Type: new Abstract: Post-training open-weight large language models (LLMs) with Reinforcement Learning with Verifiable Rewards (RLVR) is bottlenecked by static, human-curated training sets that quickly become too easy, waste training rollouts on uninformative prompts, and miss a model's remaining reasoning blind spots. Self-play offers a scalable alternative by generating new verifiable tasks automatically, yet existing diagnosis-guided curricula rely on natural-language LLM judges to explain model mistakes. Across eight benchmark settings, we find that verbal error attribution degrades sharply as rule complexity grows: frontier judges (GPT-5.1 and Claude Sonnet 4.6) reach 93%-94% agreement on simple synthetic schemas yet fall to 16%-57% on complex real-world rules, even when shown full chain-of-thought reasoning traces.\n\nWe introduce Autonomous WitnessPlay, an optimizer-agnostic self-play framework that replaces prose judges and hand-written bug catalogs with counterfactual program mutation of an executable verifier. Starting from an empty fault library, WitnessPlay toggles semantic switches inside the verifier to identify which rule perturbations reproduce a model's wrong answers, estimates predictive fault probabilities with a slip-inclusive mixture model, and synthesizes label-balanced tasks on unseen specifications without live screening. Across 185 trained open-weight policies spanning five rule-reasoning domains, two model families (Qwen3 and DeepSeek-R1-Llama), and both direct and chain-of-thought reasoning modes, WitnessPlay raises six-setting real-world accuracy from 69.2% to 81.5% (and up to 93.3% with extended reasoning), beats frontier-judge curricula, cuts rollout waste in every setting, and induces verifiable mid-trace self-correction.",
-      "takeaways": [],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "106045b1061f7907",
-    "canonicalUrl": "https://arxiv.org/abs/2612.32045",
-    "title": "Can Small Language Models Detect Hate Speech? When Humans and Models Disagree",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "fdda887d52ca9bd9",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Aritz Gorostiza, Encarnacion Hidalgo-Tenorio, Juan Luis Castro",
-    "contentSnippet": "arXiv:2612.32045v1 Announce Type: new Abstract: Although small open language models (SLMs) offer an accessible alternative to proprietary systems for hate-speech detection, evaluation against gold labels obscures variation in how hate speech is defined, realised and annotated. This study examines how SLM performance in Spanish hate-speech detection is shaped by model characteristics, dataset-specific operationalisations and discursive features. We evaluate 14 open models (1.7B-20B parameters) under identical zero-shot conditions across six manually annotated Spanish-language corpora comprising 30,218 posts. The strongest model achieves a mean binary macro-F1 of 66.2%, with substantial cross-dataset variation and no consistently dominant model. An oracle ensemble reaches 94.6%, compared with 63.6% for plurality voting, revealing complementarity in model predictions. We complement the benchmark with a qualitative analysis of human-SLM disagreement, examining model-generated rationales rather than treating mismatches as classification errors. The analysis may support the source hate label or the model's no-hate interpretation, or remain inconclusive when textual, contextual or taxonomic evidence is insufficient. Disagreement is particularly associated with implicature, generalisation and negative evaluation, alongside irony, stereotyping and culturally situated meaning, with variation across models and datasets. Rationales also vary in textual grounding and interpretative sophistication, which suggests that classification agreement and interpretative adequacy are analytically distinct dimensions of model behaviour. The findings challenge the adequacy of dataset-independent performance scores, and demonstrate how human-SLM disagreement can illuminate contested boundaries of hate speech, the discursive and pragmatic sources of divergent interpretations and how models construct interpretations of the same discourse.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.32045",
-    "pdfUrl": "https://arxiv.org/pdf/2612.32045.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.32045v1 Announce Type: new Abstract: Although small open language models (SLMs) offer an accessible alternative to proprietary systems for hate-speech detection, evaluation against gold labels obscures variation in how hate speech is defined, realised and annotated. This study examines how SLM performance in Spanish hate-speech detection is shaped by model characteristics, dataset-specific operationalisations and discursive features. We evaluate 14 open models (1.7B-20B parameters) under identical zero-shot conditions across six manually annotated Spanish-language corpora comprising 30,218 posts.\n\nThe strongest model achieves a mean binary macro-F1 of 66.2%, with substantial cross-dataset variation and no consistently dominant model. An oracle ensemble reaches 94.6%, compared with 63.6% for plurality voting, revealing complementarity in model predictions. We complement the benchmark with a qualitative analysis of human-SLM disagreement, examining model-generated rationales rather than treating mismatches as classification errors.",
-      "takeaways": [
-        "The analysis may support the source hate label or the model's no-hate interpretation, or remain inconclusive when textual, contextual or taxonomic evidence is insufficient.",
-        "Disagreement is particularly associated with implicature, generalisation and negative evaluation, alongside irony, stereotyping and culturally situated meaning, with variation across models and datasets.",
-        "Rationales also vary in textual grounding and interpretative sophistication, which suggests that classification agreement and interpretative adequacy are analytically distinct dimensions of model behaviour.",
-        "The findings challenge the adequacy of dataset-independent performance scores, and demonstrate how human-SLM disagreement can illuminate contested boundaries of hate speech, the discursive and pragmatic sources of divergent interpretations and how models construct interpretations of the same discourse."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "79158360b4e7b2db",
-    "canonicalUrl": "https://arxiv.org/abs/2612.32087",
-    "title": "MedBiasBench: Medical Question Benchmark for LLM Bias Estimation",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "d20d9246a181a138",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Maria-Ruxandra Gontescu, Alexandra-Valentina Anghel, Florinel-Alin Croitoru, Gabriel Preda, Andreea Iuliana Ionescu, Radu Tudor Ionescu, Mubarak Shah",
-    "contentSnippet": "arXiv:2612.32087v1 Announce Type: new Abstract: Large language models (LLMs) are rapidly integrated into clinical workflows, but biases inherited from their training data can lead to inequitable medical recommendations. Existing bias evaluations are model-specific or single-axis, and cannot automatically assess newly released LLMs. We introduce MedBiasBench, a medical benchmark for automatically estimating demographic and social bias in LLMs, comprising 261 clinical prompts written by experts across six bias categories (including gender, age, race, disability, occupation, and other). Two clinical experts labeled five responses per prompt from four LLMs as biased, unbiased or inconclusive, yielding 5,220 annotated instances. We frame bias detection as three-way classification and benchmark automated detectors under a leave-one-LLM-out protocol that measures generalization to unseen LLMs. A stacking meta-classifier performs best (macro-F1 0.74), which is enough to detect generic bias trends in unseen LLMs. Applied to GPT-5 and Gemini 2.5 Flash, the automated bias detector yields bias profiles at no additional manual annotation cost. Our benchmark and code is publicly available at https://github.com/raduionescu/MedBiasBench/.",
-    "category": "Open Source & Research",
-    "lab": "Google DeepMind",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.32087",
-    "pdfUrl": "https://arxiv.org/pdf/2612.32087.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.32087v1 Announce Type: new Abstract: Large language models (LLMs) are rapidly integrated into clinical workflows, but biases inherited from their training data can lead to inequitable medical recommendations. Existing bias evaluations are model-specific or single-axis, and cannot automatically assess newly released LLMs. We introduce MedBiasBench, a medical benchmark for automatically estimating demographic and social bias in LLMs, comprising 261 clinical prompts written by experts across six bias categories (including gender, age, race, disability, occupation, and other).\n\nTwo clinical experts labeled five responses per prompt from four LLMs as biased, unbiased or inconclusive, yielding 5,220 annotated instances. We frame bias detection as three-way classification and benchmark automated detectors under a leave-one-LLM-out protocol that measures generalization to unseen LLMs. A stacking meta-classifier performs best (macro-F1 0.74), which is enough to detect generic bias trends in unseen LLMs.",
-      "takeaways": [
-        "Applied to GPT-5 and Gemini 2.5 Flash, the automated bias detector yields bias profiles at no additional manual annotation cost.",
-        "Our benchmark and code is publicly available at https://github.com/raduionescu/MedBiasBench/."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
   }
