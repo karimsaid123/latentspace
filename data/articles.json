@@ -1,5 +1,62 @@
 [
   {
+    "id": "e2d72d0412c580e3",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/27/top-12-voice-ai-technologies-of-2026/",
+    "title": "From Full-Duplex Models to Voice Computer Use: Top 12 Voice AI Technologies of 2026",
+    "publishedAt": "2026-12-27T21:30:22.000Z",
+    "fetchedAt": "2026-12-27T21:49:11.053Z",
+    "contentHash": "a6f7fd44066736c9",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "For years, talking to software meant waiting your turn. You spoke, it paused, it answered. In 2026, that changed. The best voice models now listen while they talk, and some act while you are still speaking. People noticed. OpenAI says 250 million people use ChatGPT voice or dictation each week, up from 150 million in July. Businesses are earlier in the curve. Speech AI handled fewer than 10% of enterprise voice interactions this year. Gartner expects more than 70% by 2030. This guide covers 12 voice AI technologies behind that shift. For each one, you get how it works, the best models and tools, and where it breaks. Key Takeaways Full-duplex models lead the quality index, but well-built 3-step stacks nearly tie them on listener preference. Delegation is the big design shift: the voice keeps talking while an agent works. Turn detection is now its own model class, and some versions fit in about 8 MB. Transcription is now very accurate on clean audio. Knowing who spoke in a busy room is still hard. Voices are easy to clone and hard to detect, so watermarks and consent checks matter more. The 12 technologies at a glance # Technology In 1 line Start with 1 Full-duplex voice models Listen and talk together Gemini Live Duplex 1 2 Voice computer use Speak, and the screen moves OpenAI Skydive 3 Voice-to-agent delegation Chat while the work runs Muse Realtime Voice 4 Cascaded voice agents 3 models in a chain LiveKit Agents or Pipecat 5 Turn detection models Know when you are done Smart Turn v3.2 6 Streaming speech recognition Live transcripts in milliseconds Inworld STT-1.5 7 Directable text-to-speech Voices that take stage notes Qwen-Audio-3.1-TTS-Plus 8 Speaker diarization Who said what Nemotron 3.5 Transcribe 9 Live speech translation Interpreting as you speak Gemini 4 Live Translate 10 Voice cloning and voice design Copy a voice or invent one Fish Audio, with consent 11 On-device voice models Speech with no cloud Phonon 31M 12 Audio watermarking and deepfake detection Prove what is synthetic SynthID The order is editorial, not a ranking. Scores marked self-reported come from the company that built the product. 1. Full-duplex voice models A full-duplex voice model listens while it speaks. It can tell a quick “mm-hmm” from a real interruption. <img fetchpriority=\"high\" decoding=\"async\" width=\"1600\" height=\"900\" data-attachment-id=\"84495\" data-permalink=\"https://www.",
+    "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/voice-ai-technologies-2026-01-full-duplex-voice-models.png",
+    "category": "Robotics & Hardware",
+    "lab": "SpaceX & xAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The 2026 landscape for voice AI is defined by a transition from turn-based interaction to full-duplex systems capable of simultaneous listening and speaking. OpenAI reports that weekly active users for ChatGPT voice and dictation have surged to 250 million, up from 150 million in July. While enterprise adoption remains nascent—handling less than 10% of voice interactions currently—Gartner projects this figure will exceed 70% by 2030. The industry is shifting toward 'voice computer use,' where models execute tasks on screen while maintaining active conversation, and specialized 'turn detection' models, some as small as 8 MB, are being deployed to manage conversational flow.\n\nTechnical architectures are evolving into three primary categories: full-duplex models (e.g., Gemini Live Duplex), cascaded agent chains (e.g., LiveKit Agents, Pipecat), and specialized voice-to-agent delegation systems like Muse Realtime Voice. While transcription accuracy on clean audio has reached high maturity, challenges persist in speaker diarization within noisy environments. Security and provenance have become critical, with tools like SynthID emerging to address the proliferation of voice cloning and deepfakes. The current stack includes 12 core technologies, ranging from on-device models like the 31M-parameter Phonon to directable text-to-speech systems like Qwen-Audio-3.1-TTS-Plus.",
+      "takeaways": [
+        "**Market Growth:** ChatGPT voice and dictation weekly active users reached 250 million in 2026, a significant increase from 150 million in July.",
+        "**Enterprise Adoption:** Gartner forecasts enterprise voice AI interaction volume will grow from under 10% today to over 70% by 2030.",
+        "**Model Efficiency:** Specialized turn detection models have been optimized to fit within an 8 MB footprint, while on-device voice processing is represented by the 31M-parameter Phonon model.",
+        "**Technological Taxonomy:** The 2026 stack includes 12 distinct categories, including full-duplex models, voice computer use (e.g., OpenAI Skydive), and dedicated audio watermarking (e.g., SynthID)."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "5677e413727ce4aa",
+    "canonicalUrl": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+    "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+    "publishedAt": "2026-12-27T19:32:22.000Z",
+    "fetchedAt": "2026-12-27T21:49:10.193Z",
+    "contentHash": "da8ae26e2fe09e0a",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Anthony Ha",
+    "contentSnippet": "Google said it’s taking steps to prevent its latest Gemini AI models from being used to “break widely used cryptographic schemes.”\n\nThe company’s announcement seems to be the latest response to ongoing concern about potential threats to online encryption and cryptography.\n\nEarlier this month, the National Security Agency and other government organizations released a vaguely-worded statement suggesting that evolving threats require tech companies to work with the government to “expeditiously upgrade our digital infrastructure and cybersecurity capabilities.” Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle then issued a joint statement of their own, saying that they’re working to “accelerate the transition” to post-quantum cryptography.\n\nConfusion and speculation about the seriousness of the threat led to a major selloff of bitcoin and other cryptocurrencies. The source of these concerns appeared to be research by Anthropic and OpenAI, which said they’d discovered “weaknesses in some of the cryptography that protects the internet.”However, they also claimed those weaknesses “aren’t an immediate threat to the public.”\n\nToday, Google said it’s adding new guardrails as a result of “extensive discussions with defenders and engagement with the U.S. government.” That includes updating the company’s generative AI policy to “make it even more explicit that using our models to reduce the security of widely used cryptography is prohibited.”\n\nBut the company isn’t just changing its policies. Google also said it’s updating its latest Gemini models, starting with Carbon and Neon, to prevent them from being used to “break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography.”\n\nIt can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety. Anthropic was widely criticized after announcing new restrictions on how Claude can be used for AI research , and already, social media commenters have suggested that Google is following a similar path.\n\nFor its part, Google said its new restrictions should only “affect a limited number of very specific requests.” For example, Gemini users should still be able “to port their code to post-quantum cryptography and to secure their software wit",
+    "category": "Ethics & Policy",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Google has implemented new safety guardrails within its Gemini model family, specifically targeting the \"Carbon\" and \"Neon\" iterations, to prevent the models from being utilized to compromise widely used cryptographic schemes. These measures follow a joint industry statement from major tech firms—including Amazon, Anthropic, Apple, Cloudflare, Meta, Microsoft, OpenAI, and Oracle—committing to an accelerated transition toward post-quantum cryptography in response to government concerns regarding evolving cybersecurity threats.\n\nTechnically, the updates to Gemini are designed to block requests that attempt to weaken the hardness assumptions underlying cryptographic protocols or reduce the gap between computational complexity classes relevant to encryption. Google has explicitly updated its generative AI policy to prohibit the use of its models for reducing the security of standard cryptographic systems. While the company acknowledges that these restrictions may lead to \"unnecessary refusals\" or false positives, it maintains that the safeguards are calibrated to allow legitimate developer activities, such as porting code to post-quantum standards or utilizing established cryptographic libraries for software security.",
+      "takeaways": [
+        "**Targeted Models:** The new cryptographic guardrails are being applied specifically to Google's Gemini \"Carbon\" and \"Neon\" models.",
+        "**Policy Update:** Google has formally updated its generative AI policy to explicitly prohibit the use of its models to weaken widely used cryptographic schemes.",
+        "**Industry Alignment:** Google joined a coalition of major tech companies, including OpenAI, Anthropic, and Microsoft, in a joint statement pledging to accelerate the transition to post-quantum cryptography.",
+        "**Scope of Restrictions:** The safeguards are intended to block attempts to weaken hardness assumptions or computational complexity gaps, while permitting legitimate defensive security, educational, and software development tasks."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "feac6f0f4d6c1a52",
     "canonicalUrl": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
     "title": "Asia-Pacific ends 2026 on high cyber alert",
@@ -69,7 +126,7 @@
     "author": "Simon Willison AI",
     "contentSnippet": "Publishing Git repos with a static site generator ( via ) Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP.\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a link post by Simon Willison, posted on 27th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
     "category": "LLMs & GenAI",
-    "lab": "Independent",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Alex Chan has migrated public software projects from GitHub to a self-hosted static infrastructure by leveraging Git's 'dumb protocol.' This method allows for the distribution of read-only repository copies by serving standard files over HTTP, bypassing the need for a dynamic backend or specialized Git server software.\n\nThis approach utilizes static site generation to host code repositories, effectively treating Git data as static assets. By relying on the inherent structure of Git's object database, the implementation enables public access to version-controlled projects through standard web hosting, ensuring high availability and reduced dependency on third-party platforms like GitHub.",
@@ -96,7 +153,7 @@
     "author": "Simon Willison AI",
     "contentSnippet": "Endings and Beginnings . Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one.\n\nI share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction:\n\nMany of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost the plot, and some of what I’m writing will look silly to them. I’m writing it anyway, because this technology is about to have a painful impact on the communities I call my home. It does not matter if it’s Python, Rust or JavaScript, all of them will be affected. [...]\n\nThe fight of the Open Source and Free Software communities for freely available software under liberal licenses was an important one. And we won it. Now our view has to shift to a dramatically different environment where large language models are trained on information in the open, but the doors are being closed behind the companies that came first.\n\nMany of our communities see this change as a threat to their existence, and they are not wrong about the risks. But much of what is happening is also aligned with the values we fought for in the first place.\n\nAnd precisely because there are moral challenges and because we might see a complete reconfiguration of labor I wish many of the people who are currently opting out of that conversation were part of it.\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a link post by Simon Willison, posted on 27th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
     "category": "Open Source & Research",
-    "lab": "Independent",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Armin Ronacher’s end-of-year review, summarized by Simon Willison, addresses the shifting landscape of agentic engineering and the growing divide within the software development community. Ronacher expresses concern that experienced developers are opting out of the AI conversation, leaving a void in the guidance needed to navigate the impending reconfiguration of labor and the impact of large language models on programming ecosystems, including Python, Rust, and JavaScript.\n\nRonacher highlights a paradox in the current open-source environment: while LLMs are trained on publicly available data, the resulting models are increasingly proprietary, effectively closing doors that were previously kept open by the Free Software movement. Despite these risks to existing communities, Ronacher argues that many aspects of current AI development align with original open-source values, necessitating active participation from veteran engineers to shape the future of the field.",
@@ -154,7 +211,7 @@
     "author": "Simon Willison AI",
     "contentSnippet": "27th December 2026 Comment My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News\n\nSince I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down.\n\nIt used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on.\n\nNow, telling an agent to \"restructure that method into a new class, then update the tests and docs and all points that use it\" is a prompt, it can run as a side quest and I can review the resulting work a few minutes later.\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a beat by Simon Willison, posted on 27th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
     "category": "LLMs & GenAI",
-    "lab": "Independent",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "In a December 2026 post, Simon Willison reflects on how the integration of coding agents has fundamentally altered his approach to technical debt. Previously, technical debt was viewed as a strategic trade-off—accepting short-term friction for speed—but the current capability of agents to execute complex refactoring tasks, such as restructuring methods, updating documentation, and modifying test suites, has reduced his tolerance for such debt. By treating these tasks as automated 'side quests,' developers can now offload maintenance to agents, reviewing the output within minutes.\n\nThe article also highlights the rapid evolution of the LLM landscape as of late 2026, noting the release of Anthropic’s Claude 5.6 Sonnet and Opus, and the emergence of GPT-6.3 Astra, which is specifically cited for its performance in video creation and 3D modeling. Other technical developments mentioned include the launch of dbshare.town, which utilizes the AT Protocol and Bluesky to publish SQLite databases, and a web application leveraging Cohere Transcribe 2 for live transcription.",
@@ -348,8 +405,8 @@
     "canonicalUrl": "https://www.marktechpost.com/2026/12/26/top-20-ai-technologies-of-2026/",
     "title": "From Decision Models to World Models: Top 20 AI Technologies of 2026",
     "publishedAt": "2026-12-26T11:16:24.000Z",
-    "fetchedAt": "2026-12-26T16:37:59.147Z",
-    "contentHash": "5dfed4d8eb8c0e24",
+    "fetchedAt": "2026-12-27T21:49:11.053Z",
+    "contentHash": "420f1515cda661af",
     "sourceId": "marktechpost",
     "sourceName": "MarkTechPost AI",
     "author": "Asif Razzaq",
@@ -11260,62 +11317,6 @@
       ],
       "impact": "High",
       "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "b32c22639f042e7d",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31887",
-    "title": "Measuring the Edit, Not the Document: Instruction Leakage in the Evaluation of AI Text Editing",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "b7ca0b1973f05cc3",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Md Olid Hasan Bhuiyan, Md Mahedi Hasan Rigan, Towhidul Islam, G M Shahariar",
-    "contentSnippet": "arXiv:2612.31887v1 Announce Type: new Abstract: When a language model edits a human draft, the finished document mostly reflects the human author; the change between versions is where the editor acted. This makes edit-category prediction a measurement problem: should we represent the document or the edit, and do benchmark scores reflect the requested category or the instruction template used to generate it? We benchmark eight stylometric, lexical, and neural representations on all 273,418 GEN edits, then test template transfer with four representative systems on 47,449 edits sampled across all 980 sources, 30 eligible templates, and 7 categories. Transformation representations improve category prediction by 0.033 to 0.057 macro-F1. Yet the standard source-disjoint evaluation repeats instruction templates across training and test. Holding out templates cuts lexical performance roughly in half and reduces the gap between EDIT-TOKEN and STYLOMETRY-PAIRED from 0.304 to 0.060 macro-F1. Crucially, the lexical transformation gain is unchanged under this shift, and a fine-tuned pair encoder likewise outperforms its final-text counterpart. These results show that standard evaluation overstates the apparent advantage of the evaluated lexical representations, while the edit itself carries category information that transfers beyond the benchmark's prompts. We therefore recommend template-disjoint evaluation for AI-editing benchmarks.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31887",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31887.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31887v1 Announce Type: new Abstract: When a language model edits a human draft, the finished document mostly reflects the human author; the change between versions is where the editor acted. This makes edit-category prediction a measurement problem: should we represent the document or the edit, and do benchmark scores reflect the requested category or the instruction template used to generate it? We benchmark eight stylometric, lexical, and neural representations on all 273,418 GEN edits, then test template transfer with four representative systems on 47,449 edits sampled across all 980 sources, 30 eligible templates, and 7 categories.\n\nTransformation representations improve category prediction by 0.033 to 0.057 macro-F1. Yet the standard source-disjoint evaluation repeats instruction templates across training and test. Holding out templates cuts lexical performance roughly in half and reduces the gap between EDIT-TOKEN and STYLOMETRY-PAIRED from 0.304 to 0.060 macro-F1.",
-      "takeaways": [
-        "Crucially, the lexical transformation gain is unchanged under this shift, and a fine-tuned pair encoder likewise outperforms its final-text counterpart.",
-        "These results show that standard evaluation overstates the apparent advantage of the evaluated lexical representations, while the edit itself carries category information that transfers beyond the benchmark's prompts.",
-        "We therefore recommend template-disjoint evaluation for AI-editing benchmarks."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2731db8284c12bc1",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31934",
-    "title": "Identify Then Generate: Curriculum Reinforcement Learning with Preference Utility Gain for Personalized Text Generation",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "6adf27ca2612fabe",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Hao Liu, Min Hou, Le Wu, Yuxin Liao, Yangyang Dong, Han Wu, Qiuyu Li",
-    "contentSnippet": "arXiv:2612.31934v1 Announce Type: new Abstract: Personalized text generation requires large language models (LLMs) to produce responses that reflect individual users' preferences, which are typically inferred from their historical interactions. Prevailing approaches retrieve records that are semantically relevant to the query and condition generation on them, implicitly assuming that relevance implies usefulness. However, our empirical analysis reveals that this assumption often does not hold: records that closely match the query may contribute little to, or even degrade, the generated response, while less similar ones can be highly informative. Moreover, usefulness is not additive, as records that are individually helpful may become redundant or even conflicting when combined. These phenomena highlight the need to learn preference identification from generation quality, rather than delegating it to similarity matching. To this end, we propose Identify-Then-Generate (ITG), a curriculum reinforcement learning framework that teaches the LLM itself to identify useful preferences before generating. ITG organizes user history into coherent preference units and introduces Preference Utility Gain, which measures how much a combination of units moves the response toward what the user expects. Guided by this signal, ITG first learns to identify useful preferences and then learns to generate conditioned on them. Extensive experiments on the LaMP benchmark show that ITG consistently achieves state-of-the-art performance across diverse personalization tasks.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31934",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31934.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31934v1 Announce Type: new Abstract: Personalized text generation requires large language models (LLMs) to produce responses that reflect individual users' preferences, which are typically inferred from their historical interactions. Prevailing approaches retrieve records that are semantically relevant to the query and condition generation on them, implicitly assuming that relevance implies usefulness. However, our empirical analysis reveals that this assumption often does not hold: records that closely match the query may contribute little to, or even degrade, the generated response, while less similar ones can be highly informative.\n\nMoreover, usefulness is not additive, as records that are individually helpful may become redundant or even conflicting when combined. These phenomena highlight the need to learn preference identification from generation quality, rather than delegating it to similarity matching. To this end, we propose Identify-Then-Generate (ITG), a curriculum reinforcement learning framework that teaches the LLM itself to identify useful preferences before generating.",
-      "takeaways": [
-        "ITG organizes user history into coherent preference units and introduces Preference Utility Gain, which measures how much a combination of units moves the response toward what the user expects.",
-        "Guided by this signal, ITG first learns to identify useful preferences and then learns to generate conditioned on them.",
-        "Extensive experiments on the LaMP benchmark show that ITG consistently achieves state-of-the-art performance across diverse personalization tasks."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   }
