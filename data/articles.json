@@ -11,7 +11,7 @@
     "author": "Anthony Ha",
     "contentSnippet": "Posted: 2:15 PM PST · December 27, 2026 Image Credits: Mandel Ngan / Getty Images Anthony Ha Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’ A message sent on behalf of President Donald Trump warned congressional Republicans that new chip export controls “could end up, literally, in World War III,” according to Axios .\n\nThe message to lawmakers was reportedly sent over the holidays and strikes a very different tone than Trump’s statement Thursday that he would sign the bill after reading it that evening. Following Trump’s statement, China said it would respond with “resolute countermeasures.”\n\nTrump’s message to Republicans reportedly complained that the two countries have gone “from Peace, Harmony, Friendship, and Success, like we have never had with China before, to a Warlike setting, all within a matter of minutes.”\n\nHe also said that where there had previously been no way China was “ever going to consider, as long as I am President, an attack on Taiwan — Now that attack is inevitable!”\n\nWith China’s access to advanced AI chips in the spotlight due to Nvidia’s Jensen Huang scandal, the House and Senate recently passed the new export controls ; both votes were unanimous. The bill will become law unless Trump vetoes it before the end of the year.\n\nNewsletters See More Subscribe for the industry’s biggest tech news Related AI Google says it’s adding guardrails to prevent Gemini from weakening cryptography\n\nSecurity Asia-Pacific ends 2026 on high cyber alert Kate Park\n\n<img width=\"524\" height=\"375\" src=\"https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?w=524\" class=\"attachment-card-block-16x9 size-card-block-16x9 wp-post-image\" alt=\"Doctor observing the images of a scanner in the emergency room of a university hospital.\" decoding=\"async\" loading=\"lazy\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg 1995w, https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=150,107 150w, https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=300,215 300w, https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=768,550 768w, https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=680,487 680w, https://techcrunch.com/wp-content/uploads/20",
     "category": "Business & Big Tech",
-    "lab": "Independent",
+    "lab": "Google DeepMind",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "President Donald Trump has issued a warning to congressional Republicans, claiming that newly passed chip export controls could lead to \"World War III\" and make a Chinese attack on Taiwan \"inevitable.\" This message, reported by Axios on December 27, 2026, marks a significant shift in tone from Trump’s previous public statement on Thursday, where he indicated he would sign the legislation after reviewing it.\n\nThe bipartisan export control bill, which passed both the House and Senate with unanimous support, aims to restrict China's access to advanced AI chips. The legislative push follows heightened scrutiny regarding China's semiconductor procurement, specifically citing a scandal involving Nvidia CEO Jensen Huang. The bill is currently awaiting executive action and will become law unless Trump exercises his veto power before the end of 2026. In response to the bill's passage, the Chinese government has publicly threatened \"resolute countermeasures.\"",
@@ -5475,6 +5475,147 @@
     }
   },
   {
+    "id": "27464d9aec1dc235",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41334",
+    "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T09:14:08.131Z",
+    "contentHash": "cb0b11cb879f6335",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Xinyuan Xie, Zheng Yu, Ruijie Zhang, Yibo Feng",
+    "contentSnippet": "Authors: Xinyuan Xie , Zheng Yu , Ruijie Zhang , Yibo Feng , Peizheng Yuan , Yexing Zhang , Xinfei Deng , Shuncai Wang , Liang Zhang , Tian Ding , Xiang Li , Bingyi Jing , Benyou Wang\n\nAbstract: Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework for diagnosing and mitigating numerical discrepancies across inference, supervised fine-tuning, and reinforcement learning. Given a single natural-language request, an agent can autonomously adapt both environments, run experiments, identify the cause, implement and verify a fix, and draft an upstream pull request. We also establish an open community where developers extend shared cases with new measurements, tests, and fixes that agents can reuse in later investigations. By December 2026, the NumericBridge community had documented 1,109 cases, 677 issues, and 279 validated repairs. Contributors had also submitted 45 pull and merge requests to 21 upstream projects, with three already merged.\n\nNotes: 14 pages, 8 figures, 5 tables",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.41334",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41334",
+    "summary": {
+      "tldr": "NumericBridge is an open-source framework designed to automate the diagnosis and mitigation of numerical discrepancies that occur when migrating large language models between GPU and NPU hardware stacks. Authored by a team including Xinyuan Xie, Zheng Yu, and others, the framework addresses the common challenge where hardware-specific software stacks cause variations in model predictions and parameter updates during inference, supervised fine-tuning, and reinforcement learning. The system utilizes an autonomous agent that accepts natural-language requests to adapt environments, execute experiments, isolate the root cause of numerical drift, implement fixes, and generate upstream pull requests.\n\nThe project functions as a collaborative community repository where developers contribute measurements, tests, and verified fixes that the agent can leverage for future investigations. As of December 2026, the NumericBridge ecosystem has documented 1,109 cases, 677 distinct issues, and 279 validated repairs. The initiative has resulted in 45 pull and merge requests submitted across 21 upstream projects, with three of these contributions already merged into production codebases. The research is detailed in a 14-page paper supported by 8 figures and 5 tables.",
+      "takeaways": [
+        "**Core Functionality:** An autonomous agent that adapts environments, runs experiments, identifies numerical causes, and drafts upstream pull requests based on natural-language prompts.",
+        "**Community Scale:** By December 2026, the project reached 1,109 documented cases, 677 issues, and 279 validated repairs.",
+        "**Upstream Impact:** Contributors have submitted 45 pull and merge requests to 21 distinct upstream projects, with 3 confirmed merges.",
+        "**Scope of Application:** The framework supports numerical consistency across inference, supervised fine-tuning, and reinforcement learning workflows."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "f4d56a2ce1060d81",
+    "canonicalUrl": "https://arxiv.org/abs/2612.40423",
+    "title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T09:14:08.131Z",
+    "contentHash": "772b8428349a9239",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Shaocong Dong, Xiangjun Gao, Lihe Ding, Ping Yin",
+    "contentSnippet": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model junction by junction and gives it junction evidence for the review: a training-free tool that cuts every junction of the candidate across its seam, compares it with the scan, and returns one verdict per junction, stating where the scan cannot decide. To measure the effect we build TWJ: thin-walled parts with ground-truth junctions, a virtual scanner, and validated junction metrics. In paired tests fixed in advance, JunctionAgent makes 65% fewer junction errors than a frontier coding agent on 112 test parts (615 to 217) and raises the share of models with no junction error from 75% to 86%, at similar run time; existing reconstruction methods reach about 1%. The gain replicates on new parts and on nine part families written after the method was frozen. Controls separate the ingredients: generic measurement tools bring no detectable gain, the review removes the errors, and the evidence saves a quarter of the run time of an agent that reviews on its own. What such an agent lacks at junctions is neither skill nor tools, but a pointer to where its feedback is blind.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.40423",
+    "pdfUrl": "https://arxiv.org/pdf/2612.40423",
+    "summary": {
+      "tldr": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model junction by junction and gives it junction evidence for the review: a training-free tool that cuts every junction of the candidate across its seam, compares it with the scan, and returns one verdict per junction, stating where the scan cannot decide.\n\nTo measure the effect we build TWJ: thin-walled parts with ground-truth junctions, a virtual scanner, and validated junction metrics. In paired tests fixed in advance, JunctionAgent makes 65% fewer junction errors than a frontier coding agent on 112 test parts (615 to 217) and raises the share of models with no junction error from 75% to 86%, at similar run time; existing reconstruction methods reach about 1%. The gain replicates on new parts and on nine part families written after the method was frozen.",
+      "takeaways": [
+        "Controls separate the ingredients: generic measurement tools bring no detectable gain, the review removes the errors, and the evidence saves a quarter of the run time of an agent that reviews on its own.",
+        "What such an agent lacks at junctions is neither skill nor tools, but a pointer to where its feedback is blind."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "1ae898d2c889e954",
+    "canonicalUrl": "https://arxiv.org/abs/2612.40471",
+    "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T09:14:08.131Z",
+    "contentHash": "432ed337914f3057",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Shaocong Dong, Lihe Ding, Feiyu Yao, Chenxiao Yang",
+    "contentSnippet": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific datasets alone. Meanwhile, large-scale video generation models encode rich semantic and motion regularities, but these priors are not directly accessible for geometry-aware HOI reasoning due to a representation gap between 2D video latents and explicit 3D interaction states. We present HOI-World, which bridges this gap by extending a pretrained latent video diffusion model with a point-cloud latent branch and denoising video and geometry together in a unified latent space. We represent geometry as canonicalized 4D point clouds in which every point carries its current position, its position in the first frame, and a hand/object identity marker, enabling joint prediction of future RGB videos and aligned geometric states with built-in temporal correspondence. A lightweight post-processing stage further recovers structured interaction parameters, including rigid object motion and MANO hand parameters. Extensive experiments show that HOI-World improves contact consistency and reduces interpenetration over prior HOI motion generators. Starting from the same first frame, different prompts lead to different futures in both video and 3D.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.40471",
+    "pdfUrl": "https://arxiv.org/pdf/2612.40471",
+    "summary": {
+      "tldr": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific datasets alone. Meanwhile, large-scale video generation models encode rich semantic and motion regularities, but these priors are not directly accessible for geometry-aware HOI reasoning due to a representation gap between 2D video latents and explicit 3D interaction states. We present HOI-World, which bridges this gap by extending a pretrained latent video diffusion model with a point-cloud latent branch and denoising video and geometry together in a unified latent space.\n\nWe represent geometry as canonicalized 4D point clouds in which every point carries its current position, its position in the first frame, and a hand/object identity marker, enabling joint prediction of future RGB videos and aligned geometric states with built-in temporal correspondence. A lightweight post-processing stage further recovers structured interaction parameters, including rigid object motion and MANO hand parameters. Extensive experiments show that HOI-World improves contact consistency and reduces interpenetration over prior HOI motion generators.",
+      "takeaways": [
+        "Starting from the same first frame, different prompts lead to different futures in both video and 3D."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "273ebb354b4bd3a4",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41456",
+    "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T09:14:08.131Z",
+    "contentHash": "048babf9462aa3ac",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu",
+    "contentSnippet": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.41456",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41456",
+    "summary": {
+      "tldr": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction.\n\nIn a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM.",
+      "takeaways": [
+        "We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning.",
+        "Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs.",
+        "It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU.",
+        "These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "face013f88831e8d",
+    "canonicalUrl": "https://arxiv.org/abs/2612.40783",
+    "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T09:14:08.131Z",
+    "contentHash": "f597b10b6113bdd1",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Weiyao Zhang, Guojin Zhong, Yue Han, Qirong Wen",
+    "contentSnippet": "Reusing execution experience is valuable in embodied manipulation because it lets agents improve across episodes without exploring from scratch. However, existing agentic methods mostly summarize past trajectories as text while keeping sensing and control primitives fixed, leaving agents unable to compute 3D geometry or contact criteria across vision, tactile, and force feedback. In long-horizon manipulation, raw multi-turn visual logs also inflate context and obscure whether failures stem from upstream planning errors or local perceptual defects. Here we present Obs2Act, a co-evolution framework that separates execution experience by function into a text memory for task strategies and validated, self-checking executable tools for perception. During execution, a shared Blackboard records the goal, key observations, decision, actions, and verification outcome of each subtask, forwarding compact state cues instead of multi-image histories. After each episode, a retrospective review traces across these records to distill planning shortfalls into text lessons and guide a tool maker to consolidate or repair perception tools. Across three real-robot tasks, three co-evolution rounds improve overall success by 40 percentage points and reduce amortized tokens per successful trial by 44.3% over a text-memory baseline. Once frozen, the evolved stores maintain robustness under camera and object shifts, transfer zero-shot to unseen visuotactile tasks, and raise Qwen3.8 Flash Next success by 60 percentage points on contact-rich insertion. Furthermore, structured Blackboard handoff reduces context input tokens by over 80% without losing failure-attribution or occluded-state accuracy. These findings indicate that coupling symbolic strategic memory with programmatic perception allows embodied agents to accumulate and generalize manipulation skills without parameter updates.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.40783",
+    "pdfUrl": "https://arxiv.org/pdf/2612.40783",
+    "summary": {
+      "tldr": "Reusing execution experience is valuable in embodied manipulation because it lets agents improve across episodes without exploring from scratch. However, existing agentic methods mostly summarize past trajectories as text while keeping sensing and control primitives fixed, leaving agents unable to compute 3D geometry or contact criteria across vision, tactile, and force feedback. In long-horizon manipulation, raw multi-turn visual logs also inflate context and obscure whether failures stem from upstream planning errors or local perceptual defects.\n\nHere we present Obs2Act, a co-evolution framework that separates execution experience by function into a text memory for task strategies and validated, self-checking executable tools for perception. During execution, a shared Blackboard records the goal, key observations, decision, actions, and verification outcome of each subtask, forwarding compact state cues instead of multi-image histories. After each episode, a retrospective review traces across these records to distill planning shortfalls into text lessons and guide a tool maker to consolidate or repair perception tools.",
+      "takeaways": [
+        "Across three real-robot tasks, three co-evolution rounds improve overall success by 40 percentage points and reduce amortized tokens per successful trial by 44.3% over a text-memory baseline.",
+        "Once frozen, the evolved stores maintain robustness under camera and object shifts, transfer zero-shot to unseen visuotactile tasks, and raise Qwen3.8 Flash Next success by 60 percentage points on contact-rich insertion.",
+        "Furthermore, structured Blackboard handoff reduces context input tokens by over 80% without losing failure-attribution or occluded-state accuracy.",
+        "These findings indicate that coupling symbolic strategic memory with programmatic perception allows embodied agents to accumulate and generalize manipulation skills without parameter updates."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "1fd3e9e09515d2a0",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
     "title": "Datasette Edit (Datasette Advent Day 23)",
@@ -9232,6 +9373,64 @@
     }
   },
   {
+    "id": "2cb0221586ccd2ae",
+    "canonicalUrl": "https://arxiv.org/abs/2612.37610",
+    "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T09:14:08.131Z",
+    "contentHash": "bcb866fc100fddef",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Geyi Fan, Yuji Wang, Yi Su, Tong Zhang",
+    "contentSnippet": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce Talk2Switch, a benchmark comprising LIBERO-Goal-Switch for non-reset task switching and Audio-Switch for spoken interaction. We define Instruction Success Rate (Instr. SR), measuring whether the revised goal is achieved and all specified execution constraints are satisfied, and Interaction Success Rate (Inter. SR), measuring correct task-management actions or answers to spoken requests. We propose SHINE (Scene-memory Harness for Interaction and Non-reset Execution), an interactive agent harness whose wording, planning, verification, and recovery agents use role-specific prompts and shared time-indexed scene memory to guide a VLA executor. We further develop a recursive self-improvement (RSI) pipeline that refines demonstration collection through failure feedback, providing data to adapt the VLA executor to non-reset task switching. With a fine-tuned π_{0.5} executor, SHINE improves Instr. SR on LIBERO-Goal-Switch by 63.83% (absolute) over the original π_{0.5}. On Audio-Switch, SHINE improves Inter. SR by 41.19% (absolute) over the ASR+Agent baseline for spoken interaction.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.37610",
+    "pdfUrl": "https://arxiv.org/pdf/2612.37610",
+    "summary": {
+      "tldr": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce Talk2Switch, a benchmark comprising LIBERO-Goal-Switch for non-reset task switching and Audio-Switch for spoken interaction.\n\nWe define Instruction Success Rate (Instr. SR), measuring whether the revised goal is achieved and all specified execution constraints are satisfied, and Interaction Success Rate (Inter. SR), measuring correct task-management actions or answers to spoken requests.",
+      "takeaways": [
+        "We propose SHINE (Scene-memory Harness for Interaction and Non-reset Execution), an interactive agent harness whose wording, planning, verification, and recovery agents use role-specific prompts and shared time-indexed scene memory to guide a VLA executor.",
+        "We further develop a recursive self-improvement (RSI) pipeline that refines demonstration collection through failure feedback, providing data to adapt the VLA executor to non-reset task switching.",
+        "With a fine-tuned π_{0.5} executor, SHINE improves Instr.",
+        "SR on LIBERO-Goal-Switch by 63.83% (absolute) over the original π_{0.5}."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "9600ffa470cd8ae8",
+    "canonicalUrl": "https://arxiv.org/abs/2612.39241",
+    "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T09:14:08.131Z",
+    "contentHash": "31f2991dc4c49689",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Debangshu Banerjee, Hrishi Sunder, Changming Xu, Gagandeep Singh",
+    "contentSnippet": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from these failures through corrective feedback. To this end, we design a declarative policy language, write-once temporal data logic (WO-TDL), for expressing rules about the order of actions and relationships between their data values. Our design builds on the observation that important facts, such as an authenticated user identity or an order price, often remain fixed throughout a transaction. We prove that, for every WO-TDL policy, we can decide whether a proposed action preserves the possibility of a policy-compliant completion. We precompute these checks to make online monitoring efficient. When an action is rejected, our algorithms generate actionable feedback, including alternative arguments, short sequences of prerequisite actions, and explanations of when a desired action is impossible. We also extend our approach to adversarial tool responses, deciding whether the agent can guarantee a compliant ending regardless of which tool responses the environment chooses. We implement these techniques in SteerGen and evaluate it on τ^2-bench and MANTRA using frontier GPT models and an open-weight model. SteerGen improves task-completion accuracy over the strongest baseline by up to 18.4 percentage points.",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.39241",
+    "pdfUrl": "https://arxiv.org/pdf/2612.39241",
+    "summary": {
+      "tldr": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection.\n\nThis leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from these failures through corrective feedback. To this end, we design a declarative policy language, write-once temporal data logic (WO-TDL), for expressing rules about the order of actions and relationships between their data values.",
+      "takeaways": [
+        "Our design builds on the observation that important facts, such as an authenticated user identity or an order price, often remain fixed throughout a transaction.",
+        "We prove that, for every WO-TDL policy, we can decide whether a proposed action preserves the possibility of a policy-compliant completion.",
+        "We precompute these checks to make online monitoring efficient.",
+        "When an action is rejected, our algorithms generate actionable feedback, including alternative arguments, short sequences of prerequisite actions, and explanations of when a desired action is impossible."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "92c366383e30cea8",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
     "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
@@ -11128,196 +11327,6 @@
         "The audit also informs how robustness benchmarks should be labelled and white-box predictors validated; code, labels and features are released."
       ],
       "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "d2d7aaac8b63b7d0",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31619",
-    "title": "Scaling Up While Scaling Down: Enabling Coordination for Teams of Smaller Open-Weight Agents",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "4294569447cc9cdf",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Liaoyaqi Wang, Yang Shen, Lihe Li, Joydeep Biswas, Peter Stone, Elias Stengel-Eskin",
-    "contentSnippet": "arXiv:2612.31619v1 Announce Type: new Abstract: Increasing the number of agents in a multi-agent team is a promising new axis for scaling, but most prior attempts have scaled only proprietary models, making teams costly to run and hard to analyze due to hidden reasoning. We instead ask how we can scale teams of smaller open-weight agents, and what kinds of problems can be tackled by such teams. To study these questions, we build OPENTEAM, a harness for decentralized agent teams that works across model sizes and families. It first introduces two dimensions to scaling, running agents in parallel and sequentially replacing those that quit with fresh agents. It also manages each agent's context, and lets agents coordinate through messages and artifacts left in the shared repository. These three contributions are critical: we evaluate on 8 tasks across 6 domains, finding that baseline harnesses stagnate while OPENTEAM improves on 6 tasks as we scale up the number of Qwen3.8-27B agents. On ProgramBench pandoc tasks, teams of 8 agents surpass Claude Opus 5.5 on its own, and a team of 128 agents passes 53% of pandoc's hidden tests, compared with 35% for a single Claude Opus 5.5 in the Claude Code harness. Moreover, OPENTEAM works for more capable models such as DeepSeek-V4.1-Flash. By analyzing agent logs, we find that small agents can organize themselves, setting their own coordination rules and taking on specialized roles.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31619",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31619.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31619v1 Announce Type: new Abstract: Increasing the number of agents in a multi-agent team is a promising new axis for scaling, but most prior attempts have scaled only proprietary models, making teams costly to run and hard to analyze due to hidden reasoning. We instead ask how we can scale teams of smaller open-weight agents, and what kinds of problems can be tackled by such teams. To study these questions, we build OPENTEAM, a harness for decentralized agent teams that works across model sizes and families.\n\nIt first introduces two dimensions to scaling, running agents in parallel and sequentially replacing those that quit with fresh agents. It also manages each agent's context, and lets agents coordinate through messages and artifacts left in the shared repository. These three contributions are critical: we evaluate on 8 tasks across 6 domains, finding that baseline harnesses stagnate while OPENTEAM improves on 6 tasks as we scale up the number of Qwen3.8-27B agents.",
-      "takeaways": [
-        "On ProgramBench pandoc tasks, teams of 8 agents surpass Claude Opus 5.5 on its own, and a team of 128 agents passes 53% of pandoc's hidden tests, compared with 35% for a single Claude Opus 5.5 in the Claude Code harness.",
-        "Moreover, OPENTEAM works for more capable models such as DeepSeek-V4.1-Flash.",
-        "By analyzing agent logs, we find that small agents can organize themselves, setting their own coordination rules and taking on specialized roles."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ed420d693de27add",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31639",
-    "title": "Beyond Selection: Recycling Noisy Real-World Preference Data for Post-Training",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "b903da1ff3a72f72",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Junmo Kang, Wei Xu, Alan Ritter",
-    "contentSnippet": "arXiv:2612.31639v1 Announce Type: new Abstract: Preference data based on real-user queries capture how people use language models in various tasks and contexts. Many examples, however, have limited value for post-training in their original form. Data-quality pipelines often approach this with selection: retain useful examples and discard the rest. We study a complementary question: can discarded examples instead be recycled to provide more useful supervision? Our framework, ReSource, leverages noisy queries as sources for new tasks, allowing the task to change while keeping meaningful connections to the underlying content. We train a source-grounded instruction generator and use the quality of induced responses as a proxy for instruction utility to guide both training and instruction selection. In comparisons of recycled supervision against raw supervision using the same source examples, we find that recycling consistently improves downstream performance across three benchmarks and different amounts of training data. We further investigate its value when mixed with retained data and when used to train other models. Overall, our findings suggest that the utility of an example for post-training in its original form does not fully determine its value as a source of supervision, motivating recycling as a complement to data selection.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31639",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31639.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31639v1 Announce Type: new Abstract: Preference data based on real-user queries capture how people use language models in various tasks and contexts. Many examples, however, have limited value for post-training in their original form. Data-quality pipelines often approach this with selection: retain useful examples and discard the rest.\n\nWe study a complementary question: can discarded examples instead be recycled to provide more useful supervision? Our framework, ReSource, leverages noisy queries as sources for new tasks, allowing the task to change while keeping meaningful connections to the underlying content. We train a source-grounded instruction generator and use the quality of induced responses as a proxy for instruction utility to guide both training and instruction selection.",
-      "takeaways": [
-        "In comparisons of recycled supervision against raw supervision using the same source examples, we find that recycling consistently improves downstream performance across three benchmarks and different amounts of training data.",
-        "We further investigate its value when mixed with retained data and when used to train other models.",
-        "Overall, our findings suggest that the utility of an example for post-training in its original form does not fully determine its value as a source of supervision, motivating recycling as a complement to data selection."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "f14e6c043d25d0e5",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31640",
-    "title": "SURE: data-efficient safety guardrailing via internal representations and uncertainty-weighted pseudo-labels",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "e6e49d4d3eb6b4f6",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Hanwen Li, Jinhao Duan, Chenxi Yuan, James Diffenderfer, Sandeep Madireddy, Bhavya Kailkhura, Kaidi Xu",
-    "contentSnippet": "arXiv:2612.31640v1 Announce Type: new Abstract: Large language models (LLMs) can produce harmful content when prompted with unsafe inputs, yet inference-time safety interventions often degrade general-purpose performance through over-refusal. We propose SURE (Semi-supervised Uncertainty-weighted Representation-based External detection), a framework that trains a lightweight classifier on the LLM's hidden state representations to detect harmful inputs entirely outside the inference pipeline, preserving the model's original capabilities. To overcome annotation scarcity, SURE queries the target LLM to assess unlabeled inputs and weights each pseudo-label by the classifier's confidence, the LLM's uncertainty, measured as the perplexity of its single-token safety self-assessment, and their agreement. Experiments across three open-source LLMs (8B-70B parameters) show that SURE achieves average harmonic mean scores of 88-90% with only 80 labeled samples, surpassing both inference-time and representation-based baselines. Performance plateaus at 40 labeled examples, and cross-category generalization confirms over 90% accuracy on held-out categories, indicating that the learned representations capture general safety features. Code is available at https://github.com/Dby52-04/SURE.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31640",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31640.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31640v1 Announce Type: new Abstract: Large language models (LLMs) can produce harmful content when prompted with unsafe inputs, yet inference-time safety interventions often degrade general-purpose performance through over-refusal. We propose SURE (Semi-supervised Uncertainty-weighted Representation-based External detection), a framework that trains a lightweight classifier on the LLM's hidden state representations to detect harmful inputs entirely outside the inference pipeline, preserving the model's original capabilities. To overcome annotation scarcity, SURE queries the target LLM to assess unlabeled inputs and weights each pseudo-label by the classifier's confidence, the LLM's uncertainty, measured as the perplexity of its single-token safety self-assessment, and their agreement.\n\nExperiments across three open-source LLMs (8B-70B parameters) show that SURE achieves average harmonic mean scores of 88-90% with only 80 labeled samples, surpassing both inference-time and representation-based baselines. Performance plateaus at 40 labeled examples, and cross-category generalization confirms over 90% accuracy on held-out categories, indicating that the learned representations capture general safety features. Code is available at https://github.com/Dby52-04/SURE.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "35d9bda7120c0077",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31653",
-    "title": "Can LLMs Translate What Words Don't Say? A Difficulty-Stratified Evaluation of Bangla Idiom Translation",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "142d63937e7c913b",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Shuchismita Anwar, Nurul Labib Sayeedi, Md. Faiyaz Abdullah Sayeedi, Mousumi Akter",
-    "contentSnippet": "arXiv:2612.31653v1 Announce Type: new Abstract: Idiomatic expressions pose a persistent challenge in machine translation due to their non-compositional semantics, cultural grounding and contextual dependence. Despite recent advances in large language models (LLMs), idiomatic translation remains underexplored in under-resourced languages such as Bangla. We introduce the Bangla Idiom Translation Corpus (BIT-Corpus), a human-centered, difficulty-stratified benchmark for Bangla-to-English idiom translation, comprising 2,023 contextualized entries with 12,138 human annotations, including 6,069 independent English translations and 6,069 difficulty judgments, complemented by 2,023 human-written Romanized Bangla sentences and 2,023 native-speaker-verified Chittagonian dialect sentences. We evaluate eight LLMs across eight prompting strategies alongside two neural machine translation baselines using thirteen automatic metrics, complemented by 6,000 human evaluation ratings spanning figurative adequacy, fluency, hallucination and omission. Our results reveal that even with explicit idiomatic knowledge, Hard idioms score 0.078-0.084 COMET points below Easy idioms across linguistic representations. Prompting effectiveness varies across input representations and difficulty levels. Furthermore, COMET reverses human translation preferences in 10.7% of within-context comparisons, compared with 19.7% for BLEU, highlighting the limitations of automatic evaluation. BIT-Corpus provides a human-grounded foundation for investigating figurative meaning preservation across linguistic variations.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31653",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31653.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31653v1 Announce Type: new Abstract: Idiomatic expressions pose a persistent challenge in machine translation due to their non-compositional semantics, cultural grounding and contextual dependence. Despite recent advances in large language models (LLMs), idiomatic translation remains underexplored in under-resourced languages such as Bangla. We introduce the Bangla Idiom Translation Corpus (BIT-Corpus), a human-centered, difficulty-stratified benchmark for Bangla-to-English idiom translation, comprising 2,023 contextualized entries with 12,138 human annotations, including 6,069 independent English translations and 6,069 difficulty judgments, complemented by 2,023 human-written Romanized Bangla sentences and 2,023 native-speaker-verified Chittagonian dialect sentences.\n\nWe evaluate eight LLMs across eight prompting strategies alongside two neural machine translation baselines using thirteen automatic metrics, complemented by 6,000 human evaluation ratings spanning figurative adequacy, fluency, hallucination and omission. Our results reveal that even with explicit idiomatic knowledge, Hard idioms score 0.078-0.084 COMET points below Easy idioms across linguistic representations. Prompting effectiveness varies across input representations and difficulty levels.",
-      "takeaways": [
-        "Furthermore, COMET reverses human translation preferences in 10.7% of within-context comparisons, compared with 19.7% for BLEU, highlighting the limitations of automatic evaluation.",
-        "BIT-Corpus provides a human-grounded foundation for investigating figurative meaning preservation across linguistic variations."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "377ea852b3520dc1",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31726",
-    "title": "Unrelated Is Not Opposed: A Signed Scale for Meaning Preservation",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "85d877dbb53da049",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "David Beauchemin, Richard Khoury",
-    "contentSnippet": "arXiv:2612.31726v1 Announce Type: new Abstract: Meaning preservation metrics output a non-negative score and cannot represent opposition: MeaningBERT scores \"The price of gas rose this week\" and \"The price of gas fell this week\" at 76.42 out of 100. We propose a signed scale on that weights an existing similarity metric by the probability, given by a polarity head, that one sentence contradicts the other, so unrelated sentences score 0 and contradictions score below that. A polarity head trained on inference data with generated identical, unrelated, and antonym pairs catches negations and most unseen antonyms, which a negation word list cannot. At a threshold of 50, contradictions make up 14.10% of the pairs an unsigned metric accepts, against 1.26% to 2.03% with the signed score. When each method keeps the same share of entailments (98.43%), the SICK test contradictions accepted, out of 712, fall from 313 to 33.20 on average with our recommended head and to 20 with an off-the-shelf inference model, and the reduction comes from the contradiction probability, not from the sign.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31726",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31726.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31726v1 Announce Type: new Abstract: Meaning preservation metrics output a non-negative score and cannot represent opposition: MeaningBERT scores \"The price of gas rose this week\" and \"The price of gas fell this week\" at 76.42 out of 100. We propose a signed scale on that weights an existing similarity metric by the probability, given by a polarity head, that one sentence contradicts the other, so unrelated sentences score 0 and contradictions score below that. A polarity head trained on inference data with generated identical, unrelated, and antonym pairs catches negations and most unseen antonyms, which a negation word list cannot.",
-      "takeaways": [
-        "At a threshold of 50, contradictions make up 14.10% of the pairs an unsigned metric accepts, against 1.26% to 2.03% with the signed score.",
-        "When each method keeps the same share of entailments (98.43%), the SICK test contradictions accepted, out of 712, fall from 313 to 33.20 on average with our recommended head and to 20 with an off-the-shelf inference model, and the reduction comes from the contradiction probability, not from the sign."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "50937f1a9120bf69",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31735",
-    "title": "NusaStack: An Open Zero-PyTorch Sovereign Indonesian AI Suite and NusaBench 1.0 Zero-Leakage Benchmarks",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "08b16d6357353bfb",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Ridlo Abelian",
-    "contentSnippet": "arXiv:2612.31735v1 Announce Type: new Abstract: Production Indonesian AI deployments across enterprises, education, law, primary care, GovTech engineering, agriculture, and public services fail systematically under off-the-shelf English-centric model stacks due to short context limits, unredacted national identifiers violating Indonesia's Personal Data Protection Law (UU PDP No. 27/2022), dialect and code-switching collapse, domain hallucination, and edge quantization instability. We present NusaStack v2.4 and NusaBench 1.0, an open-weight, zero-PyTorch 15-model sovereign Indonesian AI suite spanning 12-genre multimodal document OCR (NusaDoc v3.0: 3.01%->95.14% exact record, 99.52% field accuracy across n=432 with standalone Q4_K_M + mmproj GGUF), speech ASR/TTS (NusaVoice, NusaSpeak), UU-PDP privacy guardrails (TamengNusa: 0.9756 ONNX / 0.9967 judge F1), eight Nusantara regional varieties (NusaDialek-4B: 11.25%->70.00% register accuracy, 96.74% strict code-switch JSON), 8K Matryoshka retrieval (NusaRAG: 0.994570 cosine parity at 162.85 MB, 26.4 ms/query), six vertical 8B specialists (NusaEdu-8B 69.72%, NusaHukum-8B 68.61%, NusaMed-8B 75.83% with 100% IGD triage recall, NusaFin-8B 63.06% with 66.67% live SQLite, NusaCode-8B 48.89% v1 exec, NusaAgri-8B 60.56% v1 exact), tool-calling agents (NusaAgent-4B 99.76%, NusaAgent-8B v2), and token-level span auditing (NusaVerif: 0.9824 long-context F1, 0.0000 drop). Using sensitivity-guided DP knapsack GGUF quantization (LAMQ Tier B, 1.95 GB), 4B edge models match BF16 accuracy (99.76% at 87.65 tok/s) without the 54.98-60.77 MB/tok cold flash I/O bottleneck of 35B MoE models. We release NusaBench 1.0 (pip/CLI zero-leakage and SHA-256 parity auditor), all 18 clean-room benchmarks, 31 models, and 19 interactive Spaces openly.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31735",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31735.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31735v1 Announce Type: new Abstract: Production Indonesian AI deployments across enterprises, education, law, primary care, GovTech engineering, agriculture, and public services fail systematically under off-the-shelf English-centric model stacks due to short context limits, unredacted national identifiers violating Indonesia's Personal Data Protection Law (UU PDP No. 27/2022), dialect and code-switching collapse, domain hallucination, and edge quantization instability. We present NusaStack v2.4 and NusaBench 1.0, an open-weight, zero-PyTorch 15-model sovereign Indonesian AI suite spanning 12-genre multimodal document OCR (NusaDoc v3.0: 3.01%->95.14% exact record, 99.52% field accuracy across n=432 with standalone Q4_K_M + mmproj GGUF), speech ASR/TTS (NusaVoice, NusaSpeak), UU-PDP privacy guardrails (TamengNusa: 0.9756 ONNX / 0.9967 judge F1), eight Nusantara regional varieties (NusaDialek-4B: 11.25%->70.00% register accuracy, 96.74% strict code-switch JSON), 8K Matryoshka retrieval (NusaRAG: 0.994570 cosine parity at 162.85 MB, 26.4 ms/query), six vertical 8B specialists (NusaEdu-8B 69.72%, NusaHukum-8B 68.61%, NusaMed-8B 75.83% with 100% IGD triage recall, NusaFin-8B 63.06% with 66.67% live SQLite, NusaCode-8B 48.89% v1 exec, NusaAgri-8B 60.56% v1 exact), tool-calling agents (NusaAgent-4B 99.76%, NusaAgent-8B v2), and token-level span auditing (NusaVerif: 0.9824 long-context F1, 0.0000 drop).",
-      "takeaways": [
-        "Using sensitivity-guided DP knapsack GGUF quantization (LAMQ Tier B, 1.95 GB), 4B edge models match BF16 accuracy (99.76% at 87.65 tok/s) without the 54.98-60.77 MB/tok cold flash I/O bottleneck of 35B MoE models.",
-        "We release NusaBench 1.0 (pip/CLI zero-leakage and SHA-256 parity auditor), all 18 clean-room benchmarks, 31 models, and 19 interactive Spaces openly."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "0143078b815a29e8",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31812",
-    "title": "The Effect of Data Ordering on Encoder Pre-Training",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "f997b2879f5bcd5f",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Yinghao Li, Ganyu Teng, Wei Ding",
-    "contentSnippet": "arXiv:2612.31812v1 Announce Type: new Abstract: A fixed pre-training corpus can be shuffled across domains or presented one domain at a time. We study how this choice affects what an encoder retains from each domain and its downstream performance. We train encoders with the ModernBERT architecture at three sizes for one epoch over one multi-domain corpus, varying only the chunk order, at a constant learning rate after warmup. At all three sizes, blocked runs forget the earlier domains, whereas shuffled runs end near their lowest held-out loss on every domain. Chunk order changes the final loss far more than domain rebalancing does. Downstream, ending on code lowers scores on several general-language tasks, with fine-tuning and a frozen encoder. Ending on a task's own source domain brings small gains on some tasks. We then extend code-ending runs with two short equal-length tails, one of more code and one of shuffled data. The shuffled tail removes most of the rise in held-out loss and brings mean scores on the affected tasks close to or above the shuffle baseline, whereas the code tail does not. These results suggest that briefly revisiting a mix of domains at the end of training limits the cost of blocked pre-training.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31812",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31812.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31812v1 Announce Type: new Abstract: A fixed pre-training corpus can be shuffled across domains or presented one domain at a time. We study how this choice affects what an encoder retains from each domain and its downstream performance. We train encoders with the ModernBERT architecture at three sizes for one epoch over one multi-domain corpus, varying only the chunk order, at a constant learning rate after warmup.\n\nAt all three sizes, blocked runs forget the earlier domains, whereas shuffled runs end near their lowest held-out loss on every domain. Chunk order changes the final loss far more than domain rebalancing does. Downstream, ending on code lowers scores on several general-language tasks, with fine-tuning and a frozen encoder.",
-      "takeaways": [
-        "Ending on a task's own source domain brings small gains on some tasks.",
-        "We then extend code-ending runs with two short equal-length tails, one of more code and one of shuffled data.",
-        "The shuffled tail removes most of the rise in held-out loss and brings mean scores on the affected tasks close to or above the shuffle baseline, whereas the code tail does not.",
-        "These results suggest that briefly revisiting a mix of domains at the end of training limits the cost of blocked pre-training."
-      ],
-      "impact": "Notable",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
