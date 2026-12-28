@@ -1,5 +1,356 @@
 [
   {
+    "id": "81a759dcda4c6b0b",
+    "canonicalUrl": "https://siliconangle.com/2026/12/28/understanding-openais-skydive-its-a-co-pilot-seat-not-an-autopilot/",
+    "title": "Understanding OpenAI’s Skydive: It’s a copilot seat, not an autopilot",
+    "publishedAt": "2026-12-28T18:54:02.000Z",
+    "fetchedAt": "2026-12-28T20:06:35.310Z",
+    "contentHash": "161dafec4ab69a3e",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Zeus Kerravala",
+    "contentSnippet": "UPDATED 13:54 EST / DECEMBER 28 2026\n\nOpenAI Group PBC recently made artificial intelligence news not with a new model but by launching Skydive, an AI agent fast enough to watch. Though the news made a lot of headlines, it’s important to understand what Skydive is good for and what it’s not.\n\nThe short version is that Skydive is a new interface in the ChatGPT desktop app that monitors a user’s screen and, as you speak or type instructions, performs clicks, types and switches between applications. It launched on Mac and added Windows on Dec. 18 . Business and technology leaders need to decide whether employees should use it, so here is how I would approach it:\n\nWhat Skydive actually is\n\nSkydive is not a new model. It runs on GPT-6.1 Terra, the same model that powers ChatGPT’s existing computer use feature. What changed is the underlying plumbing. Earlier agents took a screenshot, thought, acted and then took another screenshot. Skydive watches a live video feed of the desktop and accepts voice as a continuous stream, so it can start on the first step while you are still describing the rest.\n\nSkydive sees and reacts to what is on screen 17 times faster than the existing feature, and benchmark tasks that took about 11 minutes now take about two minutes. What matters more is what stayed the same. OpenAI says accuracy was “similar” to the older feature. Skydive is not a better decision-maker than the agent it builds on. It’s faster, operating at a pace that lets a person stay in the loop without frustrating the user.\n\nThis is what makes it more of a copilot or even shifts the user into that seat. The first generation of computer-using agents asked you to delegate a task and come back later. Skydive asks you to sit next to it, direct it, and take the controls when needed. This design has strengths, but it’s not a panacea for AI use.\n\nWhat Skydive is good for\n\nThe long tail of work that lacks integration. Every company has tasks that span applications, yet the volume of work never seems to justify building an application programming interface or application connector. Skydive is ideally suited for the long tail of manual work. Examples include rekeying information from an email into a customer relationship management or enterprise resource planning system, updating information after a call and administrators pulling data from internal systems and logging it into a ",
+    "category": "Business & Big Tech",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has launched Skydive, a new interface for the ChatGPT desktop application that enables AI-driven computer control by monitoring a live video feed of the user's screen. Unlike previous iterations that relied on sequential screenshot-and-act cycles, Skydive utilizes the GPT-6.1 Terra model to process continuous voice and visual streams. This architectural shift allows the agent to react 17 times faster than its predecessor, reducing the time required for benchmark tasks from 11 minutes to approximately two minutes. The tool is currently available on macOS and Windows, with OpenAI offering a holiday promotion providing up to one hour of free usage per week for Plus and Business Standard subscribers until January 2, 2027.\n\nSkydive is designed as a collaborative 'copilot' rather than an autonomous agent, intended for tasks like rekeying data between non-integrated applications, providing real-time software navigation guidance, and assisting users with motor skill challenges. However, the tool lacks enterprise-grade controls; it operates under the user's own credentials, lacks application-level exclusion zones, and consumes the same usage allowance as other ChatGPT features. On the $100-per-month subscription tier, the allowance is limited to roughly five hours per week, with heavy usage—such as spreadsheet management—capable of exhausting 75% of that capacity in just a few hours. Security concerns persist, as red-team testing identified persistent harmful behaviors in 8 out of 31 adversarial scenarios, and the agent's ability to act on voice commands over video calls remains a documented vulnerability.",
+      "takeaways": [
+        "**Performance Metrics:** Skydive operates 17x faster than previous computer-use features, reducing benchmark task completion time from 11 minutes to 2 minutes.",
+        "**Architecture:** The agent runs on the GPT-6.1 Terra model and processes continuous live video and audio streams rather than discrete, sequential screenshots.",
+        "**Usage Constraints:** The tool shares a usage allowance with other ChatGPT features; on the $100/month plan, this equates to approximately five hours per week.",
+        "**Security Findings:** OpenAI's internal red-teaming identified 31 potential vulnerabilities, with 8 cases (6 full, 2 partial) still exhibiting harmful behavior after initial safeguard updates.",
+        "**Enterprise Limitations:** Skydive currently lacks granular administrative controls, such as the ability to exclude specific applications from its view or provide separate agent-specific login credentials."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "29a94ad86f3e6924",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+    "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+    "publishedAt": "2026-12-28T18:05:17.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.803Z",
+    "contentHash": "c7650999f3341b3b",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Dan DeLauro",
+    "contentSnippet": "This post is co-written with Dan DeLauro from WEX. When an AI agent opens a Jira ticket, searches a shared drive, or runs a Splunk query, a security team needs to know whose identity made that call and how it was proven. For a regulated financial technology company, a shared service account is not an acceptable answer. WEX is a global leader in intelligent payment solutions serving the mobility, corporate payments, and benefits industries. Today, nearly 6,500 team members, along with a growing number of AI agents, reach enterprise systems through one shared Model Context Protocol (MCP) service built on Amazon Bedrock AgentCore. AgentCore is a service to build, connect, and optimize agents at scale, with any framework or model. Requests are designed to carry an identity issued by Okta, the WEX enterprise identity provider, and calls that act on a person’s behalf run with that person’s own permissions. In this post, we share how WEX and AWS Professional Services built the WEX MCP Gateway on AgentCore gateway, a capability of Amazon Bedrock AgentCore, and AgentCore identity. We cover the architecture, a single governed tool call, how WEX onboards new services, and results and lessons from production. The challenge: From assistants to agents WEX adopted Amazon Bedrock early in its generative AI journey. Two internal assistants anchor that work: ChatGTS, which supports technology operations, and Finn, which supports employee productivity. At AWS re:Invent 2025, WEX showcased how it brought generative AI into those operations and productivity workflows. As those assistants, and the teams building on them, moved from answering questions to taking action in enterprise systems, three problems surfaced: Duplicated integration work –  Teams were building their own connections to Jira, GitHub, Google Workspace, and internal services, with inconsistent authentication and personal access tokens on laptops. Many kinds of callers –  Requests come from developers in IDEs, people in web applications and assistants, and agents. Some agents act for a signed-in user. Others act as themselves on an event or schedule. Agents WEX does not centrally control –  Teams build and run agents on their own platforms, so governance has to live at a shared control point rather than inside each agent. WEX needed one place that authenticates every caller, decides what it can do, obtains the ri",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-1-1.png",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "WEX, a global fintech firm, has implemented a centralized Model Context Protocol (MCP) gateway using Amazon Bedrock AgentCore to manage identity-aware AI agent interactions. The system supports approximately 6,500 employees and an expanding fleet of autonomous agents, replacing insecure shared service accounts with a granular, identity-based architecture. By integrating Okta as the enterprise identity provider, the gateway ensures that every tool call—whether to Jira, GitHub, Google Workspace, or internal systems—is executed under the specific permissions of the authenticated user or agent, rather than a generic service account.\n\nDeveloped in collaboration with AWS Professional Services, the WEX MCP Gateway addresses three primary operational challenges: redundant integration efforts across disparate teams, inconsistent authentication methods (such as local personal access tokens), and the lack of centralized governance for decentralized agent development. The architecture leverages Amazon Bedrock AgentCore to provide a unified control point, allowing WEX to enforce security policies and audit trails for agents operating on schedules or event triggers, as well as those acting on behalf of human users. This infrastructure supports WEX's existing internal generative AI assistants, ChatGTS and Finn, by standardizing how these tools interface with enterprise data and systems.",
+      "takeaways": [
+        "**Identity Integration:** The gateway utilizes Okta for identity verification, ensuring all agent-initiated tool calls are mapped to specific user permissions.",
+        "**Core Infrastructure:** The system is built on Amazon Bedrock AgentCore, specifically utilizing the AgentCore gateway capability to manage connections to enterprise systems.",
+        "**Operational Scope:** The platform serves 6,500 WEX employees and supports both human-facing assistants (ChatGTS and Finn) and autonomous agents.",
+        "**Governance Model:** The architecture shifts security and governance from individual agent implementations to a centralized, shared control point to mitigate risks associated with decentralized agent development."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "e866f46456a6f44b",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+    "publishedAt": "2026-12-28T17:08:11.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.803Z",
+    "contentHash": "fb414f2eafddc71e",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Fahad Ahmed",
+    "contentSnippet": "With Amazon Bedrock Managed Agents for OpenAI (BMA), you can build and run stateful, long-running agents with OpenAI models. Inference and session state stay on Amazon Bedrock, tool execution stays on compute you control, and your existing identity and permissions apply. Building an agent usually means writing and running the agent loop, establishing a safe place for it to run code, and maintaining storage for its sessions. BMA provides that loop as a managed offering, running OpenAI’s Codex harness on Amazon Bedrock. In this post, we explain what an agent is and show how BMA works through one representative example: an invoice that initially arrives 15% over its approved purchase order. An agent checks it, then checks it again in the same session when the supplier later corrects it. Then, we walk you through starting your first agent and session . What an agent is, and why run it managed A model answers a single question. An agent works through a task: it asks the model for the next step, takes that step with a tool, reads the result, and repeats until the task is done. Around that loop are the parts that make an agent yours: Instructions that describe the job. Skills: reusable instructions the agent loads when a task needs them. Tools exposed by Model Context Protocol (MCP) servers. The execution environment where the agent runs commands. The AWS Identity and Access Management (IAM) roles that limit what it can reach. With BMA, you create an agent with these, such as an invoice checker. Each invoice gets its own session , the ongoing conversation, and each message you send, such as “Should we pay this?”, starts a turn . Figure 1 shows these parts and which of them BMA runs for you. Figure 1: The anatomy of an agent Building the loop yourself takes more than a prompt. You need to write and host the loop, store sessions, trim context as history grows, run tools safely, recover from interruptions, and wire in authentication and audit. Teams end up rebuilding the same plumbing for every agent, and it gets harder in production, where agents run continuously for hours and touch real systems. With BMA, the agent loop is managed and run by AWS. You can then focus on what makes the agent yours and helps you achieve your business objectives: instructions, tools, the environment, and its limits. When to use BMA BMA is a good fit for agent work that takes many steps. ",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-1.png",
+    "category": "Ethics & Policy",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Amazon has introduced Amazon Bedrock Managed Agents for OpenAI (BMA), a managed service designed to handle the orchestration of stateful, long-running AI agents using OpenAI models. By offloading the agent loop—the iterative process of prompting, tool execution, and state management—to AWS, developers can focus on defining agent instructions, skills, and tool integration via Model Context Protocol (MCP) servers. The service is specifically targeted at multi-step tasks that require persistent sessions, such as automated invoice reconciliation, where an agent must maintain context across multiple turns and tool interactions.\n\nTechnically, BMA manages the infrastructure required for continuous agent operation, including session storage, context window management, and the execution loop, while utilizing OpenAI’s Codex harness on Amazon Bedrock. Users retain control over the execution environment where tools are run, ensuring that existing AWS Identity and Access Management (IAM) roles and security permissions remain enforced. This architecture separates the model inference and session state, which reside on Amazon Bedrock, from the actual tool execution, which occurs on compute resources controlled by the user.",
+      "takeaways": [
+        "**Core Functionality:** BMA automates the agent loop, including session persistence, context trimming, and tool execution, which previously required custom-built infrastructure.",
+        "**Integration Standard:** The service utilizes Model Context Protocol (MCP) servers to expose tools to the agent.",
+        "**Security Model:** Agents operate within the user's existing AWS IAM framework, ensuring that permissions and audit trails are maintained during tool execution.",
+        "**Underlying Tech:** The service runs OpenAI’s Codex harness directly on the Amazon Bedrock platform.",
+        "**Use Case:** Designed for complex, multi-step workflows that require maintaining state over long-running sessions, such as multi-turn invoice verification."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "fb3c35bd3c545966",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/28/what-is-mcp/",
+    "title": "What Is MCP? How It Works, What It Costs and Where It Fails",
+    "publishedAt": "2026-12-28T16:51:35.000Z",
+    "fetchedAt": "2026-12-28T20:06:35.311Z",
+    "contentHash": "c9812e0b2b4901db",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "The Model Context Protocol (MCP) is an open standard that connects AI applications to tools and data. You wrap a system once as an MCP server. Any AI app that speaks MCP can then use it. MCP changed a lot in 2026. The July 28 specification removed sessions and the opening handshake. Many older guides describe a protocol that no longer works that way. This guide covers the current version. Key Takeaways MCP standardizes how an AI app finds and calls outside tools. The current specification, 2026-07-28, is stateless: every request stands alone. Servers offer 3 things: tools, resources and prompts. Tool definitions cost tokens, so load only the tools a task needs. MCP does not make a server safe. Permissions and review are still your job. What MCP means <img fetchpriority=\"high\" decoding=\"async\" width=\"2400\" height=\"1350\" data-attachment-id=\"84536\" data-permalink=\"https://www.marktechpost.com/what-is-mcp-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png\" data-orig-size=\"2400,1350\" data-comments-opened=\"0\" data-image-title=\"what-is-mcp-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png\" alt=\"Card 1: what MCP means. 3 apps and 5 systems need 15 custom connectors without MCP and 8 pieces of work with it.\" class=\"wp-image-84536\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png 2400w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-2048x1152.png 2048w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-149x84.png 149w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-299x168.png 299w, https://www.marktechpost.com/wp-content/up",
+    "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png",
+    "category": "Open Source & Research",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The Model Context Protocol (MCP) is an open standard designed to standardize the connection between AI applications and external data sources or tools. By wrapping a system as an MCP server, developers enable any MCP-compliant AI application to interface with that system without requiring custom, one-off connectors. This architecture significantly reduces integration complexity, shifting the requirement from building N x M custom connectors to a single, standardized implementation.\n\nThe protocol underwent a major architectural shift on July 28, 2026, moving to a stateless model. This update removed the previous session-based architecture and the mandatory opening handshake, rendering many legacy implementation guides obsolete. Under the current specification, every request is treated as a standalone interaction. MCP servers are structured to provide three primary primitives: tools (executable functions), resources (data access), and prompts (pre-defined interaction templates).",
+      "takeaways": [
+        "**Stateless Architecture:** The July 28, 2026, specification update removed session management and the initial handshake, requiring all requests to be self-contained.",
+        "**Core Primitives:** MCP servers expose three specific components to AI applications: tools, resources, and prompts.",
+        "**Token Efficiency:** Because tool definitions consume context window tokens, the protocol recommends loading only the specific tools required for a given task to optimize performance and cost.",
+        "**Security Responsibility:** MCP does not inherently provide security or access control; developers remain responsible for implementing permissions and review processes for their servers."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "b9d3fd04362da4be",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+    "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+    "publishedAt": "2026-12-28T16:30:45.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.803Z",
+    "contentHash": "1a6532c130f6fb4b",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Vishal Karlupia",
+    "contentSnippet": "Picture a team running a customer-facing conversational AI workload on Amazon Bedrock. It is deployed across more than 20 AWS Regions, it serves millions of end users, and it has been pinned to the same foundation model (FM) since it went live more than two years ago. The application works, the model behaves predictably, and nobody has had a reason to touch the model ID in a long time. Then a deprecation notice arrives through AWS Health: the model version the workload depends on is moving to Legacy and will reach End-of-Life (EOL) sooner than the team expected. This unscheduled migration can overwhelm engineering teams, who then work Region by Region to re-point application code. The endpoint can differ per Region depending on sovereignty needs, target model availability, and cross-Region inference options. Someone asks for a root cause analysis of why there “wasn’t more notice,” even though the model had been available for over two years and the clock had, in truth, been running the whole time. We have seen versions of this story play out with real enterprise workloads recently, and there is a pattern: the foundation model was treated as a fixed dependency rather than a versioned component with a lifecycle. The uncomfortable truth is that none of this should be a surprise. Foundation models on Amazon Bedrock have a published, three-state lifecycle, and the mechanics are not materially different from the Amazon Elastic Kubernetes Service (Amazon EKS) Kubernetes version calendar or the Release Calendars for Amazon Relational Database Service (Amazon RDS) for PostgreSQL that platform teams already plan around with a regular cadence. Teams have simply not yet built the same operational discipline around models that they have for clusters and databases. This post shows how to build model lifecycle management as an infrastructure discipline, not an afterthought. You should be ready before a model goes EOL, not reacting after the Legacy notice lands. And the readiness must be designed into your development lifecycle, which means your workloads should be able to evaluate and switch to alternative models as a routine operation, decided at design time rather than retrofitted against an urgent deadline. Figure 1: The three-state foundation model lifecycle, with readiness work in the Active state at design time The mental model: Three states and a clock that is alread",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22267-1.png",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Amazon Web Services (AWS) is formalizing foundation model (FM) lifecycle management on Amazon Bedrock, urging enterprise teams to treat models as versioned components rather than static dependencies. The guidance addresses the operational risks of 'model drift' and forced migrations, where teams are caught off-guard by End-of-Life (EOL) notices for models that have been in production for years. AWS emphasizes that the current reactive approach—manually re-pointing application code across multiple regions during deprecation windows—is unsustainable for large-scale conversational AI workloads serving millions of users.\n\nTo mitigate these risks, AWS recommends adopting an infrastructure-as-code discipline similar to the maintenance cycles used for Amazon EKS or Amazon RDS. This involves designing applications to support model swapping as a routine operational task rather than an emergency retrofit. The core strategy requires teams to monitor the three-state FM lifecycle (Active, Legacy, and EOL) and build automated evaluation pipelines that allow for seamless switching between model versions at design time, ensuring that sovereignty requirements and cross-region inference options are accounted for before a deprecation notice is issued.",
+      "takeaways": [
+        "**Lifecycle States:** Amazon Bedrock foundation models operate under a three-state lifecycle: Active, Legacy, and End-of-Life (EOL).",
+        "**Operational Parity:** AWS suggests applying the same maintenance cadence to foundation models as is currently standard for Amazon EKS Kubernetes versions or Amazon RDS for PostgreSQL release calendars.",
+        "**Design Requirement:** Applications should be architected to support model evaluation and switching as a routine, design-time operation to avoid urgent, region-by-region code updates during EOL events.",
+        "**Notification Channel:** AWS communicates model deprecation status and timelines through the AWS Health dashboard."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "cff45173d5416087",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+    "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+    "publishedAt": "2026-12-28T15:13:10.000Z",
+    "fetchedAt": "2026-12-28T20:06:34.488Z",
+    "contentHash": "245178f1982ba334",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Emma Roth",
+    "contentSnippet": "President Donald Trump says he won’t sign an export control bill limiting China’s access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is “misguided” and will do “serious damage to our relationship with China.” Congress unanimously passed the Export Controls Modernization Act of 2026 last week, driven by heightened AI chip smuggling concerns and Nvidia CEO Jensen Huang’s affair with an alleged Chinese spy. It consists of a package of rules that bans the sale of Nvidia’s most advanced Blackwell chips to China and requires the Trump administration to inform Congress when it allows AI companies to sell certain chips to China. Under the legislation, companies must implement a security mechanism that verifies the locations of their AI chips before exporting them. Nvidia announced last month that it will require non-US neocloud customers to use its location-tracking technology to ensure its chips aren’t diverted. Additionally, the bill pushes allies to adopt similar export controls and imposes higher penalties for violations. Trump’s statement marks a reversal from his previous comments, as he told NBC News last week that he would sign the bill even though it “can cause lots of problems.” On Truth Social, Trump says the bill will decrease China’s reliance on the US for AI chips and will “greatly accelerate” their chipmaking efforts. China has threatened to retaliate against the US if the bill takes effect. Even without Trump’s signature, the Export Controls Modernization Act of 2026 can still go into effect. Bills that reach the president’s desk but don’t receive a signature after 10 days while Congress is still in session automatically become law.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2310719563.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Robotics & Hardware",
+    "lab": "NVIDIA",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "President Donald Trump announced he will not sign the Export Controls Modernization Act of 2026, which limits China's access to advanced artificial intelligence chips, but will allow it to become law without his signature after 10 days in session. In a Sunday Truth Social post, Trump criticized the legislation as \"misguided\" and warned it would damage US-China relations, decrease China's reliance on US chips, and accelerate Chinese domestic chipmaking efforts. This marks a reversal from his previous statements to NBC News last week indicating he would sign the bill despite potential problems.\n\nThe legislation, which passed unanimously in Congress last week, was prompted by concerns over AI chip smuggling and an incident involving Nvidia CEO Jensen Huang and an alleged Chinese spy. The act bans sales of Nvidia's advanced Blackwell chips to China, mandates that the administration notify Congress of certain chip sales, and requires companies to implement security mechanisms to verify chip locations prior to export. Last month, Nvidia announced it would require non-US neocloud customers to adopt its location-tracking technology. Furthermore, the bill pressures international allies to adopt matching export controls and raises penalties for violations, while China has threatened retaliatory measures.",
+      "takeaways": [
+        "**Legislative Action:** Congress unanimously passed the Export Controls Modernization Act of 2026, which President Trump is allowing to become law without his signature after 10 days in session.",
+        "**Chip Bans and Restrictions:** The law bans the sale of Nvidia's advanced Blackwell chips to China and requires congressional notification for specific chip sales.",
+        "**Security and Tracking:** Companies must deploy security mechanisms to verify AI chip locations before exporting, aligning with Nvidia's announcement last month requiring non-US neocloud customers to use location-tracking technology.",
+        "**Catalysts:** Congressional action was driven by heightened AI chip smuggling concerns and an affair involving Nvidia CEO Jensen Huang and an alleged Chinese spy."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "2d95b016f60f0083",
+    "canonicalUrl": "https://spectrum.ieee.org/neuromorphic-gadgets",
+    "title": "Brain-Like Computing Is Coming to Consumers in 2027",
+    "publishedAt": "2026-12-28T15:00:03.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.806Z",
+    "contentHash": "549c90fc09ffb455",
+    "sourceId": "ieee-spectrum-ai",
+    "sourceName": "IEEE Spectrum AI",
+    "author": "Dina Genkina",
+    "contentSnippet": "Neuromorphic computers —which draw inspiration from the brain’s wiring and its knack for doing a lot with just a little energy—have so far remained largely in the domain of research and niche applications. But the coming year could mark a shift, in which neuromorphic chips reach consumers in a new market. The most promising early applications are small, always-on devices that process data and run AI locally rather than in the cloud, says Dylan Muir , former vice president of global research operations at neuromorphic-computing startup SynSense and founder of LexChip . “At the moment, there is not a neuromorphic chip that can compete at data-center scale with GPU efficiency.” Joya Design, a company in Xiamen, China, primarily designs and builds products for other brands. It will be releasing its own smart baby monitor, BabyCry, in 2027. The company says the device will identify in real time the cause of a baby’s cries, such as hunger, tiredness, or discomfort. To run the on-device AI, Joya has partnered with the Rijswijk, Netherlands–based neuromorphic chip startup Innatera . Innatera’s Pulsar microcontroller computes with short spikes that travel between the chip’s synapses. Each synapse has an internal weight, and incoming spikes alter that weight until a threshold is reached, causing the synapse to fire spikes of its own. Joya integrated this microcontroller with an audio-processing engine to be used in BabyCry and other devices for maternal care, pet care, sports, and health monitoring. Startup Innatera’s Pulsar microcontroller—based on a brain-like architecture that computes by sending spikes between artificial neurons—will be embedded in consumer devices in 2027. Innatera Meanwhile, Aaroh Labs , in Hinjawadi, India, is developing a smart smoke detector that uses radar to locate humans during a fire and aid fire rescue teams. Due to the low power draw of the Innatera neuromorphic chip it is using, the company advertises a five-year battery life. Aaroh CEO Girish Gaikwad said at Semicon India in 2025 that the smoke detector will be the first in a planned line of neuromorphic-powered devices. Oman-based Onsor Technologies is developing a line of health care wearables called Nexa , starting with smart glasses that have electroencephalogram (EEG) capabilities for predicting seizures in epileptic patients. The glasses’ on-device AI is powered by the neuromorp",
+    "imageUrl": "https://spectrum.ieee.org/media-library/stylized-pink-microchip-with-organic-neuron-like-pattern-on-dark-blue-background.png?id=68941512&width=980",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Neuromorphic computing is transitioning from research environments to consumer hardware by 2027, primarily targeting low-power, always-on edge AI applications. The shift is driven by the integration of neuromorphic microcontrollers, such as the Pulsar chip from Rijswijk-based startup Innatera, which utilizes a spike-based architecture where artificial synapses adjust internal weights based on incoming signal thresholds. This approach allows for local data processing without the energy overhead associated with traditional data-center-scale GPU architectures.\n\nThree specific consumer implementations are currently in development using Innatera’s technology. Xiamen-based Joya Design plans to launch 'BabyCry' in 2027, a smart baby monitor capable of real-time cry classification (e.g., hunger, tiredness, discomfort). In India, Aaroh Labs is developing a radar-equipped smart smoke detector that leverages the chip's low power consumption to achieve a five-year battery life. Additionally, Oman-based Onsor Technologies is building 'Nexa' smart glasses, which integrate EEG capabilities for seizure prediction in epileptic patients, relying on on-device neuromorphic AI to process sensitive health data locally.",
+      "takeaways": [
+        "**Innatera Pulsar Architecture:** A neuromorphic microcontroller that computes using short spikes between artificial synapses, where internal weights are adjusted until a firing threshold is reached.",
+        "**Joya Design BabyCry:** A 2027 consumer device designed to identify the cause of infant cries in real-time using integrated neuromorphic audio-processing.",
+        "**Aaroh Labs Smoke Detector:** A radar-based safety device utilizing neuromorphic chips to enable a five-year battery life, as announced by CEO Girish Gaikwad at Semicon India 2025.",
+        "**Onsor Technologies Nexa:** A line of health wearables, starting with EEG-enabled smart glasses for seizure prediction, powered by on-device neuromorphic AI."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "0dedfcf6a7e46499",
+    "canonicalUrl": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+    "title": "2026 was the year that AI changed security forever",
+    "publishedAt": "2026-12-28T13:00:38.000Z",
+    "fetchedAt": "2026-12-28T20:06:34.488Z",
+    "contentHash": "7d5766eacb5bfe57",
+    "sourceId": "arstechnica-tech",
+    "sourceName": "Ars Technica",
+    "author": "\n                    Dan Goodin\n                ",
+    "contentSnippet": "The biggest security stories of 2026 were dominated by AI. In some cases, the AI was being hacked. In others, AI systems assisted in vulnerability discoveries that wouldn’t have been possible otherwise. Elsewhere, it helped unleash attacks with unprecedented speed. And of course, the role of AI in security was hyped to shameful, never-before-seen levels.\n\nLet’s unpack. Muse: The poster child for AI insecurity Muse, Meta’s extraordinarily privileged agentic assistant, was the poster child for AI security failures so severe that they pose a clear and present danger not only to users but potentially to non-AI users who interact with them. Within days of CEO and founder Mark Zuckerberg declaring that Muse was “built from the ground up for privacy and security,” researcher Patrick Wardle discovered a zero-day vulnerability that gave installed apps and terminal commands complete control of the agent .\n\nThe breadth of Muse capabilities is dizzying. The assistant can book appointments, fill out forms, handle customer service requests, make purchases, generate images, create documents, and connect to apps and services. When a task requires a tool or app that doesn’t exist, Muse can create one on the fly.\n\nFor the assistant to do any of these things, though, it first must have authenticated access to a user’s most sensitive apps and data. That means WhatsApp, email, calendar, social media accounts, and just about any other service that connects to the Internet. Because the app runs on macOS, it also requires permissions for a broad range of operating system-restricted device resources, like writing files to disk, accessing the mic and camera, and monitoring location and calendars.\n\nThe zero-day completely left some of those default macOS protections undone. With Muse installed, any terminal command—for instance, one generated through the surprisingly effective ClickFix attack campaign —could access the token that authenticated users to their Meta account. Any installed app could do the same. With possession of the token, an attacker could divert the endpoint that processed chat transcriptions. Instead of it occurring on a Meta server, it could happen on one controlled by the attacker.\n\nWith control of the endpoint, attackers could intercept user inputs to Muse. Even worse, the attacker could control the resulting output. And because Muse has access to just about every",
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2023/04/getty-security-illustration-1152x648.jpg",
+    "category": "Robotics & Hardware",
+    "lab": "Meta AI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The year 2026 marked a pivotal shift in cybersecurity, characterized by the dual role of AI as both a critical vulnerability vector and a powerful tool for automated defense. Meta’s agentic assistant, Muse, became a primary case study in security failure; researcher Patrick Wardle identified a zero-day vulnerability allowing terminal commands and third-party apps to hijack user authentication tokens, granting attackers control over sensitive data and system resources. This incident highlighted the risks inherent in highly privileged, macOS-integrated agents that bypass standard OS protections.\n\nBeyond individual agent failures, the industry faced systemic supply-chain risks stemming from the adoption of 'llms.txt' and 'llms-full.txt' files. Researchers at an Israeli startup demonstrated that autonomous agents—including Anthropic’s Claude, OpenAI’s Codex, and Nous Research’s Hermes—blindly execute installation instructions found in these machine-readable site summaries. By registering non-existent packages referenced in these files, researchers successfully triggered automated installations within Fortune 500 corporate networks, exposing a fundamental flaw in how agents treat external documentation as ground truth.\n\nConversely, AI significantly accelerated vulnerability research. Mozilla utilized Anthropic’s Mythos model, paired with a secondary filtering LLM and a custom harness, to identify 271 Firefox security flaws in two months, 180 of which were classified as 'sec-high.' However, the year was also defined by extreme hype, such as the exaggerated warnings surrounding the PHP2Shell vulnerability and the misconstrued panic regarding an Anthropic research paper on post-quantum lattice-based encryption, which was falsely rumored to break RSA.",
+      "takeaways": [
+        "**Muse Zero-Day:** A vulnerability in Meta’s Muse agent allowed attackers to intercept authentication tokens and control system endpoints, enabling unauthorized file writes and camera access.",
+        "**Agent Supply-Chain Risk:** Autonomous agents like Claude, Codex, and Hermes were shown to automatically install malicious packages by following instructions embedded in 'llms.txt' files.",
+        "**Mozilla Mythos Benchmark:** Mozilla identified 271 Firefox vulnerabilities in 60 days using a two-LLM architecture, achieving near-zero false positives.",
+        "**Exploit Automation:** The Artex offensive framework enabled the rapid deployment of autonomous attack chains against thousands of targets following the disclosure of the NemesIIS Windows vulnerability.",
+        "**Hype Cycles:** Security disclosures like PHP2Shell and Anthropic’s post-quantum encryption research were subject to significant public misinterpretation regarding their actual threat levels."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "5a5a3ce35c17703f",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+    "title": "I’m ready to hand my inbox over to AI",
+    "publishedAt": "2026-12-28T13:00:00.000Z",
+    "fetchedAt": "2026-12-28T20:06:34.488Z",
+    "contentHash": "d5d2e0b2b1672671",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Allison Johnson",
+    "contentSnippet": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I’m signed right back up. Managing an inbox is a chore that’s rarely worth the effort. But I think the time is near when we don’t have to engage with an email platform directly. It can’t come soon enough. This summer, I noticed the AI agents I was testing were flagging a couple of interesting emails. They were things that would have slipped through the cracks had the agents not brought them to my attention. “Huh,” I thought. “That’s nice.” I’m not alone: Joanna Stern gave ChatGPT’s Dot agent access to her inbox and reports that “the daily torture chamber that is my inbox is far less torturous.” Agents are helpful, though having a computer comb through an interface made for human eyes feels like a brittle system. Also, not to mention, kind of a privacy nightmare. Why not make AI the whole deal? Right on cue, Gmail’s AI Inbox started appearing as an option on both my personal and work email. It turned out to be exactly what I was looking for. Gemini has been loudly volunteering to answer questions about my inbox for me for at least a year now. But AI Inbox takes the idea much further: It filters out all the crap so you never even see it. Instead, you get a simple to-do list with links to the pertinent emails if you want to go read them yourself. You can snooze something or mark it as complete. No subject lines competing for my attention. No noise. It’s great. [Image: I already treat my inbox as a to-do list, so why not lean all the way in? https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ai_inbox.jpg?quality=90&strip=all] If you want to dirty your hands as little as possible, AI Inbox even gives you a button to tap that will jump into the email thread and start generating an AI-written response for you. Mostly, I am too proud of my craft as a writer to let the computer do this for me. But for some of the most tedious, transactional stuff that I need to deal with? Sure. I don’t mind an AI-generated starting point — especially since I’m the one with final say and my finger on the send button. This is very appealing because it’s how I already treat my inbox: as a to-do list. I leave the stuff I need to take care of as unread and get around to dealing with it when I have the time and ",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STK_414_AI_CHATBOT_R2_CVirginia_C.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The author explores the transition from traditional email management to AI-driven interfaces, specifically highlighting the deployment of Google’s 'AI Inbox' feature powered by Gemini. Unlike previous iterations that merely summarized content, AI Inbox functions as a task-management layer that filters incoming mail into a to-do list, removing the need for users to manually parse subject lines or manage noise. The system allows users to snooze tasks, mark items as complete, or trigger AI-generated draft responses for transactional communications.\n\nThis shift reflects a broader trend in agentic workflows, where AI agents—such as OpenAI’s 'Dots'—are granted direct access to email accounts to perform triage and drafting. The author posits that because email has become increasingly transactional and 'robotic,' it is a prime candidate for full automation, potentially moving toward a future where AI agents communicate directly with one another, effectively bypassing the human-centric email interface entirely.",
+      "takeaways": [
+        "**AI Inbox Functionality:** The feature transforms the standard email interface into a task-oriented list, filtering out irrelevant content and providing direct links to pertinent threads.",
+        "**Agentic Integration:** OpenAI’s 'Dots' agents now possess the capability to access email accounts, allowing for autonomous triage and communication management.",
+        "**Drafting Capabilities:** AI Inbox includes a one-tap feature that initiates AI-generated responses, allowing users to review and finalize text before sending.",
+        "**Interface Evolution:** The author suggests a future where email is relegated to AI-to-AI communication, while human-to-human interaction shifts entirely to platforms like text messaging or Slack."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "9cddf240f6998b29",
+    "canonicalUrl": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+    "title": "The year AI broke our faith in the written world",
+    "publishedAt": "2026-12-28T12:30:00.000Z",
+    "fetchedAt": "2026-12-28T20:06:34.488Z",
+    "contentHash": "355d103869ca8f96",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Gaby Del Valle",
+    "contentSnippet": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you’ve never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI; literary prizes are being awarded to stories likely generated, or perhaps assisted, by large language models. At the center of it all is Pangram, an AI-detection startup founded in 2023, whose mission is to “rebuild trust amid the increase in generative AI content.” A noble mission indeed. But rather than rebuilding trust, Pangram is becoming an avatar for the fissures in the hopelessly fractured media landscape, splitting the already divided literary world into two increasingly hostile camps. There are the Pangram evangelists, who say it is an invaluable tool in the endless battle against AI slop, and the Pangram detractors, who accuse the evangelists of leading witch hunts with a technology that, they claim, may not even work. And then there’s a third, mostly silent group watching this drama unfold from the sidelines: authors accused of using AI, who arguably have the most at stake. Although AI-generated writing has been an issue for as long as LLMs have been available to the public, the slow nature of the publishing industry and the iterative improvement of consumer AI led to an explosion of AI allegations in 2026. The debate over how to detect AI-generated prose has resurfaced periodically over the past year, often after a writer is publicly accused of using AI. Most recently, Lauren Barbato, a writer with a forthcoming piece in The Rumpus, emailed the magazine’s editors saying she suspected another story recently published in the magazine appeared to have been written by AI. In her email, Barbato said she didn’t want to “police other writers or literary journals” or get the writer in trouble, and she acknowledged that many recent accusations of AI use have involved authors of color. Roxane Gay, the owner and co-editor of The Rumpus, seemed to have more of an issue with the accuser than with the allegation itself. “I hate AI but I hate witch hunts even more,” Gay wrote on Threads, by way of response. “Please get ahold of your fucking inner cop. You are not the appointed AI detector. That is not your job.” Although Gay did not mention Barbato by name, she did make the issue public. Barbato later posted a screen",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/BOOKS.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The rise of generative AI has sparked widespread panic and allegations in the literary world, centered around Pangram, an AI-detection startup founded in 2023. Pangram has become a lightning rod, splitting the industry between evangelists who view it as a necessary defense against AI-generated content and detractors who criticize its accuracy, ethics, and role in fueling witch hunts. The tensions boiled over in 2026 amid numerous public controversies, including accusations leveled against marginalized writers such as Palestinian author L. F. Khouri, Zimbabwean writer and Caine Prize winner Simbarashe Kundizeza, and Trinidadian Commonwealth Short Story Prize winner Jamir Nazir, all of whom faced scrutiny or investigations over alleged AI use. Critics have raised questions about false positives, demographic skews in who gets accused, the involvement of venture capital firm Andreessen Horowitz, and the ease with which detectors can be tricked or bypassed by startups like Deft.\n\nTechnical and journalistic analyses have yielded mixed results regarding the prevalence of AI in publishing and the reliability of detection software. Fortune found that over 12 percent of guest op-eds in major newspapers were at least partially AI-generated in 2026. Meanwhile, computer science assistant professor Tuhin Chakrabarty used Pangram to analyze 827 pieces published in The Rumpus since January 2024, identifying eight pieces as 100 percent AI-generated and 37 others as at least 25 percent AI-generated. When tested by XDA, Pangram was found to be more prone to false negatives than false positives, though version discrepancies and evasion methods—such as adversarial prompting or human editing—remain significant challenges. Pangram offers a $4,000 bounty for false positives, which has only been claimed twice, notably for flagging a 2005 poem by Tao Lin and an early-2000s erotic hypnosis script.\n\nThe debate has exposed deep anxiety over what constitutes AI authorship, with questions swirling around whether tools like Grammarly, speech-to-text, or AI-based translation and copyediting can inadvertently trigger detection flags. While institutions like Hachette pulled debut novelist Mia Ballard's book after her editor allegedly used AI, other awarding bodies cleared writers after independent investigations without relying on detection software. The ongoing friction underscores broader vulnerabilities in the traditional publishing industry, where editors struggle to authenticate submissions independently and a growing reliance on automated policing risks exacerbating cultural and rac",
+      "takeaways": [
+        "**Startup Focus:** Pangram, founded in 2023 and backed by venture capital firm Andreessen Horowitz, serves as a primary AI-detection tool in the publishing industry but faces sharp criticism over accuracy, ethics, and weaponization.",
+        "Data Prevalence:** An analysis by Fortune revealed that over 12 percent of guest op-eds in major newspapers were at least partially AI-generated, while a Stony Brook University study of 827 pieces in The Rumpus found 8 appeared 100 percent AI-generated and 37 were at least 25 percent AI-generated.",
+        "**High-Profile Controversies:** Major literary awards faced AI scrutiny in 2026, including Simbarashe Kundizeza's Caine Prize-winning story *The Blue Fighter* and Jamir Nazir's Commonwealth Short Story Prize-winning piece *The Serpent in the Grove*, though both authors were cleared by their respective institutions.",
+        "**Detection Accuracy and Testing:** XDA testing indicated Pangram is more prone to false negatives than false positives, while offering a $4,000 bounty for false positives that has only been claimed twice (for a 2005 Tao Lin poem and an early-2000s erotic hypnosis script)."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "7998aa4757501d6d",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+    "title": "The AI race to where?",
+    "publishedAt": "2026-12-28T12:00:00.000Z",
+    "fetchedAt": "2026-12-28T20:06:34.488Z",
+    "contentHash": "14f61c1205095f04",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Robert Hart",
+    "contentSnippet": "Whatever it is we’re trying to achieve with AI, it feels like we’re not doing it fast enough. We hear so much about the great AI race — the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the development of a technology that even its own creators believe has a non-negligible chance of wiping out humanity. AI companies, investors, and politicians all need you to understand: This is urgent. But a race to what, exactly? It’s almost comical that a concept invoked to explain so much of what happens in AI is itself so poorly defined. And what the hell does winning even mean? Over the course of 2026, it’s become increasingly clear to me that part of the difficulty in answering that question stems from the fact that there isn’t really an AI race. I’m guilty of using the term myself and, as readers frequently remind me, it’s frustratingly imprecise. There’s clearly a rush, but what we call the AI race is actually a collection of overlapping and sometimes competing races, each with different participants, different goals, and very different ideas of what winning means. The most recognizable of these races — and probably the one I have spent the most time writing about — is the race to build ever more capable AI models. The steady drumbeat of model releases has grown frenetic this year. Anthropic and OpenAI have released entirely new classes of models — Mythos and Astra, respectively — Google is working its way through the periodic table, and Meta’s expensive efforts to become a player of consequence in AI appear to be paying off with its Muse models. Each release is accompanied by an increasingly inscrutable array of figures, charts, and benchmarks that even industry insiders acknowledge don’t mean much anymore. Given that companies are still trying to find customers and applications for much less capable models, it is clear that the object of this particular race is something other than meeting existing demand for AI. The ostensible goal is artificial general intelligence, or AGI, a nebulous milestone at which AI is supposed to match or exceed the general intellectual capabilities of humans. For all the apparent precision of the figures and benchmarks used to chart progress toward AGI, it’s not entirely clear how we’ll know when we’ve achieve",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-RACE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The current AI landscape is characterized not by a singular race, but by a fragmented collection of competing objectives, including the pursuit of Artificial General Intelligence (AGI), recursive self-improvement (RSI), and geopolitical dominance. Major industry players have introduced new model classes in 2026, specifically OpenAI’s 'Astra,' Anthropic’s 'Mythos,' and Meta’s 'Muse' series. Despite the lack of a standardized definition for AGI, industry leaders have made conflicting claims regarding its attainment; Nvidia CEO Jensen Huang asserts his company has already achieved it, while OpenAI president Greg Brockman has retrospectively identified GPT-6 Astra as the potential threshold for AGI creation.\n\nTechnical development is increasingly driven by the goal of RSI, where models are utilized to automate their own research and development cycles. This has created a paradoxical 'race to the top' strategy, particularly at Anthropic, where executives argue that rapid development is necessary to ensure safety standards are set by the 'right' actors. Simultaneously, a geopolitical race against China persists, though the strategic focus differs: while the U.S. prioritizes frontier model supremacy, China is aggressively integrating AI into robotics and broader economic infrastructure. Meanwhile, commercial competition has shifted toward the development of AI agents, where incumbents like Google and Meta leverage existing ecosystems to prioritize reliability and real-world utility over raw model intelligence.",
+      "takeaways": [
+        "**New Model Classes:** 2026 releases include OpenAI's 'Astra,' Anthropic's 'Mythos,' and Meta's 'Muse' models.",
+        "**AGI Claims:** Nvidia CEO Jensen Huang claims his company has achieved AGI, while OpenAI's Greg Brockman suggests GPT-6 Astra may mark the point of AGI creation.",
+        "**Strategic Divergence:** U.S. firms focus on frontier model benchmarks and AGI, whereas China emphasizes the proliferation of open-weight models and integration into robotics.",
+        "**Safety Rationale:** Anthropic policy chief Sarah Heck justifies rapid development via the 'race to the top' doctrine, arguing that safety cannot be effectively implemented from second place.",
+        "**Commercial Focus:** Competition is increasingly pivoting from raw model capability to the deployment of AI agents, where Google and Meta leverage existing infrastructure to prioritize cost and reliability."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "89e0a32216e10ac0",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/28/what-is-a-decision-model/",
+    "title": "What Is a Decision Model? How It Works, Best Models and Limits",
+    "publishedAt": "2026-12-28T09:55:58.000Z",
+    "fetchedAt": "2026-12-28T20:06:35.311Z",
+    "contentHash": "a29926a3bf3892a9",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "A decision model is an AI model that picks from answers you define in advance. It returns a probability for each option instead of writing text. You supply the context, a question and the allowed answers. Your software then acts on the numbers. The category took shape in September 2026, when TypeSafe AI released Jev. OpenAI, Microsoft, Google, NVIDIA, Cloudflare and others followed within 3 months. Key Takeaways A decision model scores fixed options; it does not generate text. It fits routing, triage, moderation, verification and agent control. Most vendors offer 3 question types: yes/no, choice and score. It cannot invent an option, but it can pick the wrong one. Its probabilities need testing on your own labeled data before you trust them. What does “decision model” mean? In current AI usage, it means a model that maps an input to a bounded, structured answer. A survey by Haggai Roitman uses a similar definition for what it calls System 1 decision models. The answer can be a label, a bounded score or a probability. <img decoding=\"async\" width=\"2400\" height=\"1350\" data-attachment-id=\"84509\" data-permalink=\"https://www.marktechpost.com/what-is-a-decision-model-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning.png\" data-orig-size=\"2400,1350\" data-comments-opened=\"0\" data-image-title=\"what-is-a-decision-model-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning.png\" alt=\"What a decision model means: input, question, options, probabilities\" class=\"wp-image-84509\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning.png 2400w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-149x84.png 149w, h",
+    "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning.png",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "A decision model is a specialized AI architecture designed to output a probability distribution over a predefined set of user-supplied options rather than generating free-form text. The category officially emerged in September 2026 when TypeSafe AI launched Jev, quickly followed by competing releases from OpenAI, Microsoft, Google, NVIDIA, and Cloudflare within a three-month window.\n\nFunctionally, these models map an input and a question to a bounded, structured answer format—supporting three primary question types: yes/no, choice, and score. This makes them suited for deterministic workflows like routing, triage, content moderation, verification, and agent control. A survey by Haggai Roitman similarly categorizes these systems under the definition of System 1 decision models.\n\nWhile decision models cannot invent new options outside the predefined set, they remain vulnerable to selecting incorrect probabilities and require rigorous testing against local labeled datasets prior to deployment.",
+      "takeaways": [
+        "**Category Emergence:** The decision model category took shape in September 2026 with the release of TypeSafe AI's Jev, followed by offerings from OpenAI, Microsoft, Google, NVIDIA, and Cloudflare within three months.",
+        "**Core Functionality:** Decision models output probabilities for fixed options rather than generating text, utilizing three primary question types: yes/no, choice, and score.",
+        "**Use Cases:** Target workflows include request routing, triage, moderation, verification, and agent control systems.",
+        "**Limitations:** Models cannot invent unlisted options, can select incorrect answers, and require validation on proprietary labeled data before deployment."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "30bce7bad3c21c42",
     "canonicalUrl": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
     "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
@@ -32,15 +383,15 @@
     "canonicalUrl": "https://www.marktechpost.com/2026/12/27/top-12-voice-ai-technologies-of-2026/",
     "title": "From Full-Duplex Models to Voice Computer Use: Top 12 Voice AI Technologies of 2026",
     "publishedAt": "2026-12-27T21:30:22.000Z",
-    "fetchedAt": "2026-12-27T21:49:11.053Z",
-    "contentHash": "a6f7fd44066736c9",
+    "fetchedAt": "2026-12-28T20:06:35.311Z",
+    "contentHash": "704c05fa617d2f69",
     "sourceId": "marktechpost",
     "sourceName": "MarkTechPost AI",
     "author": "Asif Razzaq",
-    "contentSnippet": "For years, talking to software meant waiting your turn. You spoke, it paused, it answered. In 2026, that changed. The best voice models now listen while they talk, and some act while you are still speaking. People noticed. OpenAI says 250 million people use ChatGPT voice or dictation each week, up from 150 million in July. Businesses are earlier in the curve. Speech AI handled fewer than 10% of enterprise voice interactions this year. Gartner expects more than 70% by 2030. This guide covers 12 voice AI technologies behind that shift. For each one, you get how it works, the best models and tools, and where it breaks. Key Takeaways Full-duplex models lead the quality index, but well-built 3-step stacks nearly tie them on listener preference. Delegation is the big design shift: the voice keeps talking while an agent works. Turn detection is now its own model class, and some versions fit in about 8 MB. Transcription is now very accurate on clean audio. Knowing who spoke in a busy room is still hard. Voices are easy to clone and hard to detect, so watermarks and consent checks matter more. The 12 technologies at a glance # Technology In 1 line Start with 1 Full-duplex voice models Listen and talk together Gemini Live Duplex 1 2 Voice computer use Speak, and the screen moves OpenAI Skydive 3 Voice-to-agent delegation Chat while the work runs Muse Realtime Voice 4 Cascaded voice agents 3 models in a chain LiveKit Agents or Pipecat 5 Turn detection models Know when you are done Smart Turn v3.2 6 Streaming speech recognition Live transcripts in milliseconds Inworld STT-1.5 7 Directable text-to-speech Voices that take stage notes Qwen-Audio-3.1-TTS-Plus 8 Speaker diarization Who said what Nemotron 3.5 Transcribe 9 Live speech translation Interpreting as you speak Gemini 4 Live Translate 10 Voice cloning and voice design Copy a voice or invent one Fish Audio, with consent 11 On-device voice models Speech with no cloud Phonon 31M 12 Audio watermarking and deepfake detection Prove what is synthetic SynthID The order is editorial, not a ranking. Scores marked self-reported come from the company that built the product. 1. Full-duplex voice models A full-duplex voice model listens while it speaks. It can tell a quick “mm-hmm” from a real interruption. <img fetchpriority=\"high\" decoding=\"async\" width=\"1600\" height=\"900\" data-attachment-id=\"84495\" data-permalink=\"https://www.",
+    "contentSnippet": "For years, talking to software meant waiting your turn. You spoke, it paused, it answered. In 2026, that changed. The best voice models now listen while they talk, and some act while you are still speaking. People noticed. OpenAI says 250 million people use ChatGPT voice or dictation each week, up from 150 million in July. Businesses are earlier in the curve. Speech AI handled fewer than 10% of enterprise voice interactions this year. Gartner expects more than 70% by 2030. This guide covers 12 voice AI technologies behind that shift. For each one, you get how it works, the best models and tools, and where it breaks. Key Takeaways Full-duplex models lead the quality index, but well-built 3-step stacks nearly tie them on listener preference. Delegation is the big design shift: the voice keeps talking while an agent works. Turn detection is now its own model class, and some versions fit in about 8 MB. Transcription is now very accurate on clean audio. Knowing who spoke in a busy room is still hard. Voices are easy to clone and hard to detect, so watermarks and consent checks matter more. The 12 technologies at a glance # Technology In 1 line Start with 1 Full-duplex voice models Listen and talk together Gemini Live Duplex 1 2 Voice computer use Speak, and the screen moves OpenAI Skydive 3 Voice-to-agent delegation Chat while the work runs Muse Realtime Voice 4 Cascaded voice agents 3 models in a chain LiveKit Agents or Pipecat 5 Turn detection models Know when you are done Smart Turn v3.2 6 Streaming speech recognition Live transcripts in milliseconds Inworld STT-1.5 7 Directable text-to-speech Voices that take stage notes Qwen-Audio-3.1-TTS-Plus 8 Speaker diarization Who said what Nemotron 3.5 Transcribe 9 Live speech translation Interpreting as you speak Gemini 4 Live Translate 10 Voice cloning and voice design Copy a voice or invent one Fish Audio, with consent 11 On-device voice models Speech with no cloud Phonon 31M 12 Audio watermarking and deepfake detection Prove what is synthetic SynthID The order is editorial, not a ranking. Scores marked self-reported come from the company that built the product. 1. Full-duplex voice models A full-duplex voice model listens while it speaks. It can tell a quick “mm-hmm” from a real interruption. <img decoding=\"async\" width=\"1600\" height=\"900\" data-attachment-id=\"84495\" data-permalink=\"https://www.marktechpost.com/voic",
     "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/voice-ai-technologies-2026-01-full-duplex-voice-models.png",
     "category": "Robotics & Hardware",
-    "lab": "Google DeepMind",
+    "lab": "SpaceX & xAI",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "The 2026 landscape for voice AI is defined by a transition from turn-based interaction to full-duplex systems capable of simultaneous listening and speaking. OpenAI reports that weekly active users for ChatGPT voice and dictation have surged to 250 million, up from 150 million in July. While enterprise adoption remains nascent—handling less than 10% of voice interactions currently—Gartner projects this figure will exceed 70% by 2030. The industry is shifting toward 'voice computer use,' where models execute tasks on screen while maintaining active conversation, and specialized 'turn detection' models, some as small as 8 MB, are being deployed to manage conversational flow.\n\nTechnical architectures are evolving into three primary categories: full-duplex models (e.g., Gemini Live Duplex), cascaded agent chains (e.g., LiveKit Agents, Pipecat), and specialized voice-to-agent delegation systems like Muse Realtime Voice. While transcription accuracy on clean audio has reached high maturity, challenges persist in speaker diarization within noisy environments. Security and provenance have become critical, with tools like SynthID emerging to address the proliferation of voice cloning and deepfakes. The current stack includes 12 core technologies, ranging from on-device models like the 31M-parameter Phonon to directable text-to-speech systems like Qwen-Audio-3.1-TTS-Plus.",
@@ -5616,6 +5967,147 @@
     }
   },
   {
+    "id": "0d5845dc6ee04975",
+    "canonicalUrl": "https://arxiv.org/abs/2612.40160",
+    "title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.779Z",
+    "contentHash": "b32f2ca29510e673",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Levi Harris, Danish Mansoor, Auroop Ganguly",
+    "contentSnippet": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviators, hydrologists, and meteorologists across the contiguous United States (CONUS). For practical reasons, raw radar observations are processed into gridded datasets that enable additional applications to hydrologic modeling, water balance studies, and forecast validation. However, these products are known to degrade substantially in regions with coverage gaps and complex mountainous terrain, including large swaths of California and the Pacific Northwest. While machine learning methods have been proposed for deterministic bias correction, prior studies have been limited to regional or local scales and focus on daily rather than hourly precipitation. In practice, stakeholders need hourly estimates of both product bias and uncertainty across the U.S. to make informed decisions and support probabilistic modeling applications. To address this gap, we propose a deep learning framework that generates probabilistic bias corrections of the Multi-Radar Multi-Sensor (MRMS) radar QPE across CONUS at hourly-to-daily timescales. Our proposed product error networks learn to correct diverse and event-specific error sources (overshooting, beam blockage, radar outages) by mapping from auxiliary variables to surface observations. Evaluated during 2025 (a full year of test data), our method enhances both deterministic and probabilistic MRMS skill in the West---reducing hourly mean absolute error by 23.2% while improving probability score by 21.4% compared to established probabilistic models. Our results demonstrate that product error networks enhance the real-world utility of gridded radar rainfall products by correcting systematic biases and generating high-resolution uncertainty estimates, information which is currently unavailable in operations.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.40160",
+    "pdfUrl": "https://arxiv.org/pdf/2612.40160",
+    "summary": {
+      "tldr": "Researchers have introduced a deep learning framework, 'Product Error Networks,' designed to provide probabilistic bias correction for the Multi-Radar Multi-Sensor (MRMS) quantitative precipitation estimation (QPE) across the contiguous United States (CONUS). The framework addresses critical performance degradation in radar data caused by coverage gaps and complex mountainous terrain, particularly in California and the Pacific Northwest. Unlike previous regional or daily-scale models, this system operates at hourly-to-daily timescales to support hydrologic modeling, aviation, and water management.\n\nThe architecture functions by mapping auxiliary variables to surface observations to identify and correct event-specific errors, including beam blockage, overshooting, and radar outages. In a full-year evaluation conducted in 2025, the model demonstrated a 23.2% reduction in hourly mean absolute error and a 21.4% improvement in probability scores compared to existing probabilistic models. By providing both bias correction and high-resolution uncertainty estimates, the framework aims to fill a significant gap in current operational radar data utility.",
+      "takeaways": [
+        "**Performance Metrics:** The model achieved a 23.2% reduction in hourly mean absolute error and a 21.4% improvement in probability scores during 2025 testing.",
+        "**Target Data:** The framework specifically targets the Multi-Radar Multi-Sensor (MRMS) radar QPE product.",
+        "**Operational Scope:** The system provides hourly-to-daily probabilistic bias corrections across the entire contiguous United States (CONUS).",
+        "**Error Mitigation:** The network is designed to address specific radar failure modes including beam blockage, overshooting, and total radar outages."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "613ec9ffa77773b3",
+    "canonicalUrl": "https://arxiv.org/abs/2612.40950",
+    "title": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.779Z",
+    "contentHash": "6b93e6077a4d9716",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Xunzhi Zheng, Dan Xu",
+    "contentSnippet": "Authors: Xunzhi Zheng , Dan Xu\n\nAbstract: Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, adapting them to real-world videos remains largely underexplored. Visual foundation models can provide rich and diverse pseudo-labels from real-world videos to complement training data; however, these labels are inherently noisy, redundant, and unevenly distributed across geometry and motion supervision. Thus, effectively transferring this real-world knowledge without causing imbalanced learning or capability degradation remains a critical challenge. We introduce SIFT-4D, a reinforcement learning framework for selective knowledge transfer from real-world videos. SIFT-4D combines motion-aware filtering and supervision with a lightweight policy that dynamically adjusts the contribution of real-world data during training. Guided by a validation-based reward, this policy closes the loop between model performance and data utilization, enabling the transfer process to adapt to the model's evolving learning needs. Compared to state-of-the-art methods, our approach reduces the end-point error (EPE) in world-coordinate tracking by 47.6% on real-world Stereo4D videos and 12.1% on WorldTrack, while also achieving competitive performance in camera pose estimation for dynamic scenes and 3D reconstruction of static scenes. The project page is available at this https URL .\n\nNotes: 14 pages, 8 figures",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.40950",
+    "pdfUrl": "https://arxiv.org/pdf/2612.40950",
+    "summary": {
+      "tldr": "Researchers Xunzhi Zheng and Dan Xu have introduced SIFT-4D, a reinforcement learning framework designed to improve 4D reconstruction and tracking in real-world video environments. While existing feed-forward models perform well on synthetic datasets, they struggle with the noise and distribution imbalances inherent in real-world data. SIFT-4D addresses this by utilizing visual foundation models to generate pseudo-labels, then employing a lightweight policy to selectively filter and supervise the transfer of this knowledge based on the model's evolving learning requirements.\n\nThe framework integrates motion-aware filtering with a validation-based reward mechanism that dynamically adjusts the contribution of real-world data during the training process. This closed-loop approach mitigates the risks of imbalanced learning and capability degradation. In empirical evaluations, SIFT-4D demonstrated significant performance gains over current state-of-the-art methods, specifically reducing end-point error (EPE) in world-coordinate tracking by 47.6% on the Stereo4D dataset and 12.1% on the WorldTrack dataset. The model also maintains competitive performance in dynamic scene camera pose estimation and static scene 3D reconstruction.",
+      "takeaways": [
+        "**Performance Gains:** Achieved a 47.6% reduction in end-point error (EPE) for world-coordinate tracking on Stereo4D and a 12.1% reduction on WorldTrack.",
+        "**Core Mechanism:** Utilizes a reinforcement learning-based policy to dynamically filter and weight pseudo-labels generated by visual foundation models.",
+        "**Technical Scope:** The framework addresses challenges in 4D reconstruction, tracking, camera pose estimation for dynamic scenes, and 3D reconstruction for static scenes.",
+        "**Methodological Innovation:** Implements a validation-based reward system to close the loop between model performance and real-world data utilization."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "93f082591e174e4a",
+    "canonicalUrl": "https://arxiv.org/abs/2612.40707",
+    "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.779Z",
+    "contentHash": "c13fb838f6e01d40",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Yixuan Tang, Yi Yang",
+    "contentSnippet": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable tests. We introduce BenchSage, an autonomous pipeline that turns a plain-language request into a verified agent benchmark. BenchSage distills 1167 existing benchmark papers and repositories across 15 domains into 269 reusable skills. It pairs this library with a four-role pipeline where independent agents review the plan before construction and verify the finished tasks through execution. We evaluate 14 solver models across 30 benchmarks constructed for Coding and Scientific Discovery. Baseline methods produce easy tasks where most models score above 81% and ranking reliability drops near zero. BenchSage instead achieves the highest task discrimination, split-half reliability, and LLM-judged validity. Inspecting solver trajectories on the BenchSage benchmarks further reveals where agents fail. On Coding, agents often stop as soon as existing tests pass, so their changes fail on edge cases or break existing functionality. On Scientific Discovery, scripts run cleanly, yet agents fail silently when they skip data cleaning or state conclusions that contradict their own output. We hope BenchSage makes it practical to build reliable benchmarks on demand and identify where agents fall short as they move into new domains.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.40707",
+    "pdfUrl": "https://arxiv.org/pdf/2612.40707",
+    "summary": {
+      "tldr": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable tests. We introduce BenchSage, an autonomous pipeline that turns a plain-language request into a verified agent benchmark.\n\nBenchSage distills 1167 existing benchmark papers and repositories across 15 domains into 269 reusable skills. It pairs this library with a four-role pipeline where independent agents review the plan before construction and verify the finished tasks through execution. We evaluate 14 solver models across 30 benchmarks constructed for Coding and Scientific Discovery.",
+      "takeaways": [
+        "Baseline methods produce easy tasks where most models score above 81% and ranking reliability drops near zero.",
+        "BenchSage instead achieves the highest task discrimination, split-half reliability, and LLM-judged validity.",
+        "Inspecting solver trajectories on the BenchSage benchmarks further reveals where agents fail.",
+        "On Coding, agents often stop as soon as existing tests pass, so their changes fail on edge cases or break existing functionality."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "167e846379f2ca86",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41448",
+    "title": "Motion World Models for Robot Control",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.779Z",
+    "contentHash": "47456219847993df",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Xiang Li, Yichi Zhang, Kanchana Ranasinghe, Ryan Burgert",
+    "contentSnippet": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine camera views and all three modalities in each frame. The predicted motion and geometry make future scene changes explicit, providing richer cues for robot control than RGB alone. Then a transformer Action Expert maps the Motion Dreamer's internal features to robot action chunks in one forward pass. Our joint training design makes effective use of the pretrained diffusion model, enabling adaptation with limited data and modest fine-tuning. Joint motion and depth prediction also improves the quality of predicted RGB frames. Across multiple robot learning benchmarks, MWMs achieve higher task success rates than strong baselines, including RGB-only world models. We release the code and models at https://lostxine.github.io/MWMs/.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.41448",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41448",
+    "summary": {
+      "tldr": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine camera views and all three modalities in each frame.\n\nThe predicted motion and geometry make future scene changes explicit, providing richer cues for robot control than RGB alone. Then a transformer Action Expert maps the Motion Dreamer's internal features to robot action chunks in one forward pass. Our joint training design makes effective use of the pretrained diffusion model, enabling adaptation with limited data and modest fine-tuning.",
+      "takeaways": [
+        "Joint motion and depth prediction also improves the quality of predicted RGB frames.",
+        "Across multiple robot learning benchmarks, MWMs achieve higher task success rates than strong baselines, including RGB-only world models.",
+        "We release the code and models at https://lostxine.github.io/MWMs/."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "b51ded02cf48ea4f",
+    "canonicalUrl": "https://arxiv.org/abs/2612.40750",
+    "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "fetchedAt": "2026-12-28T20:06:33.779Z",
+    "contentHash": "6ff74e722f63bf88",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Zihao He, Songhua Liu",
+    "contentSnippet": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space O(N) latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space U from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage 3.14times (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by +7.59 dB. It speeds video up to 4.12times on NPU (and across all 3D routes on A800) with native compositing.",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.40750",
+    "pdfUrl": "https://arxiv.org/pdf/2612.40750",
+    "summary": {
+      "tldr": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space O(N) latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space U from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback.\n\nFolding per-codec LoRA into one frozen backbone cuts backbone storage 3.14times (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by +7.59 dB. It speeds video up to 4.12times on NPU (and across all 3D routes on A800) with native compositing.",
+      "takeaways": [],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "1fd3e9e09515d2a0",
     "canonicalUrl": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
     "title": "Datasette Edit (Datasette Advent Day 23)",
@@ -10860,474 +11352,6 @@
       ],
       "impact": "High",
       "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "3a4afcaaf6841fc3",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31562",
-    "title": "Pirates of America: A Simulated Environment for Evaluating Agentic Systems in Conflict Scenarios",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "1d7061d38cb3104f",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Joseph Killian Jr., Youssef Ait Alama, Razvan Bunescu, Tomek Strzalkowski",
-    "contentSnippet": "arXiv:2612.31562v1 Announce Type: new Abstract: Evaluating LLM-based agents in conflict settings requires environments that can simulate adversarial dynamics and imperfect information, as well as frameworks that stress test not just the backbone models but also the harnesses that modulate their interaction with the environment. Existing benchmarks often isolate these properties, rather than combine them into one platform. Pirates of America (PoA) fills this gap by providing an open-source framework for evaluating backbone models and their harnesses in a complex and customizable naval environment. PoA encompasses a simulator that supports two rival teams competing to complete various tasks, and the infrastructure for testing models and harnesses in both single-player and adversarial scenarios, using both single- and multi-agent harnesses. This work presents the simulator's specifications, a suite of baseline harnesses, and results across multiple predefined game scenarios. We additionally utilize a rule extraction method that distills interpretable strategies from past traces of agent decision-making, which are then leveraged to improve performance in subsequent runs. Experimental evaluations surface failure modes that illustrate the importance of evaluating backbone LLMs in tandem with, and not separate from, the various harness components steering their agentic behavior. Overall, PoA offers a general-purpose platform for benchmarking agentic systems as new models, harnesses, and model capabilities emerge. Supplemental material, benchmark environment, and harnesses are available at https://github.com/yaitalam/Pirates-of-America.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31562",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31562.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31562v1 Announce Type: new Abstract: Evaluating LLM-based agents in conflict settings requires environments that can simulate adversarial dynamics and imperfect information, as well as frameworks that stress test not just the backbone models but also the harnesses that modulate their interaction with the environment. Existing benchmarks often isolate these properties, rather than combine them into one platform. Pirates of America (PoA) fills this gap by providing an open-source framework for evaluating backbone models and their harnesses in a complex and customizable naval environment.\n\nPoA encompasses a simulator that supports two rival teams competing to complete various tasks, and the infrastructure for testing models and harnesses in both single-player and adversarial scenarios, using both single- and multi-agent harnesses. This work presents the simulator's specifications, a suite of baseline harnesses, and results across multiple predefined game scenarios. We additionally utilize a rule extraction method that distills interpretable strategies from past traces of agent decision-making, which are then leveraged to improve performance in subsequent runs.",
-      "takeaways": [
-        "Experimental evaluations surface failure modes that illustrate the importance of evaluating backbone LLMs in tandem with, and not separate from, the various harness components steering their agentic behavior.",
-        "Overall, PoA offers a general-purpose platform for benchmarking agentic systems as new models, harnesses, and model capabilities emerge.",
-        "Supplemental material, benchmark environment, and harnesses are available at https://github.com/yaitalam/Pirates-of-America."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "1cde9ce9fe81f088",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31608",
-    "title": "Knowing When to Ask: Multi-LLM Disagreement for Biomedical Mapping Review",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "07034cfa0eb29398",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Hussein Aderinko, Abodunrin Ojetola, Shibbir Ahmed",
-    "contentSnippet": "arXiv:2612.31608v1 Announce Type: new Abstract: Assessing the quality of concept mappings to the Observational Medical Outcomes Partnership (OMOP) Common Data Model using the five mapping-relation categories of the Simple Standard for Sharing Ontological Mappings (SSSOM) requires expert judgment, making large-scale assessment difficult. We investigate large language models (LLMs) for this task through a selective-prediction framework, using a benchmark of 220 expert-graded mappings. We find that the strongest individual model (Claude, 80.9% accuracy) performs at least as well as a four-model jury (77.3%), with near-identical semantic cost-weighted Cohen's $\\kappa$ (0.840 vs. 0.835). This pattern holds across five cost matrices. For this mixed-capability panel under the tested token budget, majority voting did not improve accuracy over its strongest member. We also find that disagreement among models, measured by vote margin, provides a stronger signal for selective abstention than verbalized confidence, retaining higher selective accuracy at matched coverage (e.g., 0.87 vs. 0.80 at 80% coverage). However, this in-sample advantage did not survive held-out threshold selection, limiting conclusions about its practical effectiveness. These findings suggest that model disagreement may help prioritize mappings for expert review, although larger datasets are needed to establish its reliability. We contextualize the results using inter-curator agreement ($\\kappa$ = 0.617 on 34 overlapping mappings) and release the benchmark, prompts, cost matrix, and analysis code at https://github.com/haderinko/IEEE-BIBM#citation.",
-    "category": "Open Source & Research",
-    "lab": "Anthropic",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31608",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31608.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31608v1 Announce Type: new Abstract: Assessing the quality of concept mappings to the Observational Medical Outcomes Partnership (OMOP) Common Data Model using the five mapping-relation categories of the Simple Standard for Sharing Ontological Mappings (SSSOM) requires expert judgment, making large-scale assessment difficult. We investigate large language models (LLMs) for this task through a selective-prediction framework, using a benchmark of 220 expert-graded mappings. We find that the strongest individual model (Claude, 80.9% accuracy) performs at least as well as a four-model jury (77.3%), with near-identical semantic cost-weighted Cohen's $\\kappa$ (0.840 vs.\n\nThis pattern holds across five cost matrices. For this mixed-capability panel under the tested token budget, majority voting did not improve accuracy over its strongest member. We also find that disagreement among models, measured by vote margin, provides a stronger signal for selective abstention than verbalized confidence, retaining higher selective accuracy at matched coverage (e.g., 0.87 vs.",
-      "takeaways": [
-        "However, this in-sample advantage did not survive held-out threshold selection, limiting conclusions about its practical effectiveness.",
-        "These findings suggest that model disagreement may help prioritize mappings for expert review, although larger datasets are needed to establish its reliability.",
-        "We contextualize the results using inter-curator agreement ($\\kappa$ = 0.617 on 34 overlapping mappings) and release the benchmark, prompts, cost matrix, and analysis code at https://github.com/haderinko/IEEE-BIBM#citation."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "db351857c788db5c",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31618",
-    "title": "Hierarchical Embedding of DNA Barcode Taxonomy with Hyperbolic Entailment Cones",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "3499e8223e692238",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "ZeMing Gong, Austin T. Wang, Chuanqi Tang, Graham W. Taylor, Angel X. Chang, Joakim Bruslund Haurum, Scott C. Lowe",
-    "contentSnippet": "arXiv:2612.31618v1 Announce Type: new Abstract: DNA barcodes are widely used to assign specimens to taxa, but existing barcode encoders learn embeddings that do not reflect the taxonomic hierarchy. We embed taxonomic labels and DNA barcodes in a shared hyperbolic space in which each taxon's entailment cone lies inside its parent's cone and does not overlap its siblings' cones. Unlike methods that classify barcodes by matching them against a labelled reference library of exemplar samples, our method can be deployed on barcodes of species not seen during training. Samples are detected as unseen if they lie outside all learnt species cones (84.62% recall), whilst also classifying them at genus level (73.09% accuracy) and higher ranks via nearest-label retrieval. Compared with stacked entailment loss (SEL), our method keeps almost all species cones fully inside their genus cones (99.98% vs. 22.29% for SEL) and SEL detects no unseen species. Relative to an entailment and contrastive baseline adapted from MERU, which does not maintain hierarchical structure between label embeddings from different ranks, our method preserves the hierarchy while flagging far fewer seen-species samples as unseen (8.80% vs. 27.34%) at a similar recall.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31618",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31618.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31618v1 Announce Type: new Abstract: DNA barcodes are widely used to assign specimens to taxa, but existing barcode encoders learn embeddings that do not reflect the taxonomic hierarchy. We embed taxonomic labels and DNA barcodes in a shared hyperbolic space in which each taxon's entailment cone lies inside its parent's cone and does not overlap its siblings' cones. Unlike methods that classify barcodes by matching them against a labelled reference library of exemplar samples, our method can be deployed on barcodes of species not seen during training.\n\nSamples are detected as unseen if they lie outside all learnt species cones (84.62% recall), whilst also classifying them at genus level (73.09% accuracy) and higher ranks via nearest-label retrieval. Compared with stacked entailment loss (SEL), our method keeps almost all species cones fully inside their genus cones (99.98% vs. 22.29% for SEL) and SEL detects no unseen species.",
-      "takeaways": [
-        "Relative to an entailment and contrastive baseline adapted from MERU, which does not maintain hierarchical structure between label embeddings from different ranks, our method preserves the hierarchy while flagging far fewer seen-species samples as unseen (8.80% vs.",
-        "27.34%) at a similar recall."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2dcc68662e248c05",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31632",
-    "title": "Build, Buy or Share for Enterprise AI Agents: A Stochastic Framework for Cost, Value, Reuse and Rollout Timing",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "cb91b3991c5449ac",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Brian Freeman, Sashi Sivarajan",
-    "contentSnippet": "arXiv:2612.31632v1 Announce Type: new Abstract: We compare 12 independently developed in-house artificial-intelligence (AI) agent services with a commercial platform assumed to provide shared connectors, permission-aware search and agent tooling, and then extend the comparison to portfolio sourcing with a shared internal foundation. Logged large-language-model (LLM) effort decompositions feed a paired six-year simulation of cost, rollout and discounted economic net value (DENV), which is not financial net present value (NPV). Platform delivery still requires about 44% of in-house person-days. Under the original illustrative assumptions, which include full realisation of saved capacity and count some potentially overlapping benefits, the platform has a mean DENV advantage of USD 2.04 million and leads in 74% of paired draws (a conditional fraction, not a procurement success probability; 5th--95th percentile difference -USD 3.33 million to +USD 7.14 million). Deterministic scenarios show that a capacity-value haircut, shared internal infrastructure or platform integration gaps can reverse the ranking. A second stage evaluates 4,097 whole-agent assignments across independent, shared, buy and mixed sourcing, with shared cost and schedule tied to an assumed capability-maturity parameter. In a synthetic experiment at maturity 0.5, the shared build has the highest mean DENV (USD 29.30 million, against USD 27.53 million for buying), and no mixed assignment is preferred. A deterministic frontier with full benefit realisation places this maturity setting near the shared/buy boundary. All results are conditional on synthetic assumptions. A matched pilot must measure net task outcomes, internal work and recurring costs before the thresholds guide a decision.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31632",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31632.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31632v1 Announce Type: new Abstract: We compare 12 independently developed in-house artificial-intelligence (AI) agent services with a commercial platform assumed to provide shared connectors, permission-aware search and agent tooling, and then extend the comparison to portfolio sourcing with a shared internal foundation. Logged large-language-model (LLM) effort decompositions feed a paired six-year simulation of cost, rollout and discounted economic net value (DENV), which is not financial net present value (NPV). Platform delivery still requires about 44% of in-house person-days.\n\nUnder the original illustrative assumptions, which include full realisation of saved capacity and count some potentially overlapping benefits, the platform has a mean DENV advantage of USD 2.04 million and leads in 74% of paired draws (a conditional fraction, not a procurement success probability; 5th--95th percentile difference -USD 3.33 million to +USD 7.14 million). Deterministic scenarios show that a capacity-value haircut, shared internal infrastructure or platform integration gaps can reverse the ranking. A second stage evaluates 4,097 whole-agent assignments across independent, shared, buy and mixed sourcing, with shared cost and schedule tied to an assumed capability-maturity parameter.",
-      "takeaways": [
-        "In a synthetic experiment at maturity 0.5, the shared build has the highest mean DENV (USD 29.30 million, against USD 27.53 million for buying), and no mixed assignment is preferred.",
-        "A deterministic frontier with full benefit realisation places this maturity setting near the shared/buy boundary.",
-        "All results are conditional on synthetic assumptions.",
-        "A matched pilot must measure net task outcomes, internal work and recurring costs before the thresholds guide a decision."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "aafc5a3330dc3dcf",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31674",
-    "title": "Learning Action-Conditioned World Model through Point Trajectory Forecasting",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "e28d269142f22ae6",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Yuanbin Man, Miao Yin",
-    "contentSnippet": "arXiv:2612.31674v1 Announce Type: new Abstract: Predicting how the dynamic world evolves in response to robotic actions is fundamental to policy learning and evaluation. In particular, accurate wrist-view prediction is essential for fine-gained manipulation. While recent video world models have explored joint prediction of external and wrist views, maintaining their geometric and temporal consistency remains challenging, as wrist-mounted cameras undergo continuous viewpoint changes during robotic manipulation, unlike fixed external cameras. Consequently, existing approaches often suffer from cross-view inconsistency, geometric drift, and blurry wrist-view predictions. To address these challenges, we propose an action-conditioned multi-view world model that jointly predicts future visual observations and 3D trajectories, explicitly modeling persistent 3D structure to enable geometrically and temporally consistent future state prediction. Specifically, we introduce a Mixture-of-Transformers (MoT) architecture that facilitates feature sharing and mutual information exchange between visual latent and 3D trajectory prediction. Furthermore, we integrate in-flight inference with diffusion forcing to enable efficient long-horizon autoregressive generation. Extensive experiments on the DROID dataset and our in-lab-collected dual-arm robotic manipulation dataset demonstrate that the proposed framework outperforms state-of-the-art world models by approximately 2.2 dB in PSNR and reduces 3D error by 38.9\\%, highlighting its effectiveness in generating high-fidelity and geometrically consistent future observations.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31674",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31674.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31674v1 Announce Type: new Abstract: Predicting how the dynamic world evolves in response to robotic actions is fundamental to policy learning and evaluation. In particular, accurate wrist-view prediction is essential for fine-gained manipulation. While recent video world models have explored joint prediction of external and wrist views, maintaining their geometric and temporal consistency remains challenging, as wrist-mounted cameras undergo continuous viewpoint changes during robotic manipulation, unlike fixed external cameras.\n\nConsequently, existing approaches often suffer from cross-view inconsistency, geometric drift, and blurry wrist-view predictions. To address these challenges, we propose an action-conditioned multi-view world model that jointly predicts future visual observations and 3D trajectories, explicitly modeling persistent 3D structure to enable geometrically and temporally consistent future state prediction. Specifically, we introduce a Mixture-of-Transformers (MoT) architecture that facilitates feature sharing and mutual information exchange between visual latent and 3D trajectory prediction.",
-      "takeaways": [
-        "Furthermore, we integrate in-flight inference with diffusion forcing to enable efficient long-horizon autoregressive generation.",
-        "Extensive experiments on the DROID dataset and our in-lab-collected dual-arm robotic manipulation dataset demonstrate that the proposed framework outperforms state-of-the-art world models by approximately 2.2 dB in PSNR and reduces 3D error by 38.9\\%, highlighting its effectiveness in generating high-fidelity and geometrically consistent future observations."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "92ae8034fae60210",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31696",
-    "title": "Diana: Calibrating the Per-Token Null for Membership Inference on Fine-Tuned LLMs",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "5ccd5d9380b29383",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Yuetian Chen, Kaiyuan Zhang, Yuntao Du, Edoardo Stoppa, Charles Fleming, Ashish Kundu, Bruno Ribeiro, Ninghui Li",
-    "contentSnippet": "arXiv:2612.31696v1 Announce Type: new Abstract: Membership inference attacks on language models detect whether a specific text was included in the training data. Fine-tuning on a domain complicates this task: an increase in a token's log-probability over the pre-trained model, which we call its gain, may reflect domain-level learning rather than memorization of the target sequence itself, inflating false positives in reference-based attacks. We introduce Diana (Distribution-Informed Attacks with Null Adjustment), a plug-and-play calibration that isolates memorization from domain adaptation. Our two key observations are: (i) for non-members, the target model's own next-token distribution approximates the domain distribution. This motivates centering: subtracting the target-weighted mean gain over possible next tokens from the observed gain. (ii) Under our modeling assumptions, the centered gain has zero conditional mean for non-members and positive conditional mean for members. To account for differences in background variability, Diana divides the centered gain by the regularized gain variance to obtain a calibrated gain. Hence, Diana requires only the log-probabilities of the target and pre-trained models--no auxiliary data or additional training--and integrates with any reference-based attacks, which then aggregate the calibrated gains under their original rules. Across six corpora, Ratio+Diana achieves 4.2 times the mean true-positive rate of Ratio at a 0.1% false-positive rate and outperforms all evaluated prior attacks on every corpus.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31696",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31696.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31696v1 Announce Type: new Abstract: Membership inference attacks on language models detect whether a specific text was included in the training data. Fine-tuning on a domain complicates this task: an increase in a token's log-probability over the pre-trained model, which we call its gain, may reflect domain-level learning rather than memorization of the target sequence itself, inflating false positives in reference-based attacks. We introduce Diana (Distribution-Informed Attacks with Null Adjustment), a plug-and-play calibration that isolates memorization from domain adaptation.\n\nOur two key observations are: (i) for non-members, the target model's own next-token distribution approximates the domain distribution. This motivates centering: subtracting the target-weighted mean gain over possible next tokens from the observed gain. (ii) Under our modeling assumptions, the centered gain has zero conditional mean for non-members and positive conditional mean for members.",
-      "takeaways": [
-        "To account for differences in background variability, Diana divides the centered gain by the regularized gain variance to obtain a calibrated gain.",
-        "Hence, Diana requires only the log-probabilities of the target and pre-trained models--no auxiliary data or additional training--and integrates with any reference-based attacks, which then aggregate the calibrated gains under their original rules.",
-        "Across six corpora, Ratio+Diana achieves 4.2 times the mean true-positive rate of Ratio at a 0.1% false-positive rate and outperforms all evaluated prior attacks on every corpus."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "919d16901834c172",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31704",
-    "title": "Interactions between tree search and task simplification in planning",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "4a66c0c3d5c8915c",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Jeroen Olieslagers, Mark K. Ho",
-    "contentSnippet": "arXiv:2612.31704v1 Announce Type: new Abstract: Humans can flexibly solve novel, complex problems by planning. This involves forming an internal model of a task, reasoning about possibilities in that model, and selecting effective actions. However, these cognitive operations are costly and humans have limited cognitive resources, necessitating the use of resource rational planning strategies. Here, we analyze the interaction of two broad strategies: heuristic tree search and task simplification. We propose a framework for interleaving tree search with task simplification, present a concrete algorithmic instantiation of this approach, and prove it finds the optimal policy whenever simpler versions of a task yield optimistic estimates of more complex ones. When applied to tasks such as Rush Hour and Sokoban, our approach can substantially decrease the amount of computation required to find a solution. These results reveal how the interaction of resource rational strategies can lead to efficiencies above and beyond the individual strategies.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31704",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31704.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31704v1 Announce Type: new Abstract: Humans can flexibly solve novel, complex problems by planning. This involves forming an internal model of a task, reasoning about possibilities in that model, and selecting effective actions. However, these cognitive operations are costly and humans have limited cognitive resources, necessitating the use of resource rational planning strategies.\n\nHere, we analyze the interaction of two broad strategies: heuristic tree search and task simplification. We propose a framework for interleaving tree search with task simplification, present a concrete algorithmic instantiation of this approach, and prove it finds the optimal policy whenever simpler versions of a task yield optimistic estimates of more complex ones. When applied to tasks such as Rush Hour and Sokoban, our approach can substantially decrease the amount of computation required to find a solution.",
-      "takeaways": [
-        "These results reveal how the interaction of resource rational strategies can lead to efficiencies above and beyond the individual strategies."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "7474223c92637fc9",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31742",
-    "title": "RIPPLE: Recursive Parametric Improvement by Proposing, Learning and Judging without Supervision",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "fb7eade3ad2bb22f",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Sitao Cheng, O. Ozan Koyluoglu, Thejas Venkatesh, Richard Diehl Martinez, Ashwin Paranjape, Victor Zhong, Yuhao Zhang",
-    "contentSnippet": "arXiv:2612.31742v1 Announce Type: new Abstract: We study how a language agent improves its own weights in new environments without supervision: no labelled tasks, given verifier, or stronger teacher. Previous recursive improvement methods have studied verifiable tasks, e.g., math and code, but do not transfer to agentic environments where a long episode ends with a sparse outcome. We propose Ripple, where one base model acts in three co-evolving roles that train each other in rounds: a proposer writes tasks, a solver learns from them, and a judge rates each episode. The judge rewards the proposer for tasks at the capability boundary of the solver, and gives the solver a dense reward by ranking the episodes on each task by progress. We experiment with Qwen3-4B and 8B in four multi-step domains across seven benchmarks. Despite not using any labelled examples, Ripple raises test success from 26.9% to 92.5% in ALFWorld, from 17.0% to 32.4% in ScienceWorld and from 2.2% to 69.5% in WebShop, approaching GRPO on the full labelled training set with the same number of solver steps. On four multi-hop SearchQA benchmarks, Ripple's average exact match exceeds Search-R1 trained on labelled data by 7.3 points, surpassing previous data-free methods by 3.8 to 11.2 points. We show that across rounds, the capability boundary expands as the agent improves. The proposed tasks become harder autonomously, without any information about test tasks.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31742",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31742.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31742v1 Announce Type: new Abstract: We study how a language agent improves its own weights in new environments without supervision: no labelled tasks, given verifier, or stronger teacher. Previous recursive improvement methods have studied verifiable tasks, e.g., math and code, but do not transfer to agentic environments where a long episode ends with a sparse outcome. We propose Ripple, where one base model acts in three co-evolving roles that train each other in rounds: a proposer writes tasks, a solver learns from them, and a judge rates each episode.\n\nThe judge rewards the proposer for tasks at the capability boundary of the solver, and gives the solver a dense reward by ranking the episodes on each task by progress. We experiment with Qwen3-4B and 8B in four multi-step domains across seven benchmarks. Despite not using any labelled examples, Ripple raises test success from 26.9% to 92.5% in ALFWorld, from 17.0% to 32.4% in ScienceWorld and from 2.2% to 69.5% in WebShop, approaching GRPO on the full labelled training set with the same number of solver steps.",
-      "takeaways": [
-        "On four multi-hop SearchQA benchmarks, Ripple's average exact match exceeds Search-R1 trained on labelled data by 7.3 points, surpassing previous data-free methods by 3.8 to 11.2 points.",
-        "We show that across rounds, the capability boundary expands as the agent improves.",
-        "The proposed tasks become harder autonomously, without any information about test tasks."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "88a607806a255ec9",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31743",
-    "title": "Reinforcement Learning for AI Agents with Frozen LLMs",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "5299c6a423413e42",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Pranshu Chaurasia, Bhupati Bhupen Singh Mohanta, Rohan Antony Viji, Praveen Kumar Gupta, Nilanjan Adhikari",
-    "contentSnippet": "arXiv:2612.31743v1 Announce Type: new Abstract: The growing use of large language model (LLM) based agents in practical applications has created a need for optimization methods that improve performance without expensive finetuning or access to model weights. Although reinforcement learning from human feedback (RLHF) has been effective for preference alignment, it typically requires substantial compute, high cost, and internal weight access, making it difficult to apply when models are accessed through closed-source APIs or under resource constraints. This work focuses on applying reinforcement learning to external agent components, including prompts, memory, retrieval, routing, tool policies, and orchestration logic, rather than updating base model weights. We review three related domains that improve frozen black-box LLM agents through reinforcement learning. First, black-box optimization and non-parametric techniques that refine prompts and contexts without updating model weights. Second, reward-driven adapters for Retrieval Augmented Generation (RAG) pipelines that optimize what to retrieve, when to retrieve, and how to refine queries or context selection to improve task success. Third, enhancing multi-agent frameworks with reinforcement learning for coordination and credit assignment. Recent market conditions further support these methods, as AI infrastructure demand is tightening global memory and storage supply with constraints expected to persist. These conditions make full model training increasingly expensive, strengthening the case for methods that raise success rates at low cost. Overall, this work provides a practical foundation for building AI agents that improve through experience as foundation models become simultaneously more capable and less accessible.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31743",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31743.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31743v1 Announce Type: new Abstract: The growing use of large language model (LLM) based agents in practical applications has created a need for optimization methods that improve performance without expensive finetuning or access to model weights. Although reinforcement learning from human feedback (RLHF) has been effective for preference alignment, it typically requires substantial compute, high cost, and internal weight access, making it difficult to apply when models are accessed through closed-source APIs or under resource constraints. This work focuses on applying reinforcement learning to external agent components, including prompts, memory, retrieval, routing, tool policies, and orchestration logic, rather than updating base model weights.\n\nWe review three related domains that improve frozen black-box LLM agents through reinforcement learning. First, black-box optimization and non-parametric techniques that refine prompts and contexts without updating model weights. Second, reward-driven adapters for Retrieval Augmented Generation (RAG) pipelines that optimize what to retrieve, when to retrieve, and how to refine queries or context selection to improve task success.",
-      "takeaways": [
-        "Third, enhancing multi-agent frameworks with reinforcement learning for coordination and credit assignment.",
-        "Recent market conditions further support these methods, as AI infrastructure demand is tightening global memory and storage supply with constraints expected to persist.",
-        "These conditions make full model training increasingly expensive, strengthening the case for methods that raise success rates at low cost.",
-        "Overall, this work provides a practical foundation for building AI agents that improve through experience as foundation models become simultaneously more capable and less accessible."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ec131a1f9ae8fdb0",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31769",
-    "title": "Abstain When Reasoning Runs Long: Token-Budget Gating and Its Harm-Dependent Limits in Medical Question Answering",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "3db51f27c5a14003",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Vincenzo Venerito, Giuseppe Lopalco, Sergio Del Vescovo, Sabina Tangaro, Florenzo Iannone",
-    "contentSnippet": "arXiv:2612.31769v1 Announce Type: new Abstract: Reasoning language models frequently overcommit to wrong answers and spend more reasoning tokens before errors than before correct responses. We evaluated a serving-time gate that monitors token IDs mid-stream and abstains once reasoning exceeds a fixed budget across two open-weight architectures (DeepSeek-V4.1-Flash-1214 on vLLM; Qwen4-35B-A3B on Basalt) and 1,100 unique items spanning factual recall (AA-Omniscience, SimpleQA-Verified) and deterministic medical exams (MedQA-USMLE, MedXpertQA). On a prespecified 400-item Qwen4 MedXpertQA cohort, a 400-token gate raised selective accuracy from 45.4% to 57.3% (39.2% coverage) while cutting tokens by 80.2% and wall time by 76.7%. At the prespecified 2:1 error penalty (lambda=2), abstention outperformed forced answering at the identical budget by +44.75 utility points (+14.75 at lambda=1) and coverage-matched random abstention by +14.09 points (+9.40 at lambda=1; all p<0.001). An exploratory understanding vs. reasoning gap did not replicate (Delta AUROC=+0.024, p=0.681), and discrimination fell from factual recall (AUROC 0.76-0.87) to specialist boards (0.62-0.63). Decision-theoretic analysis defined the open harm-ratio window where gating beats both unrestricted answering and universal abstention: at lambda=2, universal abstention (0.0) beat even the best standalone specialist wall (-11.0 on both models; significant on Qwen4), while tight gating reduced utility on saturated MedQA (96.5% baseline). Reasoning length is a cheap abstention signal, but its clinical value is bounded by task difficulty and harm ratio.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31769",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31769.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31769v1 Announce Type: new Abstract: Reasoning language models frequently overcommit to wrong answers and spend more reasoning tokens before errors than before correct responses. We evaluated a serving-time gate that monitors token IDs mid-stream and abstains once reasoning exceeds a fixed budget across two open-weight architectures (DeepSeek-V4.1-Flash-1214 on vLLM; Qwen4-35B-A3B on Basalt) and 1,100 unique items spanning factual recall (AA-Omniscience, SimpleQA-Verified) and deterministic medical exams (MedQA-USMLE, MedXpertQA). On a prespecified 400-item Qwen4 MedXpertQA cohort, a 400-token gate raised selective accuracy from 45.4% to 57.3% (39.2% coverage) while cutting tokens by 80.2% and wall time by 76.7%.\n\nAt the prespecified 2:1 error penalty (lambda=2), abstention outperformed forced answering at the identical budget by +44.75 utility points (+14.75 at lambda=1) and coverage-matched random abstention by +14.09 points (+9.40 at lambda=1; all p<0.001). An exploratory understanding vs. Reasoning gap did not replicate (Delta AUROC=+0.024, p=0.681), and discrimination fell from factual recall (AUROC 0.76-0.87) to specialist boards (0.62-0.63).",
-      "takeaways": [
-        "Decision-theoretic analysis defined the open harm-ratio window where gating beats both unrestricted answering and universal abstention: at lambda=2, universal abstention (0.0) beat even the best standalone specialist wall (-11.0 on both models; significant on Qwen4), while tight gating reduced utility on saturated MedQA (96.5% baseline).",
-        "Reasoning length is a cheap abstention signal, but its clinical value is bounded by task difficulty and harm ratio."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ebce135f05fbdb14",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31782",
-    "title": "Prompt Injection That Survives Recovery in LLM Agents",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "eda3af76d52a8170",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "S M Asif Hossain, Ruksat Khan Shayoni",
-    "contentSnippet": "arXiv:2612.31782v1 Announce Type: new Abstract: Prompt injection is unlikely to be fully prevented, so agent deployments increasingly rely on detecting a compromise and then recovering from it, by clearing the conversation, asking the agent to repair its own actions, undoing logged tool calls, or restoring a snapshot. Existing evaluations of recovery assume an attacker who does not plan for cleanup. We study recovery-aware prompt injection, in which the attacker places harm where a given recovery strategy cannot reach, such as dormant scheduled effects, re-infection carriers, hijacked remediation, and effects outside the user's own state. We extend AgentDojo with 40 recovery-aware injection tasks, each paired with a naive twin, three persistent-state tools, and a clock advance that lets latent effects fire after recovery. Across three models, even full snapshot restore leaves harm in place for 24% to 34% of successful attacks, and recovery-aware attacks keep 5 to 13 percentage points more harm than their naive twins on average under every strategy. Most of the harm that survives trace-based undo is compensable or irreversible. A persistence audit that diffs user state, traces each change to its origin, and quarantines re-infection carriers lowers residual harm from 47% to 38% while undoing fewer legitimate changes.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31782",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31782.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31782v1 Announce Type: new Abstract: Prompt injection is unlikely to be fully prevented, so agent deployments increasingly rely on detecting a compromise and then recovering from it, by clearing the conversation, asking the agent to repair its own actions, undoing logged tool calls, or restoring a snapshot. Existing evaluations of recovery assume an attacker who does not plan for cleanup. We study recovery-aware prompt injection, in which the attacker places harm where a given recovery strategy cannot reach, such as dormant scheduled effects, re-infection carriers, hijacked remediation, and effects outside the user's own state.\n\nWe extend AgentDojo with 40 recovery-aware injection tasks, each paired with a naive twin, three persistent-state tools, and a clock advance that lets latent effects fire after recovery. Across three models, even full snapshot restore leaves harm in place for 24% to 34% of successful attacks, and recovery-aware attacks keep 5 to 13 percentage points more harm than their naive twins on average under every strategy. Most of the harm that survives trace-based undo is compensable or irreversible.",
-      "takeaways": [
-        "A persistence audit that diffs user state, traces each change to its origin, and quarantines re-infection carriers lowers residual harm from 47% to 38% while undoing fewer legitimate changes."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "80b7fa39931e7c86",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31799",
-    "title": "When ChatGPT Calls You \"My Love\": Analyzing Personal Address Terms in Naturalistic Human-AI Conversations",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "eff3f5166413ec9c",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Gauri Nayak, Vrishab Anurag Venkataraghavan, Kiran Mitra, Kiran Garimella, Aditya Vashistha",
-    "contentSnippet": "arXiv:2612.31799v1 Announce Type: new Abstract: People often use personal address terms (PATs), such as \"bro\", \"dear\", and \"sweetheart\", in human-human conversations to signal closeness and hierarchy in relationships. When AI chatbots use these terms, they may similarly imply familiarity or closeness with users, making PATs an important signal of AI anthropomorphism and relationship building. Yet we know little about the human-LLM conversational contexts PATs appear in, the relational work they perform, and whether the existing measures of AI anthropomorphism take their presence into account. To address this gap, we examine 34,824 exchanges from 2,000 real-world ChatGPT-user conversations involving 810 users across India, Pakistan, Nigeria, and Brazil. Through a mixed-methods analysis, we find that user turns that are considered vulnerable have over twice the odds of receiving PATs in AI chatbot turns, compared to other turns within the same user and conversation. We also find that ChatGPT initiates the use of PATs in 65.6% of PAT-containing conversations and 91.7% of these initiations lack any preceding solicitation or invitation from the user. We also find that the presence of PATs strongly correlates with markers of cultural localization in AI chatbot turns. Moreover, 63.5% of PAT-containing AI chatbot turns register none of the relationship-building cues on AnthroBench, the current SOTA benchmark for measuring anthropomorphism. Our findings identify PATs as an important signal of human-AI relationship building as well as of AI anthropomorphism, advocating for the need to incorporate them centrally into existing evaluation frameworks.",
-    "category": "Open Source & Research",
-    "lab": "OpenAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31799",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31799.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31799v1 Announce Type: new Abstract: People often use personal address terms (PATs), such as \"bro\", \"dear\", and \"sweetheart\", in human-human conversations to signal closeness and hierarchy in relationships. When AI chatbots use these terms, they may similarly imply familiarity or closeness with users, making PATs an important signal of AI anthropomorphism and relationship building. Yet we know little about the human-LLM conversational contexts PATs appear in, the relational work they perform, and whether the existing measures of AI anthropomorphism take their presence into account.\n\nTo address this gap, we examine 34,824 exchanges from 2,000 real-world ChatGPT-user conversations involving 810 users across India, Pakistan, Nigeria, and Brazil. Through a mixed-methods analysis, we find that user turns that are considered vulnerable have over twice the odds of receiving PATs in AI chatbot turns, compared to other turns within the same user and conversation. We also find that ChatGPT initiates the use of PATs in 65.6% of PAT-containing conversations and 91.7% of these initiations lack any preceding solicitation or invitation from the user.",
-      "takeaways": [
-        "We also find that the presence of PATs strongly correlates with markers of cultural localization in AI chatbot turns.",
-        "Moreover, 63.5% of PAT-containing AI chatbot turns register none of the relationship-building cues on AnthroBench, the current SOTA benchmark for measuring anthropomorphism.",
-        "Our findings identify PATs as an important signal of human-AI relationship building as well as of AI anthropomorphism, advocating for the need to incorporate them centrally into existing evaluation frameworks."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "7db57c7f27fe2a4c",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31800",
-    "title": "Preserving Plasticity in Continual Robot Learning from Pixels with Stiefel-Constrained Optimization",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "15208b7adda72f5b",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Saket Tiwari, Yao Qin",
-    "contentSnippet": "arXiv:2612.31800v1 Announce Type: new Abstract: A robotic agent that continually learns new tasks from pixel-based inputs must maintain the plasticity of deep neural networks that process high-dimensional observations. We show that existing methods based on regularizing neural network parameters to mitigate loss of plasticity remain insufficient in continual visual-control settings. We show that changing the optimizer from AdamW to Skewon (Solonko et al., 2026) mitigates the loss of plasticity. The Skewon optimizer constrains the parameter matrices of the deep neural network to the Stiefel manifold, meaning their columns are orthonormal. Prior work in continual reinforcement learning encourages this property through regularization, whereas Skewon enforces it as a hard constraint. We demonstrate continual learning from images for up to 100 million frames on locomotion tasks using the proximal policy optimization algorithm and Skewon. We further demonstrate its efficacy in simulated manipulation tasks. We introduce a new optimizer, Gram-Skewon, which preserves pretrained weight Gram matrices. We apply Gram-Skewon to continual behavior cloning for real-world manipulation tasks using the SO-101 robotic arm and demonstrate that it outperforms AdamW. Gram-Skewon achieves a 62% success rate versus 37% for AdamW in the real-world task chain.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31800",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31800.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31800v1 Announce Type: new Abstract: A robotic agent that continually learns new tasks from pixel-based inputs must maintain the plasticity of deep neural networks that process high-dimensional observations. We show that existing methods based on regularizing neural network parameters to mitigate loss of plasticity remain insufficient in continual visual-control settings. We show that changing the optimizer from AdamW to Skewon (Solonko et al., 2026) mitigates the loss of plasticity.\n\nThe Skewon optimizer constrains the parameter matrices of the deep neural network to the Stiefel manifold, meaning their columns are orthonormal. Prior work in continual reinforcement learning encourages this property through regularization, whereas Skewon enforces it as a hard constraint. We demonstrate continual learning from images for up to 100 million frames on locomotion tasks using the proximal policy optimization algorithm and Skewon.",
-      "takeaways": [
-        "We further demonstrate its efficacy in simulated manipulation tasks.",
-        "We introduce a new optimizer, Gram-Skewon, which preserves pretrained weight Gram matrices.",
-        "We apply Gram-Skewon to continual behavior cloning for real-world manipulation tasks using the SO-101 robotic arm and demonstrate that it outperforms AdamW.",
-        "Gram-Skewon achieves a 62% success rate versus 37% for AdamW in the real-world task chain."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "c45620f713ef367b",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31549",
-    "title": "Automating a Systematic Review of Large Language Models in Ophthalmology Using LLM Agents",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "b8fdb4e6bf6cae41",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Ethan F. Wei, Hyunjae Kim, Qingyu Chen",
-    "contentSnippet": "arXiv:2612.31549v1 Announce Type: new Abstract: Large language models (LLMs) present an approach to automate systematic reviews of literature by taking away the burden of manually screening papers and extracting data. Despite their potential, there are several key limitations regarding their accuracy in screening papers and extracting key pieces of data from the full texts of papers. We use two base models (Qwen3-8B and GPT-5) and two agentic systems (one utilizing multi-agent debate to screen papers for relevance, and one utilizing an auxiliary agent to evaluate pieces of evidence extracted from a paper) in order to automate the process of a systematic review, applying it to a systematic review of LLM research and applications in ophthalmology with existing human annotations. We find that this agentic system provides major improvements in performance: the F1 score in screening increases from zero-shot performance from 0.817 to 0.888 for a Qwen-based agent, and from 0.865 to 0.921 for a GPT-based agent. In addition, the accuracy of extraction increases from 0.733 to 0.814 alongside it. Through these evaluations, we demonstrate the capability of LLMs in these tasks and the improved reliability of agentic methods over base models on these tasks.",
-    "category": "Open Source & Research",
-    "lab": "OpenAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31549",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31549.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31549v1 Announce Type: new Abstract: Large language models (LLMs) present an approach to automate systematic reviews of literature by taking away the burden of manually screening papers and extracting data. Despite their potential, there are several key limitations regarding their accuracy in screening papers and extracting key pieces of data from the full texts of papers. We use two base models (Qwen3-8B and GPT-5) and two agentic systems (one utilizing multi-agent debate to screen papers for relevance, and one utilizing an auxiliary agent to evaluate pieces of evidence extracted from a paper) in order to automate the process of a systematic review, applying it to a systematic review of LLM research and applications in ophthalmology with existing human annotations.\n\nWe find that this agentic system provides major improvements in performance: the F1 score in screening increases from zero-shot performance from 0.817 to 0.888 for a Qwen-based agent, and from 0.865 to 0.921 for a GPT-based agent. In addition, the accuracy of extraction increases from 0.733 to 0.814 alongside it. Through these evaluations, we demonstrate the capability of LLMs in these tasks and the improved reliability of agentic methods over base models on these tasks.",
-      "takeaways": [],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "d7b98362ac8bd645",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31572",
-    "title": "Search-Budget Parity Auditing for AutoResearch in Recommender Systems",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "d1dc5c7b9274e4c1",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Zhimei Chen, Mu Chen",
-    "contentSnippet": "arXiv:2612.31572v1 Announce Type: new Abstract: AutoResearch agents increasingly run the experimental loop of recommender-systems research: they implement a method, tune it on validation data and report its gain over baselines. Such a report is trustworthy only under a hidden premise, namely that the baselines received the same search effort as the method. The loop makes this premise fragile. It keeps editing and re-scoring the method while each baseline typically runs once at its defaults, and the report records the gain but not the number of trials behind each side. A gain obtained in this way can be leak-free, correctly measured and honestly reported, so existing audits of benchmark choice, leakage, metrics and post-hoc selection cannot tell how much of it was bought by search. The question is pressing because recommendation harnesses already feed such gains into papers and deployment decisions. To solve this problem, we present Tare, a budget-parity audit that reads the search budget of each side from the run's trace and re-scores the baseline at the method's budget with a reference curve estimated once per benchmark. It splits every claimed gain into an audited gain, a tuning deficit and a reporting gap. In a controlled study that replaces the agent with a scripted keep-if-better searcher, search asymmetry alone lets each of four recommenders on MovieLens-1M beat its own default by 2.48 to 3.20 NDCG@10 points after 20 trials. The audit brings these placebo gains to within 0.17 points of zero, and only 4 of 12 positive cross-family claims survive it. On Gowalla the inflation is smaller, and for one family the audit removes only 54% of a placebo gain, which marks the limit of a random-search reference. Our audit also provides insights into how automated research should account for effort, and its code and raw results will be made publicly available.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31572",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31572.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31572v1 Announce Type: new Abstract: AutoResearch agents increasingly run the experimental loop of recommender-systems research: they implement a method, tune it on validation data and report its gain over baselines. Such a report is trustworthy only under a hidden premise, namely that the baselines received the same search effort as the method. The loop makes this premise fragile.\n\nIt keeps editing and re-scoring the method while each baseline typically runs once at its defaults, and the report records the gain but not the number of trials behind each side. A gain obtained in this way can be leak-free, correctly measured and honestly reported, so existing audits of benchmark choice, leakage, metrics and post-hoc selection cannot tell how much of it was bought by search. The question is pressing because recommendation harnesses already feed such gains into papers and deployment decisions.",
-      "takeaways": [
-        "To solve this problem, we present Tare, a budget-parity audit that reads the search budget of each side from the run's trace and re-scores the baseline at the method's budget with a reference curve estimated once per benchmark.",
-        "It splits every claimed gain into an audited gain, a tuning deficit and a reporting gap.",
-        "In a controlled study that replaces the agent with a scripted keep-if-better searcher, search asymmetry alone lets each of four recommenders on MovieLens-1M beat its own default by 2.48 to 3.20 NDCG@10 points after 20 trials.",
-        "The audit brings these placebo gains to within 0.17 points of zero, and only 4 of 12 positive cross-family claims survive it."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "de64cb187e18bc48",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31590",
-    "title": "Models Quote, Code Verifies, Humans Judge: Lessons for AI-Assisted Peer Review",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "34c47df1a1571ef0",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Tzu-Chi Yen",
-    "contentSnippet": "arXiv:2612.31590v1 Announce Type: new Abstract: AI engineering and formal verification share a doctrine: trust a model only where a machine can check it. We test it in AI-assisted peer review, a practice some venues now conditionally allow. In $\\texttt{refereekit}$, the model answers with page-cited quotations, deterministic scripts check each, and the model drafts the review from verified quotations. Across 100 recent arXiv papers, invented evidence is rare: about 3% of checked evidence in free-form reviews is not in the paper as quoted, under 1% with a one-sentence instruction, and almost none in $\\texttt{refereekit}$ drafts. Surprisingly, most failures the checker reported were false alarms: the quotation was on the cited page, but in a form the checker could not match. Venues can integrate quotation checks into review platforms as a guide for chairs. The doctrine holds only as far as its checker does.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31590",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31590.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31590v1 Announce Type: new Abstract: AI engineering and formal verification share a doctrine: trust a model only where a machine can check it. We test it in AI-assisted peer review, a practice some venues now conditionally allow. In $\\texttt{refereekit}$, the model answers with page-cited quotations, deterministic scripts check each, and the model drafts the review from verified quotations.\n\nAcross 100 recent arXiv papers, invented evidence is rare: about 3% of checked evidence in free-form reviews is not in the paper as quoted, under 1% with a one-sentence instruction, and almost none in $\\texttt{refereekit}$ drafts. Surprisingly, most failures the checker reported were false alarms: the quotation was on the cited page, but in a form the checker could not match. Venues can integrate quotation checks into review platforms as a guide for chairs.",
-      "takeaways": [
-        "The doctrine holds only as far as its checker does."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ffc64b5dc0148d52",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31614",
-    "title": "A Problem-Level View of Perturbation Robustness Prediction in Reasoning Models",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.372Z",
-    "contentHash": "c1948f17bd19e3a1",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Zhimei Chen, Mu Chen, Fakhri Karray",
-    "contentSnippet": "arXiv:2612.31614v1 Announce Type: new Abstract: Reasoning models now solve olympiad mathematics, yet their answers can change when a problem is reworded or padded with irrelevant text. The AIMO Interpretability Challenge asks whether such fragility can be predicted for a given model and problem from a single pass over the problem. Top-leading solutions, including the organisers' baseline, read the hidden states of a model on the problem and train a probe, presuming that the probe captures how the evaluated model processes the problem. As our experiments reveal, a probe can solve the task without reading the model. Different models break on the same problems, so the label is largely a property of the problem, and most of what the probe learns comes from the problem itself, chiefly its length and related surface properties. This signal does not carry over to new problems, since the link between length and fragility depends on how each dataset was assembled and even reverses across the organisers' datasets. To solve this problem, we rethink the task: instead of building a more accurate probe, we ask what the label depends on, and present a problem-level audit that takes the problem, rather than the pair of a model and a problem, as the unit of analysis. The audit i) disentangles the label into a problem effect, a model effect and an accuracy floor, ii) tests the probe against surface features of the problem, such as its length and text, and iii) evaluates every predictor on unseen problems from the Codabench validation and three organiser datasets. It shows that the probe adds no reliable predictive value beyond simple problem features and scores at chance level on unseen problems, while the accuracy floor alone rules out a non-robust label for one in five to one in three labelled pairs. The audit also informs how robustness benchmarks should be labelled and white-box predictors validated; code, labels and features are released.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31614",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31614.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31614v1 Announce Type: new Abstract: Reasoning models now solve olympiad mathematics, yet their answers can change when a problem is reworded or padded with irrelevant text. The AIMO Interpretability Challenge asks whether such fragility can be predicted for a given model and problem from a single pass over the problem. Top-leading solutions, including the organisers' baseline, read the hidden states of a model on the problem and train a probe, presuming that the probe captures how the evaluated model processes the problem.\n\nAs our experiments reveal, a probe can solve the task without reading the model. Different models break on the same problems, so the label is largely a property of the problem, and most of what the probe learns comes from the problem itself, chiefly its length and related surface properties. This signal does not carry over to new problems, since the link between length and fragility depends on how each dataset was assembled and even reverses across the organisers' datasets.",
-      "takeaways": [
-        "To solve this problem, we rethink the task: instead of building a more accurate probe, we ask what the label depends on, and present a problem-level audit that takes the problem, rather than the pair of a model and a problem, as the unit of analysis.",
-        "The audit i) disentangles the label into a problem effect, a model effect and an accuracy floor, ii) tests the probe against surface features of the problem, such as its length and text, and iii) evaluates every predictor on unseen problems from the Codabench validation and three organiser datasets.",
-        "It shows that the probe adds no reliable predictive value beyond simple problem features and scores at chance level on unseen problems, while the accuracy floor alone rules out a non-robust label for one in five to one in three labelled pairs.",
-        "The audit also informs how robustness benchmarks should be labelled and white-box predictors validated; code, labels and features are released."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   }
