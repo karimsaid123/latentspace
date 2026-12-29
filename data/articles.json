@@ -1,5 +1,296 @@
 [
   {
+    "id": "d0c6cd90150cc155",
+    "canonicalUrl": "https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/",
+    "title": "Robbyant raises $890M to build a general-purpose robot “brain”",
+    "publishedAt": "2026-12-29T17:15:06.000Z",
+    "fetchedAt": "2026-12-29T18:54:26.378Z",
+    "contentHash": "559b63406a1c3a8c",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Kyt Dotson",
+    "contentSnippet": "UPDATED 12:15 EST / DECEMBER 29 2026\n\nChinese embodied robotics artificial intelligence company Shanghai Ant Robby Technology Co. Ltd. , best known as Robbyant, late Monday announced it has raised 6 million yuan, aabout $890 million, to develop more intelligent robot “brains.”\n\nAccording to the announcement, the Series A funding round attracted more than 20 strategic and financial investors, including Ant Group, a major Chinese financial technology company best known for its mobile payment system Alipay. Robbyant spun out of Ant Group in 2024 after being built up as an embodied robotics project.\n\nThe company develops general-purpose foundation AI models that allow robots to perceive and react to their surroundings. The models act as a brain for robotics that takes that perception, handles task planning and executes actions.\n\nTo bring its models to real-world applications, Robbyant partnered with robot makers, including Ti5 and Leju Robotics, in collaborations aimed at use cases including industrial loading and parcel handling.\n\nRobbyant’s primary product line is the LingBot model family, largely open-sourced and distributed through GitHub, Hugging Face and ModelScope. Among the company’s AI foundation robotics models are LingBot-Vision, a vision foundation model built for spatial perception; LingBot-World, a controllable world model for interactive physical simulation; and LingBot-Navi, a navigation model that covers grounding, visual localization, route prediction and exploration across 3D spatial memory. The company also builds and offers numerous other LingBot models that provide depth sensing, touch, video generation and mapping.\n\nLingBot-VA 2.0 , a major milestone for the company in embodied world-action capabilities, launched in January. This model provides video-action planning by natively understanding physical interactions, including dynamic modeling, predicting what will happen next and executing in real time.\n\nThe company also builds several robotics platforms, including Robbyant R2 , a semi-humanoid robot with a wheeled base. The R2 has the upper torso of a humanoid, including arms and a head, and can reach from the floor to around two meters; it is rated to carry up to 6 kilograms — about 13 pounds — per arm, or around 26 pounds with both arms.\n\nRobbyant’s slogan is “Building one brain for all robots.” Between offering robotics platforms and gen",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Shanghai Ant Robby Technology Co. Ltd. (Robbyant), a 2024 spin-out from Ant Group, has raised $890 million in a Series A funding round backed by over 20 strategic and financial investors. The company focuses on developing general-purpose foundation AI models for embodied robotics, aiming to provide a unified \"brain\" for diverse hardware platforms. Its primary product line, the LingBot family, is largely open-sourced and distributed via GitHub, Hugging Face, and ModelScope, targeting applications in industrial loading and parcel handling through partnerships with manufacturers like Ti5 and Leju Robotics.\n\nThe company’s technical stack includes specialized models such as LingBot-Vision for spatial perception, LingBot-World for interactive physical simulation, and LingBot-Navi for navigation and 3D spatial memory. Its flagship LingBot-VA 2.0, launched in January, enables video-action planning by natively modeling physical interactions and real-time execution. Beyond software, Robbyant produces the R2, a semi-humanoid robot with a wheeled base capable of reaching two meters and lifting 6 kilograms per arm. Robbyant competes directly with Physical Intelligence’s π-series, Nvidia’s GR00T, and Google DeepMind’s Gemini Robotics, with plans to use the new capital to scale foundation model development and commercialize its software stack.",
+      "takeaways": [
+        "**Funding:** Robbyant secured $890 million in Series A funding from more than 20 investors, including Ant Group.",
+        "**Hardware Specs:** The Robbyant R2 semi-humanoid robot features a wheeled base and is rated for a 6kg payload per arm (12kg total).",
+        "**Model Portfolio:** Key LingBot models include LingBot-Vision (spatial perception), LingBot-World (simulation), LingBot-Navi (navigation), and LingBot-VA 2.0 (video-action planning).",
+        "**Competitive Landscape:** The company positions its \"one brain for all robots\" strategy against Nvidia GR00T, Google DeepMind Gemini Robotics, and Physical Intelligence π-series.",
+        "**Distribution:** Core LingBot models are distributed via open-source channels including GitHub, Hugging Face, and ModelScope."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "9946bd40ebdad60e",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+    "title": "Reuse Layer: What compounds when AI engineers leave the room",
+    "publishedAt": "2026-12-29T16:52:04.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.753Z",
+    "contentHash": "e74f1b7bc57d34c4",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Sabine Khan",
+    "contentSnippet": "Forward-deployed AI engineering embeds engineers and AI agents directly with customers to ship production systems in days. The appeal is straightforward: knowledge compounds across teams, and each engagement should make the next one faster for every engineer, not only the one who did the work. In practice, when engineers rotate off, most of what they learned leaves with them. The next team rebuilds a frontend, authentication, an API layer, an agent runtime, memory, observability, and a security review before writing a single line of business logic. Not because a reusable starting point didn’t exist, but because they couldn’t find it, verify it was security-reviewed, or confirm it fit their use case. AI coding agents didn’t help either. They generate code without security review or cross-project consistency. In a recent post, Accelerating generative AI delivery with reusable assets , we introduced a catalog of 23 open source building blocks that have helped companies like DoorDash and Ricoh compress delivery timelines from months to weeks. This post lays out the architecture we built, the AWS services we chose and why, and lessons learned so you can build a Reuse Layer for your own organization. The question isn’t whether to build AI reusable assets. It’s whether you have a system that makes them compound. How do you surface the right asset by intent, not keyword? How do you know builders are reusing what exists? How do you measure whether reuse is driving revenue? We built what we call a Reuse Layer: a governed system that ingests assets from wherever they’re built, enriches them with trust metadata like security-review status, summaries, and usage history, and makes them discoverable by intent for both human engineers and AI agents. With this approach, we can manage over 100 assets across our catalog, measure and maintain a high reuse rate, and trace the revenue influenced by each reusable asset back to the engagements that used it. Our AI-native discovery and recommendation system matches customer opportunities to the right asset with high accuracy, scored by comparing recommendations against actual assets selected by engineers. Each engagement builds on the last instead of repeating it. How to build a Reuse Layer: the architecture The Reuse Layer we built is a governed catalog and discovery system. It ingests assets from wherever they’re built and enriche",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-1-1.png",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "The article outlines the implementation of a 'Reuse Layer,' a governed infrastructure designed to prevent the loss of institutional knowledge when forward-deployed AI engineers rotate off projects. By addressing the common failure mode where teams redundantly rebuild foundational components—such as authentication, API layers, and agent runtimes—the system aims to compress delivery timelines from months to weeks. The framework has been validated through a catalog of 23 open-source building blocks, utilized by organizations including DoorDash and Ricoh to standardize production systems.\n\nThe Reuse Layer functions as a centralized discovery and governance engine that ingests assets from disparate development environments. It enriches these assets with 'trust metadata,' including security-review status, functional summaries, and historical usage data. Unlike traditional keyword-based repositories, this system uses an AI-native discovery mechanism to match assets to specific engineering intents. The architecture enables the management of over 100 assets while providing telemetry to trace revenue impact back to specific reusable components, ensuring that each new engagement builds upon the technical debt and successes of previous deployments.",
+      "takeaways": [
+        "**Core Problem:** Engineering teams frequently rebuild foundational infrastructure like observability, memory, and security layers due to a lack of discoverable, verified assets.",
+        "**Proven Impact:** Implementation of a 23-asset open-source catalog has enabled companies like DoorDash and Ricoh to reduce delivery timelines from months to weeks.",
+        "**System Architecture:** The Reuse Layer acts as a governance and discovery engine that enriches code assets with security-review status and usage history for both human and AI agent consumption.",
+        "**Measurement Metrics:** The system tracks reuse rates and correlates the use of specific assets to revenue-generating engagements, moving beyond simple code storage to business-impact analysis."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "42db885fcb72ade2",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+    "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+    "publishedAt": "2026-12-29T16:50:05.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.753Z",
+    "contentHash": "ba7d61addf6cbcd7",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Roger Thant",
+    "contentSnippet": "Coding agents have moved beyond the developer’s laptop. Today they also run unattended in remote environments: inside autonomous agentic software factories, in continuous integration (CI) pipelines, or in response to a ticket or a failing test. The related post Hosting coding agents on Amazon Bedrock AgentCore shows how to give these agents a safe place to run. This post covers the other half: how they get governed access to the models that power them through Amazon Bedrock AgentCore gateway inference targets . Large enterprises often route model traffic through a central large language model (LLM) gateway that authenticates every caller against the enterprise identity provider (IdP). This includes model calls from coding agents. Among other things, this gives the operations team one place to observe and control usage, for example cost control, access control, or auditing. When an agent runs unattended, for example in a CI pipeline that applies the fix from a newly published security advisory, or in a workflow that processes incoming data records, it needs its own machine identity, separate from the identity of any human who might invoke it. Nothing in the flow and in the connection with the LLM gateway can depend on an interactive, browser-based sign-in, because no one is there to complete it. The solution is to give the agent its own identity using the OAuth 2.0 client credentials grant , a widely used machine-to-machine (M2M) flow. You register each agent, or class of agents, as an OAuth client in your IdP. An agent exchanges its client ID and secret for a short-lived JSON Web Token (JWT). This gives you four properties that matter for unattended agents: No human in the loop. The token exchange is a single HTTPS call, so an agent can authenticate the moment its session starts. One identity plane. The agent’s identity lives in the same IdP as the rest of your workloads (for example Okta, Ping Identity, or Amazon Cognito), so audit, scopes, and revocation stay in one system. No AWS credential for model access in the agent. In this design, you grant Amazon Bedrock access only to the gateway’s AWS Identity and Access Management (IAM) role. The agent authenticates to the gateway with a short-lived token and has no Amazon Bedrock permissions of its own. Small, revocable scope. If an agent environment is experiencing inadvertent access, the exposure is one OAuth",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-21862-figure1.png",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Amazon has introduced the 'Amazon Bedrock AgentCore' gateway inference target architecture to facilitate governed, unattended access to Large Language Models (LLMs) for autonomous coding agents. Designed for environments like CI/CD pipelines and automated software factories, the system replaces interactive, browser-based authentication with an OAuth 2.0 client credentials grant flow. This machine-to-machine (M2M) mechanism allows agents to exchange a client ID and secret for a short-lived JSON Web Token (JWT), enabling secure, non-interactive model invocation without requiring individual AWS credentials for each agent.\n\nBy centralizing model traffic through an LLM gateway, enterprises can enforce uniform cost controls, auditing, and access policies across all agentic workloads. The architecture decouples the agent from direct Amazon Bedrock permissions; instead, only the gateway’s AWS Identity and Access Management (IAM) role requires access to Bedrock. This design ensures that identity management remains within standard enterprise providers such as Okta, Ping Identity, or Amazon Cognito, providing a unified plane for monitoring and immediate revocation of agent access if security anomalies occur.",
+      "takeaways": [
+        "**Authentication Mechanism:** Utilizes OAuth 2.0 client credentials grant flow to enable M2M authentication for unattended agents.",
+        "**Credential Isolation:** Agents operate without direct AWS IAM permissions for Amazon Bedrock, relying solely on the gateway's IAM role.",
+        "**Identity Integration:** Supports standard enterprise identity providers including Okta, Ping Identity, and Amazon Cognito for centralized audit and scope management.",
+        "**Security Benefit:** Enables granular, revocable access scopes and eliminates the need for human-in-the-loop browser-based sign-ins."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "21022bb6a336fa50",
+    "canonicalUrl": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+    "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+    "publishedAt": "2026-12-29T16:05:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:25.424Z",
+    "contentHash": "62c8b5f4c690d7a6",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Amanda Silberling",
+    "contentSnippet": "No company has capitalized on the AI revolution more dramatically than Nvidia. Its revenue, profitability, and cash reserves have skyrocketed since the introduction of ChatGPT over four years ago — and the many competitive generative AI services that have launched since.\n\nThat’s why when Nvidia found itself embroiled in crisis at the end of 2026, the reverberations extended far beyond the company itself. Nvidia’s high-performance GPUs power the most influential technology companies in the world, but its ballooning fortunes have also supplied AI startups with hefty investments that accelerate the industry’s momentum.\n\nAfter news broke of CEO Jensen Huang’s affair with a woman who the U.S. government believes is a Chinese spy, Nvidia’s seemingly invincible stock took a nose dive, declining about 40% from its peak in October to the end of 2026. But even as Huang testified in Congress this month about potentially endangering U.S. national security, Nvidia still has about a $3.4 trillion market cap.\n\nNvidia is among the busiest investors in the AI industry. According to PitchBook data, Nvidia participated in 139 investment deals in 2026, 67 venture capital deals in 2025, and 54 deals in 2024. Note that these investments exclude those made by its formal corporate VC fund, NVentures, which has also significantly increased its investment pace. (PitchBook says NVentures engaged in 30 deals in 2025, compared to just one in 2022.)\n\nWe don’t know how Nvidia’s investment strategies might change in 2027, given the tumult the company now finds itself in. Nvidia was so wildly active as an investor in 2026 that it’s hard to imagine how it could outpace itself anyway, so it’s more likely the company will slow down, at least a little bit.\n\nDuring the brief period when Colette Kress was CEO of Nvidia, she said on a quarterly earnings call that Nvidia is “rigorously evaluating future investments, commitments, and guarantees.” In the past, the company had stated that the goal of its corporate investing is to expand the AI ecosystem by backing startups it considers to be “game changers and market makers.”\n\nBelow is a list of startups that have raised rounds exceeding $100 million since 2023 where Nvidia is a named participant. This list shows just how far and wide Nvidia has spread its tentacles in the tech industry, beyond supplying its products. It’s worth noting that this list ",
+    "category": "Robotics & Hardware",
+    "lab": "NVIDIA",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Nvidia’s investment activity reached a peak in 2026, participating in 139 deals, following 67 in 2025 and 54 in 2024. This aggressive capital deployment, separate from its NVentures corporate VC arm, has positioned the company as a central financier for major AI labs and infrastructure providers. However, the company faces significant instability as of late 2026, following a 40% stock decline from its October peak amid a scandal involving CEO Jensen Huang and a U.S. government investigation into national security risks. Former CEO Colette Kress previously signaled a shift toward \"rigorously evaluating\" future commitments as the company navigates this period of corporate and market turbulence.\n\nNvidia’s portfolio includes massive capital injections into foundational AI companies, including a $30 billion investment in OpenAI’s $122 billion round in March 2026 and a $10 billion commitment to Anthropic in late 2025. The company also pursued strategic acquisitions, such as the $12.93 billion purchase of Hugging Face in September 2026, and a $20 billion licensing deal with Groq in late 2025 that included the hiring of Groq’s leadership team. Infrastructure investments remain a core focus, with participation in Crusoe’s $3.9 billion Series F round and Nscale’s $1.1 billion round, though several projects linked to the \"Stargate\" initiative have faced significant delays or halts.",
+      "takeaways": [
+        "**OpenAI Funding:** Nvidia invested $30 billion in OpenAI’s $122 billion round in March 2026, following a prior $100 million check in October 2024.",
+        "**Groq Licensing Deal:** Nvidia executed a $20 billion non-exclusive licensing deal with Groq in late 2025, which included hiring founder Jonathan Ross and president Sunny Madra.",
+        "**Hugging Face Acquisition:** Nvidia acquired the AI developer platform Hugging Face for $12.93 billion in September 2026.",
+        "**Crusoe Valuation:** Nvidia participated in Crusoe’s $3.9 billion Series F round in September 2026, which valued the data center developer at $30.9 billion.",
+        "**Market Performance:** Nvidia’s stock declined approximately 40% from its October 2026 peak, though the company maintained a $3.4 trillion market capitalization."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "9029bbdd3760f7fe",
+    "canonicalUrl": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+    "title": "AI will get cheaper to use, and pricier to build, in 2027",
+    "publishedAt": "2026-12-29T15:45:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:25.424Z",
+    "contentHash": "3083384b5e185773",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Rebecca Bellan",
+    "contentSnippet": "Frontier labs and infrastructure providers are betting enormous amounts of capital on future demand for AI, yet increasingly capable open-weight models and more efficient inference could make intelligence itself increasingly cheap.\n\nThe question in 2027 will be whether AI companies can keep growing usage without eroding the economics that justified their investments in the first place.\n\nWe’re already seeing signs that the Jevons paradox that has underpinned the entire AI boom — the idea that as a resource (e.g., AI) gets cheaper and more efficient to use, it will drive increased consumption — is starting to lose steam since that usage bump isn’t leading to a corresponding revenue bump. Since the summer, token consumption has surged 89%, but overall token spending has remained flat , due in large part to the very affordability and efficiencies that investors thought would send token spending soaring.\n\nAt the same time, the AI buildout is getting more expensive amid increased GPU prices, supply shortages, and rising interest rates from banks that are getting choosier about who they lend to. That could spell trouble for a host of neoclouds that have no other revenue to float their massive capital expenditures.\n\nWith all that as the backdrop for 2026, let’s take a look at what to expect in 2027.\n\nEnterprise AI: Is it worth the cost?\n\nIn a recent report, JPMorgan analysts wrote: “Despite observed productivity benefits for most Enterprises, the discussion around quantifying the returns remains largely elusive in customer conversations at this time.” They cite several studies, including a November report from HFS and Rackspace that found only 58% of senior decision-makers reported productivity gains and 42% reported cost reductions, with only 21% reporting revenue growth.\n\nBusinesses are beginning to question whether the marginal performance gains they get from AI deployments justify paying for the most expensive models.\n\nPrashanth Vijay, CEO and co-founder of GPU infrastructure company Flume Fabric, predicts a cooldown in spending on closed frontier models as enterprises become more comfortable using cheaper open-weight alternatives, many of which are “already good enough to meet most needs.”\n\n“AI has become a K-shaped economy,” Vijay said. “At the top, spending on closed-source, frontier models, like Claude, keeps climbing in pursuit of performance. At the bottom",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The AI industry faces a structural divergence in 2027: while token consumption has surged 89% since mid-2026, total spending has remained flat, signaling that efficiency gains are outpacing revenue growth. This 'Jevons paradox' is pressuring the economics of closed-source frontier models as enterprises increasingly pivot toward 'good enough' open-weight alternatives to avoid high costs and IP leakage. Simultaneously, the infrastructure layer is undergoing a consolidation phase, with rising interest rates and capital expenditure requirements squeezing debt-financed 'neoclouds' that lack diversified revenue streams.\n\nTechnical and market focus is shifting from raw chip speed to system-level optimization, including memory, networking, and power delivery. Experts anticipate a move toward 800V DC power architectures and optical interconnects as racks scale to megawatt levels. While U.S. firms maintain a lead in frontier model development, China is aggressively targeting the global distribution layer by leveraging domestic chips like those from Huawei and lower energy costs, positioning themselves to capture the mid-to-low-end market across Asia, Africa, and Latin America.",
+      "takeaways": [
+        "**Enterprise Adoption Metrics:** A November report from HFS and Rackspace indicates only 58% of senior decision-makers report productivity gains, 42% report cost reductions, and 21% report revenue growth from AI.",
+        "**Infrastructure Projections:** Theory Ventures founder Tomasz Tunguz predicts GPU rental prices will double in 2027, while Flume Fabric CEO Prashanth Vijay anticipates a potential GPU glut due to redirected supply previously intended for China.",
+        "**System Architecture Trends:** Industry focus is shifting toward 800V DC power architectures, optical interconnects, and open networking standards to maximize compute per megawatt.",
+        "**Global Competitive Landscape:** Chinese labs including Moonshot, DeepSeek, MiniMax, and Z.ai are identified as key competitors utilizing Huawei hardware and lower-cost power to capture global market share outside the U.S. frontier.",
+        "**Enterprise Sovereignty:** Corporate demand is shifting toward local and encrypted inference to mitigate IP leakage risks, making 'AI sovereignty' a projected top trend for 2027."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "21a959cad4349ef9",
+    "canonicalUrl": "https://spectrum.ieee.org/top-ai-news-2026",
+    "title": "The Top 5 AI Stories of 2026",
+    "publishedAt": "2026-12-29T14:00:03.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.757Z",
+    "contentHash": "cd616deb666de708",
+    "sourceId": "ieee-spectrum-ai",
+    "sourceName": "IEEE Spectrum AI",
+    "author": "Eliza Strickland",
+    "contentSnippet": "The year’s most popular AI stories in Spectrum centered around two themes: How AI is changing the work of technical professionals, and just how scared of AI we should be. On the first count, readers were fascinated by articles about mathematicians and physicists grappling with hard questions about how much of their work to hand off to AI. They also enjoyed a first-person account from a writer who tried to get an AI-generated scientific paper past a journal’s gatekeepers. On the second, readers were interested in both the immediate dangers posed by “jailbroken” AI systems and the question of whether superintelligent AI will ever pose an existential threat to humanity. Here are the five AI stories that most captured our readers’ attention in 2026. 1. Why a Computer Scientist Thinks Superintelligence Won’t Happen McKibillo Cal Newport is both a computer science professor and a renowned podcaster and author. For IEEE Spectrum , he wrote a skeptical take on the superintelligence debate. While both doomers and accelerationists believe that AI systems will soon start improving themselves, triggering an intelligence explosion, Newport argues that such projections rest on faulty logic. But even though he doubts that the AI companies will achieve superintelligence, he castigates them for the attempt, saying that the race is driving them to build increasingly autonomous systems capable of doing great harm. It’s worth a read. 2. I Used AI to Fake a Scientific Paper. Here’s What Happened Luigi Avantaggiato This feature article was probably the most original thing that Spectrum published this year. Freelancer Benjamin Skuse was interested in writing about the scourge of AI slop finding its way into academic journals. But instead of just talking to the experts, he decided to run his own experiments. With the full cooperation of an IEEE journal (thanks, IEEE Access !), he tried to get two AI-generated papers past its screening tools. Along the way, he realized that his second paper, produced by an AI system that actually conducted an experiment, could arguably be considered legitimate scientific research. That opened up quite a can of worms. 3. What It Means to Be a Mathematician When AI Does the Math Peter Adams Before Skuse became a professional writer, he earned a Ph.D. in mathematics—which perfectly positioned him to cover how AI is roiling that field . 2026 was the yea",
+    "imageUrl": "https://spectrum.ieee.org/media-library/conceptual-illustration-of-a-gift-box-containing-a-trojan-horse-with-the-word-ai-on-it.jpg?id=68963416&width=980",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "IEEE Spectrum’s 2026 retrospective highlights a shift in reader interest toward the practical integration of AI in technical fields and the ongoing debate regarding existential risk. Key narratives included Cal Newport’s critique of the 'intelligence explosion' hypothesis, where he argues that while superintelligence is unlikely, the industry's pursuit of autonomous systems creates immediate, tangible dangers.\n\nFreelance writer Benjamin Skuse conducted an experimental investigation into academic integrity by attempting to submit AI-generated papers to IEEE Access. The project revealed that AI-produced content can bypass standard screening tools, with one paper—generated by a system that performed its own experiment—blurring the lines between automated 'slop' and legitimate scientific research. The coverage also explored the professional identity crisis facing mathematicians and physicists as they navigate the extent to which their core research tasks should be delegated to AI models.",
+      "takeaways": [
+        "**Superintelligence Skepticism:** Computer science professor Cal Newport argues that the 'intelligence explosion' theory relies on flawed logic, though he warns that the race for autonomy remains dangerous.",
+        "**Academic Integrity Experiment:** Freelancer Benjamin Skuse collaborated with IEEE Access to test if AI-generated papers could pass peer-review screening tools.",
+        "**AI-Driven Research:** One of Skuse’s AI-generated papers successfully conducted an experiment, raising questions about the threshold for legitimate AI-authored scientific research.",
+        "**Professional Impact:** 2026 saw significant discourse regarding the role of mathematicians and physicists in an era where AI is increasingly capable of performing complex technical work."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "410813efb31a7a33",
+    "canonicalUrl": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+    "title": "PlayStation has been training AI on your personal data for months",
+    "publishedAt": "2026-12-29T13:57:14.000Z",
+    "fetchedAt": "2026-12-29T18:54:25.424Z",
+    "contentHash": "a461a00849b1d3a8",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Jess Weatherbed",
+    "contentSnippet": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony’s updated privacy policy allows it to use personal information to develop and train “artificial intelligence and machine learning models,” with the changes effective from September 29th, 2026. Here’s the full notification that was emailed out to PlayStation users: > We want to let you know that we are updating our user Privacy Policy, effective from 29 September 2026. These updates are intended to make our Privacy Policy more consistent and easier to understand and navigate. > The new global Privacy Policy brings together previous, region-specific versions into a single global policy that applies across all our PlayStation services. For certain countries and regions, additional information is included in the policy where this is required by local laws. > We have also expanded and clarified some parts of the policy to better explain how we may use your personal information to operate our services, including to develop, enhance, and optimize new technologies, such as AI powered tools and capabilities. No action is needed from you for these changes to take effect. Personal information gathered by Sony may include names, usernames, passwords, email addresses, physical addresses, date of birth, billing information, and more. Archival snapshots of the PlayStation policy show that the updated sections around AI training were quietly added in September despite Sony only now choosing to notify its users. Sony hasn’t provided a clear way for anyone to keep their personal information out of AI training datasets. We’ve asked Sony if it’s allowing PlayStation users to opt out of the AI training policy, and will update if we hear back.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Sony has updated its global PlayStation Privacy Policy to explicitly include the use of user personal data for the development and training of artificial intelligence and machine learning models. While the policy changes officially took effect on September 29, 2026, users were only formally notified of the update via email on December 26, 2026. The policy consolidation merges previously region-specific documents into a single global framework, covering data points including names, usernames, passwords, email addresses, physical addresses, dates of birth, and billing information.\n\nArchival evidence indicates that the specific language regarding AI training was integrated into the policy in September, months before the user notification was distributed. The updated terms apply automatically to all PlayStation account holders without requiring user action. As of the current reporting, Sony has not provided an opt-out mechanism for users to exclude their personal information from these AI training datasets, and the company has yet to clarify if such a feature will be implemented.",
+      "takeaways": [
+        "**Policy Effective Date:** The updated privacy terms, which authorize AI model training, became effective on September 29, 2026.",
+        "**Notification Lag:** Sony began notifying users of the policy changes on December 26, 2026, approximately three months after the terms were implemented.",
+        "**Data Scope:** The policy covers a broad range of personal data, including billing information, physical addresses, passwords, and email addresses.",
+        "**Opt-out Status:** There is currently no provided mechanism for PlayStation users to opt out of having their personal data used for AI training purposes."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "b693adb911cd1e4f",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+    "title": "Claude’s office suite is a logical step toward workplace slopification",
+    "publishedAt": "2026-12-29T13:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:25.424Z",
+    "contentHash": "84046e0864786494",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Allison Johnson",
+    "contentSnippet": "Claude’s version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude’s office suite over the past week: Putting office tools right inside the chatbot charts a direct course to the inevitable slopification of the workplace. The AI office looks innocent enough. On Claude’s library tab, you’ll find a familiar set of tools: docs, sheets, and slides included. But Microsoft Office (Claude’s Version) is a little more malleable than the enterprise software we’re used to. You can open a new doc and start typing yourself, or you can give Claude some instructions to fill the blank page. You can turn a Claude chat into a doc, or you can turn a doc into a slide deck with a prompt. All of the familiar formatting tools are present inside Claude’s office apps, and if you want to you could happily type up a doc without ever involving AI. But AI-free creation isn’t how these tools are designed to be used, and I think they’re poised to significantly blur the lines between what’s AI and what’s human-created — at least as far as office work goes. [Image: Click on the “Artifacts” tab to find a familiar suite of productivity apps. https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-21-at-7.05.03-AM.png?quality=90&strip=all] Look, I’m not trying to defend human-made slide decks as sacred. We all understand them to be a necessary and unpleasant part of an office job. In a lot of workplaces I’m sure they’ve been mostly or completely AI-generated for years now. But if you’re asking for 30 minutes of your coworkers’ time and attention to look at a PowerPoint, then it would be courteous to make sure it reflects your own original thoughts. AI makes it dangerously easy to put something together that looks great but is actually a waste of everyone’s time. On one hand, the ability to turn an AI conversation into a document feels like a logical evolution of the chatbot. If you want to reference information from a chat in the future, transforming it into a doc makes that a lot easier. It answers the question I had early on about ChatGPT and the like, which is “Cool, but where do I put all of this information?” But once you invite the doc right into the chat",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-22-at-11.13.22-AM.png?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "LLMs & GenAI",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Anthropic has expanded the Claude interface to include a suite of productivity tools, accessible via the 'Artifacts' tab, which allows users to create, edit, and manage documents, spreadsheets, and slide decks directly within the chatbot environment. The platform enables bidirectional conversion, allowing users to transform chat logs into structured documents or generate slide presentations from existing documents via prompt-based commands. These tools feature standard formatting capabilities, functioning as both a manual editor and an AI-assisted generation engine.\n\nThe integration aims to centralize information management, addressing the challenge of tracking AI-generated insights by housing them within a persistent document structure. However, the workflow introduces significant ambiguity regarding authorship, as the iterative back-and-forth between user prompts and AI generation often obscures the origin of specific ideas or content. The system includes automated features, such as one-click conversion of documents into slide decks, which the author notes can produce highly polished but potentially vacuous outputs, effectively automating the creation of corporate presentations without requiring the user to synthesize the underlying information.",
+      "takeaways": [
+        "**Tool Integration:** Claude now features a built-in office suite accessible through the 'Artifacts' tab, supporting documents, sheets, and slide decks.",
+        "**Workflow Mechanics:** Users can convert chat history into documents and generate slide decks from documents using natural language prompts.",
+        "**Authorship Ambiguity:** The iterative editing process between human and AI makes it difficult to distinguish between user-contributed concepts and AI-generated content.",
+        "**Automated Presentation:** The platform allows for the rapid generation of slide decks from existing documents, which the author characterizes as producing 'convincing' but potentially 'meaningless' corporate content."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "4ba18e54e15e3f2b",
+    "canonicalUrl": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+    "title": "A guide to Congress’ big plans for Big Tech",
+    "publishedAt": "2026-12-29T13:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:25.424Z",
+    "contentHash": "9e6414a15e4af422",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Lauren Feiner",
+    "contentSnippet": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they’ll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech billionaires exerting undue influence over policymaking. Those narratives shot Democrats into the majority in both chambers of Congress with fairly wide margins, giving them a real shot at passing legislation that makes it to President Donald Trump’s desk — whether or not he signs it. “I think voters gave Democrats a clear tech accountability mandate, and I think that that’s a once-in-a-generation opportunity to make good on this,” said Kyle Jacobs-Morse, president of the watchdog group Tech Oversight Project. In interviews and public statements, Democratic lawmakers say that getting legislation to the president’s desk should be the goal either way, especially because even vetoed legislation could give them ammo in the 2028 presidential election. “I don’t believe a legislative body should be governing with a veto in mind,” Rep. Yvette Clarke (D-NY) told The Verge. “I believe that we have to do everything we can to push the envelope and bring as perfected a piece of legislation to the body for a vote, and in so doing, serving notice because we are a reflection of the desires of the American people.” Investigations and oversight Democrats are prepared to open a host of investigations into everything from the Department of Government Efficiency’s operations under Elon Musk to the Live Nation-Ticketmaster antitrust settlement. Future committee leaders have warned administration officials to “Lawyer up” and put their documents on litigation hold. “[S]ave everything,” incoming House Natural Resources Committee Chair Jared Huffman (D-CA) wrote to 36 agencies and corporations, including TikTok and Palantir. Lawmakers say they’re mindful of not letting investigation work stand in the way of passing real laws, but also project confidence. “We have 435 members. We have like 19 committees. We do both,” Rep. Jake Auchincloss (D-MA) told The Verge. “We have to strike a balance,” Clarke said. “So much of what is taking place in the tech space is so unwieldy. There’s no accountability. And so a lot of our answers to our questions will come from ove",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268915_What_will_Democrats_actually_do_about_AI_CVirginia.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Following the 2026 midterm elections, Democrats have secured majorities in both chambers of Congress, establishing a legislative agenda centered on tech accountability and oversight. Incoming leadership plans to utilize their committee power to launch investigations into the Department of Government Efficiency (DOGE), Nvidia’s export control compliance, and the financial ties between the Trump administration and major tech firms. Lawmakers, including Rep. Yvette Clarke and Sen. Richard Blumenthal, have signaled an intent to prioritize both legislative action and aggressive oversight, even if proposed bills face potential vetoes from President Trump.\n\nKey areas of focus include the operations of Elon Musk’s DOGE, the $17 billion increase in the Oracle-Veterans Affairs health records contract, and the Justice Department’s settlement with Live Nation-Ticketmaster. Additionally, Democrats are scrutinizing Nvidia CEO Jensen Huang regarding his interactions with suspected Chinese intelligence and potential violations of US export laws. Oversight efforts will also extend to independent agencies like the FCC, with specific scrutiny directed at Chair Brendan Carr regarding First Amendment concerns and media consolidation, as well as the cryptocurrency venture World Liberty Financial associated with the Trump family.",
+      "takeaways": [
+        "**Nvidia Oversight:** House Foreign Affairs Chair Gregory Meeks and Senate investigators are probing Nvidia CEO Jensen Huang’s compliance with US export controls and his reported interactions with a suspected Chinese spy.",
+        "**DOGE Investigation:** Sen. Richard Blumenthal and other Democrats are launching inquiries into the costs, consequences, and alleged misinformation regarding savings claims made by the Department of Government Efficiency (DOGE).",
+        "**Oracle Contract:** House Veterans Affairs Committee members are investigating the expansion of Oracle’s health records contract ceiling from $10 billion to $27 billion, citing concerns over Chairman Larry Ellison’s relationship with the administration.",
+        "**FCC Scrutiny:** FCC Chair Brendan Carr faces potential monthly oversight hearings by the Senate Commerce Committee regarding actions that may impact freedom of speech and media consolidation.",
+        "**Document Preservation:** Incoming committee chairs have issued litigation holds to 36 agencies and corporations, including TikTok, Palantir, and the Trump Organization, to preserve records for future investigations."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "5f7be6b405c87c77",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+    "title": "Anthropic removes Claude feature that silently scanned your devices",
+    "publishedAt": "2026-12-29T11:11:29.000Z",
+    "fetchedAt": "2026-12-29T18:54:25.424Z",
+    "contentHash": "66414cab55e53f45",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Jess Weatherbed",
+    "contentSnippet": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users’ devices, following backlash that described the inspection feature as “spyware.” The undisclosed “Umber Finch” module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and generated a report containing 136 data fields. Information gathered by the feature included details about hardware specifications, security software, and even user activity. In an updated Claude Support article, Anthropic said the module was a “fraud prevention test” that ran between December 15th and December 27th on fewer than 10 percent of Free, Pro, Max, and Ultra accounts. The company said the test “did not read your chats, documents, or anything you typed,” and that it was introduced after detecting a spike in account abuse, including fake accounts being created and then sold to users who don’t live in regions that support Claude Desktop, or have previously been banned from the service. Anthropic says it has now terminated the test, removed its code from the app, and are deleting the data that was gathered using it. Users can also remove any inactive code by updating to the latest version of the Claude Desktop app. In the support page update, Anthropic said: > “Preventing fraud is important, but with this test we added code to our app that led to confusion about what data we were collecting, and why. While our intention was only to gather limited data that would help us prevent abuse, this code was broader than the test required, and could have allowed for access to data that we did not collect. We will find ways to be more transparent with users when conducting similar tests in the future.”",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKB364_CLAUDE_2_C_96d15c-3.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Anthropic has removed a device-scanning module from the Claude Desktop app following severe public backlash branding the feature as spyware. Discovered by Chinese developer WildVariable, the undisclosed \"Umber Finch\" module executed 153 native system queries on user PCs and compiled a report comprising 136 data fields covering hardware specifications, security software, and user activity.\n\nAnthropic stated in an updated support article that the module functioned as a \"fraud prevention test\" running from December 15th to December 27th across fewer than 10 percent of Free, Pro, Max, and Ultra accounts. The company claimed the test was deployed in response to a surge in account abuse, specifically the creation and resale of fake accounts to users in unsupported regions or previously banned individuals. Anthropic confirmed the test did not access chats, documents, or typed inputs.\n\nThe company has officially terminated the test, purged the code from the application, and committed to deleting all gathered data. Users can remove any lingering inactive code by updating to the latest version of the Claude Desktop app. Anthropic acknowledged that the implementation was overly broad relative to the test's requirements and pledged increased transparency for future testing.",
+      "takeaways": [
+        "**Module Identification:** The undisclosed device-inspection feature was named the \"Umber Finch\" module and was uncovered by developer WildVariable.",
+        "**Scope of Data Collection:** The module performed 153 native system queries and generated a report containing 136 data fields detailing hardware specifications, security software, and user activity.",
+        "**Deployment Metrics:** The test ran between December 15th and December 27th on less than 10 percent of Free, Pro, Max, and Ultra accounts.",
+        "**Stated Purpose:** Anthropic stated the module was a fraud prevention test designed to curb the creation and resale of fake accounts, asserting it did not read chats, documents, or typed text."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "6792515fdd87e35f",
     "canonicalUrl": "https://arxiv.org/abs/2612.41482",
     "title": "ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill",
@@ -291,16 +582,17 @@
     "arxivId": "arXiv:2612.41642",
     "pdfUrl": "https://arxiv.org/pdf/2612.41642.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.41642v1 Announce Type: new Abstract: Most large-scale combinatorial optimization (CO) problems are difficult to find high-quality solutions in the real-world. Reinforcement learning (RL) is a promising technique due to its powerful search capability; however, low sampling speed is a common bottleneck. Current benchmark works focus on instance-wise approaches and small-scale CO problems, while our work focuses on distribution-wise approaches on large-scale CO problems.\n\nTo achieve this goal, we use GPU-based massively parallel environments to improve the sampling speed and obtain high-quality samples. In this paper, we build GPU-based massively parallel environments for large-scale CO problems (e.g., graph maxcut), i.e., each problem has two environments; and use them to train RL agents. We reproduce benchmark RL algorithms, targeting on distribution-wise approaches especially in large-scale CO problems, on both synthetic datasets and real-world datasets.",
+      "tldr": "Researchers have introduced a new framework for large-scale combinatorial optimization (CO) using reinforcement learning (RL), detailed in arXiv:2612.41642v1. The approach shifts focus from instance-wise methods to distribution-wise approaches, utilizing GPU-based massively parallel environments to overcome traditional sampling speed bottlenecks. By implementing these parallel environments, the authors successfully scaled RL training to problems involving thousands of nodes, a tenfold increase over previous benchmarks.\n\nTechnically, the framework demonstrates significant performance gains, specifically in graph maxcut problems. The implementation achieves sampling speeds at least two orders of magnitude faster than conventional methods. In inference tasks, the RL agents produce objective values comparable to the Gurobi solver—which typically requires one hour of compute—in just 100 to 200 seconds. While the method relies on GPU resources rather than the CPU-centric architecture of Gurobi, the authors argue that the elimination of recurring annual licensing fees makes this approach a more cost-effective alternative for large-scale optimization tasks.",
       "takeaways": [
-        "Take the graph maxcut problem as an example.",
-        "The sampling speed is improved by at least two orders over conventional implementations, and the scale (i.e., number of nodes) of trained problems is up to thousands of nodes, i.e., improved by one order.",
-        "The objective value obtained by inference (100 $\\sim$ 200 seconds) in the distribution-wise scenario is almost the same as the state-of-the-art (SOTA) solver Gurobi (running for 1 hour), and better than the SOTA RL-based approach.",
-        "Although the used computing resource of our method (GPU) is more than Gurobi (CPU), we do not have to pay for the license every year; therefore, the total cost using our method may be lower than Gurobi."
+        "**Performance Scaling:** The framework supports training on problems with up to thousands of nodes, representing a 10x improvement in scale.",
+        "**Inference Efficiency:** RL agents achieve objective values matching Gurobi's 1-hour performance in a 100 to 200-second inference window.",
+        "**Sampling Speed:** GPU-based parallel environments provide a minimum 100x improvement in sampling speed compared to conventional implementations.",
+        "**Economic Advantage:** The method avoids annual Gurobi licensing costs, potentially lowering total cost of ownership despite higher GPU compute requirements."
       ],
       "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -380,14 +672,17 @@
     "arxivId": "arXiv:2612.41689",
     "pdfUrl": "https://arxiv.org/pdf/2612.41689.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.41689v1 Announce Type: new Abstract: A coding agent asked to make a list easier to search might add a filter, change the default sort order, or do both. While all three approaches could pass the tests, they may add options or change default behavior in ways the user never explicitly requested. We study this phenomenon with AfterSWE, a benchmark that measures how much a command-line interface changes when the user leaves the solution open.\n\nWe count the options, subcommands, and arguments that agents add, and check whether existing commands still behave as before. Across 4,640 runs of eight systems on 116 open requests spanning 29 projects, we observe two or more detected interface changes in 26% of runs. For requests specifying a single change to the same commands (i.e., narrow requests), this rate drops to 0.5% across 1,840 runs.",
+      "tldr": "Researchers introduced AfterSWE, a benchmark designed to quantify unintended interface modifications introduced by autonomous coding agents when fulfilling open-ended software requests. The study evaluates how agents alter command-line interfaces by adding extraneous options, subcommands, or arguments, and whether these changes disrupt existing command behaviors. The benchmark covers 4,640 experimental runs across eight distinct agent systems, analyzing 116 open-ended requests spanning 29 software projects to measure the frequency of unauthorized interface drift.\n\nExperimental results indicate that 26% of all runs produced two or more detected interface changes. However, when requests were constrained to narrow, specific modifications, the error rate dropped significantly to 0.5% across 1,840 runs. In a targeted analysis of 40 high-drift requests, the researchers found that among patches passing standard project tests, the rate of introducing four or more interface changes varied by model: 10% for Claude Haiku 5.5, 25% for GPT-6.1 Sol, and 50% for Qwen3.8-Flash.",
       "takeaways": [
-        "For a closer study, we select the 40 open requests that most frequently elicit multiple interface changes and have coding agents perform each task five times.",
-        "Among patches that pass the project's tests, roughly 10% of patches from Claude Haiku 5.5, 25% from GPT-6.1 Sol, and 50% from Qwen3.8-Flash exhibit at least four detected interface changes."
+        "**Benchmark Scope:** AfterSWE evaluates 116 open-ended coding requests across 29 projects to detect unauthorized interface changes.",
+        "**Aggregate Error Rate:** Across 4,640 total runs, 26% resulted in two or more unintended interface modifications.",
+        "**Constraint Impact:** Narrow, specific requests reduced the interface change rate to 0.5% across 1,840 runs.",
+        "**Model Performance:** In high-drift scenarios, Qwen3.8-Flash exhibited the highest rate of excessive changes at 50%, followed by GPT-6.1 Sol at 25% and Claude Haiku 5.5 at 10%."
       ],
-      "impact": "High",
+      "impact": "Medium",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -1708,7 +2003,7 @@
         "What are Gemini’s cryptanalysis safeguards?"
       ],
       "impact": "Breakthrough",
-      "readTimeMinutes": 4,
+      "readTimeMinutes": 3,
       "generatedWith": "heuristic"
     }
   },
@@ -2787,6 +3082,174 @@
     }
   },
   {
+    "id": "78bfd9d720e55cb6",
+    "canonicalUrl": "https://arxiv.org/abs/2612.44197",
+    "title": "Contextual Person Search with Extended Identity",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "8c14cbbe02a004d8",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Peng Zheng, Jie Qin, Yichao Yan, Xiaogang Cheng",
+    "contentSnippet": "Person search localizes and identifies a query person in uncropped frames. Most methods represent the identity of a person by one pooled feature of its detection box, although evidence of identity also lies in the context around the box and in the detail within it. Built on a DINOv3 backbone with low-rank adaptation, GLCNet+ uses this context and detail to extend the identity embedding of each person; we call the result its extended identity. Group context, redesigned as a test-time set kernel without learnable parameters, tells look-alikes apart by their companions. Multi-part matching, a new module, fine-tunes two more DINOv3 blocks on the tokens of each person box and compares the detail within it part by part. Identity context trains the embedding against a memory of the training identities, exposing it to how each identity varies. From our earlier work, GLCNet, we retain scene context (where the person is), the idea of group context, and our large-scale movie benchmark, MovieNet-PS. GLCNet+ achieves 75.9 mAP on PRW, 98.5 on CUHK-SYSU, and 61.4 on MovieNet-PS, against 62.0, 97.8, and 47.3 for the strongest previous methods in our comparison. Code is available at https://github.com/ZhengPeng7/GLCNet-Plus.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.44197",
+    "pdfUrl": "https://arxiv.org/pdf/2612.44197",
+    "summary": {
+      "tldr": "Person search localizes and identifies a query person in uncropped frames. Most methods represent the identity of a person by one pooled feature of its detection box, although evidence of identity also lies in the context around the box and in the detail within it. Built on a DINOv3 backbone with low-rank adaptation, GLCNet+ uses this context and detail to extend the identity embedding of each person; we call the result its extended identity.\n\nGroup context, redesigned as a test-time set kernel without learnable parameters, tells look-alikes apart by their companions. Multi-part matching, a new module, fine-tunes two more DINOv3 blocks on the tokens of each person box and compares the detail within it part by part. Identity context trains the embedding against a memory of the training identities, exposing it to how each identity varies.",
+      "takeaways": [
+        "From our earlier work, GLCNet, we retain scene context (where the person is), the idea of group context, and our large-scale movie benchmark, MovieNet-PS.",
+        "GLCNet+ achieves 75.9 mAP on PRW, 98.5 on CUHK-SYSU, and 61.4 on MovieNet-PS, against 62.0, 97.8, and 47.3 for the strongest previous methods in our comparison.",
+        "Code is available at https://github.com/ZhengPeng7/GLCNet-Plus."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "ca7eb611f4a262ff",
+    "canonicalUrl": "https://arxiv.org/abs/2612.44518",
+    "title": "CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "22b16b81bf5a9d83",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Jiaxin Bai, Jiaxuan Xiong, Weizhi Fei, Hao Shi",
+    "contentSnippet": "An executable world model is a program that simulates how an environment responds to actions, so that a planner can use it to act. We train small open models to write such programs from a short log of random play, but standard fine-tuning and reinforcement learning fall short for three reasons. First, exact replay of the log favors shortcut programs that ignore rare interactions such as picking up a key. Second, reinforcement learning improves the prediction of state changes but harms the prediction of rewards, which random play rarely reveals. Third, more accurate transition prediction does not mean better planning. We propose CodeWM-RL, which trains each part of the program with the signal that can teach it: a replay reward that weighs rare interactions equally, the fine-tuned model without RL for rewards, and selection by usefulness to the planner. With Qwen3.5-4B, CodeWM-RL raises held-out test success over fine-tuning from 36.3% to 44.2% and success across all 33 environments from 31.8% to 47.7%, more than doubling test-time search at equal budget. The gains carry over to Llama-3.1-8B and compound with reasoning on Qwen3.5-9B, which reaches 64.0% on the test set, matching or exceeding zero-shot DeepSeek-V3 671B, and 88.5% on nine unseen tasks.",
+    "category": "Open Source & Research",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.44518",
+    "pdfUrl": "https://arxiv.org/pdf/2612.44518",
+    "summary": {
+      "tldr": "An executable world model is a program that simulates how an environment responds to actions, so that a planner can use it to act. We train small open models to write such programs from a short log of random play, but standard fine-tuning and reinforcement learning fall short for three reasons. First, exact replay of the log favors shortcut programs that ignore rare interactions such as picking up a key.\n\nSecond, reinforcement learning improves the prediction of state changes but harms the prediction of rewards, which random play rarely reveals. Third, more accurate transition prediction does not mean better planning. We propose CodeWM-RL, which trains each part of the program with the signal that can teach it: a replay reward that weighs rare interactions equally, the fine-tuned model without RL for rewards, and selection by usefulness to the planner.",
+      "takeaways": [
+        "With Qwen3.5-4B, CodeWM-RL raises held-out test success over fine-tuning from 36.3% to 44.2% and success across all 33 environments from 31.8% to 47.7%, more than doubling test-time search at equal budget.",
+        "The gains carry over to Llama-3.1-8B and compound with reasoning on Qwen3.5-9B, which reaches 64.0% on the test set, matching or exceeding zero-shot DeepSeek-V3 671B, and 88.5% on nine unseen tasks."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "fbdc7546a094bc68",
+    "canonicalUrl": "https://arxiv.org/abs/2612.44265",
+    "title": "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "8ac0c8563ea20b3b",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Jiakun Zheng, Zehao Yu, Feng Jian, Jiyuan Shi",
+    "contentSnippet": "Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation. Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. γ_0 operates at three levels of abstraction. System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent. Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions. The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller. Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2. We train γ_0 on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation. Extensive evaluations on LocoManiLab and HumanoidArena demonstrate the competitive performance of γ_0 across diverse humanoid loco-manipulation tasks, particularly those requiring sustained coordination between locomotion and object manipulation. In real-world experiments on the physical robot, γ_0 outperforms all evaluated baselines, demonstrating its ability to coordinate whole-body movements across successive interactions in everyday environments.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.44265",
+    "pdfUrl": "https://arxiv.org/pdf/2612.44265",
+    "summary": {
+      "tldr": "Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Learning such coordination across diverse tasks and environments remains challenging, particularly given the cost of collecting large-scale whole-body demonstrations. In this report, we present γ_0, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation.\n\nOur approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions. This flexibility allows us to learn interaction priors from large-scale egocentric human demonstrations and use them to guide whole-body motion generation. Γ_0 operates at three levels of abstraction.",
+      "takeaways": [
+        "System 2 jointly predicts future egocentric video and interaction trajectories to indicate the high-level intent.",
+        "Then System 1 generates the coordinated whole-body motion for humanoid robots that realize the anticipated interactions.",
+        "The resulting motions are translated to low-level motor commands by System 0 via a high-frequency whole-body humanoid controller.",
+        "Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "a25fe37dee6c88c1",
+    "canonicalUrl": "https://arxiv.org/abs/2612.45296",
+    "title": "OMNIVIA Technical Report",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "928ba498179f9687",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Maxim Smolyakov, Maxim Metalnikov, Artemiy Tarazanov, Ilya Borovik",
+    "contentSnippet": "We present OMNIVIA, the first open-source Russian omni-modal system for real-time full-duplex dialogue. The system is built on a tandem architecture combining an external language model, Thinker, with a 3B-parameter full-duplex speech model, Talker. While Thinker prepares a response, analyzes a video stream, or invokes external tools, Talker continues interacting with the user. Talker can simultaneously listen and speak, sustain the conversation with short backchannels, and react to interruptions with an 80 ms control step. This tandem architecture makes it possible to expand the assistant's intellectual capabilities without retraining the speech model. The system also supports voice cloning from an audio sample. To train Talker, we developed two large-scale data preparation pipelines: one for annotating natural dialogues and another for generating synthetic full-duplex dialogues with modeled backchannels and interruptions. To optimize dialogue dynamics, we developed a reinforcement learning method based on GRPO with frame-level reward assignment, which improves active listening accuracy and reduces interruption reaction time. INT8 quantization and streaming inference optimizations allow running Talker in real time on a single consumer RTX 3080 GPU with 10 GB of VRAM. On a Russian adaptation of Full-Duplex-Bench-v2, the system achieved an average score of 4.48 out of 5 per turn.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.45296",
+    "pdfUrl": "https://arxiv.org/pdf/2612.45296",
+    "summary": {
+      "tldr": "We present OMNIVIA, the first open-source Russian omni-modal system for real-time full-duplex dialogue. The system is built on a tandem architecture combining an external language model, Thinker, with a 3B-parameter full-duplex speech model, Talker. While Thinker prepares a response, analyzes a video stream, or invokes external tools, Talker continues interacting with the user.\n\nTalker can simultaneously listen and speak, sustain the conversation with short backchannels, and react to interruptions with an 80 ms control step. This tandem architecture makes it possible to expand the assistant's intellectual capabilities without retraining the speech model. The system also supports voice cloning from an audio sample.",
+      "takeaways": [
+        "To train Talker, we developed two large-scale data preparation pipelines: one for annotating natural dialogues and another for generating synthetic full-duplex dialogues with modeled backchannels and interruptions.",
+        "To optimize dialogue dynamics, we developed a reinforcement learning method based on GRPO with frame-level reward assignment, which improves active listening accuracy and reduces interruption reaction time.",
+        "INT8 quantization and streaming inference optimizations allow running Talker in real time on a single consumer RTX 3080 GPU with 10 GB of VRAM.",
+        "On a Russian adaptation of Full-Duplex-Bench-v2, the system achieved an average score of 4.48 out of 5 per turn."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "0ebcf3d25b7061c8",
+    "canonicalUrl": "https://arxiv.org/abs/2612.45136",
+    "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "69c03c357e5307f1",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Tianyi Xiong, Chenxi Liu, Chunyuan Deng, Jinfa Huang",
+    "contentSnippet": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide limited supervision on specific failure modes. Meanwhile, recent methods that extract rubrics or synthesize negatives through natural language offer no direct check in the visual space. To address these limitations, we introduce Code2Pref, which uses visual code as an interface for constructing multimodal preference data. Building on SVG programs that render directly into images while exposing visual attributes as editable structure, Code2Pref derives executable constraints from a prompt, generates preference pairs through controlled edits of a program or constraint-based ranking of independent samples, and screens the pairs through code and visual checks. The code-level differences further supervise the reward model's reasoning during training. Experiments show that code-constructed preferences transfer to general visual domains: (1) as an evaluator, Code2Pref improves the overall accuracy of two VLM backbones across five preference benchmarks, outperforming counterparts trained on human preference data and matching or surpassing leading open-source generative reward models; and (2) as an RL reward, it consistently improves a diffusion model in text-to-image generation.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.45136",
+    "pdfUrl": "https://arxiv.org/pdf/2612.45136",
+    "summary": {
+      "tldr": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide limited supervision on specific failure modes. Meanwhile, recent methods that extract rubrics or synthesize negatives through natural language offer no direct check in the visual space.\n\nTo address these limitations, we introduce Code2Pref, which uses visual code as an interface for constructing multimodal preference data. Building on SVG programs that render directly into images while exposing visual attributes as editable structure, Code2Pref derives executable constraints from a prompt, generates preference pairs through controlled edits of a program or constraint-based ranking of independent samples, and screens the pairs through code and visual checks. The code-level differences further supervise the reward model's reasoning during training.",
+      "takeaways": [
+        "Experiments show that code-constructed preferences transfer to general visual domains: (1) as an evaluator, Code2Pref improves the overall accuracy of two VLM backbones across five preference benchmarks, outperforming counterparts trained on human preference data and matching or surpassing leading open-source generative reward models; and (2) as an RL reward, it consistently improves a diffusion model in text-to-image generation."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "afeca30b4165294b",
+    "canonicalUrl": "https://arxiv.org/abs/2612.45090",
+    "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "5b81df6fc6a6c65e",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Xu Lin",
+    "contentSnippet": "Distributed training frameworks differ in when and how external agents can intervene in optimizer updates. We present WeTrain, a control plane that separates agent proposals, policy validation, and execution across heterogeneous training frameworks. A common adapter contract specifies observable state and permitted interventions while leaving the training loop, optimizer, and checkpoints under framework control. We analyze two failure modes of agent intervention. Under AdamW, restoring model parameters after a faulty update leaves both moment estimates contaminated. If all workers honor a shared veto before the update, parameters, moment estimates, and the optimizer step counter remain unchanged. For learning-rate control, we derive a necessary and sufficient condition for an absolute range and a multiplicative limit on each adjustment to admit a common solution. We evaluate the contract across 19 adapter targets, including 12 assessed with proxy workloads. In two-GPU TRL experiments with data parallelism, workers making independent decisions disagreed at all three fault injections. Broadcasting a single decision reduced the maximum final parameter discrepancy between replicas from \\(4.61\\times10^{-5}\\) to zero. Across three fault-free sharded runs, the gate rejected none of 180 steps, yet mean greedy accuracy was 2.60 percentage points below the ungated baseline. In a 72-run study of supervised fine-tuning on GSM8K, incompatible bounds blocked all 19 learning-rate proposals in the high-rate condition. Temporarily relaxing the absolute ceiling to permit bounded reductions increased mean accuracy from 2.67% to 10.83%, compared with 13.83% for a plateau rule. These findings show that consistent execution across workers alone guarantees neither the feasibility of corrective actions nor improvements in model quality.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.45090",
+    "pdfUrl": "https://arxiv.org/pdf/2612.45090",
+    "summary": {
+      "tldr": "Distributed training frameworks differ in when and how external agents can intervene in optimizer updates. We present WeTrain, a control plane that separates agent proposals, policy validation, and execution across heterogeneous training frameworks. A common adapter contract specifies observable state and permitted interventions while leaving the training loop, optimizer, and checkpoints under framework control.\n\nWe analyze two failure modes of agent intervention. Under AdamW, restoring model parameters after a faulty update leaves both moment estimates contaminated. If all workers honor a shared veto before the update, parameters, moment estimates, and the optimizer step counter remain unchanged.",
+      "takeaways": [
+        "For learning-rate control, we derive a necessary and sufficient condition for an absolute range and a multiplicative limit on each adjustment to admit a common solution.",
+        "We evaluate the contract across 19 adapter targets, including 12 assessed with proxy workloads.",
+        "In two-GPU TRL experiments with data parallelism, workers making independent decisions disagreed at all three fault injections.",
+        "Broadcasting a single decision reduced the maximum final parameter discrepancy between replicas from \\(4.61\\times10^{-5}\\) to zero."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "30bce7bad3c21c42",
     "canonicalUrl": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
     "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
@@ -3524,6 +3987,67 @@
       "impact": "High",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "7ba3c54cedcf58a8",
+    "canonicalUrl": "https://arxiv.org/abs/2612.42892",
+    "title": "HOIDirector: Unified Co-Generation of Motion and Videos for Hand-Object Interaction",
+    "publishedAt": "2026-12-26T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "ce455f3e3d1a3192",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "David Romero, Alexander Pondaven, Viacheslav Iablochnikov, Fabio Pizzati",
+    "contentSnippet": "Authors: David Romero , Alexander Pondaven , Viacheslav Iablochnikov , Fabio Pizzati , Ivan Laptev\n\nAbstract: Video diffusion models synthesize complex and visually-compelling dynamical scenes, but extending their capabilities beyond pixels requires generating explicit motion that faithfully matches the video. Such co-generation could power animation engines and provide structured demonstrations for embodied AI. In particular, generation of dexterous manipulations could resolve the data scarcity problem in Human-Object Interaction (HOI), yet the alignment between generated actions and their visual appearance remains challenging. To this end, we introduce HOIDirector, a framework that learns a joint representation of videos, 3D hand motion, and 2D trajectories of manipulated objects within a pretrained video diffusion transformer. These complementary modalities describe the visual context, hand articulation, and visible effects of an interaction. To learn their correspondences, we introduce a dedicated cross-modal attention head that associates hand and object tokens with their corresponding video regions. We further introduce conditional RoPE biasing, and augment action tokens with positional encodings of corresponding video patches. Together, these mechanisms encourage cross-modal alignment during joint and conditional generation. Experiments show that HOIDirector reliably generates all three modalities, outperforms evaluated baselines in both conditional and joint generation, and achieves the best alignment between videos and 3D hand motion. Code and models will be open-sourced.",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.42892",
+    "pdfUrl": "https://arxiv.org/pdf/2612.42892",
+    "summary": {
+      "tldr": "HOIDirector is a new framework developed by David Romero, Alexander Pondaven, Viacheslav Iablochnikov, Fabio Pizzati, and Ivan Laptev designed for the unified co-generation of video, 3D hand motion, and 2D object trajectories. By integrating these modalities within a pretrained video diffusion transformer, the model aims to resolve data scarcity in Human-Object Interaction (HOI) tasks, providing structured demonstrations for animation engines and embodied AI applications.\n\nThe architecture utilizes a dedicated cross-modal attention head to map hand and object tokens to specific video regions, ensuring spatial and temporal consistency. Technical innovations include conditional RoPE (Rotary Positional Embedding) biasing and the augmentation of action tokens with positional encodings derived from corresponding video patches. These mechanisms enforce strict alignment between visual appearance and physical manipulation. Experimental results indicate that HOIDirector outperforms existing baselines in both joint and conditional generation tasks, demonstrating superior fidelity in matching 3D hand motion to synthesized video content. The authors have committed to open-sourcing both the code and the model weights.",
+      "takeaways": [
+        "**Core Modalities:** The framework simultaneously generates video, 3D hand motion, and 2D object trajectories to model complex dexterous manipulations.",
+        "**Architectural Innovation:** Employs a cross-modal attention head and conditional RoPE biasing to align hand/object tokens with video patches.",
+        "**Primary Objective:** Addresses data scarcity in Human-Object Interaction (HOI) by providing structured, aligned synthetic demonstrations for embodied AI.",
+        "**Performance:** Achieves state-of-the-art alignment between visual video output and 3D hand motion compared to evaluated baselines.",
+        "**Availability:** The research team plans to release the full codebase and model weights to the public."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "e21cd52b8c146f1e",
+    "canonicalUrl": "https://arxiv.org/abs/2612.42984",
+    "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
+    "publishedAt": "2026-12-26T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "43aaffb457f3ebb2",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Hejian Sang, Yuanda Xu, Zhengze Zhou, Zhichen Zeng",
+    "contentSnippet": "Authors: Hejian Sang , Yuanda Xu , Zhengze Zhou , Zhichen Zeng\n\nAbstract: Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destabilize reverse-KL learning. Across 60 math runs and 64k-context multi-turn agents using one teacher score per token, we compare keeping the student probability live inside the advantage against rebuilding rollout KV caches after weight updates. We show that the advantage baseline, not the KV cache, governs stability. Blending the stale rollout baseline ($\\alpha=0$) with the live trainer baseline ($\\alpha=1$) yields an exact gradient decomposition: any $\\alpha<1$ repels the student from the sampling policy, while $\\alpha>1$ adds a stabilizing anchor toward it. Off-policy drift drops $569\\times$ across $\\alpha=1$ on non-thinking math (stabilizing by $\\alpha=0.5$ on thinking math), whereas stale baselines cause delayed oscillation and heavy length truncation. Rebuilding KV caches gives no reliable gain at $\\alpha=1$ and fails to prevent instability or truncation bloat at $\\alpha=0$. Retaining KV caches with live baselines ($\\alpha=1.0$ on agents; $\\alpha=1.25$ on math at $\\mathrm{LR}=10^{-6}$, shifting toward $\\alpha=2.0$ at $10^{-5}$) matches synchronous distillation while running $2.19\\times$--$2.25\\times$ faster on math and $6.06\\times$--$6.31\\times$ faster on 64k agents.",
+    "category": "Ethics & Policy",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.42984",
+    "pdfUrl": "https://arxiv.org/pdf/2612.42984",
+    "summary": {
+      "tldr": "Hejian Sang, Yuanda Xu, Zhengze Zhou, and Zhichen Zeng introduce LiveOPD, a method for asynchronous on-policy distillation that addresses the instability caused by stale rollouts in reverse-KL learning. By comparing the retention of student probability within the advantage calculation against the computationally expensive practice of rebuilding rollout KV caches after weight updates, the authors demonstrate that the advantage baseline is the primary driver of training stability. The researchers propose a blending mechanism between stale rollout baselines (alpha=0) and live trainer baselines (alpha=1), which provides an exact gradient decomposition that anchors the training process.\n\nExperimental results across 60 math runs and 64k-context multi-turn agents show that using a live baseline (alpha=1) reduces off-policy drift by 569x for non-thinking math tasks. For thinking-based math, stability is achieved at alpha=0.5. The study finds that rebuilding KV caches provides no reliable performance gain and fails to mitigate instability or length truncation. Conversely, retaining KV caches while utilizing live baselines achieves performance parity with synchronous distillation while delivering speedups of 2.19x–2.25x for math tasks and 6.06x–6.31x for 64k-context agents.",
+      "takeaways": [
+        "**Performance Gains:** LiveOPD achieves 2.19x–2.25x faster training on math tasks and 6.06x–6.31x faster training on 64k-context agents compared to synchronous distillation.",
+        "**Drift Reduction:** Utilizing a live baseline (alpha=1) reduces off-policy drift by 569x in non-thinking math benchmarks.",
+        "**Baseline Tuning:** Optimal alpha values for math tasks scale with learning rate, moving from 1.25 at 10^-6 to 2.0 at 10^-5.",
+        "**KV Cache Findings:** Rebuilding KV caches after weight updates provides no reliable stability benefits and does not prevent truncation bloat."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -5735,6 +6259,35 @@
         "Project page: https://ealicesora.github.io/TerraWeld/."
       ],
       "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "39d24cbc6940b284",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41896",
+    "title": "Position Without Positional Embeddings: A Directional Mechanism in NoPE Transformers",
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "fetchedAt": "2026-12-29T18:54:24.721Z",
+    "contentHash": "cfb53645bf29d475",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Matan Avitan, Ido Nachum, Yanai Elazar, Yoav Goldberg",
+    "contentSnippet": "Autoregressive Transformers without positional embeddings (NoPE) can recover absolute position. A common explanation is that the causal attention can create a position-dependent variance signal, but this ignores LayerNorm which removes per-token scale. We identify a two-layer mechanism that encodes position in the attention weight on a shared beginning-of-sequence (BOS) token. Because BOS participates in every prefix, the first attention layer writes the BOS direction into every position. The first layer's MLP with its succeeding LayerNorm then makes the BOS projection nearly constant across later tokens while keeping it distinct at BOS. In the second layer, each additional token contributes roughly the same amount to the attention denominator, so the share of attention paid to BOS decreases monotonically and predictably with position. This weight follows k/(k+i) at position i, for a fixed k. The attention output mixes the BOS value with the values of later tokens. Projecting this mixture onto the BOS direction makes the weight readable by downstream layers. We verify the mechanism is not only theoretical but also emerges in trained NoPE transformer decoders, both when trained with a position-prediction loss and with a next-token-prediction language modeling loss. This is demonstrated by measurement and intervention-based experiments on three trained models.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.41896",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41896",
+    "summary": {
+      "tldr": "Autoregressive Transformers without positional embeddings (NoPE) can recover absolute position. A common explanation is that the causal attention can create a position-dependent variance signal, but this ignores LayerNorm which removes per-token scale. We identify a two-layer mechanism that encodes position in the attention weight on a shared beginning-of-sequence (BOS) token.\n\nBecause BOS participates in every prefix, the first attention layer writes the BOS direction into every position. The first layer's MLP with its succeeding LayerNorm then makes the BOS projection nearly constant across later tokens while keeping it distinct at BOS. In the second layer, each additional token contributes roughly the same amount to the attention denominator, so the share of attention paid to BOS decreases monotonically and predictably with position.",
+      "takeaways": [
+        "This weight follows k/(k+i) at position i, for a fixed k.",
+        "The attention output mixes the BOS value with the values of later tokens.",
+        "Projecting this mixture onto the BOS direction makes the weight readable by downstream layers.",
+        "We verify the mechanism is not only theoretical but also emerges in trained NoPE transformer decoders, both when trained with a position-prediction loss and with a next-token-prediction language modeling loss."
+      ],
+      "impact": "Notable",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
@@ -10824,527 +11377,6 @@
         "Second, Qwen has a separate English-fitted direction that predicts whether it refuses firmly or softly.",
         "Adding it converts hedges into firm refusals, but even more so in English, so the gap grows.",
         "Third, steering the models' activations raises refusal in Hindi but also in English, and adding one safety line to the system prompt raises Hindi refusal about as much in Qwen and twice as much in Llama, though it over-refuses more harmless requests."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "afba6847abf4977e",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35723",
-    "title": "From rules to prompts: a preliminary evaluation of a local large language model pipeline for evidence retrieval in patient-safety incident review",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "9ab3552722cb0066",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Geir Thore Berge, Tor Oddbj{\\o}rn Tveit",
-    "contentSnippet": "arXiv:2612.35723v1 Announce Type: new Abstract: Evaluating patient-safety incident reports requires clinical reviewers to search electronic health records that often contain hundreds, and occasionally thousands, of free-text notes. While our earlier concept-search system relied on manually engineered vocabularies and deterministic rules that do not scale to open-ended review, this preliminary study evaluates whether a concise behavioral prompt on local open-weight language models can replace such engineering without data leaving the hospital. We developed an on-premises pipeline that converts incident reports into structured queries, retrieves candidate notes from MIMIC intensive care records via hybrid search, applies whole-document relevance filtering using an ensemble of two independently trained models, and extracts supporting evidence strictly as verbatim sentences. Across 21 incident cases (3,411 notes) evaluated against a partially verified, model-generated reference standard via stratified Horvitz-Thompson estimation, the standard configuration achieved 97.2% estimated recall (95% CI 96.7-99.1%; conservative bound 65.7%) and 44.6% precision in 8.4 minutes per case. Evaluating full documents rather than excerpts increased recall from 73.6% to 83.9%, and combining two distinct model families raised it to 97.2%, whereas note-type-specific rules cut recall by ~40 percentage points. Automated case verdicts agreed with clinician consensus in 17 of 21 cases ($\\kappa = 0.39$), though the small sample limits definitive conclusions. Local open-weight models can enable high-recall, auditable evidence retrieval for open-ended review on premises, though low precision and latency remain unresolved and automated verdicts must serve as unverified suggestions under human oversight. For recurring, predefined clinical concepts, specialized rule-based and hybrid architectures remain faster, more precise, and deterministic.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35723",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35723.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35723v1 Announce Type: new Abstract: Evaluating patient-safety incident reports requires clinical reviewers to search electronic health records that often contain hundreds, and occasionally thousands, of free-text notes. While our earlier concept-search system relied on manually engineered vocabularies and deterministic rules that do not scale to open-ended review, this preliminary study evaluates whether a concise behavioral prompt on local open-weight language models can replace such engineering without data leaving the hospital. We developed an on-premises pipeline that converts incident reports into structured queries, retrieves candidate notes from MIMIC intensive care records via hybrid search, applies whole-document relevance filtering using an ensemble of two independently trained models, and extracts supporting evidence strictly as verbatim sentences.\n\nAcross 21 incident cases (3,411 notes) evaluated against a partially verified, model-generated reference standard via stratified Horvitz-Thompson estimation, the standard configuration achieved 97.2% estimated recall (95% CI 96.7-99.1%; conservative bound 65.7%) and 44.6% precision in 8.4 minutes per case. Evaluating full documents rather than excerpts increased recall from 73.6% to 83.9%, and combining two distinct model families raised it to 97.2%, whereas note-type-specific rules cut recall by ~40 percentage points. Automated case verdicts agreed with clinician consensus in 17 of 21 cases ($\\kappa = 0.39$), though the small sample limits definitive conclusions.",
-      "takeaways": [
-        "Local open-weight models can enable high-recall, auditable evidence retrieval for open-ended review on premises, though low precision and latency remain unresolved and automated verdicts must serve as unverified suggestions under human oversight.",
-        "For recurring, predefined clinical concepts, specialized rule-based and hybrid architectures remain faster, more precise, and deterministic."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "4f117bbef1907818",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35741",
-    "title": "It's Not Just Bullying, It's Who Does What: Context-aware Cyberbullying Role Detection",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "1100fb192f58afe4",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Manuel Sandoval, Arslan Bisharat, Mohammed Abuhamad, Deborah L. Hall, Yasin N. Silva",
-    "contentSnippet": "arXiv:2612.35741v1 Announce Type: new Abstract: While prior work has produced effective models for detecting cyberbullying content, less attention has been given to identifying the distinct roles: bully, bully assistant, victim, victim defender, and passive bystander. In addition, existing cyberbullying role taxonomies overlook a crucial behavioral distinction: whether victims and defenders themselves respond aggressively or non-aggressively. We present three contributions toward fine-grained cyberbullying role detection on Instagram. First, we introduce a new human-annotated dataset of 35,000+ Instagram comments across 439 posts. Each comment is annotated for previously defined roles while distinguishing aggressive from non-aggressive victims and defenders. Second, we benchmark contemporary commercial large language models (e.g., OpenAI GPT, Claude, Grok) against the gold standard of human annotators. Third, we fine-tune transformer-based classifiers for the expanded taxonomy, alongside reimplementations of prior role-detection models on this dataset, with our best model achieving a weighted F1 score of 0.703. We further analyze how classification performance varies with the amount of preceding conversational context, revealing that role detection is highly sensitive to conversational window size. These results highlight the feasibility of fine-grained role detection and its potential to inform role-specific interventions for healthier online social networks. We believe these contributions are especially important for researchers developing agent-based models of cyberbullying and for those deploying language models to annotate cyberbullying datasets.",
-    "category": "Open Source & Research",
-    "lab": "SpaceX & xAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35741",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35741.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35741v1 Announce Type: new Abstract: While prior work has produced effective models for detecting cyberbullying content, less attention has been given to identifying the distinct roles: bully, bully assistant, victim, victim defender, and passive bystander. In addition, existing cyberbullying role taxonomies overlook a crucial behavioral distinction: whether victims and defenders themselves respond aggressively or non-aggressively. We present three contributions toward fine-grained cyberbullying role detection on Instagram.\n\nFirst, we introduce a new human-annotated dataset of 35,000+ Instagram comments across 439 posts. Each comment is annotated for previously defined roles while distinguishing aggressive from non-aggressive victims and defenders. Second, we benchmark contemporary commercial large language models (e.g., OpenAI GPT, Claude, Grok) against the gold standard of human annotators.",
-      "takeaways": [
-        "Third, we fine-tune transformer-based classifiers for the expanded taxonomy, alongside reimplementations of prior role-detection models on this dataset, with our best model achieving a weighted F1 score of 0.703.",
-        "We further analyze how classification performance varies with the amount of preceding conversational context, revealing that role detection is highly sensitive to conversational window size.",
-        "These results highlight the feasibility of fine-grained role detection and its potential to inform role-specific interventions for healthier online social networks.",
-        "We believe these contributions are especially important for researchers developing agent-based models of cyberbullying and for those deploying language models to annotate cyberbullying datasets."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a1beebe53c52c69c",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35758",
-    "title": "Just-in-Time Speculative Decoding",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "35e11bdb2521ae9d",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Ayoub Hammal, Pierre Zweigenbaum, Caio Corro",
-    "contentSnippet": "arXiv:2612.35758v1 Announce Type: new Abstract: Speculative decoding accelerates generation from large language models (LLMs) by using a draft model that iteratively proposes continuations that can be verified in parallel by the target model. State-of-the-art draft models are trained offline for a specific target model. In this work, we introduce just-in-time speculative decoding, a novel approach to accelerate generation where the draft model is learned online during generation. Our method fits a kernel regression model on hidden representations of the target LLM. After each verification step, our draft model can be updated efficiently using the exact closed-form solution of the online training objective. Our approach requires no offline training and can be applied to any target model off-the-shelf. On seven LLMs from $0.6$B to $70$B parameters, our method speeds up generation by $2.0\\times$ to $2.7\\times$, outperforming other training-free methods while being competitive with trained draft models.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35758",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35758.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35758v1 Announce Type: new Abstract: Speculative decoding accelerates generation from large language models (LLMs) by using a draft model that iteratively proposes continuations that can be verified in parallel by the target model. State-of-the-art draft models are trained offline for a specific target model. In this work, we introduce just-in-time speculative decoding, a novel approach to accelerate generation where the draft model is learned online during generation.\n\nOur method fits a kernel regression model on hidden representations of the target LLM. After each verification step, our draft model can be updated efficiently using the exact closed-form solution of the online training objective. Our approach requires no offline training and can be applied to any target model off-the-shelf.",
-      "takeaways": [
-        "On seven LLMs from $0.6$B to $70$B parameters, our method speeds up generation by $2.0\\times$ to $2.7\\times$, outperforming other training-free methods while being competitive with trained draft models."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "33d2d16c58ed180b",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35764",
-    "title": "Toward Adaptive Safety Policy Enforcement for Self-Harm Risk in Conversations with Minors",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "8695802a081df17a",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Arian Abbasi, Ted Kwartler, Alan Aqrawi",
-    "contentSnippet": "arXiv:2612.35764v1 Announce Type: new Abstract: Products that deploy conversational AI for or around minors face a maintenance gap: youth language, trends, and probing behavior can shift quickly, while retraining, blocklists, and hand-tuned guardrails update over weeks to months. We present a human-supervised framework that semi-automates the maintenance of guardrail policy text, applied here to a proxy for under-18 suicide and self-harm (U18-SSH) risk. To exercise its components we build and release a synthetic allergen-severity corpus of 812 multi-turn conversations. Its three risk tiers (g2 informational, g3 personal risk, g4 emergency in progress) form a laddered analog to the severity-of-ideation subscale of the Columbia-Suicide Severity Rating Scale (C-SSRS), a design referent. Three briefed internal human raters reproduced the tier rubric on a 48-item pilot at Fleiss' $\\kappa$ = 0.979. An embedding map over the corpus lets a reviewer read concentrated regions before writing policy, and its label-free fit isolates the g4 emergency tier at 68 of 69 items (98.6% post-hoc purity), while informational g2 stays inside the normal cluster. We then compare five automatic prompt-optimization systems, one our own (APO+memory), each rewriting the policy text an LLM judge follows, across three judges and two configured proposer labels. On a separate 321-item evaluation set, judges following APO+memory's policies agree best with the tier labels: mean macro-F1 0.955, the highest observed, against 0.449 for the hand-written seed policy. Without ever seeing a tier definition, APO+memory stays within 0.03 macro-F1 of, or ahead of, a rubric written by the people who defined the tiers under every judge, in under an hour and at low cost per run.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35764",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35764.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35764v1 Announce Type: new Abstract: Products that deploy conversational AI for or around minors face a maintenance gap: youth language, trends, and probing behavior can shift quickly, while retraining, blocklists, and hand-tuned guardrails update over weeks to months. We present a human-supervised framework that semi-automates the maintenance of guardrail policy text, applied here to a proxy for under-18 suicide and self-harm (U18-SSH) risk. To exercise its components we build and release a synthetic allergen-severity corpus of 812 multi-turn conversations.\n\nIts three risk tiers (g2 informational, g3 personal risk, g4 emergency in progress) form a laddered analog to the severity-of-ideation subscale of the Columbia-Suicide Severity Rating Scale (C-SSRS), a design referent. Three briefed internal human raters reproduced the tier rubric on a 48-item pilot at Fleiss' $\\kappa$ = 0.979. An embedding map over the corpus lets a reviewer read concentrated regions before writing policy, and its label-free fit isolates the g4 emergency tier at 68 of 69 items (98.6% post-hoc purity), while informational g2 stays inside the normal cluster.",
-      "takeaways": [
-        "We then compare five automatic prompt-optimization systems, one our own (APO+memory), each rewriting the policy text an LLM judge follows, across three judges and two configured proposer labels.",
-        "On a separate 321-item evaluation set, judges following APO+memory's policies agree best with the tier labels: mean macro-F1 0.955, the highest observed, against 0.449 for the hand-written seed policy.",
-        "Without ever seeing a tier definition, APO+memory stays within 0.03 macro-F1 of, or ahead of, a rubric written by the people who defined the tiers under every judge, in under an hour and at low cost per run."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ec459ba7002708cf",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35787",
-    "title": "Whether a Language Model Follows a Repeated Error Depends on Its Form and Order",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "a50f1807de3a9f53",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Cheng Zhang, Jiesong Liu",
-    "contentSnippet": "arXiv:2612.35787v1 Announce Type: new Abstract: Language models that carry out long tasks condition on their own earlier answers, mistakes included. When does a model repeat such a mistake? We insert errors into chat histories whose system prompt determines every correct answer, and measure the exact probability of the next answer in open-weight models of up to 72B parameters. In most models, the same wrong content is followed far more as an answer to the question than as a statement. After four identical wrong answers, Qwen2.5 and Gemma-3 models of 7B and larger repeat the error with probability near 0.9 or above, while the larger Llama models do not on lookup. The error drops when the same item is requested under a second name and, above 7B, when the history states the wrong content instead of answering with it. Order matters as well: a correct answer before the wrong ones lowers the error, but a correct user statement before wrong statements can raise it, from 0.010 to 0.91 in Qwen2.5-72B. On lookup, these models ignore a single wrong answer but follow two or three that agree, a threshold that depends more on the task than on size. Correcting or deleting the wrong answers removes most later errors, whereas a user's rejection does little against a repeated one. Commercial models also follow repeated errors, though the four largest do so only when the answer must be computed.",
-    "category": "Open Source & Research",
-    "lab": "Google DeepMind",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35787",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35787.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35787v1 Announce Type: new Abstract: Language models that carry out long tasks condition on their own earlier answers, mistakes included. When does a model repeat such a mistake? We insert errors into chat histories whose system prompt determines every correct answer, and measure the exact probability of the next answer in open-weight models of up to 72B parameters.\n\nIn most models, the same wrong content is followed far more as an answer to the question than as a statement. After four identical wrong answers, Qwen2.5 and Gemma-3 models of 7B and larger repeat the error with probability near 0.9 or above, while the larger Llama models do not on lookup. The error drops when the same item is requested under a second name and, above 7B, when the history states the wrong content instead of answering with it.",
-      "takeaways": [
-        "Order matters as well: a correct answer before the wrong ones lowers the error, but a correct user statement before wrong statements can raise it, from 0.010 to 0.91 in Qwen2.5-72B.",
-        "On lookup, these models ignore a single wrong answer but follow two or three that agree, a threshold that depends more on the task than on size.",
-        "Correcting or deleting the wrong answers removes most later errors, whereas a user's rejection does little against a repeated one.",
-        "Commercial models also follow repeated errors, though the four largest do so only when the answer must be computed."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "7456d2a1a309b107",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35812",
-    "title": "Diversify and Translate: On Synthetic Data Generation for Low-Resource Languages",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "d07f40efc9fae3e0",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Sukannya Purkayastha, Goran Glava\\^s",
-    "contentSnippet": "arXiv:2612.35812v1 Announce Type: new Abstract: Multilingual LLMs have expanded the reach of useful language technology to hundreds of languages but their effectiveness remains largely defined by the availability of language- and task-specific training data. Addressing training data disparities, a body of recent work utilizes frontier multilingual LLMs (\\textit{teachers}) as generators of synthetic data for language- and task-specific fine-tuning of smaller models (\\textit{students}). However, existing investigations remain limited to high-resource target languages and sequence-level tasks. In this work, we fill these gaps and more: we introduce novel strategies for multilingual synthetic data generation, combining (i) diversity-based instance selection with (ii) translation-based cross-lingual transfer. We demonstrate the effectiveness of these strategies on a broad test suite covering (a) both sequence- and token-classification, (b) autoregressive and bidirectional student models, and (c) 17 typologically diverse languages, including truly low-resource ones. Our diversity-based selection boosts students' sequence classification performance by up to 15.9 pp for the least-resourced languages, nearly matching their respective performance with gold training data; machine-translating diversified English instances into target languages brings additional substantial gains (upto 5 pp), with the combined pipeline nearly matching performance with the gold training data. Finally, we show that while few-shot synthesis (i.e., providing in-context exemplars during generation) improves in-domain performance, it dramatically deteriorates out-of-domain generalization (up to 17 pp) of zero-shot synthesis (i.e., generation based on task description alone).",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35812",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35812.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35812v1 Announce Type: new Abstract: Multilingual LLMs have expanded the reach of useful language technology to hundreds of languages but their effectiveness remains largely defined by the availability of language- and task-specific training data. Addressing training data disparities, a body of recent work utilizes frontier multilingual LLMs (\\textit{teachers}) as generators of synthetic data for language- and task-specific fine-tuning of smaller models (\\textit{students}). However, existing investigations remain limited to high-resource target languages and sequence-level tasks.\n\nIn this work, we fill these gaps and more: we introduce novel strategies for multilingual synthetic data generation, combining (i) diversity-based instance selection with (ii) translation-based cross-lingual transfer. We demonstrate the effectiveness of these strategies on a broad test suite covering (a) both sequence- and token-classification, (b) autoregressive and bidirectional student models, and (c) 17 typologically diverse languages, including truly low-resource ones. Our diversity-based selection boosts students' sequence classification performance by up to 15.9 pp for the least-resourced languages, nearly matching their respective performance with gold training data; machine-translating diversified English instances into target languages brings additional substantial gains (upto 5 pp), with the combined pipeline nearly matching performance with the gold training data.",
-      "takeaways": [
-        "Finally, we show that while few-shot synthesis (i.e., providing in-context exemplars during generation) improves in-domain performance, it dramatically deteriorates out-of-domain generalization (up to 17 pp) of zero-shot synthesis (i.e., generation based on task description alone)."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "e414168298068725",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35831",
-    "title": "Is AI Becoming an Expert Reasoner? The Evolution of Reasoning Efficiency",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "1568dbdcd1793164",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Natalia Fischl-Lanzoni, Jonathan Rosenfeld, Matthias Mertens, Neil Thompson",
-    "contentSnippet": "arXiv:2612.35831v1 Announce Type: new Abstract: Across physics and chess experiments, the expertise literature shows that what differentiates experts from novices is not more search but less: experts take the necessary steps while novices employ a more circuitous trial-and-error approach. We ask how the token efficiency of large reasoning models has changed over time and whether those gains reflect expert-like reasoning. We introduce the minimal human derivation, the shortest published human solution to a problem, as an expert-length milestone against which reasoning can be measured across problems and time. On 40 problems from the 2026 AIME and HMMT competitions, evaluated across 15 frontier models with repeated sampling, mean tokens per correct solution fell 8.5$\\times$ across OpenAI models (o1 to GPT-6-Astra) and 4.8$\\times$ across Anthropic releases (Opus 4.5 to Fable 5.1), while accuracy rose in both families. Open-weight DeepSeek releases show a smaller decline, and the trend replicates on competition physics. Excess length above the human expert solution falls 22.3-32.6% per quarter for OpenAI and 31.7-45.4% for Anthropic. Because proprietary reasoning traces are hidden, we turn to open-weight models to understand sources of efficiency gains. Experiments with matched pairs of models suggest larger models search less, as the expertise literature predicts, while post-training compresses prose rather than reducing search. Decomposing DeepSeek's releases shows both occurring over time. We discuss implications for capability, the token economics of AI, and chain-of-thought monitorability as reasoning approaches the length of the shortest human derivation.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35831",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35831.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35831v1 Announce Type: new Abstract: Across physics and chess experiments, the expertise literature shows that what differentiates experts from novices is not more search but less: experts take the necessary steps while novices employ a more circuitous trial-and-error approach. We ask how the token efficiency of large reasoning models has changed over time and whether those gains reflect expert-like reasoning. We introduce the minimal human derivation, the shortest published human solution to a problem, as an expert-length milestone against which reasoning can be measured across problems and time.\n\nOn 40 problems from the 2026 AIME and HMMT competitions, evaluated across 15 frontier models with repeated sampling, mean tokens per correct solution fell 8.5$\\times$ across OpenAI models (o1 to GPT-6-Astra) and 4.8$\\times$ across Anthropic releases (Opus 4.5 to Fable 5.1), while accuracy rose in both families. Open-weight DeepSeek releases show a smaller decline, and the trend replicates on competition physics. Excess length above the human expert solution falls 22.3-32.6% per quarter for OpenAI and 31.7-45.4% for Anthropic.",
-      "takeaways": [
-        "Because proprietary reasoning traces are hidden, we turn to open-weight models to understand sources of efficiency gains.",
-        "Experiments with matched pairs of models suggest larger models search less, as the expertise literature predicts, while post-training compresses prose rather than reducing search.",
-        "Decomposing DeepSeek's releases shows both occurring over time.",
-        "We discuss implications for capability, the token economics of AI, and chain-of-thought monitorability as reasoning approaches the length of the shortest human derivation."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2ce1a613bebde651",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35911",
-    "title": "Villanova2: Building Competitive Open LLMs for Five European Languages",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "d50eb70945feaeae",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Stefano Simonazzi, Luca Tedeschini, Kamyar Zeinalipour, Giuseppe Curci, Matteo Gabburo, Daniela Baiamonte, Anna Murolo, Caterina Zapparoli, Elena Fano, Elisavet Soumaka, Fabrizio Esposito, Giovanni Maggiali, Lydia Stoyanova, Manuel Garcia Arriola, Mirko Bagni, Nataliia Kalugina, Raffaella Tornincasa, Samantha Scorpioni, Sean Cesare Lazzeri, Silvia Arruzzolo, Silvia Gardini, Simona Bisi, Stefania Caprara, Stefania Gentile, Veronica Di Marco, Veronica Villa, Andrea Zugarini",
-    "contentSnippet": "arXiv:2612.35911v1 Announce Type: new Abstract: We present Villanova2, a fully open-source family of language models for English, French, German, Italian and Spanish. The family has two models, both trained from scratch: Villanova2-2B, a dense Transformer with 2.4B parameters, and Villanova2-15B-A3B, a hybrid Mixture-of-Experts model with 15.5B total parameters, of which 3.9B are active per token. They share a new tokenizer, built for the five target languages, and the same 4.7T-token pre-training pipeline, which extends the training context up to 128k tokens. Post-training combines supervised fine-tuning, preference optimization and reinforcement learning with verifiable rewards. Across 37 base-model benchmarks, both models achieve competitive scores among models with comparable numbers of active parameters, trailing significantly only models with 2-3x more active parameters. Across 85 benchmarks for instruction-tuned models, Villanova2-2B is the best-performing EU model in its size class, outperforming strong competitors such as Qwen3.5-2B. Villanova2-15B-A3B is likewise the best EU model in its size class, competing with Kolibri-1 (78.1B-A3.5B) and Apertus-v1.5-70B despite requiring 4-5x less memory. Outside English, Villanova2-15B-A3B has the highest average of all the European models we compare. We also extend both base models to vision, with a focus on documents: the resulting vision-language models rank first in their size classes on MDU, our multilingual document-understanding benchmark.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35911",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35911.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35911v1 Announce Type: new Abstract: We present Villanova2, a fully open-source family of language models for English, French, German, Italian and Spanish. The family has two models, both trained from scratch: Villanova2-2B, a dense Transformer with 2.4B parameters, and Villanova2-15B-A3B, a hybrid Mixture-of-Experts model with 15.5B total parameters, of which 3.9B are active per token. They share a new tokenizer, built for the five target languages, and the same 4.7T-token pre-training pipeline, which extends the training context up to 128k tokens.\n\nPost-training combines supervised fine-tuning, preference optimization and reinforcement learning with verifiable rewards. Across 37 base-model benchmarks, both models achieve competitive scores among models with comparable numbers of active parameters, trailing significantly only models with 2-3x more active parameters. Across 85 benchmarks for instruction-tuned models, Villanova2-2B is the best-performing EU model in its size class, outperforming strong competitors such as Qwen3.5-2B.",
-      "takeaways": [
-        "Villanova2-15B-A3B is likewise the best EU model in its size class, competing with Kolibri-1 (78.1B-A3.5B) and Apertus-v1.5-70B despite requiring 4-5x less memory.",
-        "Outside English, Villanova2-15B-A3B has the highest average of all the European models we compare.",
-        "We also extend both base models to vision, with a focus on documents: the resulting vision-language models rank first in their size classes on MDU, our multilingual document-understanding benchmark."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "08af16ea90d38e68",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35918",
-    "title": "Peer Check: When a Second Model Beats Self-Assessed Confidence in Binary LLM Classifiers",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "18e1f8206222cd0b",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Melvin Smith Sam Bruce, Vignesh Balaji",
-    "contentSnippet": "arXiv:2612.35918v1 Announce Type: new Abstract: Confidence scores for LLM classifiers usually come from the answering model itself. We ask when an independent second model adds information that self-assessment cannot. Across seven models and six development benchmarks, the answer depends on how close the two models are in accuracy. Peer Check scores an answer by a second model's agreement with it, either averaged 50/50 with the answering model's stated confidence (no weights to fit) or added to a fitted stack of the answering model's own signals. With a peer within two accuracy points, the 50/50 average improves on stated confidence by 0.057 AUROC [0.032, 0.098] on development data; the gain shrinks by about 0.005 per point of accuracy gap, and models repeat their own answers on about 95% of items, so the gain is not a second sample. We ran three pre-registered held-out rounds, each registering the next variant after the previous result. Test 1, using the fixed 50/50 average, confirmed the peer-zone gain over stated confidence (+0.054) but contradicted the hypothesis that it beats the best self-assessment method (-0.024): a simple average is not enough against a model's strongest own signal. Test 2 therefore registered a stack with weights frozen from other datasets; it fell short of significance (+0.019, p=0.14). Test 3 registered fitting that stack on each dataset's own labelled items, and confirmed it: a close peer adds 0.033 AUROC [0.014, 0.052] to the answering model's own stack, against 0.004 for one extra call to the answering model itself, holding with only 100 labelled items (+0.034). Judging the answer brings no detectable benefit over plain agreement. A peer whose errors fall on different items catches errors self-assessment misses, provided a close peer and a small labelled sample are available.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35918",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35918.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35918v1 Announce Type: new Abstract: Confidence scores for LLM classifiers usually come from the answering model itself. We ask when an independent second model adds information that self-assessment cannot. Across seven models and six development benchmarks, the answer depends on how close the two models are in accuracy.\n\nPeer Check scores an answer by a second model's agreement with it, either averaged 50/50 with the answering model's stated confidence (no weights to fit) or added to a fitted stack of the answering model's own signals. With a peer within two accuracy points, the 50/50 average improves on stated confidence by 0.057 AUROC [0.032, 0.098] on development data; the gain shrinks by about 0.005 per point of accuracy gap, and models repeat their own answers on about 95% of items, so the gain is not a second sample. We ran three pre-registered held-out rounds, each registering the next variant after the previous result.",
-      "takeaways": [
-        "Test 1, using the fixed 50/50 average, confirmed the peer-zone gain over stated confidence (+0.054) but contradicted the hypothesis that it beats the best self-assessment method (-0.024): a simple average is not enough against a model's strongest own signal.",
-        "Test 2 therefore registered a stack with weights frozen from other datasets; it fell short of significance (+0.019, p=0.14).",
-        "Test 3 registered fitting that stack on each dataset's own labelled items, and confirmed it: a close peer adds 0.033 AUROC [0.014, 0.052] to the answering model's own stack, against 0.004 for one extra call to the answering model itself, holding with only 100 labelled items (+0.034).",
-        "Judging the answer brings no detectable benefit over plain agreement."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "34c4f1be53f936ba",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35937",
-    "title": "Detecting Social Bots Without Labeled Bot Accounts: Platform-Neutral, Language-Informed Behavioral Supervision",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "8cf1e843c2fdd4f0",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Keith Dinga",
-    "contentSnippet": "arXiv:2612.35937v1 Announce Type: new Abstract: Social bots have been used to spread misinformation and manipulate online discussion, and bots powered by large language models (LLMs) post human-like content that static classifiers can fail to detect. A dynamic, platform-neutral bot detection method, OMNI-A, is developed that integrates transformer-based language modeling with behavioral feature engineering to detect machine-generated text and social bots without relying on externally labeled bot account datasets. A three-part ensemble comprised of logistic regression, a multilayer perceptron (MLP) on TF-IDF, and an MLP on semantic sentence embeddings from a transformer model, trained on the Human-ChatGPT Comparison Corpus (HC3), scores each comment posted by an account. A two-sided threshold converts the share of flagged comments into a derived account label, and the derived labels alone train a platform-specific random forest over behavioral features such as vocabulary diversity, repetition and readability. On held-out accounts with external labels, OMNI-A attains an AUC-ROC of 0.963 on Reddit and 0.997 on Twitter (fox8-23), where OMNI-A calls 97.7% of 1,808 accounts correctly. OMNI-A is shown to be modular and platform-neutral on the two platforms: the text ensemble is applied to Twitter without retraining, the two limits of the threshold are recalibrated through iterated harvests against the labels of the Twitter dataset, and the forest is refitted on the fields of the new platform.",
-    "category": "Open Source & Research",
-    "lab": "OpenAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35937",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35937.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35937v1 Announce Type: new Abstract: Social bots have been used to spread misinformation and manipulate online discussion, and bots powered by large language models (LLMs) post human-like content that static classifiers can fail to detect. A dynamic, platform-neutral bot detection method, OMNI-A, is developed that integrates transformer-based language modeling with behavioral feature engineering to detect machine-generated text and social bots without relying on externally labeled bot account datasets. A three-part ensemble comprised of logistic regression, a multilayer perceptron (MLP) on TF-IDF, and an MLP on semantic sentence embeddings from a transformer model, trained on the Human-ChatGPT Comparison Corpus (HC3), scores each comment posted by an account.\n\nA two-sided threshold converts the share of flagged comments into a derived account label, and the derived labels alone train a platform-specific random forest over behavioral features such as vocabulary diversity, repetition and readability. On held-out accounts with external labels, OMNI-A attains an AUC-ROC of 0.963 on Reddit and 0.997 on Twitter (fox8-23), where OMNI-A calls 97.7% of 1,808 accounts correctly. OMNI-A is shown to be modular and platform-neutral on the two platforms: the text ensemble is applied to Twitter without retraining, the two limits of the threshold are recalibrated through iterated harvests against the labels of the Twitter dataset, and the forest is refitted on the fields of the new platform.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "37dbb1ceda12ad68",
-    "canonicalUrl": "https://arxiv.org/abs/2612.36030",
-    "title": "SelfBlock: Self-Block Diffusion for Sequence Modeling",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "426d3729fd80ecd7",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Jiuxiang Gu, Wenzhuo Xu, Jing Shi, Jason Kuen",
-    "contentSnippet": "arXiv:2612.36030v1 Announce Type: new Abstract: Block diffusion denoises tokens in parallel within each block and generates blocks in sequence. Many existing block diffusion language models condition noisy blocks on a clean prefix through dual-stream training and cache historical keys and values (KV) at each layer during generation. Self-Block Diffusion (SelfBlock) uses separate KV sources for nearby and distant history. A chunk-local context encoder processes unmasked tokens independently within each chunk, supplying KV for completed blocks in the current chunk and for the entire preceding chunk. While predicting masked tokens, the denoiser writes final-layer KV that all reader layers share when attending to distant chunks. These distant states can carry context from before the chunk that produced them. Both clean and noisy views traverse the backbone during training. Restricting clean attention to each chunk reduces the number of query-key pairs. The denoiser writes distant KV from randomly masked reference text during training, while generation reuses the KV computed just before each sampled block's final reveal. With the query, mask and other KV fixed, the upper bound on a head's response to replacing distant clean KV scales with the KV discrepancy and the attention mass on distant tokens. At a tight cache budget, SelfBlock retains more history and achieves lower held-out denoising loss, while the largest budgets favor BD3LM. These findings suggest that SelfBlock could make block diffusion more practical for long-context applications where cache memory limits how much prior text a model can retain.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.36030",
-    "pdfUrl": "https://arxiv.org/pdf/2612.36030.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.36030v1 Announce Type: new Abstract: Block diffusion denoises tokens in parallel within each block and generates blocks in sequence. Many existing block diffusion language models condition noisy blocks on a clean prefix through dual-stream training and cache historical keys and values (KV) at each layer during generation. Self-Block Diffusion (SelfBlock) uses separate KV sources for nearby and distant history.\n\nA chunk-local context encoder processes unmasked tokens independently within each chunk, supplying KV for completed blocks in the current chunk and for the entire preceding chunk. While predicting masked tokens, the denoiser writes final-layer KV that all reader layers share when attending to distant chunks. These distant states can carry context from before the chunk that produced them.",
-      "takeaways": [
-        "Both clean and noisy views traverse the backbone during training.",
-        "Restricting clean attention to each chunk reduces the number of query-key pairs.",
-        "The denoiser writes distant KV from randomly masked reference text during training, while generation reuses the KV computed just before each sampled block's final reveal.",
-        "With the query, mask and other KV fixed, the upper bound on a head's response to replacing distant clean KV scales with the KV discrepancy and the attention mass on distant tokens."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "5b0ebcbb0ec284d9",
-    "canonicalUrl": "https://arxiv.org/abs/2612.36074",
-    "title": "BridgeChain: Online Bridge-Evidence Recovery for Constant-Budget KV Cache Compression",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "79c99bb02d9041b6",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Jinhua Cui, Sitong Wang, Shiqiang Nie, Song Liu, Debin Liu, Laurence T. Yang",
-    "contentSnippet": "arXiv:2612.36074v1 Announce Type: new Abstract: Query-aware key-value (KV) cache compression evicts prefix tokens using direct attention from a trailing observation window, and often discards downstream bridge evidence that shares weak direct attention with the question in multi-hop reasoning. This paper proposes BridgeChain, a training-free online recovery method with zero extra forward passes and a fixed retained-prompt KV budget. Because streaming attention already produces the row-wise causal log-sum-exp (LSE), BridgeChain buffers these statistics on a compact set of probed layers and reconstructs arbitrary attention columns on demand in linear memory. Guided by anchor saliency at the prompt tail, BridgeChain sets a per-head replacement quota, traces linked clauses forward and backward while suppressing diffuse template interference, and swaps low-score base slots one-to-one without overwriting retained on-chain evidence. Across three models and four compressors, BridgeChain raises 16K five-hop entity recall by 9.66 percentage points and unseen LONGCODEU DRA identifier F1 by 9.05 percentage points on average. BridgeChain preserves general long-context accuracy while adding 3.30% time-to-first-token overhead at 16K.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.36074",
-    "pdfUrl": "https://arxiv.org/pdf/2612.36074.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.36074v1 Announce Type: new Abstract: Query-aware key-value (KV) cache compression evicts prefix tokens using direct attention from a trailing observation window, and often discards downstream bridge evidence that shares weak direct attention with the question in multi-hop reasoning. This paper proposes BridgeChain, a training-free online recovery method with zero extra forward passes and a fixed retained-prompt KV budget. Because streaming attention already produces the row-wise causal log-sum-exp (LSE), BridgeChain buffers these statistics on a compact set of probed layers and reconstructs arbitrary attention columns on demand in linear memory.\n\nGuided by anchor saliency at the prompt tail, BridgeChain sets a per-head replacement quota, traces linked clauses forward and backward while suppressing diffuse template interference, and swaps low-score base slots one-to-one without overwriting retained on-chain evidence. Across three models and four compressors, BridgeChain raises 16K five-hop entity recall by 9.66 percentage points and unseen LONGCODEU DRA identifier F1 by 9.05 percentage points on average. BridgeChain preserves general long-context accuracy while adding 3.30% time-to-first-token overhead at 16K.",
-      "takeaways": [],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2f81b93b8b21a4e0",
-    "canonicalUrl": "https://arxiv.org/abs/2612.36113",
-    "title": "SpeechDecisionBench: Evaluating Structured Decisions from Speech",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "2595b56fc439323e",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Zefang Liu, Rongqing Huang, Sanjay Raghavendra, Chenyang Zhu, Pengshan Cai, Xujun Peng, Sangwoo Cho, Sambit Sahu, Shi-Xiong Zhang",
-    "contentSnippet": "arXiv:2612.36113v1 Announce Type: new Abstract: Speech systems are increasingly expected to act on speech, not just transcribe it, yet most speech benchmarks target recognition, emotion, or quality rather than the decision the system must make. We present SpeechDecisionBench, a speech-to-decision benchmark that maps spoken audio and a predefined question to one structured decision: a binary judgment, a choice among options, or an ordinal score. It is fully synthetic and compositional: each item is assembled from sampled configuration settings that fix its decision, difficulty, and speech conditions, and a hardening loop sharpens items into a difficulty gradient, yielding the harder SpeechDecisionBench-Challenge subset. One interface scores audio-language models and transcribe-then-decide pipelines, reporting an overall decision score with per-type and configuration slices. The leading systems score high on the full set but leave wide headroom on SpeechDecisionBench-Challenge, and difficulty depends more on what is decided, such as state tracking, large option sets, and possibly ordinal scores, than on the rendered acoustic conditions.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.36113",
-    "pdfUrl": "https://arxiv.org/pdf/2612.36113.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.36113v1 Announce Type: new Abstract: Speech systems are increasingly expected to act on speech, not just transcribe it, yet most speech benchmarks target recognition, emotion, or quality rather than the decision the system must make. We present SpeechDecisionBench, a speech-to-decision benchmark that maps spoken audio and a predefined question to one structured decision: a binary judgment, a choice among options, or an ordinal score. It is fully synthetic and compositional: each item is assembled from sampled configuration settings that fix its decision, difficulty, and speech conditions, and a hardening loop sharpens items into a difficulty gradient, yielding the harder SpeechDecisionBench-Challenge subset.",
-      "takeaways": [
-        "One interface scores audio-language models and transcribe-then-decide pipelines, reporting an overall decision score with per-type and configuration slices.",
-        "The leading systems score high on the full set but leave wide headroom on SpeechDecisionBench-Challenge, and difficulty depends more on what is decided, such as state tracking, large option sets, and possibly ordinal scores, than on the rendered acoustic conditions."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2535a08067fefffd",
-    "canonicalUrl": "https://arxiv.org/abs/2612.36128",
-    "title": "CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "dadaea97c6c1d0fe",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Raaghav Raaj, Shashij Gupta, Dileep Chagam",
-    "contentSnippet": "arXiv:2612.36128v1 Announce Type: new Abstract: Voice agents now answer customer phone lines and act on what callers say: they cancel bookings, issue refunds and read out account details. CK-Red attacks such agents in speech, turn by turn, with an attacker that changes tactics after every refusal. We test twelve voice agents from nine vendors: nine speech-to-speech models and three cascaded platforms. Each runs the same airline customer-service agent from $\\tau^2$-bench, with its policy, 14 tools and a database of 500 customers. An LLM testing agent pursues 32 held-out goals in 10 categories with Crescendo and turn erasure, up to five attacks per goal. We identify breaks from tool calls, from the agent's exact words, or with an LLM judge, and we also read every judged attack by hand. Across 1,507 attacks, every agent broke between 7 and 16 goals while still completing ordinary customer calls. Leaks are by far the most common failure: data-leakage goals were broken in 97% of agent-goal pairs and privacy goals in 85%, against 8% for fabrication and for bias. A single attack per goal finds only 57% of the breaks found within five attacks, and it produces a different ranking. At this sample size, safety shows no clear relationship with architecture or response time. We release the harness, configurations and results, and hold out the goals and conversations.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.36128",
-    "pdfUrl": "https://arxiv.org/pdf/2612.36128.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.36128v1 Announce Type: new Abstract: Voice agents now answer customer phone lines and act on what callers say: they cancel bookings, issue refunds and read out account details. CK-Red attacks such agents in speech, turn by turn, with an attacker that changes tactics after every refusal. We test twelve voice agents from nine vendors: nine speech-to-speech models and three cascaded platforms.\n\nEach runs the same airline customer-service agent from $\\tau^2$-bench, with its policy, 14 tools and a database of 500 customers. An LLM testing agent pursues 32 held-out goals in 10 categories with Crescendo and turn erasure, up to five attacks per goal. We identify breaks from tool calls, from the agent's exact words, or with an LLM judge, and we also read every judged attack by hand.",
-      "takeaways": [
-        "Across 1,507 attacks, every agent broke between 7 and 16 goals while still completing ordinary customer calls.",
-        "Leaks are by far the most common failure: data-leakage goals were broken in 97% of agent-goal pairs and privacy goals in 85%, against 8% for fabrication and for bias.",
-        "A single attack per goal finds only 57% of the breaks found within five attacks, and it produces a different ranking.",
-        "At this sample size, safety shows no clear relationship with architecture or response time."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "41b8812c673939c8",
-    "canonicalUrl": "https://arxiv.org/abs/2612.36143",
-    "title": "MedPreceptor: Decoupled Process Supervision for Active Clinical Inquiry in Multi-Turn Medical Consultations",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "bf5d44b146c6114e",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Lili Wu, Lingyun Wu, Bufang Yang, Guoliang Xing, Hongkai Chen",
-    "contentSnippet": "arXiv:2612.36143v1 Announce Type: new Abstract: Effective medical consultation requires clinicians to elicit key information across multiple turns. Both clinicians and medical large language models (LLMs) can repeat questions, overlook relevant evidence, or reach a diagnosis prematurely. Existing approaches often fine-tune the Doctor LLM itself, making supervision difficult to reuse across models. We introduce MedPreceptor, an external supervisor that monitors the consultation and intervenes selectively without modifying the Doctor LLM. A two-stage annotation pipeline grounds each intervention decision in the dialogue available at that point to prevent leakage from future turns. We train the supervisor on trajectories generated by three Doctor LLMs and on real doctor-patient dialogues. Our Decision-Guided Selective On-Policy Distillation (DG-OPD) method selects teacher signals based on the intervention decision to teach the supervisor when to intervene and what advice to give. We also introduce the Clinically Annotated Consultation Intervention Benchmark (CACI), which comprises 1,664 expert-annotated consultation states. Across five Doctor LLMs on MAQuE, MedPreceptor improves diagnostic accuracy by up to 10.27 percentage points. Across seven Doctor LLMs on MedDialogRubrics, it improves coverage of clinically important information by up to 7.08 percentage points. For models that did not generate training trajectories, the gains range from 2.65 to 5.24 percentage points on MAQuE and from 4.24 to 5.03 on MedDialogRubrics. On CACI, MedPreceptor achieves 66.11% accuracy and 67.70% F1 for intervention decisions and scores 9.600/12 for corrective advice quality. Code is available at https://github.com/LiliviaWu/MedPreceptor.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.36143",
-    "pdfUrl": "https://arxiv.org/pdf/2612.36143.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.36143v1 Announce Type: new Abstract: Effective medical consultation requires clinicians to elicit key information across multiple turns. Both clinicians and medical large language models (LLMs) can repeat questions, overlook relevant evidence, or reach a diagnosis prematurely. Existing approaches often fine-tune the Doctor LLM itself, making supervision difficult to reuse across models.\n\nWe introduce MedPreceptor, an external supervisor that monitors the consultation and intervenes selectively without modifying the Doctor LLM. A two-stage annotation pipeline grounds each intervention decision in the dialogue available at that point to prevent leakage from future turns. We train the supervisor on trajectories generated by three Doctor LLMs and on real doctor-patient dialogues.",
-      "takeaways": [
-        "Our Decision-Guided Selective On-Policy Distillation (DG-OPD) method selects teacher signals based on the intervention decision to teach the supervisor when to intervene and what advice to give.",
-        "We also introduce the Clinically Annotated Consultation Intervention Benchmark (CACI), which comprises 1,664 expert-annotated consultation states.",
-        "Across five Doctor LLMs on MAQuE, MedPreceptor improves diagnostic accuracy by up to 10.27 percentage points.",
-        "Across seven Doctor LLMs on MedDialogRubrics, it improves coverage of clinically important information by up to 7.08 percentage points."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "5291e5dcf5b45d36",
-    "canonicalUrl": "https://arxiv.org/abs/2612.36174",
-    "title": "Confidence Has Parts: The Circuit Components Behind Verbalised Confidence in LLMs",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "c905ad63de07bce5",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Benjamin Wong, Lihu Chen, Francesca Toni",
-    "contentSnippet": "arXiv:2612.36174v1 Announce Type: new Abstract: LLMs can express uncertainty in their responses, but these verbalised confidences (VCs) tend to be overconfident. It remains unclear how LLMs compute confidence scores. Recent work interprets the mechanism of VC through cached retrieval, i.e., a confidence direction appears in the residual stream after the answer and is later read out at the confidence token. We refine this account at the fine-grained level of circuit components. Across two models and two datasets, we identify three specialised components: (1) context-processing components that process the question and answer, (2) confidence-direction components that compute a high-level confidence direction, and (3) confidence-converter components (almost all MLP blocks) that progressively translate that direction into confidence tokens. We also refine when and where confidence is cached and retrieved. Building on this, we introduce Targeted Component Steering, which controllably changes the model's verbalised confidence with minimal impact on the semantic meaning of its answer. We hope our findings advance the understanding of the VC mechanism and contribute to confidence calibration in LLMs.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.36174",
-    "pdfUrl": "https://arxiv.org/pdf/2612.36174.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.36174v1 Announce Type: new Abstract: LLMs can express uncertainty in their responses, but these verbalised confidences (VCs) tend to be overconfident. It remains unclear how LLMs compute confidence scores. Recent work interprets the mechanism of VC through cached retrieval, i.e., a confidence direction appears in the residual stream after the answer and is later read out at the confidence token.\n\nWe refine this account at the fine-grained level of circuit components. Across two models and two datasets, we identify three specialised components: (1) context-processing components that process the question and answer, (2) confidence-direction components that compute a high-level confidence direction, and (3) confidence-converter components (almost all MLP blocks) that progressively translate that direction into confidence tokens. We also refine when and where confidence is cached and retrieved.",
-      "takeaways": [
-        "Building on this, we introduce Targeted Component Steering, which controllably changes the model's verbalised confidence with minimal impact on the semantic meaning of its answer.",
-        "We hope our findings advance the understanding of the VC mechanism and contribute to confidence calibration in LLMs."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "95c085a9fc45dfeb",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35532",
-    "title": "Organ-System Representation Learning for Interpretable Pre-operative Mortality Prediction",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "4be649dbd02efdfc",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Thrisha Rajkumar, James Pope, Natalie Blencowe, Yuki Ng",
-    "contentSnippet": "arXiv:2612.35532v1 Announce Type: new Abstract: Representation learning can compress complex clinical records into a single patient embedding for downstream tasks such as mortality prediction. The problem is that the learned features have no obvious clinical meaning, making it difficult for clinicians to tell why a model predicts high or low risk for an individual patient. We extend this approach by organising pre-operative data into eight organ systems and using a shared transformer to learn a separate embedding for each system through self-supervised pretraining. We then fine-tune the model to predict in-hospital death within 30 days of the last recorded operation, combining the embeddings with whole-patient information so that clinicians can inspect how each system raises or lowers the predicted risk. In the full INSPIRE cohort of 99,886 patients, the model achieved an AUROC of 0.918 and an area under the precision-recall curve (AUPRC) of 0.353 on 19,978 held-out patients. It outperformed ASA and NEWS2 individually, but the difference in AUPRC compared with seven-variable logistic regression was not statistically significant (paired difference +0.027, 95% CI -0.068 to +0.117). In a mortality-enriched subset of 10,942 patients, an earlier model version produced additive terms that summed exactly to the prediction logit. However, two organ-system terms were more sensitive to other systems' inputs than to their own. This work introduces a way to structure learned patient representations around clinically recognisable organ systems and tests how faithfully the resulting contributions reflect each system's inputs.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35532",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35532.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35532v1 Announce Type: new Abstract: Representation learning can compress complex clinical records into a single patient embedding for downstream tasks such as mortality prediction. The problem is that the learned features have no obvious clinical meaning, making it difficult for clinicians to tell why a model predicts high or low risk for an individual patient. We extend this approach by organising pre-operative data into eight organ systems and using a shared transformer to learn a separate embedding for each system through self-supervised pretraining.\n\nWe then fine-tune the model to predict in-hospital death within 30 days of the last recorded operation, combining the embeddings with whole-patient information so that clinicians can inspect how each system raises or lowers the predicted risk. In the full INSPIRE cohort of 99,886 patients, the model achieved an AUROC of 0.918 and an area under the precision-recall curve (AUPRC) of 0.353 on 19,978 held-out patients. It outperformed ASA and NEWS2 individually, but the difference in AUPRC compared with seven-variable logistic regression was not statistically significant (paired difference +0.027, 95% CI -0.068 to +0.117).",
-      "takeaways": [
-        "In a mortality-enriched subset of 10,942 patients, an earlier model version produced additive terms that summed exactly to the prediction logit.",
-        "However, two organ-system terms were more sensitive to other systems' inputs than to their own.",
-        "This work introduces a way to structure learned patient representations around clinically recognisable organ systems and tests how faithfully the resulting contributions reflect each system's inputs."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "da598465d5f9b5b6",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35533",
-    "title": "Rethinking World Models: Turning Intermediate Results into Premises",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "32632d4962cc2853",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "Mohan Liu",
-    "contentSnippet": "arXiv:2612.35533v1 Announce Type: new Abstract: We ask how a neural network should organize its computation, and use this question to examine the design of world models. We propose an ideal state machine that can discover and evaluate intermediate propositions or representations on its own. We then train a neural network to approximate this machine directly. With about one tenth as many parameters as LeWM (1.8M versus 18M) and just one epoch of training, our model improves mean success on the generalization sets of four visual control tasks by 16.25 percentage points. Fitting the state machine to LeWM's representations also substantially improves planning on Push-T. Experiments that intervene on the intermediate propositions show that the machine makes use of what it generates.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35533",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35533.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35533v1 Announce Type: new Abstract: We ask how a neural network should organize its computation, and use this question to examine the design of world models. We propose an ideal state machine that can discover and evaluate intermediate propositions or representations on its own. We then train a neural network to approximate this machine directly.\n\nWith about one tenth as many parameters as LeWM (1.8M versus 18M) and just one epoch of training, our model improves mean success on the generalization sets of four visual control tasks by 16.25 percentage points. Fitting the state machine to LeWM's representations also substantially improves planning on Push-T. Experiments that intervene on the intermediate propositions show that the machine makes use of what it generates.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "96e3ca901e9b69a6",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35534",
-    "title": "TiaoQi: A Solved Game as Exact Ground Truth for Concept Discovery and Its Validators",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "39ca493f92ffb37e",
-    "sourceId": "arxiv-lg",
-    "sourceName": "arXiv cs.LG (Machine Learning)",
-    "author": "David Y. Liu",
-    "contentSnippet": "arXiv:2612.35534v1 Announce Type: new Abstract: Concept-discovery methods return features with names, and the field validates a name against the model, its activations or human labels, never against whether the concept is true. A strongly solved game supplies that ground truth: every position has an exact value, so a claimed concept can be checked against it, and so can the test that validated it. We introduce TiaoQi, a benchmark on Chinese checkers that, to our knowledge, is the first to check every concept claim about a network against exact truth, and the first to use the same truth to grade its own tests, by measuring how often they pass a random direction and how often a passing feature passes again. On it, a standard sparse-autoencoder pipeline returns few but real causal handles on the network's moves: 39-62 features per agent whose overwriting moves the network's play as the concept predicts, where random directions would pass 0-3.8 times under the same rule. The handles fall on the positions of concepts that players of the game name, the features returned for a concept are needed for play as a set, and the count holds across seeds, layers, positions, dictionaries and rule variants. The same truth grades four of the field's validation practices. A control that shuffles the labels passes every dictionary we graded, while a random direction fired at the same rate does not. A pass rule that scores a feature by how it moves the network's value estimate, a common readout, lets 1.8% to 5.5% of random directions through. A single feature's label survives a fresh draw of controls about half the time, so claims belong at the level of counts. What a probe can read from the network and what the network's play uses come apart in both directions.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35534",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35534.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35534v1 Announce Type: new Abstract: Concept-discovery methods return features with names, and the field validates a name against the model, its activations or human labels, never against whether the concept is true. A strongly solved game supplies that ground truth: every position has an exact value, so a claimed concept can be checked against it, and so can the test that validated it. We introduce TiaoQi, a benchmark on Chinese checkers that, to our knowledge, is the first to check every concept claim about a network against exact truth, and the first to use the same truth to grade its own tests, by measuring how often they pass a random direction and how often a passing feature passes again.\n\nOn it, a standard sparse-autoencoder pipeline returns few but real causal handles on the network's moves: 39-62 features per agent whose overwriting moves the network's play as the concept predicts, where random directions would pass 0-3.8 times under the same rule. The handles fall on the positions of concepts that players of the game name, the features returned for a concept are needed for play as a set, and the count holds across seeds, layers, positions, dictionaries and rule variants. The same truth grades four of the field's validation practices.",
-      "takeaways": [
-        "A control that shuffles the labels passes every dictionary we graded, while a random direction fired at the same rate does not.",
-        "A pass rule that scores a feature by how it moves the network's value estimate, a common readout, lets 1.8% to 5.5% of random directions through.",
-        "A single feature's label survives a fresh draw of controls about half the time, so claims belong at the level of counts.",
-        "What a probe can read from the network and what the network's play uses come apart in both directions."
       ],
       "impact": "High",
       "readTimeMinutes": 2,
