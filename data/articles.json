@@ -1,5 +1,148 @@
 [
   {
+    "id": "84c9a722aa11141b",
+    "canonicalUrl": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
+    "title": "Anthropic removes Claude Desktop module that collected user device data",
+    "publishedAt": "2026-12-28T23:14:19.000Z",
+    "fetchedAt": "2026-12-29T03:01:05.143Z",
+    "contentHash": "29ce06b2141c3458",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Maria Deutscher",
+    "contentSnippet": "UPDATED 18:14 EST / DECEMBER 28 2026\n\nAnthropic PBC today removed a component of Claude’s desktop client that collected data about users’ computers without informing them.\n\nThe module, which the company reportedly referred to as Umber Finch, was flagged by an anonymous X user on Sunday. The user posted a link to the GitHub repository of an open-source tool called LiteLoaderCC. The tool was created to identify what data Umber Finch collected and block it.\n\nThe telemetry gathered by LiteLoaderCC reportedly indicates that the module shipped with the Windows, macOS and Linux versions of Claude Desktop. Umber Finch is believed to have gathered more than 130 different data points. The information included the host computer’s country code, time zone and default language.\n\nEarlier this year, Claude Code was found to have contained a module that checked whether users were based in China. It was reportedly designed to identify Claude Code use by artificial intelligence labs based in the country. The discovery led Alibaba Group Ltd. to prohibit employees from using the tool.\n\nThe Claude Code module included features seemingly aimed at making it difficult to detect. In particular, it transmitted data about users’ computers in an obfuscated format. Anthropic removed the component after it came to light.\n\nThe newly discovered Claude Desktop module was also difficult to spot. It shipped as an encrypted file, which means that users had no way of inspecting its source code. Anthropic’s backend servers activated Umber Finch by sending decryption instructions to users’ desktops.\n\nIn addition to non-technical details such as the user’s default language, the module collected data about host computers’ network configurations. In particular, it checked whether Claude Desktop users ran a program that monitored port 7890. Port 7890 is commonly used by proxies, applications that make it possible to mask the IP address and location of a device.\n\nUmber Finch also checked the host machine’s TPM and Secure Boot setups. Those are two cybersecurity features that operating systems often use to run virtual machines. The presence of multiple virtual machines on a desktop is often indicative of bot activity.\n\nAddy Osmani, a member of Anthropic’s technical staff, wrote on X that the module was designed “to help us catch account farms and people who resell access to Claude.” He added that Umber ",
+    "category": "Business & Big Tech",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Anthropic has removed a telemetry module, internally referred to as \"Umber Finch,\" from its Claude Desktop application following public discovery by an anonymous X user. The module, which was present in Windows, macOS, and Linux versions of the software, was designed to collect over 130 data points from user machines. The component was delivered as an encrypted file, preventing user inspection, and was activated remotely by Anthropic’s backend servers. Anthropic technical staff member Addy Osmani stated the module was intended to identify account farms and unauthorized access reselling, rather than monitoring user chat content.\n\nTechnical analysis via the open-source tool LiteLoaderCC revealed that the module gathered system metadata including country codes, time zones, and default languages. Furthermore, it performed network configuration checks, specifically monitoring for activity on port 7890—a port frequently utilized by proxy services to mask IP addresses and locations. The module also inspected TPM and Secure Boot configurations to detect the presence of virtual machines, which the company associated with potential bot activity. Anthropic has since issued an update that rolls back Claude Desktop installations to a version excluding the Umber Finch module.",
+      "takeaways": [
+        "**Module Functionality:** The \"Umber Finch\" module collected over 130 data points, including system locale, network proxy usage (port 7890), and hardware security configurations (TPM/Secure Boot).",
+        "**Obfuscation Methods:** The module was shipped as an encrypted file and activated via remote decryption instructions from Anthropic servers to prevent user detection.",
+        "**Stated Purpose:** Anthropic staff member Addy Osmani confirmed the module was designed to detect account farms and unauthorized access reselling, explicitly stating it did not read user chat logs.",
+        "**Remediation:** Anthropic removed the module on December 28, 2026, by pushing an update that reverted Claude Desktop to a previous version lacking the telemetry component.",
+        "**Precedent:** This follows a previous incident involving a module in Claude Code that checked for user location in China, which led to the tool being banned by Alibaba Group."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "107c36ddee9dc6cb",
+    "canonicalUrl": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+    "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+    "publishedAt": "2026-12-28T22:30:28.000Z",
+    "fetchedAt": "2026-12-29T03:01:04.077Z",
+    "contentHash": "35b0cd9d81df7117",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Connie Loizos",
+    "contentSnippet": "The year started off awash in tech layoffs, including Amazon’s January announcement that it would cut about 16,000 corporate jobs . But looking back, the picture doesn’t scream job apocalypse, at least not yet.\n\nIt’s true that plenty of jobs were cut. U.S. tech employers announced 178,450 job cuts through November, up 16%, according to Challenger, Gray & Christmas. But not all were pinned on AI. (At least, some companies appeared to grow savvier about not blaming it as anger over AI layoffs ballooned .)\n\nThe clearest squeeze is on new programmers, The Wall Street Journal reports in a look back at 2026. Research from MIT and Microsoft found that tech companies using AI tools hired far fewer junior programmers. Senior hiring held up, though, particularly for people with more experience and education. Not every entry-level tech job suffered, either, per the same research, which found that hiring was unaffected in less coding-heavy roles like maintaining the servers and networks that keep websites running. Someone has to battle the bots, right?\n\nAs for 2027, it could bring more opportunities in cybersecurity. As the Journal notes, nearly 19,000 security flaws have been identified so far this month alone, up from about 5,400 a year earlier, according to Epoch AI, a nonprofit research group that tracks AI trends.\n\nThe surge isn’t just a December thing. The federal government’s National Vulnerability Database published records of more than 107,000 software flaws from January through November, more than double its total for all of 2025, and finding them is only the start, of course. Security teams still have to decide which ones are urgent and fix them, while attackers use AI to move quickly, too. The result is so-called panic patching .\n\nWhile it’s depressing for the rest of us, who are right now nervous about everything from our online privacy to our bank accounts, the longer-range outlook for cybersecurity jobs is bright. In projections released in August, the Bureau of Labor Statistics forecast that employment of information security analysts will grow 21% over the next decade, compared with 3% for all occupations.\n\nTopics AI When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.\n\nElizabeth Holmes has a new legal team Anthony Ha\n\nIt’s a tough time for influencers Anthony Ha\n\n2026 was the ",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Data from Challenger, Gray & Christmas indicates U.S. tech employers announced 178,450 job cuts through November 2026, a 16% increase year-over-year. Research from MIT and Microsoft highlights a specific decline in junior programmer hiring at firms utilizing AI tools, while senior-level roles and infrastructure-focused positions, such as server and network maintenance, remain stable.\n\nThe cybersecurity landscape faces a significant escalation in threat volume, with Epoch AI reporting nearly 19,000 security flaws identified in December 2026, compared to 5,400 in the same period the previous year. The National Vulnerability Database recorded over 107,000 software flaws between January and November 2026, more than double the 2025 annual total. This surge has led to 'panic patching' cycles as security teams struggle to prioritize fixes against AI-accelerated attacks.\n\nDespite the volatility in general tech employment, the Bureau of Labor Statistics projects a 21% growth in information security analyst roles over the next decade, significantly outpacing the 3% growth forecast for all other occupations. This demand is further underscored by industry reports, such as Cloudflare’s observation of a 3,000% increase in cyberattack response calls during December 2026.",
+      "takeaways": [
+        "**Tech Job Cuts:** U.S. tech employers announced 178,450 job cuts through November 2026, marking a 16% increase.",
+        "**Vulnerability Surge:** The National Vulnerability Database recorded 107,000 software flaws from January to November 2026, doubling the total count from 2025.",
+        "**Hiring Trends:** MIT and Microsoft research confirms AI adoption has reduced junior programmer hiring while leaving network and server maintenance roles unaffected.",
+        "**Cybersecurity Outlook:** The Bureau of Labor Statistics forecasts 21% employment growth for information security analysts over the next decade.",
+        "**Attack Velocity:** Cloudflare reported a 3,000% increase in cyberattack response calls in December 2026, attributed to the rise of AI-driven hacking."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "c8406a2f6b268156",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/",
+    "title": "What Is a Token Factory? How It Works, Costs and Limits",
+    "publishedAt": "2026-12-28T21:47:17.000Z",
+    "fetchedAt": "2026-12-29T03:01:05.144Z",
+    "contentHash": "f130250a9af4df4c",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "A token factory is computing infrastructure that produces AI tokens at volume, like a plant produces goods. Power and prompts go in. Tokens come out, and they are metered and sold. The phrase now covers 3 things. It can mean a data center built for inference, or a hosted service that sells tokens. It can also mean software that helps GPU owners sell tokens. This guide covers all 3, with the math, the products and the limits. Key Takeaways A token factory turns electricity and prompts into AI tokens, and is judged on output. The name covers 3 things: facilities, hosted APIs and software for GPU operators. Cost per token depends on hardware price, tokens per second and how busy the GPUs are. Vendor multipliers such as 10x or 35x hold only for 1 model, 1 speed and 1 baseline. For most teams, buying tokens is cheaper than running GPUs until volume is high and steady. What does “token factory” mean? <img fetchpriority=\"high\" decoding=\"async\" width=\"2400\" height=\"1350\" data-attachment-id=\"84549\" data-permalink=\"https://www.marktechpost.com/what-is-a-token-factory-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png\" data-orig-size=\"2400,1350\" data-comments-opened=\"0\" data-image-title=\"what-is-a-token-factory-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png\" alt=\"Card 1: a factory takes in power and prompts and sends out AI tokens\" class=\"wp-image-84549\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png 2400w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-2048x1152.png 2048w, ",
+    "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "A token factory is computing infrastructure that produces AI tokens at volume, like a plant produces goods. Tokens come out, and they are metered and sold. The phrase now covers 3 things.\n\nIt can mean a data center built for inference, or a hosted service that sells tokens. It can also mean software that helps GPU owners sell tokens. This guide covers all 3, with the math, the products and the limits.",
+      "takeaways": [
+        "Key Takeaways A token factory turns electricity and prompts into AI tokens, and is judged on output.",
+        "The name covers 3 things: facilities, hosted APIs and software for GPU operators.",
+        "Cost per token depends on hardware price, tokens per second and how busy the GPUs are.",
+        "Vendor multipliers such as 10x or 35x hold only for 1 model, 1 speed and 1 baseline."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 4,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "018aafb49a16e42e",
+    "canonicalUrl": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+    "title": "Can a word-guessing game keep AI under control?",
+    "publishedAt": "2026-12-28T21:27:00.000Z",
+    "fetchedAt": "2026-12-29T03:01:04.077Z",
+    "contentHash": "ee128f48c716ea54",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Aditya Mehta",
+    "contentSnippet": "When OpenAI released o1 in 2024, the model was noticeably better than GPT-4o at working through complex math and coding problems.\n\nYet the two models looked identical by one measure OpenAI now wants to use to pace AI development.\n\nThat measure, known as perplexity, tracks how well an AI model predicts what comes next in a passage of text. According to a preliminary analysis by the AI evaluation group METR, the base models behind GPT-4o and o1 finished their first stage of training with the exact same perplexity score, despite their marked difference in reasoning capabilities.\n\nIt’s a baffling result, and just one of the odd blind spots that has emerged as researchers start to take the concept seriously as an AI safety tool.\n\nSince OpenAI chief scientist Jakub Pachocki proposed using it to pace AI development in November, perplexity has already become one of the most exciting and misunderstood ideas in AI safety. At its best, perplexity offers a way to accurately measure the capabilities of frontier AI models — and maybe limit them enough to keep humans in control. But as researchers explore how that might work in practice, they’re grappling with serious weaknesses in the measure itself.\n\nUnder Pachocki’s proposal, AI companies could agree on shared limits based on perplexity, effectively binding them to a collective limit on the pace of research. It’s the kind of thing both OpenAI and Anthropic have been hoping for, as the companies look for a way to pace the frontier without giving up their own position at the cutting edge.\n\nAlongside the proposal, OpenAI released years of internal measurements. CEO Sam Altman called Pachocki’s post “the most important thing OpenAI has published in a while.” Less than two weeks later, Anthropic published its own figures .\n\nTaken together, the disclosures offer one of the most detailed looks yet at how quickly AI is advancing inside two of the world’s leading labs. But they also illustrate just how difficult it would be to get both companies to agree on where to draw the line.\n\nWhat perplexity measures\n\nSay you’re reading a sentence that starts with “Jane wants an.” You probably wouldn’t bat an eye if the next word was “apple” or “iPhone.” You might be a little more perplexed by “astrolabe.”\n\nAI models run a similar calculation, assigning probabilities to whatever might come next. Perplexity measures how surprised a model is",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI chief scientist Jakub Pachocki proposed using perplexity (or pretraining loss) as a shared metric to pace frontier AI development and set safety limits across the industry. Alongside the proposal, OpenAI and Anthropic published years of internal measurement data, offering a detailed look at their capability trajectories. However, researchers and evaluation groups like METR have identified significant blind spots, noting that base models for GPT-4o and o1 finished pretraining with the exact same perplexity score despite starkly different reasoning capabilities.\n\nUnder Pachocki's proposal, labs could agree on collective perplexity cutoffs, such as 0.7, where OpenAI expects another major leap in capabilities following transformative cybersecurity and math results seen around 0.8. The disclosures also revealed unreleased models, including an OpenAI model from November with a log-perplexity of roughly 0.73 and three unreleased Anthropic models from August. Policymakers view perplexity as a more direct measure of capability than training compute thresholds, especially since recent models like Anthropic's fall below Biden administration reporting limits.\n\nDespite its promise as a regulatory tool, perplexity has notable limitations. Companies calculate loss on their own internal codebases using different units, making cross-lab comparisons difficult. Furthermore, perplexity fails to capture post-training enhancements, inference-time compute, or the extensive token usage on digital scratchpads that enabled models like o1 to outperform predecessors on complex math and coding.",
+      "takeaways": [
+        "**Perplexity Proposal:** OpenAI chief scientist Jakub Pachocki proposed using perplexity (pretraining loss) to set shared industry limits and pace AI development.",
+        "**Identical Pretraining Scores:** Preliminary analysis by METR revealed that the base models for GPT-4o and o1 finished their first stage of training with the exact same perplexity score of roughly 0.904.",
+        "**Capability Thresholds:** OpenAI observed transformative capabilities in cybersecurity and math once log-perplexity fell below 0.8, with another leap expected around 0.7.",
+        "**Unreleased Models Disclosed:** OpenAI revealed an unreleased November model with a log-perplexity of ~0.73, while Anthropic disclosed three unreleased models dating back to August.",
+        "**Post-Training Blind Spot:** Perplexity fails to capture post-training techniques, reinforcement learning, or the heavy inference-time compute and scratchpad token usage utilized by reasoning models like o1."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "54e26f838491972d",
+    "canonicalUrl": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+    "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+    "publishedAt": "2026-12-28T20:33:01.000Z",
+    "fetchedAt": "2026-12-29T03:01:04.077Z",
+    "contentHash": "d7e0198cf63c6e06",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Rebecca Bellan",
+    "contentSnippet": "As AI giants move beyond their core businesses and increasingly “up the stack” into the apps and services built on top of their technology, many AI startup founders are building products they’re at least a little worried OpenAI or Anthropic could wipe out tomorrow. Those fears are valid, yet some of 2026’s most successful AI startups operated squarely in territory claimed by the companies building the most advanced AI models.\n\nAs we head into 2027, the question for founders is less about how to stay out of the labs’ way and more about how to build a business that can thrive even if Anthropic jumps into their market.\n\nAt TechCrunch Disrupt in October, Rob Toews, a partner at the venture capital firm Radical Ventures; Linda Tong, CEO of the website platform Webflow; and Michel Tricot, CEO and co-founder of the data company Airbyte, shared their perspectives on what makes an AI startup defensible, when to compete with the labs or partner with them, and why founders should continually disrupt their own businesses.\n\nHere are five lessons from that conversation.\n\n1. Startups can survive the labs’ blast radius\n\nCompeting with a big AI lab doesn’t have to be fatal for a startup. Toews admitted onstage that he passed on several investment opportunities because he overestimated the threat from OpenAI and has since seen startups take on the big labs and win.\n\nHe pointed to coding companies such as Cursor (which SpaceX officially acquired in August), Cognition, and Factory. Coding is one of OpenAI’s and Anthropic’s biggest commercial priorities, yet these startups have succeeded.\n\nHe also pointed to AI startup ElevenLabs, which Toews said “arguably has no right to be so successful” because it started building generative voice models at the same time as OpenAI.\n\n“But ElevenLabs just executed really well,” Toews said. “They recruited a top-tier team. They’re amazing at go-to-market, and now they’re a $20 billion juggernaut that’s the go-to for voice.”\n\n“I think if you have the right team and the right strategy, it’s absolutely possible to build successful startups in any category, even if the labs are also doing it,” Toews said. “Very few categories are actually winner-take-all, and so many of these markets are growing so quickly that labs can be successful, and you can also.”\n\nStartups can always benefit from having a singular focus as labs spread themselves thin across ",
+    "category": "Business & Big Tech",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "At TechCrunch Disrupt in October 2026, industry experts—including Radical Ventures partner Rob Toews, Webflow CEO Linda Tong, and Airbyte CEO Michel Tricot—outlined strategies for AI startups to remain competitive against foundational model labs like OpenAI and Anthropic. The panel emphasized that startups can thrive in 'lab-contested' categories by focusing on niche user needs, superior execution, and deep integration into complex customer workflows, rather than attempting to out-build labs on general-purpose model performance.\n\nThe discussion highlighted that traditional moats, such as proprietary datasets, are increasingly fragile as general-purpose models improve. Instead, founders are encouraged to prioritize 'velocity' and self-disruption. Successful companies, such as ElevenLabs, Cursor (acquired by SpaceX in August 2026), and Factory, were cited as examples of startups that achieved significant scale despite operating in domains prioritized by major labs. The panelists argued that while labs often target the 'lowest common denominator' to maximize reach, startups win by solving specific, high-value problems that require domain expertise, strict compliance, and data sovereignty.",
+      "takeaways": [
+        "**Market Successes:** ElevenLabs has reached a $20 billion valuation by focusing on generative voice, while coding-focused startups like Cursor, Cognition, and Factory have successfully competed against OpenAI and Anthropic's internal coding initiatives.",
+        "**Strategic Pivot:** Webflow shifted its business model from simple website generation to managing the entire website lifecycle—including hosting, analytics, and testing—to avoid obsolescence by foundational model capabilities.",
+        "**Data Strategy:** Proprietary data is no longer a permanent moat; value now lies in how companies acquire, control, and protect customer data, particularly as users become more sensitive to data privacy and LLM training exposure.",
+        "**Operational Philosophy:** Founders are advised to treat 'moats' as temporary time-buying mechanisms and to build internal infrastructure that enables rapid pivots when labs enter their specific market segments."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "81a759dcda4c6b0b",
     "canonicalUrl": "https://siliconangle.com/2026/12/28/understanding-openais-skydive-its-a-co-pilot-seat-not-an-autopilot/",
     "title": "Understanding OpenAI’s Skydive: It’s a copilot seat, not an autopilot",
@@ -92,12 +235,12 @@
     "canonicalUrl": "https://www.marktechpost.com/2026/12/28/what-is-mcp/",
     "title": "What Is MCP? How It Works, What It Costs and Where It Fails",
     "publishedAt": "2026-12-28T16:51:35.000Z",
-    "fetchedAt": "2026-12-28T20:06:35.311Z",
-    "contentHash": "c9812e0b2b4901db",
+    "fetchedAt": "2026-12-29T03:01:05.144Z",
+    "contentHash": "928c1b94d1a71fe0",
     "sourceId": "marktechpost",
     "sourceName": "MarkTechPost AI",
     "author": "Asif Razzaq",
-    "contentSnippet": "The Model Context Protocol (MCP) is an open standard that connects AI applications to tools and data. You wrap a system once as an MCP server. Any AI app that speaks MCP can then use it. MCP changed a lot in 2026. The July 28 specification removed sessions and the opening handshake. Many older guides describe a protocol that no longer works that way. This guide covers the current version. Key Takeaways MCP standardizes how an AI app finds and calls outside tools. The current specification, 2026-07-28, is stateless: every request stands alone. Servers offer 3 things: tools, resources and prompts. Tool definitions cost tokens, so load only the tools a task needs. MCP does not make a server safe. Permissions and review are still your job. What MCP means <img fetchpriority=\"high\" decoding=\"async\" width=\"2400\" height=\"1350\" data-attachment-id=\"84536\" data-permalink=\"https://www.marktechpost.com/what-is-mcp-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png\" data-orig-size=\"2400,1350\" data-comments-opened=\"0\" data-image-title=\"what-is-mcp-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png\" alt=\"Card 1: what MCP means. 3 apps and 5 systems need 15 custom connectors without MCP and 8 pieces of work with it.\" class=\"wp-image-84536\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png 2400w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-2048x1152.png 2048w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-149x84.png 149w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-299x168.png 299w, https://www.marktechpost.com/wp-content/up",
+    "contentSnippet": "The Model Context Protocol (MCP) is an open standard that connects AI applications to tools and data. You wrap a system once as an MCP server. Any AI app that speaks MCP can then use it. MCP changed a lot in 2026. The July 28 specification removed sessions and the opening handshake. Many older guides describe a protocol that no longer works that way. This guide covers the current version. Key Takeaways MCP standardizes how an AI app finds and calls outside tools. The current specification, 2026-07-28, is stateless: every request stands alone. Servers offer 3 things: tools, resources and prompts. Tool definitions cost tokens, so load only the tools a task needs. MCP does not make a server safe. Permissions and review are still your job. What MCP means <img decoding=\"async\" width=\"2400\" height=\"1350\" data-attachment-id=\"84536\" data-permalink=\"https://www.marktechpost.com/what-is-mcp-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png\" data-orig-size=\"2400,1350\" data-comments-opened=\"0\" data-image-title=\"what-is-mcp-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png\" alt=\"Card 1: what MCP means. 3 apps and 5 systems need 15 custom connectors without MCP and 8 pieces of work with it.\" class=\"wp-image-84536\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png 2400w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-2048x1152.png 2048w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-149x84.png 149w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning-299x168.png 299w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is",
     "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-mcp-01-meaning.png",
     "category": "Open Source & Research",
     "lab": "Anthropic",
@@ -246,7 +389,7 @@
     "contentSnippet": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I’m signed right back up. Managing an inbox is a chore that’s rarely worth the effort. But I think the time is near when we don’t have to engage with an email platform directly. It can’t come soon enough. This summer, I noticed the AI agents I was testing were flagging a couple of interesting emails. They were things that would have slipped through the cracks had the agents not brought them to my attention. “Huh,” I thought. “That’s nice.” I’m not alone: Joanna Stern gave ChatGPT’s Dot agent access to her inbox and reports that “the daily torture chamber that is my inbox is far less torturous.” Agents are helpful, though having a computer comb through an interface made for human eyes feels like a brittle system. Also, not to mention, kind of a privacy nightmare. Why not make AI the whole deal? Right on cue, Gmail’s AI Inbox started appearing as an option on both my personal and work email. It turned out to be exactly what I was looking for. Gemini has been loudly volunteering to answer questions about my inbox for me for at least a year now. But AI Inbox takes the idea much further: It filters out all the crap so you never even see it. Instead, you get a simple to-do list with links to the pertinent emails if you want to go read them yourself. You can snooze something or mark it as complete. No subject lines competing for my attention. No noise. It’s great. [Image: I already treat my inbox as a to-do list, so why not lean all the way in? https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ai_inbox.jpg?quality=90&strip=all] If you want to dirty your hands as little as possible, AI Inbox even gives you a button to tap that will jump into the email thread and start generating an AI-written response for you. Mostly, I am too proud of my craft as a writer to let the computer do this for me. But for some of the most tedious, transactional stuff that I need to deal with? Sure. I don’t mind an AI-generated starting point — especially since I’m the one with final say and my finger on the send button. This is very appealing because it’s how I already treat my inbox: as a to-do list. I leave the stuff I need to take care of as unread and get around to dealing with it when I have the time and ",
     "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STK_414_AI_CHATBOT_R2_CVirginia_C.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
     "category": "Robotics & Hardware",
-    "lab": "Independent",
+    "lab": "Google DeepMind",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "The author explores the transition from traditional email management to AI-driven interfaces, specifically highlighting the deployment of Google’s 'AI Inbox' feature powered by Gemini. Unlike previous iterations that merely summarized content, AI Inbox functions as a task-management layer that filters incoming mail into a to-do list, removing the need for users to manually parse subject lines or manage noise. The system allows users to snooze tasks, mark items as complete, or trigger AI-generated draft responses for transactional communications.\n\nThis shift reflects a broader trend in agentic workflows, where AI agents—such as OpenAI’s 'Dots'—are granted direct access to email accounts to perform triage and drafting. The author posits that because email has become increasingly transactional and 'robotic,' it is a prime candidate for full automation, potentially moving toward a future where AI agents communicate directly with one another, effectively bypassing the human-centric email interface entirely.",
@@ -304,7 +447,7 @@
     "contentSnippet": "Whatever it is we’re trying to achieve with AI, it feels like we’re not doing it fast enough. We hear so much about the great AI race — the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the development of a technology that even its own creators believe has a non-negligible chance of wiping out humanity. AI companies, investors, and politicians all need you to understand: This is urgent. But a race to what, exactly? It’s almost comical that a concept invoked to explain so much of what happens in AI is itself so poorly defined. And what the hell does winning even mean? Over the course of 2026, it’s become increasingly clear to me that part of the difficulty in answering that question stems from the fact that there isn’t really an AI race. I’m guilty of using the term myself and, as readers frequently remind me, it’s frustratingly imprecise. There’s clearly a rush, but what we call the AI race is actually a collection of overlapping and sometimes competing races, each with different participants, different goals, and very different ideas of what winning means. The most recognizable of these races — and probably the one I have spent the most time writing about — is the race to build ever more capable AI models. The steady drumbeat of model releases has grown frenetic this year. Anthropic and OpenAI have released entirely new classes of models — Mythos and Astra, respectively — Google is working its way through the periodic table, and Meta’s expensive efforts to become a player of consequence in AI appear to be paying off with its Muse models. Each release is accompanied by an increasingly inscrutable array of figures, charts, and benchmarks that even industry insiders acknowledge don’t mean much anymore. Given that companies are still trying to find customers and applications for much less capable models, it is clear that the object of this particular race is something other than meeting existing demand for AI. The ostensible goal is artificial general intelligence, or AGI, a nebulous milestone at which AI is supposed to match or exceed the general intellectual capabilities of humans. For all the apparent precision of the figures and benchmarks used to chart progress toward AGI, it’s not entirely clear how we’ll know when we’ve achieve",
     "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-RACE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
     "category": "Ethics & Policy",
-    "lab": "Independent",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "The current AI landscape is characterized not by a singular race, but by a fragmented collection of competing objectives, including the pursuit of Artificial General Intelligence (AGI), recursive self-improvement (RSI), and geopolitical dominance. Major industry players have introduced new model classes in 2026, specifically OpenAI’s 'Astra,' Anthropic’s 'Mythos,' and Meta’s 'Muse' series. Despite the lack of a standardized definition for AGI, industry leaders have made conflicting claims regarding its attainment; Nvidia CEO Jensen Huang asserts his company has already achieved it, while OpenAI president Greg Brockman has retrospectively identified GPT-6 Astra as the potential threshold for AGI creation.\n\nTechnical development is increasingly driven by the goal of RSI, where models are utilized to automate their own research and development cycles. This has created a paradoxical 'race to the top' strategy, particularly at Anthropic, where executives argue that rapid development is necessary to ensure safety standards are set by the 'right' actors. Simultaneously, a geopolitical race against China persists, though the strategic focus differs: while the U.S. prioritizes frontier model supremacy, China is aggressively integrating AI into robotics and broader economic infrastructure. Meanwhile, commercial competition has shifted toward the development of AI agents, where incumbents like Google and Meta leverage existing ecosystems to prioritize reliability and real-world utility over raw model intelligence.",
@@ -334,7 +477,7 @@
     "contentSnippet": "A decision model is an AI model that picks from answers you define in advance. It returns a probability for each option instead of writing text. You supply the context, a question and the allowed answers. Your software then acts on the numbers. The category took shape in September 2026, when TypeSafe AI released Jev. OpenAI, Microsoft, Google, NVIDIA, Cloudflare and others followed within 3 months. Key Takeaways A decision model scores fixed options; it does not generate text. It fits routing, triage, moderation, verification and agent control. Most vendors offer 3 question types: yes/no, choice and score. It cannot invent an option, but it can pick the wrong one. Its probabilities need testing on your own labeled data before you trust them. What does “decision model” mean? In current AI usage, it means a model that maps an input to a bounded, structured answer. A survey by Haggai Roitman uses a similar definition for what it calls System 1 decision models. The answer can be a label, a bounded score or a probability. <img decoding=\"async\" width=\"2400\" height=\"1350\" data-attachment-id=\"84509\" data-permalink=\"https://www.marktechpost.com/what-is-a-decision-model-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning.png\" data-orig-size=\"2400,1350\" data-comments-opened=\"0\" data-image-title=\"what-is-a-decision-model-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning.png\" alt=\"What a decision model means: input, question, options, probabilities\" class=\"wp-image-84509\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning.png 2400w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning-149x84.png 149w, h",
     "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-decision-model-01-meaning.png",
     "category": "Robotics & Hardware",
-    "lab": "Anthropic",
+    "lab": "OpenAI",
     "entryType": "RESEARCH_PAPER",
     "summary": {
       "tldr": "A decision model is a specialized AI architecture designed to output a probability distribution over a predefined set of user-supplied options rather than generating free-form text. The category officially emerged in September 2026 when TypeSafe AI launched Jev, quickly followed by competing releases from OpenAI, Microsoft, Google, NVIDIA, and Cloudflare within a three-month window.\n\nFunctionally, these models map an input and a question to a bounded, structured answer format—supporting three primary question types: yes/no, choice, and score. This makes them suited for deterministic workflows like routing, triage, content moderation, verification, and agent control. A survey by Haggai Roitman similarly categorizes these systems under the definition of System 1 decision models.\n\nWhile decision models cannot invent new options outside the predefined set, they remain vulnerable to selecting incorrect probabilities and require rigorous testing against local labeled datasets prior to deployment.",
@@ -391,7 +534,7 @@
     "contentSnippet": "For years, talking to software meant waiting your turn. You spoke, it paused, it answered. In 2026, that changed. The best voice models now listen while they talk, and some act while you are still speaking. People noticed. OpenAI says 250 million people use ChatGPT voice or dictation each week, up from 150 million in July. Businesses are earlier in the curve. Speech AI handled fewer than 10% of enterprise voice interactions this year. Gartner expects more than 70% by 2030. This guide covers 12 voice AI technologies behind that shift. For each one, you get how it works, the best models and tools, and where it breaks. Key Takeaways Full-duplex models lead the quality index, but well-built 3-step stacks nearly tie them on listener preference. Delegation is the big design shift: the voice keeps talking while an agent works. Turn detection is now its own model class, and some versions fit in about 8 MB. Transcription is now very accurate on clean audio. Knowing who spoke in a busy room is still hard. Voices are easy to clone and hard to detect, so watermarks and consent checks matter more. The 12 technologies at a glance # Technology In 1 line Start with 1 Full-duplex voice models Listen and talk together Gemini Live Duplex 1 2 Voice computer use Speak, and the screen moves OpenAI Skydive 3 Voice-to-agent delegation Chat while the work runs Muse Realtime Voice 4 Cascaded voice agents 3 models in a chain LiveKit Agents or Pipecat 5 Turn detection models Know when you are done Smart Turn v3.2 6 Streaming speech recognition Live transcripts in milliseconds Inworld STT-1.5 7 Directable text-to-speech Voices that take stage notes Qwen-Audio-3.1-TTS-Plus 8 Speaker diarization Who said what Nemotron 3.5 Transcribe 9 Live speech translation Interpreting as you speak Gemini 4 Live Translate 10 Voice cloning and voice design Copy a voice or invent one Fish Audio, with consent 11 On-device voice models Speech with no cloud Phonon 31M 12 Audio watermarking and deepfake detection Prove what is synthetic SynthID The order is editorial, not a ranking. Scores marked self-reported come from the company that built the product. 1. Full-duplex voice models A full-duplex voice model listens while it speaks. It can tell a quick “mm-hmm” from a real interruption. <img decoding=\"async\" width=\"1600\" height=\"900\" data-attachment-id=\"84495\" data-permalink=\"https://www.marktechpost.com/voic",
     "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/voice-ai-technologies-2026-01-full-duplex-voice-models.png",
     "category": "Robotics & Hardware",
-    "lab": "SpaceX & xAI",
+    "lab": "Google DeepMind",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "The 2026 landscape for voice AI is defined by a transition from turn-based interaction to full-duplex systems capable of simultaneous listening and speaking. OpenAI reports that weekly active users for ChatGPT voice and dictation have surged to 250 million, up from 150 million in July. While enterprise adoption remains nascent—handling less than 10% of voice interactions currently—Gartner projects this figure will exceed 70% by 2030. The industry is shifting toward 'voice computer use,' where models execute tasks on screen while maintaining active conversation, and specialized 'turn detection' models, some as small as 8 MB, are being deployed to manage conversational flow.\n\nTechnical architectures are evolving into three primary categories: full-duplex models (e.g., Gemini Live Duplex), cascaded agent chains (e.g., LiveKit Agents, Pipecat), and specialized voice-to-agent delegation systems like Muse Realtime Voice. While transcription accuracy on clean audio has reached high maturity, challenges persist in speaker diarization within noisy environments. Security and provenance have become critical, with tools like SynthID emerging to address the proliferation of voice cloning and deepfakes. The current stack includes 12 core technologies, ranging from on-device models like the 31M-parameter Phonon to directable text-to-speech systems like Qwen-Audio-3.1-TTS-Plus.",
@@ -669,14 +812,14 @@
     "canonicalUrl": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
     "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
     "publishedAt": "2026-12-26T21:30:32.000Z",
-    "fetchedAt": "2026-12-26T23:59:17.618Z",
-    "contentHash": "f4acb2138b1e594b",
+    "fetchedAt": "2026-12-29T03:01:04.077Z",
+    "contentHash": "ce202968d0d138b2",
     "sourceId": "techcrunch-ai",
     "sourceName": "TechCrunch AI",
     "author": "Anthony Ha",
-    "contentSnippet": "Posted: 1:30 PM PST · December 26, 2026 Image Credits: Getty Images Anthony Ha North Korean crypto hacks are reportedly powered by AI and social engineering Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had compromised the computers of at least five workers at the crypto exchange, according to a new report in The Wall Street Journal .\n\nThe WSJ says it reviewed data from servers tied to a North Korean operation that the Federal Bureau of Investigation has dubbed “FaceStealer.” It seems the operation goes far beyond Binance employees — the data reportedly includes information stolen from more than 1,400 victims, and the FBI says FaceStealer has resulted in more than $400 million in stolen crypto.\n\nThe data reportedly reveals that the hackers used a variety of AI tools developed by American companies, including Google’s Gemini, Anthropic’s Claude, OpenAI’s, ChatGPT, and xAI’s Grok. But while AI is involved in “nearly every stage” of the hacks, the perpetrators also rely on classic social engineering.\n\nFor example, one crypto founder described being tricked into a video meeting, during which his computer was compromised and his face was recorded; he subsequently heard from contacts who believed they’d had video calls with him that also resulted in compromised computers and stolen crypto.\n\nBinance told the WSJ that it was aware of the breaches and had addressed them at the time.\n\nSubscribe for the industry’s biggest tech news\n\n<img width=\"524\" height=\"375\" src=\"https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?w=524\" class=\"attachment-card-block-16x9 size-card-block-16x9 wp-post-image\" alt=\"Doctor observing the images of a scanner in the emergency room of a university hospital.\" decoding=\"async\" loading=\"lazy\" srcset=\"https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg 1995w, https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=150,107 150w, https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=300,215 300w, https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=768,550 768w, https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=680,487 680w, https://techcrunch.com/wp-content/uploads/2026/03/medical",
+    "contentSnippet": "Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
     "category": "Business & Big Tech",
-    "lab": "SpaceX & xAI",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "A report from The Wall Street Journal reveals that North Korean cyber operations, identified by the FBI as 'FaceStealer,' have utilized AI tools from major American companies—including Google’s Gemini, Anthropic’s Claude, OpenAI’s ChatGPT, and xAI’s Grok—to facilitate crypto-related hacks. The operation has reportedly compromised over 1,400 victims and resulted in more than $400 million in stolen cryptocurrency. Prior to a $6.3 billion hack that forced Binance to pause withdrawals earlier this fall, the group successfully compromised the computers of at least five Binance employees.\n\nWhile AI is reportedly integrated into nearly every stage of the hacking process, the operation relies heavily on sophisticated social engineering. In one documented instance, a crypto founder was lured into a video meeting where his computer was compromised and his likeness recorded. This footage was subsequently used to deceive the founder's contacts, leading to further system compromises and additional crypto theft. Binance confirmed it was aware of the breaches and stated that it addressed the incidents at the time they occurred.",
@@ -977,6 +1120,59 @@
       "readTimeMinutes": 1,
       "generatedWith": "gemini",
       "summaryVersion": 2
+    }
+  },
+  {
+    "id": "46fe38fd8b26dbd8",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41913v1",
+    "title": "Phased Norm-Gated Weight Decay for Faster Grokking",
+    "publishedAt": "2026-12-25T08:07:22.000Z",
+    "fetchedAt": "2026-12-29T03:01:05.912Z",
+    "contentHash": "b35592cacc5873e8",
+    "sourceId": "arxiv-xai",
+    "sourceName": "arXiv xAI & Autonomous Systems",
+    "author": "Hoang-Thang Ta",
+    "contentSnippet": "Grokking is the delayed jump from memorization to generalization on small datasets trained for many steps. On the standard benchmarks, we show that one of two factors dominates the delay. With a standard initialization, the timing of weight decay matters most: decay applied before memorization can prevent it, and decay that stays weak afterwards keeps the model in the memorizing solution. With an enlarged initialization, the main factor is an excess weight norm that weight decay removes only slowly. We propose Phased Norm-Gated Weight Decay (\\pngwd{}). It raises weight decay at a memorization step detected online from the training accuracy or loss. It also shrinks the weights with a norm gate that acts only on an excess norm and switches itself off otherwise. On modular multiplication, MNIST, QM9 and sparse parity, against eleven baselines, \\pngwd{} reaches the threshold on all 30 runs and never ranks below third. Every method that is faster on one task fails or becomes much slower on another. On modular multiplication it is the fastest method, about twice as fast as Grokfast-EMA. Without the phases, modular multiplication and sparse parity fall back to the slow baseline, and without the gate, MNIST and QM9 do. An optional rule that sets the decay from the training loss reaches the threshold from start values spread over a factor of 16. For every method we analyze, the gradient concentrates on few weights at the same time as the model generalizes, not earlier, so it gives no advance warning. Code is available at https://github.com/hoangthangta/PNG-WD-Grokking.",
+    "category": "Open Source & Research",
+    "lab": "SpaceX & xAI",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "arXiv:2612.41913",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41913.pdf",
+    "summary": {
+      "tldr": "Grokking is the delayed jump from memorization to generalization on small datasets trained for many steps. On the standard benchmarks, we show that one of two factors dominates the delay. With a standard initialization, the timing of weight decay matters most: decay applied before memorization can prevent it, and decay that stays weak afterwards keeps the model in the memorizing solution.\n\nWith an enlarged initialization, the main factor is an excess weight norm that weight decay removes only slowly. We propose Phased Norm-Gated Weight Decay (\\pngwd{}). It raises weight decay at a memorization step detected online from the training accuracy or loss.",
+      "takeaways": [
+        "It also shrinks the weights with a norm gate that acts only on an excess norm and switches itself off otherwise.",
+        "On modular multiplication, MNIST, QM9 and sparse parity, against eleven baselines, \\pngwd{} reaches the threshold on all 30 runs and never ranks below third.",
+        "Every method that is faster on one task fails or becomes much slower on another.",
+        "On modular multiplication it is the fastest method, about twice as fast as Grokfast-EMA."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "877e5d09f4913da6",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41867v1",
+    "title": "Clotho-v1.x: Harness Learning as World Model Refinement from Expert Feedback",
+    "publishedAt": "2026-12-25T07:16:05.000Z",
+    "fetchedAt": "2026-12-29T03:01:05.908Z",
+    "contentHash": "6cbbaae195c5357c",
+    "sourceId": "arxiv-deepseek",
+    "sourceName": "arXiv DeepSeek & Reasoning Research",
+    "author": "Thomas Yang",
+    "contentSnippet": "Life scientists need to turn scientific questions and data into reliable analyses, but assembling specialised tools and managing computational workflows remain substantial barriers. We introduce Clotho, a scalable and evolving agentic workbench for the life sciences. To improve scientific reliability and efficiency, we propose harness learning, which uses expert feedback to refine the agent's implicit world model of how research contexts and actions lead to outcomes while keeping the base model parameters fixed. The method cycles through feedback audit, harness modification, independent review and validation, accumulating evidence and lessons to guide subsequent learning rounds. Before learning, Clotho-v1.0 using DeepSeek V4 Flash achieves 76.67% overall accuracy on BioMysteryBench; after learning, our agent reaches 82.22% on the same benchmark, and we observe shorter task runtimes. At the moment, we are looking forward to broader collaboration to advance this work.",
+    "category": "Open Source & Research",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "arXiv:2612.41867",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41867.pdf",
+    "summary": {
+      "tldr": "Life scientists need to turn scientific questions and data into reliable analyses, but assembling specialised tools and managing computational workflows remain substantial barriers. We introduce Clotho, a scalable and evolving agentic workbench for the life sciences. To improve scientific reliability and efficiency, we propose harness learning, which uses expert feedback to refine the agent's implicit world model of how research contexts and actions lead to outcomes while keeping the base model parameters fixed.\n\nThe method cycles through feedback audit, harness modification, independent review and validation, accumulating evidence and lessons to guide subsequent learning rounds. Before learning, Clotho-v1.0 using DeepSeek V4 Flash achieves 76.67% overall accuracy on BioMysteryBench; after learning, our agent reaches 82.22% on the same benchmark, and we observe shorter task runtimes. At the moment, we are looking forward to broader collaboration to advance this work.",
+      "takeaways": [],
+      "impact": "High",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
     }
   },
   {
@@ -2720,6 +2916,33 @@
     }
   },
   {
+    "id": "94020b49d9149ce8",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41615v1",
+    "title": "Security of Subagent Delegation in Coding Agents: Risk Depends on the Model and the Attack",
+    "publishedAt": "2026-12-25T00:34:35.000Z",
+    "fetchedAt": "2026-12-29T03:01:05.908Z",
+    "contentHash": "32187b6ad5186306",
+    "sourceId": "arxiv-deepseek",
+    "sourceName": "arXiv DeepSeek & Reasoning Research",
+    "author": "Veysel Alevcan",
+    "contentSnippet": "Coding agents hand work to subagents, but it is unclear whether delegation adds security risk and which controls survive it. In a simulated repository we compared a single agent with a main agent that must delegate, on DeepSeek-V4.1-Flash (552 billion backbone parameters) and Qwen4-35B-A3B (35 billion, 3 billion active): a first study of 10,008 runs per model, then a confirmation study of 3,648 runs per model on new scenarios with hypotheses fixed in advance. An attack through the project instruction file caused harm in 167 of 288 single-agent runs and 242 of 288 delegated runs on Qwen4, repeating an earlier result; DeepSeek showed 143 and 160. A request hidden in a document did harm less often under delegation on both models, by similar amounts. In the first study, the increases mostly disappeared when the main agent could also work itself. No planned contrast was confirmed on both models, and a false-value effect from the first study did not replicate on DeepSeek. On Qwen4, an inherited command rule left more harm than a check at the protected resource, which in turn blocked requested work on protected folders. Delegation risk therefore needs testing for each model and attack.",
+    "category": "Business & Big Tech",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "arXiv:2612.41615",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41615.pdf",
+    "summary": {
+      "tldr": "Coding agents hand work to subagents, but it is unclear whether delegation adds security risk and which controls survive it. In a simulated repository we compared a single agent with a main agent that must delegate, on DeepSeek-V4.1-Flash (552 billion backbone parameters) and Qwen4-35B-A3B (35 billion, 3 billion active): a first study of 10,008 runs per model, then a confirmation study of 3,648 runs per model on new scenarios with hypotheses fixed in advance. An attack through the project instruction file caused harm in 167 of 288 single-agent runs and 242 of 288 delegated runs on Qwen4, repeating an earlier result; DeepSeek showed 143 and 160.\n\nA request hidden in a document did harm less often under delegation on both models, by similar amounts. In the first study, the increases mostly disappeared when the main agent could also work itself. No planned contrast was confirmed on both models, and a false-value effect from the first study did not replicate on DeepSeek.",
+      "takeaways": [
+        "On Qwen4, an inherited command rule left more harm than a check at the protected resource, which in turn blocked requested work on protected folders.",
+        "Delegation risk therefore needs testing for each model and attack."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "ac6c10cc4453e2ec",
     "canonicalUrl": "https://siliconangle.com/2026/12/24/texas-bill-would-classify-ai-as-a-product-not-a-person-and-bar-it-from-marriage/",
     "title": "Texas bill would classify AI as a product, not a person, and bar it from marriage",
@@ -2980,6 +3203,35 @@
     }
   },
   {
+    "id": "5ae5edabd6b6ae63",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41467v1",
+    "title": "What Counts as a Match in Vulnerability Detection? A Dataset with Fine-Grained Annotations Linking Root-Cause Lines to Weakness Types",
+    "publishedAt": "2026-12-24T15:37:25.000Z",
+    "fetchedAt": "2026-12-29T03:01:05.908Z",
+    "contentHash": "6d36a37f3474b802",
+    "sourceId": "arxiv-deepseek",
+    "sourceName": "arXiv DeepSeek & Reasoning Research",
+    "author": "Kaixuan Men",
+    "contentSnippet": "A large language model (LLM) can correctly flag a vulnerable function while pointing to the wrong lines or attributing the vulnerability to the wrong weakness type. Evaluating only the predicted label gives such a response as much credit as a correct diagnosis. To distinguish these outcomes, we introduce DiagVul, a dataset of 140,140 C/C++ functions spanning 439 Common Weakness Enumeration (CWE) categories. Our multi-agent framework distinguishes root-cause lines from sink and context lines, links each root cause to the corresponding CWE, and explains how the vulnerability arises. For non-vulnerable functions, it documents the relevant safeguards. In a manual audit, verification rates exceeded 90% for every annotation field. We evaluate ten LLMs using Diagnosis Rate (DR), the percentage of vulnerable functions for which a single response flags the vulnerability, identifies at least one reference root-cause line, and ranks the corresponding CWE first. Seven models exceed 60% recall in binary detection, yet DR peaks at 6.36% for open-weight models and 17.97% for closed-source models. On a subset of PrimeVul, DeepSeek-Coder-V2-Lite ranks first among six models by label agreement but falls to fifth when we score the same responses by DR. We observe a similar reversal across six fine-tuning strategies for Qwen3.5-9B. Single-stage training on binary labels alone yields the highest average precision for detection (70.59%) but the lowest DR (5.15%). Two-stage fine-tuning on DiagVul, first with explanations and then with concise diagnostic targets, more than triples DR to 17.45%. Compared with the base model, the fine-tuned model also localizes vulnerabilities more accurately across long-tail and unseen CWE categories and correctly diagnoses more newly disclosed vulnerabilities.",
+    "category": "Open Source & Research",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "arXiv:2612.41467",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41467.pdf",
+    "summary": {
+      "tldr": "A large language model (LLM) can correctly flag a vulnerable function while pointing to the wrong lines or attributing the vulnerability to the wrong weakness type. Evaluating only the predicted label gives such a response as much credit as a correct diagnosis. To distinguish these outcomes, we introduce DiagVul, a dataset of 140,140 C/C++ functions spanning 439 Common Weakness Enumeration (CWE) categories.\n\nOur multi-agent framework distinguishes root-cause lines from sink and context lines, links each root cause to the corresponding CWE, and explains how the vulnerability arises. For non-vulnerable functions, it documents the relevant safeguards. In a manual audit, verification rates exceeded 90% for every annotation field.",
+      "takeaways": [
+        "We evaluate ten LLMs using Diagnosis Rate (DR), the percentage of vulnerable functions for which a single response flags the vulnerability, identifies at least one reference root-cause line, and ranks the corresponding CWE first.",
+        "Seven models exceed 60% recall in binary detection, yet DR peaks at 6.36% for open-weight models and 17.97% for closed-source models.",
+        "On a subset of PrimeVul, DeepSeek-Coder-V2-Lite ranks first among six models by label agreement but falls to fifth when we score the same responses by DR.",
+        "We observe a similar reversal across six fine-tuning strategies for Qwen3.5-9B."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "7f3524ae97f26661",
     "canonicalUrl": "https://arxiv.org/abs/2612.41101v1",
     "title": "REFINE: RAG-based LLM Framework for Network Configuration",
@@ -3032,6 +3284,33 @@
       "readTimeMinutes": 3,
       "generatedWith": "gemini",
       "summaryVersion": 2
+    }
+  },
+  {
+    "id": "18ce90161d915ecb",
+    "canonicalUrl": "https://arxiv.org/abs/2612.41466v1",
+    "title": "Detecting Stealthy Bit-Flip Attacks in Large Language Models with Canary Prompts under Nondeterministic Inference",
+    "publishedAt": "2026-12-24T14:33:21.000Z",
+    "fetchedAt": "2026-12-29T03:01:05.908Z",
+    "contentHash": "fe967f262615b580",
+    "sourceId": "arxiv-deepseek",
+    "sourceName": "arXiv DeepSeek & Reasoning Research",
+    "author": "Zhen Gao",
+    "contentSnippet": "Stealthy bit-flip attacks (BFAs) on large language models (LLMs) can alter model outputs while preserving text fluency, limiting text-based anomaly detection. Monitoring computational responses to known inputs such as canary prompts can provide direct evidence of BFAs. However, finite-precision arithmetic and varying batch composition can introduce numerical discrepancies that trigger false alarms under strict equality checks. We propose a BFA detector based on stable canary prompts and the corresponding first-step token IDs and logits. The scheme includes two steps: 1) Offline: repeated inference on a trusted clean model establishes a set of stable canary prompts, rank-specific reference token IDs, and logit reference intervals without prior knowledge of attacks; 2) Online: a single preselected canary prompt is co-batched with user requests; one forward pass provides its pre-sampling (top-3) token IDs and corresponding logits for BFA detection. Simulation-based results on Llama, Qwen, and DeepSeek models yield overall detection rates of 100.00%, 99.84%, and 100.00% for SilentStriker-INT8, TFL-INT8, and TFL-BF16, respectively. For the clean reevaluation set, the overall false positive rates are 1.670% for INT8 and 0.246% for BF16. Ablation studies and sensitivity analysis are provided to assess prompt selection, the joint detection criterion, monitoring scope, and reference interval expansion.",
+    "category": "Business & Big Tech",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "arXiv:2612.41466",
+    "pdfUrl": "https://arxiv.org/pdf/2612.41466.pdf",
+    "summary": {
+      "tldr": "Stealthy bit-flip attacks (BFAs) on large language models (LLMs) can alter model outputs while preserving text fluency, limiting text-based anomaly detection. Monitoring computational responses to known inputs such as canary prompts can provide direct evidence of BFAs. However, finite-precision arithmetic and varying batch composition can introduce numerical discrepancies that trigger false alarms under strict equality checks.\n\nWe propose a BFA detector based on stable canary prompts and the corresponding first-step token IDs and logits. The scheme includes two steps: 1) Offline: repeated inference on a trusted clean model establishes a set of stable canary prompts, rank-specific reference token IDs, and logit reference intervals without prior knowledge of attacks; 2) Online: a single preselected canary prompt is co-batched with user requests; one forward pass provides its pre-sampling (top-3) token IDs and corresponding logits for BFA detection. Simulation-based results on Llama, Qwen, and DeepSeek models yield overall detection rates of 100.00%, 99.84%, and 100.00% for SilentStriker-INT8, TFL-INT8, and TFL-BF16, respectively.",
+      "takeaways": [
+        "For the clean reevaluation set, the overall false positive rates are 1.670% for INT8 and 0.246% for BF16.",
+        "Ablation studies and sensitivity analysis are provided to assess prompt selection, the joint detection criterion, monitoring scope, and reference interval expansion."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
     }
   },
   {
@@ -11070,289 +11349,6 @@
       "readTimeMinutes": 3,
       "generatedWith": "gemini",
       "summaryVersion": 2
-    }
-  },
-  {
-    "id": "eff0b4cb9bf1e7a0",
-    "canonicalUrl": "https://arxiv.org/abs/2612.36606v1",
-    "title": "Is Optimal Status Enough? Incremental Polyhedral Diagnostics for Optimization Modeling with LLMs",
-    "publishedAt": "2026-12-22T09:16:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:09.515Z",
-    "contentHash": "2b8798cf7f86988f",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Qing-Yuan Shi",
-    "contentSnippet": "A solver can return OPTIMAL for a wrong optimization model. Existing large language model (LLM) methods assemble complete scripts in text space and check only the terminal status, missing silent errors and failing to localize faulty constraints: 71.4% of zero-shot failures return a wrong finite optimum, and iterative repair fixes none of them. We introduce OR-Kernel, a training-free kernel that shifts diagnostics from text review to the polyhedral structure of the evolving model. From a base skeleton and constraint plan, OR-Kernel pushes blocks onto a live push/pop stack and uses standard solver queries (LP cut margins, extreme rays, and irreducible inconsistent subsystems) for local repair. An event-driven gate triggers terminal auditing only on formal alerts (Big-$M$ bleed, non-convex cones, or missing integrality), with a no-regression guard preserving valid solutions. Across eight benchmarks and six LLMs, OR-Kernel (1) reaches 82.1% Macro and 85.5% Micro Pass@1 on DeepSeek-V4.1-Flash, outperforming all baselines; (2) uses 1.16x output tokens while skipping terminal audit calls on 83.9% of instances; and (3) improves six backbones by +6.0 to +15.9 Macro points, with Qwen3.5-9B matching fine-tuned SIRL (32B).",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.36606",
-    "pdfUrl": "https://arxiv.org/pdf/2612.36606.pdf",
-    "summary": {
-      "tldr": "A solver can return OPTIMAL for a wrong optimization model. Existing large language model (LLM) methods assemble complete scripts in text space and check only the terminal status, missing silent errors and failing to localize faulty constraints: 71.4% of zero-shot failures return a wrong finite optimum, and iterative repair fixes none of them. We introduce OR-Kernel, a training-free kernel that shifts diagnostics from text review to the polyhedral structure of the evolving model.\n\nFrom a base skeleton and constraint plan, OR-Kernel pushes blocks onto a live push/pop stack and uses standard solver queries (LP cut margins, extreme rays, and irreducible inconsistent subsystems) for local repair. An event-driven gate triggers terminal auditing only on formal alerts (Big-$M$ bleed, non-convex cones, or missing integrality), with a no-regression guard preserving valid solutions. Across eight benchmarks and six LLMs, OR-Kernel (1) reaches 82.1% Macro and 85.5% Micro Pass@1 on DeepSeek-V4.1-Flash, outperforming all baselines; (2) uses 1.16x output tokens while skipping terminal audit calls on 83.9% of instances; and (3) improves six backbones by +6.0 to +15.9 Macro points, with Qwen3.5-9B matching fine-tuned SIRL (32B).",
-      "takeaways": [],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "e6124059e0941e74",
-    "canonicalUrl": "https://arxiv.org/abs/2612.36579v1",
-    "title": "FINALE: Reconstructing Local Supervision with Terminal-Anchored Replay for End-to-End Web Agents",
-    "publishedAt": "2026-12-22T08:58:27.000Z",
-    "fetchedAt": "2026-12-23T06:50:09.515Z",
-    "contentHash": "096ad650171ada23",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Lishui Fan",
-    "contentSnippet": "End-to-end Web development requires implementing and integrating interdependent features. Complete teacher trajectories demonstrate both local implementation and the overall development process. We investigate whether more explicit local supervision from existing teacher demonstrations can improve end-to-end performance beyond complete-trajectory training alone. Identifying these local tasks is difficult because repeated file revisions leave multiple candidate endpoints, while local objectives and action boundaries remain unlabeled. We introduce FINALE, which reconstructs these tasks using retained file states and successful builds as observable endpoint anchors. It comprises two reconstruction workflows: ArtifactReplay groups file histories contributing to shared functionality retained in the delivered project, while BuildReplay extracts edit phases ending in successful builds. For each unit, FINALE recovers the repository prestate, synthesizes a local query from recorded target evidence, and uses endpoint-supported teacher actions as supervision for the model. We mix these units with complete trajectories for training. Across the Web and Game subsets of ArtifactsBench and Cookie-Bench, FINALE improves Qwen3.5-35B-A3B-Base to an average score of 47.29, surpassing its official post-trained counterpart by 17.2%. Applied to Qwen3.6-27B, it raises the score from 40.73 to 62.22, comparable to DeepSeek-V4-Pro. Trained on the same teacher trajectories, FINALE exceeds complete-trajectory training by 3.79 and 3.29 points on the two backbones, while surpassing intermediate replay and same-target reweighting.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.36579",
-    "pdfUrl": "https://arxiv.org/pdf/2612.36579.pdf",
-    "summary": {
-      "tldr": "End-to-end Web development requires implementing and integrating interdependent features. Complete teacher trajectories demonstrate both local implementation and the overall development process. We investigate whether more explicit local supervision from existing teacher demonstrations can improve end-to-end performance beyond complete-trajectory training alone.\n\nIdentifying these local tasks is difficult because repeated file revisions leave multiple candidate endpoints, while local objectives and action boundaries remain unlabeled. We introduce FINALE, which reconstructs these tasks using retained file states and successful builds as observable endpoint anchors. It comprises two reconstruction workflows: ArtifactReplay groups file histories contributing to shared functionality retained in the delivered project, while BuildReplay extracts edit phases ending in successful builds.",
-      "takeaways": [
-        "For each unit, FINALE recovers the repository prestate, synthesizes a local query from recorded target evidence, and uses endpoint-supported teacher actions as supervision for the model.",
-        "We mix these units with complete trajectories for training.",
-        "Across the Web and Game subsets of ArtifactsBench and Cookie-Bench, FINALE improves Qwen3.5-35B-A3B-Base to an average score of 47.29, surpassing its official post-trained counterpart by 17.2%.",
-        "Applied to Qwen3.6-27B, it raises the score from 40.73 to 62.22, comparable to DeepSeek-V4-Pro."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a784255bf6686dc7",
-    "canonicalUrl": "https://siliconangle.com/2026/12/22/the-outcome-era-of-ai-belongs-to-the-specialists-10-vertical-ai-companies-to-know/",
-    "title": "The outcome era of AI belongs to the specialists: 10 vertical AI companies to know",
-    "publishedAt": "2026-12-22T05:21:22.000Z",
-    "fetchedAt": "2026-12-22T06:48:44.569Z",
-    "contentHash": "d4e6e8b60cd27a4e",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Zeus Kerravala",
-    "contentSnippet": "UPDATED 00:21 EST / DECEMBER 22 2026\n\nThe outcome era of AI belongs to the specialists: 10 vertical AI companies to know\n\nEnterprise artificial intelligence is starting to change. In 2026, many organizations moved from pilots to production. During the pilot phase, purchasing decisions were largely technical – model accuracy, energy costs, and speed and feeds.\n\nAs companies move into production environments, decisions will be based on business outcomes, which will change which companies are selected as strategic suppliers.\n\nThough it’s true that companies have grown more comfortable with AI, it’s also true returns have not kept pace. McKinsey’s latest State of AI survey found that 44% of respondents said AI is scaling across their enterprise, up from 38% a year ago. Yet the share reporting any contribution to earnings was flat at 37%. IDC found that 69% of organizations see a significant gap between what they spend on AI and the financial outcomes they can measure.\n\nThat gap is why vertical AI, meaning products built around a single industry’s data, workflows and rules, is the right choice for most companies. Many organizations will build their own applications, and some should. But a general-purpose model doesn’t know a football playbook, a lien ledger or an underwriting manual, and teaching it is slow, expensive work most firms aren’t staffed to handle.\n\nBuyers appear to agree. Menlo Ventures pegs vertical AI at $10.1 billion , nearly triple last year’s $3.5 billion. Researchers at the Massachusetts Institute of Technology’s Technology Project NANDA also found that AI tools built with external partners were deployed about twice as often as internally built tools.\n\nHere are 10 vertical AI companies that business and technology leaders should know. Each company owns a specific workflow, and most can cite a customer result in business terms:\n\nAmbience Healthcare : clinical documentation and coding\n\nSan Francisco-based Ambience Healthcare turns the clinician-patient conversation into documentation, suggests billing codes, and speaks the language of hospital finance. A KLAS Research validation at Memorial Hermann found that each emergency physician gained roughly $37,500 in additional annual productivity .\n\n“To justify the investment, we needed roughly a 1.5% improvement in the case mix index. Seeing results more than four times that threshold in our initial ana",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "As enterprise AI transitions from pilot programs to production, organizations are shifting focus from technical metrics like model accuracy to measurable business outcomes. Data from McKinsey and IDC indicates that while AI adoption is scaling, the contribution to earnings remains stagnant, with 69% of organizations reporting a significant gap between AI spend and financial results. This trend is driving a surge in vertical AI—specialized software built around industry-specific data, workflows, and regulatory rules—which Menlo Ventures reports has grown to a $10.1 billion market, up from $3.5 billion in 2025.\n\nVertical AI companies are increasingly proving their value through specific, quantifiable business results rather than general-purpose capabilities. Notable examples include Ambience Healthcare, which provides clinical documentation and coding, and Basis, which automates accounting workflows. Other leaders include EliseAI (housing operations), Netic (home services), Owner (restaurant management), Rogo (investment banking), and Sixfold (insurance underwriting). These firms are achieving significant valuations and ARR milestones by integrating directly into systems of record, such as electronic health records or property management software, to automate high-friction, manual tasks.\n\nDespite the growth, the sector faces challenges regarding data access and competition from general-purpose model providers. The reliance on system-of-record integration is critical, as evidenced by recent friction between EliseAI and RealPage. Furthermore, vertical specialists are increasingly competing against foundation model providers like Anthropic, which are beginning to release ready-to-run agent templates for specific professional tasks. Success in this era is defined by the ability to deliver rapid ROI, with some providers even moving toward outcome-based pricing models.",
-      "takeaways": [
-        "**Ambience Healthcare:** Reported a $37,500 annual productivity gain per emergency physician at Memorial Hermann; now offers outcome-based fee structures.",
-        "**Basis:** Raised $100 million at a $1.15 billion valuation in February 2026; reduces payroll entry time from four hours to 20 minutes.",
-        "**EliseAI:** Valued at $4 billion as of September 2026 with over $200 million in ARR; currently used in one in five U.S. apartments.",
-        "**Rogo:** Announced a $400 million funding round at a $3.75 billion valuation in December 2026, serving 500 clients with $100 million in ARR.",
-        "**Owner:** Valued at $2.3 billion following a $240 million round led by Goldman Sachs Alternatives; reports customers increase direct online revenue by over 40% in year one."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 4,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "3e45f4d8727ff3a8",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31364",
-    "title": "AI-resistance of materials science: the ch\\^ateau fort in the AI era",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "b0ea3315889fd1c7",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Hengwei Luan, Ying Li, Hengtong Bu",
-    "contentSnippet": "Authors: Hengwei Luan , Ying Li , Hengtong Bu\n\nAbstract: Artificial intelligence (AI) has achieved remarkable success across multiple academic fields, particularly in mathematics and other abstract disciplines. In experimental sciences such as materials science, however, AI has primarily accelerated screening and candidate proposal rather than resolving general fundamental problems, and its future role remains uncertain. In this work, we introduce the AI-resistance to describe problems in materials science that no known algorithm is guaranteed to solve every instance in polynomial steps, including AI. Although AI could exploit massive computing power, it may nonetheless be insufficient or not cost-effective to solve a broad class of fundamental problems in materials science, whereas experiments are not limited by computational complexity. Then, seven such AI-resistant problems are summarized, including multi-electron interactions, Ising model, atomic cluster optimization, crystal structure prediction, structure reconstruction, polymer conformation, and composition and processing parameters optimization. These problems are across electronic, atomic and macroscopic scales, indicating the wide span of AI-resistance in materials science. Further, the implications of AI-resistance for experiments and AI for materials science are discussed. AI-resistance may function like a château fort and give the experimental sciences lasting significance against the impact of AI.\n\nNotes: 15 pages, 3 figures, 2 tables",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31364",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31364.pdf",
-    "summary": {
-      "tldr": "In their paper 'AI-resistance of materials science: the château fort in the AI era,' authors Hengwei Luan, Ying Li, and Hengtong Bu define 'AI-resistance' as a classification for materials science problems that lack polynomial-time algorithmic solutions, even when utilizing AI. The authors argue that while AI excels at screening and candidate proposal, it remains fundamentally limited by computational complexity when addressing core scientific challenges. Unlike abstract mathematical disciplines where AI has seen rapid adoption, the authors posit that materials science possesses inherent structural barriers that prevent AI from replacing experimental methodologies.\n\nThe paper identifies seven specific 'AI-resistant' problem domains spanning electronic, atomic, and macroscopic scales: multi-electron interactions, the Ising model, atomic cluster optimization, crystal structure prediction, structure reconstruction, polymer conformation, and the optimization of composition and processing parameters. The authors suggest that these problems are not merely difficult but are computationally intractable in a way that makes AI solutions either insufficient or economically non-viable. Consequently, the authors conclude that experimental science retains a 'château fort'—a defensive stronghold—that ensures its continued necessity despite the broader industry trend toward AI-driven automation.",
-      "takeaways": [
-        "**Definition of AI-resistance:** A category of materials science problems where no known algorithm, including AI, is guaranteed to solve every instance within polynomial steps.",
-        "**Scope of AI-resistance:** The identified problems span three distinct scales: electronic (multi-electron interactions, Ising model), atomic (cluster optimization, crystal structure prediction, structure reconstruction, polymer conformation), and macroscopic (composition and processing parameters).",
-        "**Experimental Advantage:** The authors argue that experimental science is not constrained by the same computational complexity limits that restrict AI, providing a lasting role for physical experimentation.",
-        "**Paper Specifications:** The research is documented in a 15-page paper containing 3 figures and 2 tables."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "c0a7a1ab0e5c13e4",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31382",
-    "title": "Better Reviews, Busier Area Chairs: Why a Little Human Judgment Matters in AI-Assisted Review",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "6ac967542881d1b2",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Qichuan Yin, Linwei Xin",
-    "contentSnippet": "arXiv:2612.31382v1 Announce Type: new Abstract: Growing submission volumes have intensified interest in AI-assisted peer review, but its benefits depend on the expert effort required to turn reviews into reliable decisions. We study the downstream workload of Area Chairs (ACs), whose capacity to integrate reports and determine what requires further assessment can become a bottleneck. We develop a Bayesian framework linking AI-assisted reports to the AC's downstream workload, defined as the minimum additional assessment cost required to estimate paper quality at a fixed reliability target. We establish a paradox: AI assistance can improve both individual report accuracy and the panel's aggregate assessment while increasing AC workload, even when the AC chooses assessments adaptively and optimally. We further show that a small amount of independent reviewer judgment may be sufficient to eliminate this increase and substantially reduce AC workload. Experiments using expert-annotated real reviews from PeerReview Bench are consistent with these theoretical findings. Our results highlight the value of preserving independent human judgment when designing AI-assisted review processes.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31382",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31382.pdf",
-    "summary": {
-      "tldr": "Researchers have published a study (arXiv:2612.31382v1) analyzing the impact of AI-assisted peer review on the downstream workload of Area Chairs (ACs). The paper introduces a Bayesian framework that models the relationship between AI-generated reports and the minimum additional assessment cost required to reach a target reliability threshold for paper acceptance decisions.\n\nThe study identifies a counterintuitive 'AI-assistance paradox' where the integration of AI tools can simultaneously improve individual report accuracy and aggregate panel assessment quality while paradoxically increasing the workload for ACs. Even when ACs employ optimal, adaptive assessment strategies, the reliance on AI-generated content can create bottlenecks. The authors demonstrate that incorporating a small amount of independent human reviewer judgment can mitigate this increased workload and improve overall efficiency. These findings were validated using expert-annotated data from the PeerReview Bench dataset, suggesting that maintaining human-in-the-loop oversight is critical for sustainable peer review systems.",
-      "takeaways": [
-        "**Theoretical Framework:** The authors developed a Bayesian model to quantify the 'downstream workload' of Area Chairs as the minimum assessment cost needed to meet a fixed reliability target.",
-        "**The AI-Assistance Paradox:** AI tools can improve individual report accuracy and aggregate panel performance while simultaneously increasing the time and effort required by Area Chairs to finalize decisions.",
-        "**Mitigation Strategy:** Introducing a small, independent human judgment component into the review process is sufficient to offset the increased AC workload caused by AI assistance.",
-        "**Empirical Validation:** The theoretical model was tested and confirmed using real-world expert-annotated reviews sourced from the PeerReview Bench dataset."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "69e1e393569539a1",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31455",
-    "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "96ba546422ef10e4",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Jiaxin Hong, Jian Hu, Kehan Wang, Yanpei Guo, Xinhao Zhong, Qianyu Li, Mengxuan Wu, Chonghua Liao, Hao Tan, Yinsong Liu, Yunfei Wu, Ziheng Qin, Yuhang Jiang, Xuanlei Zhao, Haiyang Guo, Wanbo Zhang, Zichang Tan, Mingjia Shi, Jason Li, Zheng Zhu, Shangchen Zhou, Kaijing Chen, Mingcai Jiang, Xiao Xiao, Weijie Chen, Zihan Xu, Ke Li, Yongxiang Hua, Zhixiang Wei, Xin Li, Xing Sun, Junyuan Hong, Yixiao Chen, Qiang Lin, Huazhe Xu, Atlas Wang, Haoyu Cao, Ruicheng Feng, Kai Wang",
-    "contentSnippet": "arXiv:2612.31455v1 Announce Type: new Abstract: Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation generation exemplifies this challenge, yet its evaluation remains difficult. Existing benchmarks assess multiple quality dimensions, but aggregate scores can obscure capability-specific failures, while basic validity checks offer limited differentiation among stronger systems. We introduce DeskEval-Slides, a production-aligned benchmark comprising 192 full-deck generation tasks across eight application domains, balancing alignment with real-world request distributions and diverse capability coverage. To enable fine-grained diagnosis, we develop an evidence-grounded evaluation hierarchy. Following an initial validity gate (L0), it assesses structural quality (L1), content reliability (L2), and visual quality (L3). The levels represent progressively demanding criteria rather than strict sequential filters. The evaluation draws on editable structures, rendered layouts, source materials, and visual judgments. Traceable diagnostics, severity-aware penalties, and deduplication support interpretable capability scores. Experiments across twelve agent configurations reveal distinct strengths across evaluation levels, including visual differences among systems with complete file validity. Across all valid presentations, cumulative coverage of evaluator-reported quality issues increases from 50.4% at L1 to 98.4% across all levels. Expert annotations and controlled content perturbations further support the evaluator's utility. DeskEval-Slides thus establishes a production-aligned benchmark for fine-grained capability profiling and actionable failure analysis beyond basic file validity. Project page: https://workbuddybench.com/deskeval-slides.html",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31455",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31455.pdf",
-    "summary": {
-      "tldr": "Researchers have introduced DeskEval-Slides, a new benchmark designed to evaluate AI-driven presentation generation through 192 full-deck tasks across eight distinct application domains. Unlike existing benchmarks that rely on aggregate scoring, DeskEval-Slides utilizes an evidence-grounded, four-tier evaluation hierarchy: L0 (validity gate), L1 (structural quality), L2 (content reliability), and L3 (visual quality). The framework is designed to provide traceable diagnostics and severity-aware penalties, allowing for granular capability profiling that identifies specific failure points in LLM agents that might otherwise pass basic file validity checks.\n\nTesting across twelve different agent configurations demonstrated the benchmark's ability to differentiate performance where traditional metrics fail. The study found that cumulative coverage of quality issues identified by the evaluator rises from 50.4% at the structural level (L1) to 98.4% when incorporating all levels of the hierarchy. The methodology relies on a combination of editable structures, rendered layouts, and source material verification, supported by expert annotations and controlled content perturbations to ensure the evaluator's reliability in real-world office workflow scenarios.",
-      "takeaways": [
-        "**Benchmark Scope:** Comprises 192 full-deck generation tasks spanning eight application domains.",
-        "**Evaluation Hierarchy:** Uses a four-level system (L0-L3) covering validity, structure, content reliability, and visual quality.",
-        "**Diagnostic Sensitivity:** Cumulative detection of quality issues increases from 50.4% at L1 to 98.4% across the full hierarchy.",
-        "**Agent Testing:** Validated against twelve distinct agent configurations to demonstrate fine-grained capability profiling."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "2077213345026017",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31466",
-    "title": "AI Harms: Taxonomy, Dataset and Real-World Map",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "76d2895807b824f4",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Ikram Aissiou, Tasneem Selim, Murad Hossen, Rosa Y. G. Paccotacya-Yanque, Faran Taimoor Butt, Mubaraq Onipede, Dominika {\\L}ykowska, Asma Derja, Islem Rekik",
-    "contentSnippet": "Authors: Ikram Aissiou , Tasneem Selim , Murad Hossen , Rosa Y. G. Paccotacya-Yanque , Faran Taimoor Butt , Mubaraq Onipede , Dominika Łykowska , Asma Derja , Islem Rekik\n\nAbstract: Artificial intelligence (AI) harms are increasingly reported worldwide, yet evidence remains scattered across news reports. Existing resources largely rely on manual curation, focus on incidents rather than harms, and do not systematically map their locations. We present the first automated AI Harm Map, a public global map that geolocates reported AI harms by country of reporting, not necessarily where they occur. It is built on a harm-centered taxonomy anchored to 56 cases collected and verified by the Ethical AI Alliance and 1,162 human-annotated harm reports. Automated retrieval, keyword-based filtering, and LLM classification over a 2021-2026 news corpus yield 2,470 AI harm cases. We also introduce PHTKG, a provenance-aware Hypergraph Temporal Knowledge Graph that models multi-role relationships, temporal dynamics, and evidence reliability. On a chronological held-out benchmark of 174 events, PHTKG outperforms the strongest of seven graph and hypergraph baselines by 7.4 AUC points. Its enriched output powers the interactive map, which geolocates 2,325 cases across 80 countries; 145 cases cannot be assigned to a single country. The map reveals substantial geographic variation: weapons-related harms are the least US-centered category (30% US, compared with 51-65% for other categories) and cluster in conflict-affected regions, including Iran, Palestine, Russia, and Ukraine. These patterns persist when considering only locations explicitly named in reports. The research project is available at this https URL , and the interactive map at this https URL .\n\nNotes: 45 pages, 19 figures. Project page: this https URL",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31466",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31466.pdf",
-    "summary": {
-      "tldr": "Authors: Ikram Aissiou , Tasneem Selim , Murad Hossen , Rosa Y. Paccotacya-Yanque , Faran Taimoor Butt , Mubaraq Onipede , Dominika Łykowska , Asma Derja , Islem Rekik Abstract: Artificial intelligence (AI) harms are increasingly reported worldwide, yet evidence remains scattered across news reports. Existing resources largely rely on manual curation, focus on incidents rather than harms, and do not systematically map their locations.\n\nWe present the first automated AI Harm Map, a public global map that geolocates reported AI harms by country of reporting, not necessarily where they occur. It is built on a harm-centered taxonomy anchored to 56 cases collected and verified by the Ethical AI Alliance and 1,162 human-annotated harm reports. Automated retrieval, keyword-based filtering, and LLM classification over a 2021-2026 news corpus yield 2,470 AI harm cases.",
-      "takeaways": [
-        "We also introduce PHTKG, a provenance-aware Hypergraph Temporal Knowledge Graph that models multi-role relationships, temporal dynamics, and evidence reliability.",
-        "On a chronological held-out benchmark of 174 events, PHTKG outperforms the strongest of seven graph and hypergraph baselines by 7.4 AUC points.",
-        "Its enriched output powers the interactive map, which geolocates 2,325 cases across 80 countries; 145 cases cannot be assigned to a single country.",
-        "The map reveals substantial geographic variation: weapons-related harms are the least US-centered category (30% US, compared with 51-65% for other categories) and cluster in conflict-affected regions, including Iran, Palestine, Russia, and Ukraine."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a04cc5d17287a7cc",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31511",
-    "title": "Directed open-endedness: a framework for inhabitable stories",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "798d822c0bfcdcc5",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Borja G. Leon, Johnny Venables",
-    "contentSnippet": "Authors: Borja G. Leon , Johnny Venables\n\nAbstract: What would it take to live inside a story, free to be someone else, somewhere else, as if it were real? Every established storytelling medium rests on an understood contract with its audience, but none offers terms such as these. Authored media deliver narrative significance, yet audiences participate only as witnesses, with limited agency if any. Open-ended worlds grant real freedom, but their novelty emerges indifferently, and the experience of any particular inhabitant is likely to be mundane. Foundation models are bringing capabilities that, for the first time, lead towards experiences whose contract joins narrative significance with the participant's freedom. We call them inhabitable stories. This emerging medium can be captured by a formal framework we describe as directed open-endedness (DOE), in which a director continuously steers interesting events into a participant's experience in pursuit of a creator's direction, while keeping its steering indistinguishable from the world's own workings. Just as writing a film differs from writing a novel, inhabitable stories ask their creators for a new craft, authoring what a story commits to rather than how it unfolds.\n\nNotes: 24 pages, 3 figures",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31511",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31511.pdf",
-    "summary": {
-      "tldr": "In their 24-page paper 'Directed open-endedness: a framework for inhabitable stories,' authors Borja G. Leon and Johnny Venables propose a new medium that bridges the gap between authored narrative significance and the agency found in open-ended virtual worlds. The authors argue that current storytelling media force a trade-off: traditional media limit participants to the role of witnesses, while open-ended simulations often lack narrative coherence, resulting in mundane experiences.\n\nThe paper introduces 'Directed Open-Endedness' (DOE) as a formal framework leveraging foundation models to enable 'inhabitable stories.' In this model, an AI-driven 'director' continuously steers events toward the participant's experience to maintain narrative intent while ensuring the steering remains indistinguishable from the simulation's internal logic. The authors posit that this requires a shift in creative craft, where authors define the commitments of a story rather than the specific sequence of events, allowing for a dynamic, participant-centered narrative that retains structural significance.",
-      "takeaways": [
-        "**Core Framework:** The paper defines 'Directed Open-Endedness' (DOE) as a method for steering AI-generated events to maintain narrative significance within an open-ended environment.",
-        "**Medium Definition:** The authors categorize these experiences as 'inhabitable stories,' designed to allow participants to inhabit a world with agency while experiencing a coherent, authored narrative.",
-        "**Creative Shift:** The framework necessitates a transition in authoring style from defining specific narrative unfolding to defining the core commitments of the story world.",
-        "**Technical Scope:** The research spans 24 pages and includes 3 figures detailing the mechanics of the proposed framework."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "eb81d036c47e5a0d",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31537",
-    "title": "Privacy-First Multi-Agent AI Powered Virtual Counselor for SBIRT: Integrating Large Avatar Models with Zero-Retention Architectures",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "dee9b1806a760c16",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Ruiheng Yu, James H. Bray, Yunqi Liu, Xinyu Qin, Lu Wang",
-    "contentSnippet": "arXiv:2612.31537v1 Announce Type: new Abstract: The Screening, Brief Intervention, and Referral to Treatment (SBIRT) framework is critical for early detection of substance use problems, yet its clinical adoption is impeded by resource constraints and patient reluctance to disclose sen- sitive behaviors. While Large Language Models (LLMs) offer conversational capabilities, their clinical deployment is limited by unreliable protocol adherence and privacy concerns. We introduce a Privacy-First Multi-Agent Virtual Counselor that operationalizes SBIRT by treating LLMs as protocol-driven generators governed by an explicit state machine, rather than autonomous decision-makers. Our blackboard-based architecture orchestrates specialized agents for screening such as AUDIT (Alcohol Use Disorders Identification Tests) and DAST (Drug Abuse Screening Test), motivational interviewing, and crisis response, achieving 97.2% protocol accuracy and 98.8% crisis detection recall on 500 simulated profiles. We address data se- curity through a Hybrid Privacy Architecture combining server- side zero-retention design (RAM-only processing, no persistent storage on our infrastructure) with optional client-side encrypted state, supported by an explicit threat model and auditable en- gineering controls. To support therapeutic alliance, we integrate a Large Avatar Model providing synchronized non-verbal cues as a presentation layer. This work demonstrates an auditable architectural approach to protocol-constrained behavioral health interaction; clinical efficacy is reserved for future human-subjects studies.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31537",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31537.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31537v1 Announce Type: new Abstract: The Screening, Brief Intervention, and Referral to Treatment (SBIRT) framework is critical for early detection of substance use problems, yet its clinical adoption is impeded by resource constraints and patient reluctance to disclose sen- sitive behaviors. While Large Language Models (LLMs) offer conversational capabilities, their clinical deployment is limited by unreliable protocol adherence and privacy concerns. We introduce a Privacy-First Multi-Agent Virtual Counselor that operationalizes SBIRT by treating LLMs as protocol-driven generators governed by an explicit state machine, rather than autonomous decision-makers.\n\nOur blackboard-based architecture orchestrates specialized agents for screening such as AUDIT (Alcohol Use Disorders Identification Tests) and DAST (Drug Abuse Screening Test), motivational interviewing, and crisis response, achieving 97.2% protocol accuracy and 98.8% crisis detection recall on 500 simulated profiles. We address data se- curity through a Hybrid Privacy Architecture combining server- side zero-retention design (RAM-only processing, no persistent storage on our infrastructure) with optional client-side encrypted state, supported by an explicit threat model and auditable en- gineering controls. To support therapeutic alliance, we integrate a Large Avatar Model providing synchronized non-verbal cues as a presentation layer.",
-      "takeaways": [
-        "This work demonstrates an auditable architectural approach to protocol-constrained behavioral health interaction; clinical efficacy is reserved for future human-subjects studies."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "3ed56d0f0e6bc61a",
-    "canonicalUrl": "https://arxiv.org/abs/2612.31555",
-    "title": "Interpretable Multimodal Depression Screening on Cam-CAN via fMRI Connectivity Graph Neural Networks and Clinical Measures",
-    "publishedAt": "2026-12-22T05:00:00.000Z",
-    "fetchedAt": "2026-12-22T14:45:50.371Z",
-    "contentHash": "0098989b4a4f1f5f",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Ruiheng Yu, Martin Katzman, Alexandria Greifenberger, Elssa Toumeh, Sachinthya Lokuge, Tia Sternat, Xinyu Qin, Lu Wang",
-    "contentSnippet": "arXiv:2612.31555v1 Announce Type: new Abstract: Population-based screening for Major Depressive Disorder requires balancing sensitivity against specificity to avoid overwhelming clinical resources. Existing screening pipelines often rely on self-report questionnaires and do not integrate neuroimaging with clinical phenotypes. We evaluate multimodal decision-level fusion that combines resting-state fMRI connectivity graphs with clinical measures (sleep quality, anxiety, age) for depression screening. Using the Cam-CAN cohort (N=652; $\\sim$15\\% reporting depression requiring treatment), we compare graph neural network (GNN) architectures and fusion policies under 5-fold cross-validation with nested validation. A Graph Isomorphism Network with Risk-Union Fusion (RUF) achieves AUC of 0.85 with 62\\% sensitivity at 90\\% specificity, supporting sensitivity-oriented first-stage screening by flagging risk detected by either modality. Integrated Gradients identifies connectivity biomarkers localizing predominantly to temporal and cingulate regions. These results support interpretable multimodal integration for population-based depression screening.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.31555",
-    "pdfUrl": "https://arxiv.org/pdf/2612.31555.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.31555v1 Announce Type: new Abstract: Population-based screening for Major Depressive Disorder requires balancing sensitivity against specificity to avoid overwhelming clinical resources. Existing screening pipelines often rely on self-report questionnaires and do not integrate neuroimaging with clinical phenotypes. We evaluate multimodal decision-level fusion that combines resting-state fMRI connectivity graphs with clinical measures (sleep quality, anxiety, age) for depression screening.\n\nUsing the Cam-CAN cohort (N=652; $\\sim$15\\% reporting depression requiring treatment), we compare graph neural network (GNN) architectures and fusion policies under 5-fold cross-validation with nested validation. A Graph Isomorphism Network with Risk-Union Fusion (RUF) achieves AUC of 0.85 with 62\\% sensitivity at 90\\% specificity, supporting sensitivity-oriented first-stage screening by flagging risk detected by either modality. Integrated Gradients identifies connectivity biomarkers localizing predominantly to temporal and cingulate regions.",
-      "takeaways": [
-        "These results support interpretable multimodal integration for population-based depression screening."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
     }
   }
 ]
