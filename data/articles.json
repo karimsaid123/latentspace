@@ -1,5 +1,149 @@
 [
   {
+    "id": "6df6252a1e14e6ce",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+    "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+    "publishedAt": "2026-12-30T19:26:23.000Z",
+    "fetchedAt": "2026-12-30T21:00:37.190Z",
+    "contentHash": "a3ab8640eb7d0ce8",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Prachi Doshi",
+    "contentSnippet": "Senpex, a last-mile delivery platform operating across the United States and Canada, built a self-serve logistics agent on Amazon Bedrock AgentCore. Its dispatchers now get answers from live operational data in plain language, often in under 60 seconds. Senpex manages hundreds of active drivers and thousands of daily orders. At that scale, knowing which orders are at risk of breaching their service-level agreement (SLA) can decide whether a delivery arrives on time. Before this project, getting that answer meant waiting for a developer to write a database query. Senpex’s dispatch and operations teams had no way to query operational data without SQL knowledge or developer support, and driver performance tracking was manual. In this post, we describe what New Math Data, an AWS Premier Tier Services Partner, built for Senpex: a Model Context Protocol (MCP) server on Amazon Bedrock AgentCore. AgentCore is the platform to build, connect, and optimize agents at scale, with any framework or model. We share the high-level architecture, how Senpex uses each AgentCore capability, and the outcomes Senpex has seen in production. Background Senpex’s business depends on meeting delivery SLAs. Delayed or missed deliveries result in penalties and customer churn, so SLA compliance ties directly to retention and revenue. Senpex stored its operations data in an Amazon Redshift data warehouse and accessed it through internal business intelligence (BI) tools. The process for getting an answer worked as follows: Operations staff submitted ad hoc requests to the data team. A developer or analyst wrote and ran a SQL query against the warehouse. Results came back minutes to hours later, often after the operational moment had passed. Senpex had no conversational interface, no self-serve analytics for operations staff, and no automated way to compute, rank, and communicate driver performance metrics. Current state and problem The manual-query model created two bottlenecks, described in the following sections. Limited operational visibility during peak windows Dispatchers were reactive rather than proactive. Identifying orders at risk of breaching an SLA, or ranking the month’s top-performing drivers, required a developer and took minutes to hours. By the time an issue surfaced, it was often too late to reassign a driver or prevent a missed delivery. No data-driven basis for driver man",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-1.png",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Senpex, a last-mile delivery platform operating in the U.S. and Canada, has deployed a self-serve logistics agent built on Amazon Bedrock AgentCore to automate operational data analysis. Developed by AWS Premier Tier Services Partner New Math Data, the solution utilizes a Model Context Protocol (MCP) server to bridge the gap between Senpex’s Amazon Redshift data warehouse and its dispatch operations. The system allows non-technical staff to query live operational data using plain language, reducing the time required to identify at-risk deliveries from hours to under 60 seconds.\n\nPrior to this implementation, Senpex relied on a manual, developer-dependent workflow where dispatchers submitted ad hoc requests for SQL queries against their Redshift warehouse. This bottleneck prevented proactive management of service-level agreements (SLAs) and driver performance tracking. By leveraging AgentCore—a platform designed to build, connect, and optimize agents at scale—Senpex has transitioned to a conversational interface that enables real-time visibility into order status and driver metrics, directly addressing the risk of delivery penalties and customer churn.",
+      "takeaways": [
+        "**Technology Stack:** The solution integrates Amazon Bedrock AgentCore with an MCP server to interface with an Amazon Redshift data warehouse.",
+        "**Operational Impact:** Dispatchers can now retrieve SLA risk assessments and driver performance metrics in under 60 seconds, replacing a process that previously took minutes to hours.",
+        "**Implementation Partner:** The system was architected and built by New Math Data, an AWS Premier Tier Services Partner.",
+        "**Problem Addressed:** The platform eliminates the need for SQL knowledge among operations staff, removing the dependency on developers for ad hoc data requests."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "b79c3cf05b875958",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/",
+    "title": "Google Cloud Open-Sources SpannerCG, a Code Graph for Coding Agents",
+    "publishedAt": "2026-12-30T18:15:29.000Z",
+    "fetchedAt": "2026-12-30T21:00:41.356Z",
+    "contentHash": "48fe1d8cc976794d",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Google Cloud has open-sourced SpannerCG , a code graph that AI coding agents query instead of searching files. It targets a real cost for developers. Google team states that agents often spend 40% to 60% of their turns and tokens just finding code. It reports up to 50% fewer tokens in its own tests. Early outside tests are far more mixed. TL;DR Size: Version 0.1.19, with 34 languages listed . It is a tool, so it has no parameters or context length. Runs on: Node.js 22.16+ for the CLI. The graph runs on Spanner Enterprise, or Spanner Omni in Docker (4 vCPUs, 16 GB RAM suggested). Performance: Fewer tool calls in most tests, but token savings vary by task. Best: Up to 65% fewer tool calls (Google, self-reported). Worst: 79% more tokens on 1 Django question in an outside test. What is SpannerCG? SpannerCG is an open-source code-graph indexer and Model Context Protocol (MCP) tool from Google Cloud. It stores symbols, calls and references in Spanner , Google’s distributed database. One team indexes each repo, and every engineer’s agent reads the same graph. It is not built from zero. SpannerCG is derived from CodeGraph , an MIT-licensed local tool by Colby Mchenry. CodeGraph keeps its index in SQLite on one machine. SpannerCG moves that idea to a shared database. How does SpannerCG work? The platform team runs census , index and sync . Census picks the files. Index builds and publishes the graph. Sync then sends only changed files, usually from CI. In the Spanner schema , symbols are nodes and references are edges. A caller search becomes a graph traversal. By default, references resolve by best-effort name matching . Teams can add a SCIP file from their build for compiler-verified references. In one outside test on Django , resolved references rose from 59% to 97%. Agents mainly use one tool, spannercg_explore . It returns relevant source, call paths and dependents. It can also answer about repos the engineer never cloned. <iframe id=\"mtp-scg-frame\" title=\"SpannerCG interactive explainer\" style=\"width:100%;height:600px;border:0;display:block\" loading=\"lazy\" srcdoc=\"<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>SpannerCG explainer</title><style>body{margin:0;padding:8px;background:transparent}</style></head><body><div id=\"mtp-scg\">\n<style>\n#mtp-scg{--b:#1a73e8;--r:#d93025;--y:#",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Google Cloud has open-sourced SpannerCG (version 0.1.19), a code-graph indexer and Model Context Protocol (MCP) tool designed to reduce the token and latency overhead of AI coding agents. By shifting from file-based searching to a graph-based architecture, SpannerCG stores symbols as nodes and references as edges within Google’s distributed Spanner database. The tool is derived from Colby Mchenry’s MIT-licensed CodeGraph, scaling the local SQLite-based approach to a shared, team-wide infrastructure. Google reports that agents typically consume 40% to 60% of their tokens on code discovery, and claims SpannerCG can reduce tool calls by up to 65% in internal testing.\n\nThe system operates via three primary processes: 'census' for file selection, 'index' for graph construction, and 'sync' for incremental updates via CI. While default resolution relies on best-effort name matching, teams can integrate SCIP files to achieve compiler-verified references, which increased reference resolution from 59% to 97% in specific Django-based tests. The tool requires Node.js 22.16+ for the CLI and runs on Spanner Enterprise or Spanner Omni in Docker (recommended 4 vCPUs, 16 GB RAM). Despite Google's internal performance claims, external testing has shown mixed results, including one instance where a Django-related query resulted in 79% higher token usage.",
+      "takeaways": [
+        "**Core Architecture:** SpannerCG utilizes a graph database schema where symbols are nodes and references are edges, enabling agents to perform graph traversals instead of file-based searches.",
+        "**Performance Metrics:** Google reports up to 65% fewer tool calls, though external benchmarks show high variance, including a reported 79% increase in token usage for specific Django queries.",
+        "**Deployment Requirements:** The CLI requires Node.js 22.16+ and the backend requires Spanner Enterprise or Spanner Omni in Docker with a minimum recommendation of 4 vCPUs and 16 GB RAM.",
+        "**Reference Accuracy:** Integration of SCIP files allows for compiler-verified references, which improved resolution rates from 59% to 97% in external testing.",
+        "**Tooling:** Agents interact with the graph primarily through the 'spannercg_explore' tool, which provides source code, call paths, and dependency information without requiring the engineer to clone the repository."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "9fa3ae2fe1866550",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+    "title": "Dropbox transforms product launch process with AWS Quick",
+    "publishedAt": "2026-12-30T16:32:47.000Z",
+    "fetchedAt": "2026-12-30T21:00:37.190Z",
+    "contentHash": "004a9a76d61dfc85",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Utsav Shah",
+    "contentSnippet": "Dropbox, a file sharing and collaboration company serving over 700 million registered users, used AWS Quick to transform the product launch process for its product teams. Content for each launch spanned more than 20 systems, including JIRA, Confluence, Figma, internal wikis, Google Suite, Dropbox Paper, Slack threads, and API documentation. Creating release notes, FAQs, support guides, and training materials from these sources involved hours of collective effort per release. With frequent releases, teams across product, engineering, QA, support, and marketing shared this work. In this post, we show how Dropbox used AWS Quick, an AI companion built for work, to build the Launch Readiness Content Orchestration Platform (LRCOP). LRCOP turns a multi-day manual process into an automated pipeline that generates launch readiness collateral in minutes, ready for editorial review and approval. With AWS Quick Flows, enterprises can build multi-step AI workflows that combine knowledge retrieval with generative content creation. With AWS Quick, business users can make better decisions faster and act on them by unifying AI agents for research, business insights, and automation into a single experience. The opportunity: Streamlining product launch readiness with AI As part of its broader AI transformation, Dropbox identified several opportunities to streamline and scale its existing launch readiness process. Time and efficiency: Each product launch involved gathering and synthesizing information from more than 20 data sources, including JIRA tickets, Confluence pages, Figma design specs, product requirements documents (PRDs), marketing decks, and Slack conversations. Automating portions of this process presented an opportunity to reduce preparation time and free up capacity for higher-value work. Data quality and consistency: Manually compiling information from multiple sources introduced the potential for errors, such as overlooked features, outdated information, or formatting inconsistencies across deliverables. With team members taking different approaches to launch readiness, there was also an opportunity to further standardize the process. Accessibility of automation: Dropbox saw an opportunity to empower the teams closest to the content, including product managers, support leads, and technical writers, to automate workflows independently, without requiring dedicated",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/28/ML-20940-1-1.png",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Dropbox has implemented a new internal system called the Launch Readiness Content Orchestration Platform (LRCOP), built using AWS Quick, to automate the creation of product launch collateral. The platform addresses the operational bottleneck of synthesizing information from over 20 disparate data sources—including JIRA, Confluence, Figma, Google Suite, Slack, and Dropbox Paper—which previously required hours of manual effort per release. By leveraging AWS Quick Flows, the system automates the generation of release notes, FAQs, support guides, and training materials, reducing a multi-day manual process to minutes of automated pipeline execution.\n\nThe LRCOP architecture utilizes AWS Quick’s capability to unify AI agents for knowledge retrieval and generative content creation. Dropbox developed this solution to solve specific challenges regarding data consistency and cross-functional efficiency, as the previous manual process was prone to errors such as outdated information or overlooked feature specifications. The platform is designed to be accessible to non-technical staff, including product managers and technical writers, allowing them to manage automated workflows independently without needing dedicated engineering resources for every launch cycle.",
+      "takeaways": [
+        "**Platform Scope:** LRCOP integrates data from over 20 systems including JIRA, Confluence, Figma, internal wikis, Google Suite, Dropbox Paper, Slack, and API documentation.",
+        "**Efficiency Gains:** The system reduces the product launch readiness process from a multi-day manual effort to a pipeline that generates collateral in minutes.",
+        "**Core Technology:** The platform is built on AWS Quick, specifically utilizing AWS Quick Flows to combine knowledge retrieval with generative AI content creation.",
+        "**User Base:** The tool is designed for use by product managers, support leads, and technical writers to standardize launch readiness without requiring dedicated engineering support."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "4b2d42b56f6e0d98",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+    "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+    "publishedAt": "2026-12-30T16:30:52.000Z",
+    "fetchedAt": "2026-12-30T21:00:37.190Z",
+    "contentHash": "68427f77efd222e4",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Makendran Gunasekaran",
+    "contentSnippet": "Figure 1: Welcome to the first-ever AWS Quick User Group in India. Taurus-1, Bengaluru, October 13, 2026. The AWS Quick User Group – Bengaluru is a local community of AWS Quick users who meet in person to learn from each other, share what they’re building, and get hands-on with the product. Like the other AWS Quick User Groups , it’s a place to: Learn and share – Trade real-world insights on building custom agents, running research, analyzing data, and automating work with Quick. Network – Meet professionals across the region who are solving similar problems. Problem-solve – Work through challenges together and explore use cases you hadn’t thought of. Stay updated – Hear about new features and best practices directly from peers and AWS experts. Build community – Create a local support network you can lean on between meetups. On October 13, 2026, Bengaluru hosted the first AWS Quick User Group meetup in India and the Asia-Pacific (APAC) AWS Region. Ninety-nine people joined in person, most of them seeing agentic AI in action for the first time, and everyone left with something they’d built. AWS Quick is an AI-powered service that brings agents, research, data analysis, apps, and automation into one place, working over your own data and the apps you already use. Agentic AI means AI that doesn’t only answer a question but plans and carries out multi-step work on your behalf. In this post, we share what a working consultant does with Quick every week and what beginners built in a single afternoon. You can get the same results with the no cost version of Quick, the self-paced workshop, and a local user group. Agentic AI arrives in Bengaluru For most people in the room, this was their first real look at agentic AI with AWS Quick. About half of the attendees were new to Quick, so we built the afternoon around one idea: don’t only watch it, build it. Attendees brought their own laptops, sat in small groups, and signed up for the free web version of Quick before the first session started. The mix was what made it work: students, founders, financial analysts, data engineers, developers, and enterprise architects, sitting side by side with Amazonians and AWS Enterprise Support engineers. Figure 2: A full room, laptops open, during the inaugural Bengaluru meetup. A community learning together The agenda was built to get from product to practice in one afternoon: a welco",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/18/ML-22655-1.png",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "On October 13, 2026, the inaugural AWS Quick User Group in India and the Asia-Pacific (APAC) region was held at Taurus-1, Bengaluru. The event brought together 99 attendees, including students, founders, financial analysts, data engineers, and enterprise architects, to engage with AWS Quick, an AI-powered service designed to integrate agentic AI, data analysis, and workflow automation across existing applications and user data.\n\nAWS Quick is positioned as an agentic AI platform capable of planning and executing multi-step tasks rather than merely providing text-based responses. The Bengaluru meetup focused on hands-on application, requiring participants to bring laptops to build functional projects using the free web version of the service. The curriculum emphasized moving from initial sign-in to a working application within a single afternoon, leveraging self-paced workshops and peer-to-peer knowledge sharing among local professionals and AWS support engineers.",
+      "takeaways": [
+        "**Event Logistics:** The first AWS Quick User Group in India took place on October 13, 2026, at Taurus-1, Bengaluru, with 99 in-person participants.",
+        "**Platform Capabilities:** AWS Quick is defined as an agentic AI service that performs multi-step work, research, and data analysis over a user's existing data and software stack.",
+        "**Accessibility:** The service offers a no-cost version accessible via web browser, which was used by attendees to build applications during the workshop.",
+        "**Community Structure:** The user group model is designed to facilitate local networking, collaborative problem-solving, and direct knowledge exchange between AWS experts and regional users."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "abdceff32b3e1f27",
+    "canonicalUrl": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+    "title": "How to get the AI pop-ups in your Google Docs to go away",
+    "publishedAt": "2026-12-30T15:27:00.000Z",
+    "fetchedAt": "2026-12-30T21:00:38.298Z",
+    "contentHash": "598b90a2deb5a04f",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Amanda Silberling",
+    "contentSnippet": "It happened to me: I opened a Google Doc to write an article, and I was immediately confronted with a text box inviting me to “write with Gemini.” I looked for some button to swipe away the garish AI display, but I could not find it. It made me mad.\n\nNow, instead of writing the article I’m supposed to be working on, I am writing about how to get the AI pop-ups off your Google Docs screen. You’re welcome.\n\nThe first fix is pretty straightforward:\n\nClick “Gemini” on the top menu bar above your document.\n\nOn the drop-down menu, select “bottom bar preferences.”\n\nYou can choose to turn off that bottom bar, which will get rid of that AI box at the bottom of your screen.\n\nThat’s one annoying AI pop-up out of your way, but while you’re at it, why not turn off some other potentially bothersome AI features that are embedded across the Google ecosystem? As Benjamin Franklin once said , “An ounce of prevention is worth a pound of cure.” He was talking about fire safety. I am talking about product design.\n\nInstead of turning off each individual AI feature like a game of Whac-A-Mole, we can disable “smart features” across our Google workspace via Gmail. Yes, for some reason this menu — which applies to other apps across the platform — exists specifically within the Gmail app.\n\nFirst, navigate to your Gmail inbox.\n\nFrom there, find the gear icon for Settings and click it.\n\nThen, at the top of the menu, click “See all settings.” (While you’re here, you might as well pick out a fun theme for your inbox. Would a little bit of whimsy kill you?)\n\nAfter clicking “See all settings,” scroll about halfway down the page to find “Google Workspace smart features,” then click “Manage Workspace smart feature settings.”\n\nHere, you’re presented with two options: one that lets you toggle off smart features in Google Workspace (like those annoying Gemini pop-ups in Google Docs), and one that applies to other smart features.\n\nSome smart features can actually be useful, like when Gmail automatically makes calendar events based on flight confirmation emails that appear in your inbox. But if you don’t want those sorts of features, this where you can toggle off all other smart features.\n\nGoogle is always testing new features, so before the next time we update this article, you might encounter some other pesky AI features that you don’t need. If you want to get proactive about keeping your Google",
+    "category": "Business & Big Tech",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Google users seeking to remove Gemini-related interface elements from Google Docs can disable the persistent 'write with Gemini' prompt by accessing the 'Gemini' menu in the top toolbar and selecting 'bottom bar preferences' to toggle off the display. This specific setting removes the AI-integrated box from the bottom of the document editing interface.\n\nFor broader control over AI-driven 'smart features' across the Google Workspace ecosystem, users must navigate to Gmail settings. By clicking the gear icon, selecting 'See all settings,' and scrolling to the 'Google Workspace smart features' section, users can access a management menu to disable smart features globally. This menu provides toggles for both Workspace-wide AI features and other automated smart functions, such as calendar event generation from email data.\n\nFor users requiring more aggressive removal of AI elements across multiple Google services—including Search, YouTube, Drive, Sheets, and Maps—the browser extension 'Bye Bye Gemini' is available for Chrome. The extension utilizes CSS to hide AI-injected UI components and offers a free version with an optional paid upgrade for granular control over specific feature toggles.",
+      "takeaways": [
+        "**Docs-Specific Removal:** The Gemini bottom bar in Google Docs can be disabled via the 'Gemini' menu > 'bottom bar preferences'.",
+        "**Global Workspace Settings:** Centralized management of smart features is located within Gmail settings under 'Manage Workspace smart feature settings'.",
+        "**Third-Party Mitigation:** The 'Bye Bye Gemini' Chrome extension uses CSS injection to hide AI elements across the broader Google suite, including Maps, Meet, and YouTube.",
+        "**Extension Pricing:** 'Bye Bye Gemini' is free to use, with a pro version available for users who need to toggle specific AI features on or off individually."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "8fc32d8966601f43",
     "canonicalUrl": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
     "title": "Google’s Gemini AI code breach is being investigated by the FBI",
@@ -99,7 +243,7 @@
     "author": "Simon Willison AI",
     "contentSnippet": "30th December 2026 If Google's model weights were not stolen, they should make that crystal clear immediately. The current announcement makes it sound like the weights might indeed have been taken, which would be the first known case of this happening to a leading AI company.\n\n— Helen Toner , responding to Google's frustratingly vague announcement Unauthorized exfiltration from a testing environment\n\nRecent articles Datasette video advent calendar retrospective - 29th December 2026 Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 This is a quotation collected by Simon Willison, posted on 30th December 2026 .",
     "category": "Open Source & Research",
-    "lab": "Google DeepMind",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "On December 30, 2026, Helen Toner publicly criticized Google for issuing a vague announcement regarding an 'unauthorized exfiltration' from one of its AI testing environments. Toner argued that if Google's model weights were not compromised, the company has a responsibility to clarify that immediately, noting that the current ambiguity implies a potential theft of proprietary assets.\n\nIf confirmed, the exfiltration of Google's model weights would represent the first documented instance of a leading AI laboratory suffering a breach of its core model architecture. The commentary, collected by Simon Willison, highlights the tension between corporate transparency and security protocols when handling high-stakes AI intellectual property.",
@@ -185,7 +329,7 @@
     "contentSnippet": "Key Takeaways An agent harness is all the software around an AI model that lets it do work. It runs a loop: send context, get an action, check it, run it, repeat. The harness can move cost more than it moves the score, so measure both. The opening prompt alone ranged from 1,894 to 31,798 tokens across 11 coding agents. Most failures come from lost context, weak checks, loose permissions or silent updates. What an agent harness is <img fetchpriority=\"high\" decoding=\"async\" width=\"1920\" height=\"1080\" data-attachment-id=\"84585\" data-permalink=\"https://www.marktechpost.com/what-is-an-agent-harness-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning.png\" data-orig-size=\"1920,1080\" data-comments-opened=\"0\" data-image-title=\"what-is-an-agent-harness-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning.png\" alt=\"Diagram: a model in the center of a track marked loop, tools, checks and context\" class=\"wp-image-84585\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning.png 1920w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-149x84.png 149w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-299x168.png 299w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-324x182.png 324w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-695x391.png 695w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning-1067x600.png 1067w, https://www.m",
     "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-an-agent-harness-01-meaning.png",
     "category": "Robotics & Hardware",
-    "lab": "DeepSeek",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "An agent harness encompasses the peripheral software infrastructure surrounding an AI model that enables it to execute automated tasks via an iterative loop of sending context, receiving actions, performing checks, and running executions. Analysis of 11 coding agents reveals that opening prompt token lengths vary significantly, ranging from 1,894 to 31,798 tokens.\n\nBecause harness configurations can increase operational costs disproportionately relative to performance gains, practitioners must measure both metrics simultaneously. Primary failure modes in agent harnesses stem from lost context management, weak verification checks, overly permissive security boundaries, and silent software updates.",
@@ -214,7 +358,7 @@
     "contentSnippet": "Alibaba’s Qwen team has released Qwen-Image-3.5 , a hosted model that generates and edits images. The change is long edit chains: change 1 area, keep the rest, and repeat for 100+ rounds. For developers, the draw is price against quality. It scores 1,481 on the Image Edit Arena and charges $0.012 per 1K output image . TL;DR What it is: A hosted model for image generation, editing and multi-turn editing from Alibaba’s Qwen team Size: Parameter count not disclosed; 1M context listed , but prompts up to 4,500 tokens recommended Runs on: Alibaba’s cloud only, through QwenCloud and Model Studio ; no local or quantized version Performance: Top 4 on both Arena image editing boards, #8 on text-to-image Best: 1,481 on single image edit , tied for #3 Worst: 1,338 on text-to-image , 91 points behind the leader Price: $0.008 per input image, $0.012 per 1K output, $0.024 per 2K output What is Qwen-Image-3.5? Qwen-Image-3.5 is a proprietary image model from Alibaba that handles text-to-image, image-to-image and multi-turn editing. It runs on QwenCloud and Alibaba Cloud Model Studio . The launch post covers 4 capabilities: Consistent editing: Demo chains run from 42 edits to 500 edits on a single Mona Lisa image. Multi-reference fusion: 1 request accepts up to 10 reference images. Native transparency: The model outputs 4-channel RGBA files, so no background removal step is needed. Multilingual text: It renders dozens of languages, including Arabic, Hindi, Japanese and Korean. The 100+ round claim is Alibaba’s own. The team shared demo chains, but no measured drift per round. How does consistent editing work in the API? Consistent editing is a flag, and it is off by default. The API reference lists 2 new parameters that only work with this model: consistent_edit : Tries to preserve everything outside the requested edit. It needs a reference image. force_rgba : Returns an alpha channel every time, even with prompt rewriting disabled. The 2 flags are mutually exclusive. You cannot run a pixel-stable edit chain and force transparent output in the same call. The docs also say to use RGB references for iterative editing. The API keeps no edit history. Your code must send the last output back as the next reference image. Result URLs expire after 24 hours, so save every round. Copy Code Copied Use a different Browser curl \"https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/com",
     "imageUrl": "https://www.youtube.com/embed/qyXYZVHlVHY",
     "category": "Robotics & Hardware",
-    "lab": "OpenAI",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Alibaba’s Qwen team has launched Qwen-Image-3.5, a proprietary hosted model specialized in text-to-image generation and high-frequency, multi-turn image editing. The model is exclusively available via Alibaba Cloud’s QwenCloud and Model Studio, with no local or quantized versions provided. It distinguishes itself through its ability to maintain consistency across 100+ rounds of iterative editing, a capability demonstrated by the team through chains ranging from 42 to 500 edits on a single source image. The model supports native 4-channel RGBA output, eliminating the need for post-processing background removal, and handles multilingual text rendering across dozens of languages including Arabic, Hindi, Japanese, and Korean.\n\nTechnically, the model supports multi-reference fusion, allowing up to 10 reference images per request. Developers can enable consistent editing via the 'consistent_edit' API flag, which attempts to preserve image regions outside the specified edit area. A second flag, 'force_rgba', enables native transparency, though the API documentation notes that 'consistent_edit' and 'force_rgba' are mutually exclusive parameters. The model does not maintain internal edit history; users must manage state by sending the previous output as the next reference image. Pricing is tiered at $0.008 per input image, $0.012 per 1K output, and $0.024 per 2K output. Performance benchmarks place the model at #4 on the Image Edit Arena boards, with a score of 1,481 on single-image editing, and #8 on text-to-image tasks.",
@@ -698,21 +842,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Yi Xu, Qiang Chen, Jian Yang, Sijin Wang, Yi Chen, Xin Cao",
-    "contentSnippet": "arXiv:2612.45800v1 Announce Type: new Abstract: World models enable tool-using agents to anticipate action outcomes and plan before execution. However, identical interfaces and similar observations can conceal different execution rules, making a plan safe in one deployment and unsafe in another. Overlooking this ambiguity can lead to irreversible errors that later replanning cannot undo. To address this challenge, we introduce VERSA, a world model that represents a version space of execution rules that remain plausible given the available evidence. VERSA learns a joint rule posterior through conditional flow matching and predicts plan outcomes with a learned rule-conditioned transition model. VERSA uses these predictions to select a plan under a risk constraint and decide whether further information is worth acquiring before execution. Theoretically, we derive upper bounds on execution risk and the value of further information, characterizing conditions under which near-optimal decisions can be made without fully identifying the deployment rules. Empirical evaluations show that VERSA achieves superior task performance and execution safety in hidden-rule environments.",
+    "contentSnippet": "Authors: Yi Xu , Qiang Chen , Jian Yang , Sijin Wang , Yi Chen , Xin Cao\n\nAbstract: World models enable tool-using agents to anticipate action outcomes and plan before execution. However, identical interfaces and similar observations can conceal different execution rules, making a plan safe in one deployment and unsafe in another. Overlooking this ambiguity can lead to irreversible errors that later replanning cannot undo. To address this challenge, we introduce VERSA, a world model that represents a version space of execution rules that remain plausible given the available evidence. VERSA learns a joint rule posterior through conditional flow matching and predicts plan outcomes with a learned rule-conditioned transition model. VERSA uses these predictions to select a plan under a risk constraint and decide whether further information is worth acquiring before execution. Theoretically, we derive upper bounds on execution risk and the value of further information, characterizing conditions under which near-optimal decisions can be made without fully identifying the deployment rules. Empirical evaluations show that VERSA achieves superior task performance and execution safety in hidden-rule environments.\n\nNotes: Accepted at ICLR 2027",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.45800",
     "pdfUrl": "https://arxiv.org/pdf/2612.45800.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.45800v1 Announce Type: new Abstract: World models enable tool-using agents to anticipate action outcomes and plan before execution. However, identical interfaces and similar observations can conceal different execution rules, making a plan safe in one deployment and unsafe in another. Overlooking this ambiguity can lead to irreversible errors that later replanning cannot undo.\n\nTo address this challenge, we introduce VERSA, a world model that represents a version space of execution rules that remain plausible given the available evidence. VERSA learns a joint rule posterior through conditional flow matching and predicts plan outcomes with a learned rule-conditioned transition model. VERSA uses these predictions to select a plan under a risk constraint and decide whether further information is worth acquiring before execution.",
+      "tldr": "Researchers Yi Xu, Qiang Chen, Jian Yang, Sijin Wang, Yi Chen, and Xin Cao introduced VERSA, a world model framework designed to mitigate safety risks in tool-using agents operating under hidden or ambiguous execution rules. Accepted at ICLR 2027, the model addresses the problem where identical interfaces and observations may mask different underlying rules, leading to irreversible errors. Instead of assuming a single environment state, VERSA represents a 'version space' of plausible execution rules, allowing agents to account for environmental uncertainty before committing to an action.\n\nTechnically, VERSA utilizes conditional flow matching to learn a joint rule posterior, which is then integrated into a rule-conditioned transition model to predict potential plan outcomes. The framework incorporates a risk-constrained decision mechanism that evaluates whether to execute a plan or acquire additional information to reduce uncertainty. The authors provide theoretical derivations for upper bounds on execution risk and the value of information, establishing conditions for near-optimal decision-making without requiring full identification of the deployment rules. Empirical results demonstrate that VERSA outperforms baseline models in task success and safety metrics within hidden-rule environments.",
       "takeaways": [
-        "Theoretically, we derive upper bounds on execution risk and the value of further information, characterizing conditions under which near-optimal decisions can be made without fully identifying the deployment rules.",
-        "Empirical evaluations show that VERSA achieves superior task performance and execution safety in hidden-rule environments."
+        "**Core Methodology:** VERSA uses conditional flow matching to maintain a version space of plausible execution rules rather than a single deterministic model.",
+        "**Risk Management:** The framework includes a decision-making module that calculates the value of information to determine if an agent should act or gather more data to satisfy risk constraints.",
+        "**Theoretical Contribution:** The paper derives formal upper bounds on execution risk and the value of information, providing a mathematical basis for safe tool use under ambiguity.",
+        "**Performance:** Empirical evaluations confirm superior task performance and execution safety compared to standard world models in environments with hidden rules."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -725,18 +872,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Runze Xu",
-    "contentSnippet": "arXiv:2612.45853v1 Announce Type: new Abstract: In this Viewpoint, I propose Timeline Engineering for Digital Wastewater Treatment Plants (WWTPs). Conventional WWTP operating histories are dominated by routine compliance logs that rarely capture failures or operational responses, limiting their value for training frontier artificial intelligence (AI) models. To address this gap, Timeline Engineering shifts from formulating mechanistic models back to empirical reasoning through a Three-Council AI framework (Initiation, Decision, and Projection) supported by codified engineering evidence bases and a standalone Timeline Keeper that monitors active timelines and triggers review. By examining sealed historical cross-sections and projecting counterfactual timeline branches under fixed influent and physical constraints, diverse AI councilors generate a new class of reasoning-grounded operational data. An eight-competency entry benchmark across 55 AI configurations shows that current models already exceed 90% overall accuracy (median 97.50%), while increasing reasoning depth raises completion time by a median of 44% for only a 1.25-percentage-point score gain. Over time, archiving these projected branches and their imperfections can provide fresh, AI-readable corpora to advance intelligent WWTP simulation.",
+    "contentSnippet": "Authors: Runze Xu\n\nAbstract: In this Viewpoint, I propose Timeline Engineering for Digital Wastewater Treatment Plants (WWTPs). Conventional WWTP operating histories are dominated by routine compliance logs that rarely capture failures or operational responses, limiting their value for training frontier artificial intelligence (AI) models. To address this gap, Timeline Engineering shifts from formulating mechanistic models back to empirical reasoning through a Three-Council AI framework (Initiation, Decision, and Projection) supported by codified engineering evidence bases and a standalone Timeline Keeper that monitors active timelines and triggers review. By examining sealed historical cross-sections and projecting counterfactual timeline branches under fixed influent and physical constraints, diverse AI councilors generate a new class of reasoning-grounded operational data. An eight-competency entry benchmark across 55 AI configurations shows that current models already exceed 90% overall accuracy (median 97.50%), while increasing reasoning depth raises completion time by a median of 44% for only a 1.25-percentage-point score gain. Over time, archiving these projected branches and their imperfections can provide fresh, AI-readable corpora to advance intelligent WWTP simulation.\n\nNotes: 11 pages, 1 figure",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.45853",
     "pdfUrl": "https://arxiv.org/pdf/2612.45853.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.45853v1 Announce Type: new Abstract: In this Viewpoint, I propose Timeline Engineering for Digital Wastewater Treatment Plants (WWTPs). Conventional WWTP operating histories are dominated by routine compliance logs that rarely capture failures or operational responses, limiting their value for training frontier artificial intelligence (AI) models. To address this gap, Timeline Engineering shifts from formulating mechanistic models back to empirical reasoning through a Three-Council AI framework (Initiation, Decision, and Projection) supported by codified engineering evidence bases and a standalone Timeline Keeper that monitors active timelines and triggers review.\n\nBy examining sealed historical cross-sections and projecting counterfactual timeline branches under fixed influent and physical constraints, diverse AI councilors generate a new class of reasoning-grounded operational data. An eight-competency entry benchmark across 55 AI configurations shows that current models already exceed 90% overall accuracy (median 97.50%), while increasing reasoning depth raises completion time by a median of 44% for only a 1.25-percentage-point score gain. Over time, archiving these projected branches and their imperfections can provide fresh, AI-readable corpora to advance intelligent WWTP simulation.",
-      "takeaways": [],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "tldr": "Runze Xu proposes 'Timeline Engineering' as a methodology to improve AI training data for Digital Wastewater Treatment Plants (WWTPs). The framework addresses the limitations of current compliance logs, which often fail to capture operational failures or nuanced responses. By utilizing a 'Three-Council AI' architecture—comprising Initiation, Decision, and Projection modules—the system generates reasoning-grounded operational data through the simulation of counterfactual timeline branches under fixed influent and physical constraints. A 'Timeline Keeper' component monitors these active timelines and triggers reviews to ensure data quality.\n\nTesting across 55 AI configurations using an eight-competency benchmark revealed that current models achieve a median accuracy of 97.50%, with overall accuracy exceeding 90%. The research highlights a diminishing return on reasoning depth: increasing the depth of reasoning processes resulted in a median 44% increase in completion time while yielding only a 1.25-percentage-point improvement in benchmark scores. The author suggests that archiving these projected branches and their associated imperfections will create a new, AI-readable corpus to enhance future intelligent WWTP simulation.",
+      "takeaways": [
+        "**Framework Architecture:** Utilizes a Three-Council AI system (Initiation, Decision, Projection) supported by a standalone Timeline Keeper for monitoring and review.",
+        "**Benchmark Performance:** Evaluated across 55 AI configurations, achieving a median accuracy of 97.50% with an overall accuracy floor of 90%.",
+        "**Reasoning Efficiency:** Increasing reasoning depth correlates with a 44% median increase in completion time for a marginal 1.25-percentage-point gain in accuracy.",
+        "**Data Objective:** Aims to replace standard compliance logs with empirical, reasoning-grounded operational data to improve AI training for wastewater infrastructure."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -5074,7 +5227,7 @@
     "contentSnippet": "A token factory is computing infrastructure that produces AI tokens at volume, like a plant produces goods. Power and prompts go in. Tokens come out, and they are metered and sold. The phrase now covers 3 things. It can mean a data center built for inference, or a hosted service that sells tokens. It can also mean software that helps GPU owners sell tokens. This guide covers all 3, with the math, the products and the limits. Key Takeaways A token factory turns electricity and prompts into AI tokens, and is judged on output. The name covers 3 things: facilities, hosted APIs and software for GPU operators. Cost per token depends on hardware price, tokens per second and how busy the GPUs are. Vendor multipliers such as 10x or 35x hold only for 1 model, 1 speed and 1 baseline. For most teams, buying tokens is cheaper than running GPUs until volume is high and steady. What does “token factory” mean? <img decoding=\"async\" width=\"2400\" height=\"1350\" data-attachment-id=\"84549\" data-permalink=\"https://www.marktechpost.com/what-is-a-token-factory-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png\" data-orig-size=\"2400,1350\" data-comments-opened=\"0\" data-image-title=\"what-is-a-token-factory-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png\" alt=\"Card 1: a factory takes in power and prompts and sends out AI tokens\" class=\"wp-image-84549\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png 2400w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-2048x1152.png 2048w, https://www.marktechp",
     "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png",
     "category": "Robotics & Hardware",
-    "lab": "DeepSeek",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "A token factory is computing infrastructure that produces AI tokens at volume, like a plant produces goods. Tokens come out, and they are metered and sold. The phrase now covers 3 things.\n\nIt can mean a data center built for inference, or a hosted service that sells tokens. It can also mean software that helps GPU owners sell tokens. This guide covers all 3, with the math, the products and the limits.",
@@ -5085,7 +5238,7 @@
         "Vendor multipliers such as 10x or 35x hold only for 1 model, 1 speed and 1 baseline."
       ],
       "impact": "Notable",
-      "readTimeMinutes": 4,
+      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   },
@@ -6509,6 +6662,65 @@
     }
   },
   {
+    "id": "4de022a57b4bfe78",
+    "canonicalUrl": "https://arxiv.org/abs/2612.45362",
+    "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T21:00:37.168Z",
+    "contentHash": "690fa892bc824675",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Arnesh Batra, Karthik Gaur, Paras Balani, Ashutosh Ojha",
+    "contentSnippet": "Authors: Arnesh Batra , Karthik Gaur , Paras Balani , Ashutosh Ojha , Mywish Anand , Pranath Reddy , Hanna Parul , Sergei Gleyzer\n\nAbstract: Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representations across instruments, particularly for models that assume a fixed set of photometric bands. We introduce Astreon, a self-supervised learning framework for multi-band astronomical imaging. Astreon encodes each band independently through a shared tokenizer conditioned on its effective wavelength and combines the resulting representations through cross-band attention. This design accommodates variable filter sets and incomplete band coverage within a single architecture. Using LeJEPA, we independently pretrain two models, Astreon-Rubin and Astreon-Roman, on observations from the Vera C. Rubin Observatory and the Nancy Grace Roman Space Telescope, respectively. Each has a 15.8-million-parameter encoder, or about 22 million parameters including the pretraining heads. To the best of our knowledge, Astreon is the first general-purpose astronomical foundation model pretrained on multi-band Roman observations, using approximately 1.5 million sources from commissioning data. We evaluate the frozen representations of both models on galaxy morphology classification, physical property estimation, and structural segmentation using observations from other surveys. On Galaxy10, linear classifiers trained across four filter configurations achieve accuracies of 74.1% with Astreon-Rubin and 74.6% with Astreon-Roman when only the r band is available, compared with 61.4 for AION-1 Base.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.45362",
+    "pdfUrl": "https://arxiv.org/pdf/2612.45362",
+    "summary": {
+      "tldr": "Astreon is a self-supervised learning framework designed for multi-band astronomical imaging, developed by researchers including Arnesh Batra, Karthik Gaur, and Sergei Gleyzer. The architecture utilizes a shared tokenizer conditioned on effective wavelength to encode bands independently, integrating them via cross-band attention. This design allows the model to handle variable filter sets and incomplete band coverage, overcoming limitations in traditional models that require fixed photometric inputs. The framework includes two specific models, Astreon-Rubin and Astreon-Roman, pretrained on data from the Vera C. Rubin Observatory and the Nancy Grace Roman Space Telescope, respectively.\n\nEach model features a 15.8-million-parameter encoder, totaling approximately 22 million parameters when including pretraining heads. The models were pretrained using the LeJEPA method, with the Roman-specific model utilizing roughly 1.5 million sources from commissioning data. Performance was evaluated on galaxy morphology classification, physical property estimation, and structural segmentation. On the Galaxy10 benchmark, Astreon-Rubin and Astreon-Roman achieved 74.1% and 74.6% accuracy respectively using only the r-band, significantly outperforming the AION-1 Base model, which scored 61.4%.",
+      "takeaways": [
+        "**Model Architecture:** Employs a shared tokenizer conditioned on effective wavelength with cross-band attention to support variable filter configurations.",
+        "**Parameter Count:** Each model consists of a 15.8-million-parameter encoder, expanding to 22 million parameters with pretraining heads.",
+        "**Pretraining Data:** Astreon-Roman is the first general-purpose astronomical foundation model pretrained on multi-band Roman observations, utilizing 1.5 million sources.",
+        "**Benchmark Performance:** Achieved 74.6% accuracy on Galaxy10 morphology classification using only the r-band, compared to 61.4% for AION-1 Base.",
+        "**Training Methodology:** Utilizes the LeJEPA self-supervised learning framework for pretraining on astronomical survey data."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "c8a04fbfa85f3723",
+    "canonicalUrl": "https://arxiv.org/abs/2612.45578",
+    "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T21:00:37.168Z",
+    "contentHash": "a13d7d9652bc7a0a",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Muxin Zhou, Lechen Zhang, Dezhen Song",
+    "contentSnippet": "Authors: Muxin Zhou , Lechen Zhang , Dezhen Song\n\nAbstract: Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a named destination without first scanning the place. A vision-language model (VLM) that calls tools can steer such a robot, but the map is never the world: it is simplified, out of scale, or out of date. We present MapNavBench, a benchmark that makes this map-to-world gap measurable. We formalize the gap as two ladders: a Map Ladder M1-M5, from a to-scale top view down to a sketch of landmarks and their links, and a World Ladder W1-W5, in which one fixed map meets the same building at successive stages of its construction. We construct 75 ladder maps, 68 worlds and nine robot embodiments to cover diverse terrain and application tasks. We propose an agentic harness using the Model Context Protocol (MCP) to give every model the same atomic tools for looking and moving. Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized. Code, data and run records: this https URL\n\nNotes: 6 pages, 8 figures, 4 tables. Project page, code, and data: this https URL",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.45578",
+    "pdfUrl": "https://arxiv.org/pdf/2612.45578",
+    "summary": {
+      "tldr": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a named destination without first scanning the place. A vision-language model (VLM) that calls tools can steer such a robot, but the map is never the world: it is simplified, out of scale, or out of date.\n\nWe present MapNavBench, a benchmark that makes this map-to-world gap measurable. We formalize the gap as two ladders: a Map Ladder M1-M5, from a to-scale top view down to a sketch of landmarks and their links, and a World Ladder W1-W5, in which one fixed map meets the same building at successive stages of its construction. We construct 75 ladder maps, 68 worlds and nine robot embodiments to cover diverse terrain and application tasks.",
+      "takeaways": [
+        "We propose an agentic harness using the Model Context Protocol (MCP) to give every model the same atomic tools for looking and moving.",
+        "Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized.",
+        "Code, data and run records: https://muxin-zhou.github.io/MapNavBench."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "30bce7bad3c21c42",
     "canonicalUrl": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
     "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
@@ -7125,6 +7337,37 @@
       "impact": "High",
       "readTimeMinutes": 1,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "bc3f5e64940a204b",
+    "canonicalUrl": "https://arxiv.org/abs/2606.31093",
+    "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+    "publishedAt": "2026-12-27T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T21:00:37.168Z",
+    "contentHash": "f6b482d11caca4af",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Bin Xiao, Jingfu Dong, Changran Wang, Yitian Chen",
+    "contentSnippet": "Modern large multimodal models have evolved into rapidly iterating compound systems dynamically composing encoders, language backbones, diffusion/flow-matching modules, and codecs. Existing frameworks remain limited by fixed-stage pipelines and engine-private state-compute coupling, struggling with dynamic orchestration (e.g., inter-stage cycles) while coupling model code to orchestration glue, state movement, and deployment topology. We present Omni-Flow, a decoupled multimodal inference framework separating orchestration, state, and computation into three framework-owned planes. Control Flow orchestrates and routes via a statically declared, dynamically driven workflow graph supporting branching and inter-stage cycles; Data Flow extracts KV caches, intermediate tensors, and weights from engine-private GPU memory for unified management across single-GPU sharing and cross-node heterogeneous resharding; and Compute Flow hierarchically reuses mature LLM engines, consolidates shared codec and diffusion runtimes, and isolates model-specific operators. Model authors provide only a declarative workflow graph, per-role compute hooks, and deployment config; Omni-Flow has onboarded 20 public models with zero core model-specific branches. Evaluation shows cross-process decoupling and global KV management retain 97.3%-99.8% of native SGLang throughput, while cross-node heterogeneous resharding achieves 5.0x-11.4x native bandwidth including packing overhead and up to 1.95x faster TTFT. End-to-end on Qwen3-Omni, Omni-Flow improves closed-loop speech throughput by 22.1% over SGLang-Omni (with equivalent streaming operators), raising uncached image+text throughput by 43.6% and cutting TTFA tail latency by 38.2%; on BAGEL, it lifts concurrent understanding throughput by 14.2% over vLLM-Omni, while same-GPU weight sharing frees 25.4 GiB of GPU memory and cuts long-context TTFT tail latency by 30.8%.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2606.31093",
+    "pdfUrl": "https://arxiv.org/pdf/2606.31093",
+    "summary": {
+      "tldr": "Omni-Flow is a decoupled inference framework designed for compound multimodal models, addressing the limitations of fixed-stage pipelines and engine-private state-compute coupling. By separating the architecture into three distinct planes—Control Flow, Data Flow, and Compute Flow—the framework enables dynamic orchestration, including branching and inter-stage cycles, while abstracting model code from deployment topology. Authors define a declarative workflow graph and compute hooks, allowing the framework to manage state movement and resource allocation independently of the underlying model architecture.\n\nTechnically, Omni-Flow extracts KV caches, weights, and intermediate tensors from engine-private GPU memory to facilitate unified management across single-GPU and cross-node heterogeneous environments. Benchmarks on Qwen3-Omni demonstrate a 22.1% increase in closed-loop speech throughput and a 43.6% improvement in uncached image-text throughput compared to SGLang-Omni. On the BAGEL benchmark, the framework achieves a 14.2% increase in concurrent understanding throughput over vLLM-Omni, while same-GPU weight sharing recovers 25.4 GiB of GPU memory and reduces long-context TTFT tail latency by 30.8%.",
+      "takeaways": [
+        "**Framework Architecture:** Omni-Flow utilizes a three-plane design (Control, Data, and Compute) to decouple orchestration from model-specific compute kernels.",
+        "**Performance Metrics:** Cross-node heterogeneous resharding delivers 5.0x-11.4x native bandwidth and up to 1.95x faster Time-To-First-Token (TTFT).",
+        "**Memory Efficiency:** Same-GPU weight sharing frees 25.4 GiB of GPU memory, contributing to a 30.8% reduction in long-context TTFT tail latency.",
+        "**Throughput Gains:** Qwen3-Omni deployments show a 43.6% increase in uncached image+text throughput and a 38.2% reduction in Time-To-First-Action (TTFA) tail latency.",
+        "**Compatibility:** The framework has onboarded 20 public models without requiring core model-specific code branches."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -11111,235 +11354,6 @@
       "readTimeMinutes": 3,
       "generatedWith": "gemini",
       "summaryVersion": 2
-    }
-  },
-  {
-    "id": "6b04a51ce8e29ea1",
-    "canonicalUrl": "https://arxiv.org/abs/2612.38062",
-    "title": "SMASH: Structured Memory from Agent Session Hypergraphs",
-    "publishedAt": "2026-12-24T05:00:00.000Z",
-    "fetchedAt": "2026-12-24T06:40:26.287Z",
-    "contentHash": "f5e0ccac661b96b9",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Yi Lin, Guanye Li, Hanyuan Zhu, Kuai Fang",
-    "contentSnippet": "arXiv:2612.38062v1 Announce Type: new Abstract: Large language model (LLM) agents increasingly rely on past experience to guide present decisions, yet critical prior observations can be hard to retrieve and subsequent changes may invalidate earlier conditions. Agent interaction logs offer a natural structure for both challenges. We introduce SMASH (Structured Memory from Agent Session Hypergraphs), layering intra-session execution hyperedges and cross-session dependency links directly above unmodified session logs without external embeddings. Within sessions, SMASH traces invocation hyperedges backward across compaction checkpoints to recover decision-relevant observations while distinguishing prior observations from concurrently issued tool calls. Across sessions, SMASH separates read-time disclosure from task-scoped write authorization, withholding unsupported conclusions and blocking writes linked to invalidated procedures regardless of tool-call order -- a guarantee mechanized in Lean 4 under fixed dependencies and call attribution. We evaluate both mechanisms separately across benchmarks and jointly in controlled simulations, as existing benchmarks rarely combine context compaction during tool execution with cross-session state changes. On simulated compacted code-localization sessions (Repo-Compacted-SWE), execution-hyperedge traversal raises localization F1 by 12.56 percentage points over a checkpointed dataflow graph (47.39% vs. 34.83%). In dependency enforcement, closure withholding raises MEME v1.1 accuracy from 50.73% with row-level storage to 88.45%, task-scoped guarding cuts unsafe writes from 25/48 under call-scoped guarding to 0/48 in controlled replanning with gold dependencies (11-14/48 under frozen automated extraction), and the coupled system reaches 91.7% conformance (88/96) with zero unsafe writes on simulated Diary-Compacted-Guard.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.38062",
-    "pdfUrl": "https://arxiv.org/pdf/2612.38062.pdf",
-    "summary": {
-      "tldr": "Researchers have introduced SMASH (Structured Memory from Agent Session Hypergraphs), a memory architecture designed to improve LLM agent decision-making by organizing interaction logs into hypergraphs without requiring external embeddings. SMASH operates by layering intra-session execution hyperedges and cross-session dependency links over raw logs, allowing agents to trace decision-relevant observations backward through compaction checkpoints while distinguishing between prior observations and concurrent tool calls. The system enforces security and consistency by separating read-time disclosure from task-scoped write authorization, ensuring that agents cannot execute writes linked to invalidated procedures.\n\nThe technical implementation includes a formal verification component mechanized in Lean 4 to guarantee dependency integrity and call attribution. In performance evaluations using the Repo-Compacted-SWE benchmark, SMASH’s execution-hyperedge traversal achieved a 47.39% F1 score in code localization, a 12.56 percentage point improvement over standard checkpointed dataflow graphs. In dependency enforcement tests, the system increased MEME v1.1 accuracy from 50.73% to 88.45% and reduced unsafe writes from 25/48 to 0/48 in controlled replanning scenarios. When deployed as a coupled system on the Diary-Compacted-Guard simulation, SMASH reached 91.7% conformance with zero unsafe writes.",
-      "takeaways": [
-        "**Architecture:** SMASH utilizes intra-session execution hyperedges and cross-session dependency links to structure agent logs without external embeddings.",
-        "**Formal Verification:** The system's dependency enforcement and call attribution mechanisms are formally mechanized in Lean 4.",
-        "**Localization Gains:** On the Repo-Compacted-SWE benchmark, SMASH improved localization F1 scores to 47.39%, compared to 34.83% for traditional dataflow graphs.",
-        "**Safety Performance:** In controlled replanning simulations, SMASH reduced unsafe writes from 25/48 (under call-scoped guarding) to 0/48 (under task-scoped guarding).",
-        "**System Conformance:** The coupled SMASH system achieved 91.7% (88/96) conformance on the Diary-Compacted-Guard benchmark."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "4cb42840d702e032",
-    "canonicalUrl": "https://arxiv.org/abs/2612.38067",
-    "title": "Accumulated Expectations Improve Intelligent Agent Adaptation in Dynamic Environments",
-    "publishedAt": "2026-12-24T05:00:00.000Z",
-    "fetchedAt": "2026-12-24T06:40:26.287Z",
-    "contentHash": "da0a0565db4b4a9e",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Paola Rizzo, Hector Munoz Avila, David W. Aha",
-    "contentSnippet": "arXiv:2612.38067v1 Announce Type: new Abstract: Intelligent agents that adapt to dynamic environments need to (1) verify that the actual effects of their actions are consistent with their expected effects (generated during planning) and (2) change their execution schedules, actions, plans or goals if discrepancies arise among the expected and actual effects. In this paper we introduce accumulated expectations, which are a new type of expectations that maintain a history of the assumed effects of an agent's executed actions to enhance its adaptation abilities. We formally define accumulated expectations, contrast them with other forms of expectations that have previously been studied, and test them in dynamic simulation environments using both a single agent task domain (maritime search and rescue) and a multiagent task domain (aerial survey). In our evaluations, we found that agents that use accumulated expectations significantly outperform agents that do not use them. More specifically, for the maritime search and rescue domain, using accumulated expectations reduces the negative impact of a dynamic element on performance, and for the aerial survey domain, it improves performance through positive interactions among the agents' behaviors.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.38067",
-    "pdfUrl": "https://arxiv.org/pdf/2612.38067.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.38067v1 Announce Type: new Abstract: Intelligent agents that adapt to dynamic environments need to (1) verify that the actual effects of their actions are consistent with their expected effects (generated during planning) and (2) change their execution schedules, actions, plans or goals if discrepancies arise among the expected and actual effects. In this paper we introduce accumulated expectations, which are a new type of expectations that maintain a history of the assumed effects of an agent's executed actions to enhance its adaptation abilities. We formally define accumulated expectations, contrast them with other forms of expectations that have previously been studied, and test them in dynamic simulation environments using both a single agent task domain (maritime search and rescue) and a multiagent task domain (aerial survey).",
-      "takeaways": [
-        "In our evaluations, we found that agents that use accumulated expectations significantly outperform agents that do not use them.",
-        "More specifically, for the maritime search and rescue domain, using accumulated expectations reduces the negative impact of a dynamic element on performance, and for the aerial survey domain, it improves performance through positive interactions among the agents' behaviors."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "11293d62af0856a6",
-    "canonicalUrl": "https://arxiv.org/abs/2612.37771",
-    "title": "Decision Assistants",
-    "publishedAt": "2026-12-24T05:00:00.000Z",
-    "fetchedAt": "2026-12-24T06:40:26.287Z",
-    "contentHash": "f33000fd76d920df",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Shashwat Goel, Shashwat Chandra, Advay Pal, Albert Catalan-Tatjer, Nikhil Chandak, Jonas Geiping",
-    "contentSnippet": "arXiv:2612.37771v1 Announce Type: new Abstract: As execution gets faster with AI agents, we are increasingly bottlenecked by our ability to decide what to do. Superintelligence should help us make better decisions. We take a step towards this vision by training language models to predict the consequences of any action in free-form natural language. Users can then decide which action to take based on their preferences. We curate personal, public, and scientific decision instances from the web, as for decisions taken in the real-world, we can eventually know their outcomes. We ask models open-ended questions about the consequences of actions, which makes the predictions long-form, and not formally verifiable. We solve this challenge by measuring reader outcomes: a reader model uses the long-form prediction to answer relevant verifiable forecasting questions. This grounds the evaluation in real-world outcomes, creating a scalable supervision signal. Using Reader Outcome Rewards (ROR), we post-train models up to 594B parameters, leading to large improvements in their ability to predict consequences, beating Claude Opus 5.5 and Gemini 4 Neon at $\\sim50\\times$ lower cost. The trained model's outputs better anticipate important consequences, and faithfully express verbalized uncertainty, becoming both, more informative for readers, and shorter. We hope our work helps build language models that improve human decision making.",
-    "category": "Open Source & Research",
-    "lab": "Anthropic",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.37771",
-    "pdfUrl": "https://arxiv.org/pdf/2612.37771.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.37771v1 Announce Type: new Abstract: As execution gets faster with AI agents, we are increasingly bottlenecked by our ability to decide what to do. Superintelligence should help us make better decisions. We take a step towards this vision by training language models to predict the consequences of any action in free-form natural language.\n\nUsers can then decide which action to take based on their preferences. We curate personal, public, and scientific decision instances from the web, as for decisions taken in the real-world, we can eventually know their outcomes. We ask models open-ended questions about the consequences of actions, which makes the predictions long-form, and not formally verifiable.",
-      "takeaways": [
-        "We solve this challenge by measuring reader outcomes: a reader model uses the long-form prediction to answer relevant verifiable forecasting questions.",
-        "This grounds the evaluation in real-world outcomes, creating a scalable supervision signal.",
-        "Using Reader Outcome Rewards (ROR), we post-train models up to 594B parameters, leading to large improvements in their ability to predict consequences, beating Claude Opus 5.5 and Gemini 4 Neon at $\\sim50\\times$ lower cost.",
-        "The trained model's outputs better anticipate important consequences, and faithfully express verbalized uncertainty, becoming both, more informative for readers, and shorter."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "863e5b2e17f4a2e7",
-    "canonicalUrl": "https://arxiv.org/abs/2612.37846",
-    "title": "Evaluating Language Instruction Adherence in Open-Weight LLMs for Indic Languages",
-    "publishedAt": "2026-12-24T05:00:00.000Z",
-    "fetchedAt": "2026-12-24T06:40:26.287Z",
-    "contentHash": "0f64bc6889702896",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Manasi Waghe, Mohammad Aamir Rayyan, Danish Chandargi, Raviraj Joshi",
-    "contentSnippet": "arXiv:2612.37846v1 Announce Type: new Abstract: Multilingual text generation requires both task fulfillment and compliance with the requested response language. We evaluate language instruction adherence and linguistic quality in five open-weight large language models across six Indic languages, four domains, and six prompting configurations. The configurations vary the language of the task prompt and the placement and language of the response-language instruction. The Language Instruction Adherence Score (LIAS) summarizes binary judgments that jointly require target-language consistency, appropriate script, grammatical validity, fluency, readability, and suitable vocabulary. Task accuracy is excluded from this evaluation. The evaluation reveals substantial variation across models and prompting conditions. Gemma models obtain higher language instruction adherence than the evaluated Llama models, while Llama shows a larger improvement between an English prompt with an inline language request and a fully target-language configuration. Across the evaluated model releases, larger parameter counts do not consistently correspond to higher LIAS. Code-mixing, script inconsistency, English-influenced grammar, and lexical instability persist across prompting configurations. These findings support evaluating language constraints explicitly and distinguish prompt-sensitive linguistic compliance from general multilingual task performance.",
-    "category": "Open Source & Research",
-    "lab": "Google DeepMind",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.37846",
-    "pdfUrl": "https://arxiv.org/pdf/2612.37846.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.37846v1 Announce Type: new Abstract: Multilingual text generation requires both task fulfillment and compliance with the requested response language. We evaluate language instruction adherence and linguistic quality in five open-weight large language models across six Indic languages, four domains, and six prompting configurations. The configurations vary the language of the task prompt and the placement and language of the response-language instruction.\n\nThe Language Instruction Adherence Score (LIAS) summarizes binary judgments that jointly require target-language consistency, appropriate script, grammatical validity, fluency, readability, and suitable vocabulary. Task accuracy is excluded from this evaluation. The evaluation reveals substantial variation across models and prompting conditions.",
-      "takeaways": [
-        "Gemma models obtain higher language instruction adherence than the evaluated Llama models, while Llama shows a larger improvement between an English prompt with an inline language request and a fully target-language configuration.",
-        "Across the evaluated model releases, larger parameter counts do not consistently correspond to higher LIAS.",
-        "Code-mixing, script inconsistency, English-influenced grammar, and lexical instability persist across prompting configurations.",
-        "These findings support evaluating language constraints explicitly and distinguish prompt-sensitive linguistic compliance from general multilingual task performance."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "cc39acfa630b24cb",
-    "canonicalUrl": "https://arxiv.org/abs/2612.37856",
-    "title": "Generating Data for Evidence-Grounded Scientific Question Answering",
-    "publishedAt": "2026-12-24T05:00:00.000Z",
-    "fetchedAt": "2026-12-24T06:40:26.287Z",
-    "contentHash": "a98ae23f9662334d",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Jos\\'e Matos, Catarina Silva, Hugo Gon\\c{c}alo Oliveira",
-    "contentSnippet": "arXiv:2612.37856v1 Announce Type: new Abstract: Large Language Models may generate plausible yet unsupported scientific answers when the available evidence is incomplete or insufficient. We introduce a data generation pipeline for evidence-grounded scientific QA. The pipeline generates scientific questions, retrieves supporting passages, assigns question-level groundability for questions, and samples structured reasoning traces and answers which are subsequently filtered through consistency-based selection. Applied to a European Portuguese (pt-PT) scientific corpus, the pipeline produced 17,921 instances spanning various scientific fields. We use the resulting dataset to fine-tune AMALIA, a 9B-parameter pt-PT language model, and evaluate it on a held-out set of 300 questions. Compared with the base model, the fine-tuned version substantially improves format correctness from 0.220 to 0.997, evidence support from 0.028 to 0.767, and limit recognition from 0.347 to 0.473. However, reasoning under partial evidence remains challenging, as the model produces the expected bounded answer for only 32.6% of partially groundable questions. These findings demonstrate that synthetic, document-grounded supervision can substantially improve structured and evidence-linked scientific QA in a relatively compact model, while also highlighting the need for better handling of incomplete evidence.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.37856",
-    "pdfUrl": "https://arxiv.org/pdf/2612.37856.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.37856v1 Announce Type: new Abstract: Large Language Models may generate plausible yet unsupported scientific answers when the available evidence is incomplete or insufficient. We introduce a data generation pipeline for evidence-grounded scientific QA. The pipeline generates scientific questions, retrieves supporting passages, assigns question-level groundability for questions, and samples structured reasoning traces and answers which are subsequently filtered through consistency-based selection.\n\nApplied to a European Portuguese (pt-PT) scientific corpus, the pipeline produced 17,921 instances spanning various scientific fields. We use the resulting dataset to fine-tune AMALIA, a 9B-parameter pt-PT language model, and evaluate it on a held-out set of 300 questions. Compared with the base model, the fine-tuned version substantially improves format correctness from 0.220 to 0.997, evidence support from 0.028 to 0.767, and limit recognition from 0.347 to 0.473.",
-      "takeaways": [
-        "However, reasoning under partial evidence remains challenging, as the model produces the expected bounded answer for only 32.6% of partially groundable questions.",
-        "These findings demonstrate that synthetic, document-grounded supervision can substantially improve structured and evidence-linked scientific QA in a relatively compact model, while also highlighting the need for better handling of incomplete evidence."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "4e1eeb5255a1732b",
-    "canonicalUrl": "https://arxiv.org/abs/2612.37883",
-    "title": "HausaPref: Toward LLM Alignment in Hausa with a Native-Speaker Preference Dataset",
-    "publishedAt": "2026-12-24T05:00:00.000Z",
-    "fetchedAt": "2026-12-24T06:40:26.287Z",
-    "contentHash": "83024dd96bf8b757",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Amina Imam Abubakar, Falalu Ibrahim Lawan",
-    "contentSnippet": "arXiv:2612.37883v1 Announce Type: new Abstract: Alignment of large language models (LLMs) depends on human preference data, yet almost none exists for African languages. We present HausaPref, a pilot preference dataset for Hausa: 400 everyday prompts in eight categories, each with two responses generated by a Hausa-adapted open model (N-ATLaS) at temperatures 0.5 and 0.8. Six native Hausa speakers judged every pair in randomised order. Agreement was low in round 1 (Fleiss' $\\kappa=0.055$). After a calibration session with an explicit tie rule, the 192 items without a majority were re-rated ($\\kappa=0.121$ for the five raters we counted; an independence check showed one pair of annotators gave near-identical answers, so only one was counted), and a senior speaker rated the 43 items that still lacked a majority. Every item has a label with its source recorded: 255 prefer the lower-temperature response, 133 the higher-temperature response, and 12 are ties. Annotators preferred the lower-temperature response in 65.7\\% of decided pairs and slightly favoured longer responses. HausaPref complements existing safety-focused Hausa resources with native judgments of general helpfulness and a transparent record of how difficult such judgments are. We also document quality problems met when generating Hausa text with open models (topic drift, truncation, language mixing, hallucination) and the controls we adopted.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.37883",
-    "pdfUrl": "https://arxiv.org/pdf/2612.37883.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.37883v1 Announce Type: new Abstract: Alignment of large language models (LLMs) depends on human preference data, yet almost none exists for African languages. We present HausaPref, a pilot preference dataset for Hausa: 400 everyday prompts in eight categories, each with two responses generated by a Hausa-adapted open model (N-ATLaS) at temperatures 0.5 and 0.8. Six native Hausa speakers judged every pair in randomised order.\n\nAgreement was low in round 1 (Fleiss' $\\kappa=0.055$). After a calibration session with an explicit tie rule, the 192 items without a majority were re-rated ($\\kappa=0.121$ for the five raters we counted; an independence check showed one pair of annotators gave near-identical answers, so only one was counted), and a senior speaker rated the 43 items that still lacked a majority. Every item has a label with its source recorded: 255 prefer the lower-temperature response, 133 the higher-temperature response, and 12 are ties.",
-      "takeaways": [
-        "Annotators preferred the lower-temperature response in 65.7\\% of decided pairs and slightly favoured longer responses.",
-        "HausaPref complements existing safety-focused Hausa resources with native judgments of general helpfulness and a transparent record of how difficult such judgments are.",
-        "We also document quality problems met when generating Hausa text with open models (topic drift, truncation, language mixing, hallucination) and the controls we adopted."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "33feba626016353e",
-    "canonicalUrl": "https://arxiv.org/abs/2612.37895",
-    "title": "Efficient Assertion Judgment Needs More than a Good Detector: A Measurement Audit of Budget-Constrained Agentic Verification",
-    "publishedAt": "2026-12-24T05:00:00.000Z",
-    "fetchedAt": "2026-12-24T06:40:26.287Z",
-    "contentHash": "9277a6899b6ac821",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Mujing Li",
-    "contentSnippet": "arXiv:2612.37895v1 Announce Type: new Abstract: Verifying LLM-agent claims against fixed evidence typically pairs a sentence selector with a stronger verifier. We ask when a higher selection score actually lowers total verification loss. Across four complementary audits, we show that the answer depends on target labels, selection budgets, execution interface, and prefix caching. Switching the target label reverses selector rankings on identical scores. On the 4,745-sentence prose subset of 426 coding-agent reports, global selection favors mmBERT by 16 known errors; our allocation, ranking, and coverage (ARC) decomposition attributes 32.72 true positives to annotation coverage, offset by 16.72 from lower conditional precision. Under per-report budgets ($k=3$), none of 15 evidence-free selectors beats a length baseline, while only evidence-aware MiniCheck consistently does so on 343 fully annotated sources. On 343 sources, MiniCheck selected 19 more errors than length under the same top-three budget, but the verifier detected only eight more; at the default penalties, verifying all sentences in a batch yielded lower loss than either shortlist. Uncached single-sentence verification catches more errors than batching at 5.2 times the compute, while cached routing depends on realized prefix reuse. Local probes show strong reuse for pure-attention models, but hybrid Qwen3.5-4B recomputes 516--517 tokens on 71/72 follow-up calls on llama.cpp. We provide a cache-aware cost model and a five-item audit checklist.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.37895",
-    "pdfUrl": "https://arxiv.org/pdf/2612.37895.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.37895v1 Announce Type: new Abstract: Verifying LLM-agent claims against fixed evidence typically pairs a sentence selector with a stronger verifier. We ask when a higher selection score actually lowers total verification loss. Across four complementary audits, we show that the answer depends on target labels, selection budgets, execution interface, and prefix caching.\n\nSwitching the target label reverses selector rankings on identical scores. On the 4,745-sentence prose subset of 426 coding-agent reports, global selection favors mmBERT by 16 known errors; our allocation, ranking, and coverage (ARC) decomposition attributes 32.72 true positives to annotation coverage, offset by 16.72 from lower conditional precision. Under per-report budgets ($k=3$), none of 15 evidence-free selectors beats a length baseline, while only evidence-aware MiniCheck consistently does so on 343 fully annotated sources.",
-      "takeaways": [
-        "On 343 sources, MiniCheck selected 19 more errors than length under the same top-three budget, but the verifier detected only eight more; at the default penalties, verifying all sentences in a batch yielded lower loss than either shortlist.",
-        "Uncached single-sentence verification catches more errors than batching at 5.2 times the compute, while cached routing depends on realized prefix reuse.",
-        "Local probes show strong reuse for pure-attention models, but hybrid Qwen3.5-4B recomputes 516--517 tokens on 71/72 follow-up calls on llama.cpp.",
-        "We provide a cache-aware cost model and a five-item audit checklist."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "6ce7beb311a97c7a",
-    "canonicalUrl": "https://arxiv.org/abs/2612.37972",
-    "title": "Context-Demand-Aware Control for N-gram Transformers",
-    "publishedAt": "2026-12-24T05:00:00.000Z",
-    "fetchedAt": "2026-12-24T06:40:26.287Z",
-    "contentHash": "034087a7777dd68e",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Wuyang Zhang, Que Anh Pham, Sonal Dattraj Doiphode, Shichao Pei",
-    "contentSnippet": "arXiv:2612.37972v1 Announce Type: new Abstract: N-gram embeddings encode local context before attention, but using them only as input features leaves their potential to guide later computation unexplored. We introduce context-demand-aware control for N-gram Transformers, repurposing the N-gram branch as a token-level runtime control signal. A learned certainty score coordinates attention-output gating and embedding recall along depth with attention span and locality bias along the sequence. A shared predictive-reactive controller updates this score using layerwise attention statistics. At 1.3B parameters, the full model reduces held-out perplexity from 13.79 to 12.75 across three seeds, a 7.5% improvement at 3.1% training-time overhead, and it also lowers bits per byte on public WikiText-103. At 350M, the four actuators driven by learned constants keep 68% of the gain, reading per-token certainty adds 24%, and its refinement the remaining 8%. A context-removal probe links low certainty to greater dependence on distant context, also under joint controls for frequency, local surprisal, difficulty, position, and document, and in a backbone trained without the controller. Matched-data comparisons and signal-replacement ablations further separate the control signal's contribution from the enriched input representation. Single-seed results at 2.8B and 3.93B support the observed ordering. At 1.3B, optional certainty-driven skipping yields a measured 10.7% speedup for a 0.16 PPL increase and keeps 90% of the downstream accuracy gain on five tasks. These results support using an existing N-gram branch to coordinate computation, within the evaluated N-gram architectures and language-modeling setting.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.37972",
-    "pdfUrl": "https://arxiv.org/pdf/2612.37972.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.37972v1 Announce Type: new Abstract: N-gram embeddings encode local context before attention, but using them only as input features leaves their potential to guide later computation unexplored. We introduce context-demand-aware control for N-gram Transformers, repurposing the N-gram branch as a token-level runtime control signal. A learned certainty score coordinates attention-output gating and embedding recall along depth with attention span and locality bias along the sequence.\n\nA shared predictive-reactive controller updates this score using layerwise attention statistics. At 1.3B parameters, the full model reduces held-out perplexity from 13.79 to 12.75 across three seeds, a 7.5% improvement at 3.1% training-time overhead, and it also lowers bits per byte on public WikiText-103. At 350M, the four actuators driven by learned constants keep 68% of the gain, reading per-token certainty adds 24%, and its refinement the remaining 8%.",
-      "takeaways": [
-        "A context-removal probe links low certainty to greater dependence on distant context, also under joint controls for frequency, local surprisal, difficulty, position, and document, and in a backbone trained without the controller.",
-        "Matched-data comparisons and signal-replacement ablations further separate the control signal's contribution from the enriched input representation.",
-        "Single-seed results at 2.8B and 3.93B support the observed ordering.",
-        "At 1.3B, optional certainty-driven skipping yields a measured 10.7% speedup for a 0.16 PPL increase and keeps 90% of the downstream accuracy gain on five tasks."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
     }
   }
 ]
