@@ -1,11 +1,242 @@
 [
   {
+    "id": "2db4cf3b9fa8c837",
+    "canonicalUrl": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+    "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+    "publishedAt": "2026-12-29T23:23:56.000Z",
+    "fetchedAt": "2026-12-30T00:02:27.636Z",
+    "contentHash": "9f29d2f070783d54",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Kirsten Korosec",
+    "contentSnippet": "Here at TechCrunch, we’re obsessed with the business of tech and with finding the original and interesting stories that give readers insight into this world. That means writing about founders and startups, as well as former upstarts that have turned into giants (ahem, Meta). Original reporting takes all kinds of forms —narrative features, stories that reveal an emerging trend, or articles that introduce readers to unknown or even secretive business leaders.\n\nAnd then there are scoops and investigations, the kind of reporting that involves a bit more digging into documents, filing public records requests, and verifying information from sources who are fearful of sharing their names publicly.\n\nBelow is a list of some of our favorites, spanning cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech. Yes, we’re good at sniffing out venture deals, but that’s hardly all we do. Consider this an amuse-bouche.\n\nOur reporters and editors broke plenty of other scoops this year, big and small, and we can’t wait to do it again in 2027. See you next year!\n\nInside the story of the U.S. defense contractor who leaked hacking tools to Russia\n\nIncredible reporting from security reporter Lorenzo Franceschi-Bicchierai about how the boss of a U.S. maker of phone and computer hacking tools called Trenchant was caught selling the company’s prized exploits to a Russian broker in exchange for crypto and luxury goods.\n\nFranceschi-Bicchierai followed the story from the beginning and broke much of it through sourcing within the secretive world of exploit development — including how the boss, Peter Williams, allegedly tried to pin the blame on a colleague, who later got an alert from Apple saying his phone had been hacked. Williams was sentenced to more than seven years in prison for the theft of the company’s trade secrets.\n\nPositron raises $230M to take on Nvidia’s AI chips\n\nTechCrunch reporter Rebecca Bellan spoke to numerous sources for this deal scoop about semiconductor startup Positron. After verifying information from sources, TechCrunch reported that the startup had secured $230 million in a Series B funding round that pushed its valuation to $1 billion. The round was co-led by Arena Private Wealth, Jump Trading, and Unless, with strategic investment from Qatar Investment Authority (QIA), Qatar’s sovereign wealth fund, which has been increa",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "This retrospective from TechCrunch highlights key investigative scoops from 2026, covering corporate malfeasance, venture capital trends, and the intersection of AI and public policy. Notable reports include the conviction of Peter Williams, CEO of Trenchant, for selling proprietary hacking exploits to Russian brokers, and the internal turmoil at Automattic, where CEO Matt Mullenweg utilized his controlling vote to dissolve the board following an attempted ouster. The reporting also exposes systemic issues in the startup ecosystem, specifically the pervasive inflation of Annual Recurring Revenue (ARR) metrics by AI companies to secure favorable PR and funding.\n\nFinancial disclosures and deal scoops featured prominently, including Positron’s rapid valuation growth—securing $230 million at a $1 billion valuation, followed by an $875 million raise at a $5 billion valuation six months later. Additionally, Nous Research, the developer of the Hermes agent, finalized a $90 million funding round at a $1.5 billion valuation led by Robot Ventures. The coverage also documents significant legal and regulatory friction, such as a lawsuit against OpenAI alleging the company ignored warnings regarding a user’s violent threats, and Uber’s aggressive lobbying efforts to restrict robotaxi operations to networks that include human drivers, placing it in direct competition with Waymo.",
+      "takeaways": [
+        "**Trenchant Exploits:** CEO Peter Williams was sentenced to over seven years in prison for selling company trade secrets to a Russian broker in exchange for cryptocurrency and luxury goods.",
+        "**Positron Funding:** The AI semiconductor startup achieved a $5 billion post-money valuation after raising $875 million in a follow-on round, six months after an initial $230 million Series B.",
+        "**Nous Research Valuation:** The open-source Hermes agent developer secured $90 million in funding at a $1.5 billion valuation, with participation from Robot Ventures and USV.",
+        "**AI ARR Inflation:** Industry sources confirmed that AI startups frequently inflate ARR figures in public declarations, a practice often known and accepted by investors to facilitate PR coverage.",
+        "**Automattic Governance:** CEO Matt Mullenweg successfully ousted the company's board of directors using his controlling vote after the board attempted to place him on a leave of absence."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "eebaa13ed296490b",
+    "canonicalUrl": "https://siliconangle.com/2026/12/29/ai-assisted-proof-claims-to-settle-part-of-maths-grand-unified-theory-the-langlands-program/",
+    "title": "AI-assisted proof claims to settle part of math’s grand unified theory, the Langlands program",
+    "publishedAt": "2026-12-29T23:10:52.000Z",
+    "fetchedAt": "2026-12-30T00:02:28.581Z",
+    "contentHash": "aedf98f2d0c7b7c9",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Duncan Riley",
+    "contentSnippet": "UPDATED 18:10 EST / DECEMBER 29 2026\n\nAn anonymous author who reportedly used artificial intelligence today posted to GitHub what is claimed to be a proof of a major part of the Langlands program, a set of conjectures dating back to the 1960s that is often referred to as the grand unified theory of mathematics.\n\nThe repository, published under the account name constantterm, contains more than 18 million lines of code written in Lean , a programming language used by mathematicians to have a computer check every step of a proof. The main claim in the library is a proof of Langlands reciprocity for general linear groups over number fields, with the grand Riemann hypothesis and the Ramanujan and Selberg conjectures for the same groups also listed among its results.\n\nThe Langlands program was first set out by Canadian mathematician Robert Langlands in a 1967 letter to French mathematician André Weil, proposing that two seemingly unrelated areas of mathematics are describing the same underlying objects. On one side is number theory, which deals with whole numbers and the solutions to polynomial equations, whose symmetries are captured in what are known as Galois representations. On the other side are automorphic forms, highly symmetric functions that come from the field of harmonic analysis.\n\nReciprocity is the conjecture that links those two sides. The best-known case of it is the one Andrew Wiles relied on in his 1995 proof of Fermat’s Last Theorem, which showed that a large class of the equations known as elliptic curves have automorphic partners. Count how many solutions such an equation has when the arithmetic wraps around at each prime number, like the hours on a clock, and the resulting list of figures can be read straight off its partner.\n\nIn the claim, GL(n) refers to the general linear groups, with the n standing for a size that starts at one. The higher the number, the more complicated the equations involved, giving mathematicians something like a ladder in which each rung is harder than the last. A proof covering every value of n would take in the entire ladder. The “number fields” part of the claim extends it past ordinary fractions to number systems that also include figures such as the square root of 2.\n\nBefore this claim, only the bottom rung, GL(1), had been fully proved over number fields, through a body of work known as class field theory that w",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "An anonymous author using the GitHub handle 'constantterm' has published a repository containing over 18 million lines of Lean code, claiming to provide a formal proof for a major component of the Langlands program. The proof asserts Langlands reciprocity for general linear groups (GL(n)) over number fields, while also claiming to resolve the grand Riemann hypothesis and the Ramanujan and Selberg conjectures for these groups. The Langlands program, initiated by Robert Langlands in 1967, seeks to bridge number theory and harmonic analysis; while GL(1) was previously proven via class field theory and GL(2) partially addressed by Andrew Wiles, this claim purports to cover the entire ladder of GL(n) complexity.\n\nVerification is currently being conducted by MIT mathematician Andrew Sutherland, who is utilizing Anthropic’s Claude Code to audit the 99.7-gigabyte repository. As of December 29, 2026, five of eight initial checks have passed, with others pending due to computational size constraints. The repository includes a 37,779-line challenge file built upon the Mathlib library. While the Lean code is being verified for logical consistency, Sutherland noted that the semantic accuracy—whether the mathematical statements correspond to the intended conjectures—remains a separate, unverified question.\n\nSpeculation regarding the author's identity has centered on Anthropic mathematician Levent Alpöge, following reports of code similarities to his previous AI-generated proofs and a comment in the repository referencing 'Alpöge-Anonymous-Claude.' Alpöge has not claimed the work, and his previous releases have faced criticism from the mathematical community for alleged code obfuscation. The repository README is dated 12/25/66 to 12/25/26, marking the 60th anniversary of Langlands' original correspondence.",
+      "takeaways": [
+        "**Repository Scale:** The proof consists of over 18 million lines of code written in the Lean programming language.",
+        "**Verification Status:** MIT mathematician Andrew Sutherland is auditing the 99.7 GB export using Anthropic's Claude Code; 5 of 8 initial checks have passed.",
+        "**Mathematical Scope:** The claim covers Langlands reciprocity for general linear groups (GL(n)) over number fields, including the grand Riemann hypothesis and the Ramanujan and Selberg conjectures.",
+        "**Authorship Speculation:** Analysis by Jack McCarthy indicates 4,400 files in the repository match code previously released by Levent Alpöge, though no formal attribution has been made.",
+        "**Technical Foundation:** The proof is built upon Mathlib, the community-maintained library for the Lean theorem prover."
+      ],
+      "impact": "Breakthrough",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "640ce6d647bc0db8",
+    "canonicalUrl": "https://spectrum.ieee.org/spotlight-ai-semiconductor-fab-investigations",
+    "title": "AI Speeds Up Fab Investigations, but Engineers Still Determine the Root Cause",
+    "publishedAt": "2026-12-29T23:09:36.000Z",
+    "fetchedAt": "2026-12-30T00:02:26.723Z",
+    "contentHash": "c75ade62600bbd1e",
+    "sourceId": "ieee-spectrum-ai",
+    "sourceName": "IEEE Spectrum AI",
+    "author": "Spotfire",
+    "contentSnippet": "This article is brought to you by Spotfire . Root-cause analysis (RCA) of a yield excursion costs more the longer the investigation runs. Fabs usually detect an excursion quickly and contain the suspect lots or tools, but containment is not diagnosis. While the cause remains unconfirmed, containment stays broad, more wafers are at risk, suspect equipment stays idle, and recovery is delayed. A typical case, followed throughout this article, is an edge-related failure pattern that appears across several wafers. The engineer must establish whether a process step, a tool, a recipe, or something else is responsible. Two factors govern RCA efficiency: the data and the people involved. Fab data have grown in volume, velocity, and variety to the point where the industry now plans its analytics roadmap in big-data terms [1]. RCA has long been bounded by the availability of experienced engineers who can interpret cross-domain data, and that base is thinning even as the analytical workload grows. In the United States, roughly 67,000 of the nearly 115,000 semiconductor jobs projected for 2030 risk going unfilled, the single largest share of them in engineering roles [2]. The deeper problem is knowledge rather than headcount. Retiring engineers hold knowledge of process behavior, failure signatures, and investigation methods that are difficult to document and transfer, and inconsistent knowledge management leaves new engineers without it [3]. Making that expertise accessible and repeatable is the real opportunity for AI. Retiring engineers hold knowledge of process behavior, failure signatures, and investigation methods that are difficult to document and transfer. Making that expertise accessible and repeatable is the real opportunity for AI. Together, these trends strain diagnosis. Fast RCA has long depended on a small share of highly experienced professionals who know which system to query and which pattern matters. Modeling and statistical interpretation remain difficult, especially with high-dimensional data and sparse failures, but modeling alone is not enough. Engineers also need connected evidence, appropriate analytical methods, and results they can interpret in their manufacturing context. Meeting those needs depends on analytical capability rather than on any single data architecture. Connected evidence requires investigating data across systems without unneces",
+    "category": "Robotics & Hardware",
+    "lab": "Google DeepMind",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Semiconductor fabrication facilities are facing a critical bottleneck in root-cause analysis (RCA) for yield excursions, where the time required to diagnose failures directly impacts operational costs, equipment idle time, and wafer loss. While fabs can quickly contain suspect lots, the transition from containment to diagnosis remains slow due to the increasing volume, velocity, and variety of manufacturing data. The industry is currently struggling with a widening talent gap, with projections indicating that approximately 67,000 of the 115,000 semiconductor jobs expected by 2030 in the United States may remain unfilled, primarily in engineering roles.\n\nThe core challenge in modern fab diagnostics is the loss of institutional knowledge as experienced engineers retire, taking with them undocumented expertise regarding process behaviors and failure signatures. AI is being positioned as a tool to bridge this gap by making expert knowledge repeatable and accessible, rather than relying on manual, cross-domain data interpretation. Effective RCA requires more than just modeling; it necessitates connected evidence across disparate systems and analytical methods that provide results interpretable within the specific manufacturing context of the fab.",
+      "takeaways": [
+        "**Labor Shortage:** Projections indicate 67,000 of 115,000 semiconductor jobs in the U.S. may go unfilled by 2030, with engineering roles representing the largest share.",
+        "**Diagnostic Bottleneck:** Root-cause analysis efficiency is currently constrained by a thinning base of experienced engineers capable of interpreting high-dimensional, cross-domain manufacturing data.",
+        "**Knowledge Management:** The industry faces a critical loss of undocumented expertise regarding failure signatures and investigation methods as senior engineers retire.",
+        "**Analytical Requirements:** Effective fab diagnostics require connected evidence across multiple systems rather than reliance on a single data architecture or isolated statistical modeling."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "1e753c59111cefed",
+    "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+    "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+    "publishedAt": "2026-12-29T22:44:41.000Z",
+    "fetchedAt": "2026-12-30T00:02:27.637Z",
+    "contentHash": "4b7c36b1f52021e2",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Richard Lawler",
+    "contentSnippet": "Alexandr Wang, Meta’s 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would “obviously” outrun their capabilities at some point, reports The New York Times. In a recording obtained by the paper, he said, “We’re such retards. Humans are so stupid. AI is definitely going to be better at building businesses than humans.” The quotes have a different tone from the way Meta and Mark Zuckerberg have preferred to portray its AI goals in public. Recently, Zuckerberg wrote about entrepreneurship, for example, saying in his manifesto that “everyone will have powerful tools to create new businesses and the economy will become more entrepreneurial… Many ideas that would have been too hard or expensive to try before will now be possible.” In a statement (included in full below), Wang said excerpts of his comments made in the spirit of debate intended to explore provocative scenarios were “clearly taken out of context,” and that “I take seriously the risks associated with AI and believe it is important to discuss and debate them, but I firmly believe those risks can be mitigated, which is the work we’re doing every day in our lab.” He later tweeted the statement, adding that “I apologize for language I used at a private event last summer. It was totally dumb and wrong and that’s on me. I also understand people might see these statements as confirming all of their worst opinions of me and AI.” Venture capitalist Neil Mehta said the recording came from an off-the-record event put on by his firm, Greenoaks, where he challenged Wang to “explore uncomfortable scenarios about the future of AI,” and that the comments “were part of a deliberate exercise in exploring intentionally provocative and hypothetical outcomes.” Wang, who joined Meta when it bought into his startup Scale AI last year for $14 billion, reportedly said that he joined Meta because his choice was either to join the most important event in humanity’s history, or be “left as a skeleton, as a dry bone” after a few giant AI labs “slowly hollowed out the entirety of human society and economy.” Other quotes from his 45-minute talk targeted the “shit show” of Meta’s previous work on AI, overseen by people he preferred to researchers hired away from competitors, and called last year’s Llama 4 a “bad model.” In responses to questions fro",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Open Source & Research",
+    "lab": "Meta AI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Alexandr Wang, currently serving as Meta’s Chief AI Officer following the company's acquisition of his startup Scale AI for $14 billion, made controversial remarks during a private event hosted by venture capital firm Greenoaks. In a recording obtained by The New York Times, Wang characterized human intelligence as inferior to future AI, stating that AI will eventually surpass human capabilities in business operations. He further predicted a post-AI society where human labor is largely replaced, suggesting that governments would need to manage wealth redistribution to handle the resulting economic shift. Wang also expressed concerns regarding existential risks, including bio-risk, societal collapse, and geopolitical conflict with China.\n\nBeyond his predictions on labor and existential risk, Wang criticized Meta’s internal AI development history, labeling previous efforts a \"shit show\" and describing the Llama 4 model as \"bad.\" He expressed support for effective altruism, noting that the movement is \"generally right about almost everything.\" Following the report, Wang issued an apology for his language, clarifying that his comments were part of a \"deliberate exercise\" to explore provocative, hypothetical scenarios at the request of the event organizers. He emphasized that his remarks were taken out of context and reaffirmed his commitment to mitigating AI risks through his ongoing work at Meta.",
+      "takeaways": [
+        "**Acquisition Context:** Meta acquired Alexandr Wang's startup, Scale AI, for $14 billion, leading to his current role as Chief AI Officer.",
+        "**Internal Criticism:** Wang reportedly described Meta's prior AI work as a \"shit show\" and characterized the Llama 4 model as a \"bad model.\"",
+        "**Existential Outlook:** Wang identified specific risks to human progress, including bio-risk, societal collapse, and potential macro-level war with China.",
+        "**Event Origin:** The comments were made during a private, off-the-record event hosted by Greenoaks venture capitalist Neil Mehta, intended to explore \"uncomfortable scenarios.\""
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "06add70323bacb22",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/",
+    "title": "Telegram Releases TinyASR, a 34 MB Speech Recognition Model",
+    "publishedAt": "2026-12-29T22:26:25.000Z",
+    "fetchedAt": "2026-12-30T00:02:28.582Z",
+    "contentHash": "ac6a307c2d788578",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Telegram has moved TinyASR to Apache 2.0 . TinyASR is an on-device speech recognition library and model collection from Telegram covering 75 languages and script variants. Each language pack is a 30 to 38 MiB download that runs offline on phones, laptops and browsers. TL;DR Size: 30 to 38 MiB per language pack, about 60M parameters . Context length does not apply; long files stream through a sliding window. Runs on: Phone, laptop or server CPU, and browsers through WebAssembly. INT4 weights, no GPU needed. Performance: Beats Whisper Small on 193 of 197 shared tests. Splits 35 to 35 with Apple Speech (self-reported). Best score: 5.0% WER on FLEURS Arabic, against 19.1% for Apple Dictation. Worst score: 34.8% WER on FLEURS Kurmanji Kurdish. What is TinyASR and how does it work? TinyASR pairs a Rust runtime with 38 language packs , quantized to INT4 with about 60M parameters . Earlier packs use the Zipformer encoder. Newer ones use a variant called Zapformer . Audio is processed in 2 passes. Live text comes from fast greedy decoding. A full-context pass with a beam width of 4 then produces the final transcript. Output includes punctuation, capitalization, word timestamps and paragraph breaks. Language choice is a separate step. A 4 MiB model named tinylid identifies 78 spoken languages. Each recognition session then accepts exactly 1 language . Switching languages means starting a new session. <iframe id=\"mtp-tinyasr-frame\" title=\"Interactive explainer: Inside Telegram's TinyASR\" sandbox=\"allow-scripts\" style=\"width:100%;max-width:900px;height:600px;border:0;display:block;margin:24px auto;\" srcdoc=\"<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Inside Telegram's TinyASR</title><style>body{margin:0;padding:8px;background:transparent}</style></head><body><div id=\"mtp-tinyasr-x\">\n<style>\n#mtp-tinyasr-x{--b:#2AABEE;--bg:#17212B;--c:#202B36;--l:#33424F;--t:#F2F7FA;--m:#A3B7C5;box-sizing:border-box;max-width:880px;margin:0 auto;background:var(--bg)!important;color:var(--t)!important;border:1px solid var(--l)!important;border-radius:16px;padding:22px;font-family:Inter,system-ui,-apple-system,\"Segoe UI\",sans-serif;font-size:15px;line-height:1.5}\n#mtp-tinyasr-x *{box-sizing:border-box}\n#mtp-tinyasr-x hr,#mtp-tinyasr-x p:empty,#mtp-tinyasr-x del,#mtp-tinyasr-x s{display:none!important}\n",
+    "category": "Robotics & Hardware",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Telegram has released TinyASR, an on-device speech recognition library now available under the Apache 2.0 license. The collection supports 75 languages and script variants, with each language pack weighing between 30 and 38 MiB. The models utilize approximately 60 million parameters quantized to INT4, allowing them to run efficiently on CPUs—including phones, laptops, and browsers via WebAssembly—without requiring a GPU. Long-form audio is handled through a sliding window mechanism, bypassing traditional context length limitations.\n\nTechnically, TinyASR employs a Rust-based runtime and a two-pass processing architecture. The initial pass uses fast greedy decoding for live text, followed by a full-context pass with a beam width of 4 to generate final transcripts, including punctuation, capitalization, word timestamps, and paragraph breaks. The system relies on Zipformer or Zapformer encoders, depending on the specific language pack. Language identification is performed by a separate 4 MiB model, 'tinylid,' which detects 78 languages before initiating a single-language recognition session.\n\nPerformance benchmarks provided by Telegram indicate that TinyASR outperforms Whisper Small on 193 out of 197 shared tests. In comparative testing against Apple Dictation, the model achieved a 5.0% Word Error Rate (WER) on FLEURS Arabic compared to Apple's 19.1%, though it recorded a 34.8% WER on FLEURS Kurmanji Kurdish. The system is designed for single-language sessions, requiring a new session to be initialized if the user switches languages.",
+      "takeaways": [
+        "**Architecture:** Uses a Rust runtime with Zipformer or Zapformer encoders and INT4 quantization for ~60M parameter models.",
+        "**Performance:** Outperforms Whisper Small on 193 of 197 tests and matches Apple Speech in 35 of 70 comparative tests.",
+        "**Deployment:** Runs on CPU or WebAssembly; requires no GPU; supports streaming via a sliding window for long audio files.",
+        "**Language Identification:** Uses a dedicated 4 MiB 'tinylid' model to identify 78 languages before processing.",
+        "**Output Features:** Generates transcripts with punctuation, capitalization, word-level timestamps, and paragraph breaks."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "70961d99ec51cab7",
+    "canonicalUrl": "https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+    "title": "2026 Interconnects year in review",
+    "publishedAt": "2026-12-29T21:40:05.000Z",
+    "fetchedAt": "2026-12-30T00:02:26.724Z",
+    "contentHash": "125e31f200c1b885",
+    "sourceId": "interconnects-ai",
+    "sourceName": "Interconnects AI",
+    "author": "Nathan Lambert",
+    "contentSnippet": "This was an unexpected transition year for me. I left Ai2 , where I felt we were going from strength to strength in building great Olmo models, to my new path at Trillium Labs . This took much longer than I expected. I’ve learned many lessons on how long it takes, and how much hard work it takes, to get momentum on new impactful things. In this time, from when I knew I was bound to leave Ai2 and start something new (around March of this year), until when we launched Trillium in October was almost 7 months! In many ways, it could be told as a story of stagnation, taking a while to find a new path to impact. For example, on Interconnects, I wrote 73 posts this year (down from 80 last year) and earned 3.8 million page views (only up 300K from last year, despite a lot of growth in followers both here and on various social medias!). The views metric is deflated due to a tooling change on Substack’s side that deflated email open measurements a bit, so I’ll actually take the more accurate measurement. In this time, the statistics of Interconnects were often passable, unglamorous, or totally un-noteworthy and flat, but the impact has continued to increase. Not all readers are equally important, if your goal is to meaningfully shift the trajectory of AI. Yes, there are a lot of casual readers who come because it’s timely information, but I aspire to present information and stories in a way that bends the arc of the world. This year, more than any in the past, my public work here and on other platforms was my leading contribution to the AI world. My audience is growing at a trickle numerically, but growing very rapidly in terms of getting read by the right people. I’m very happy to continue it. It feels like the number of independent voices in AI continues to go down with each passing year. A reflection I had in writing this is how I feel responsible for holding a very specific position in open models, as the trusted, less biased, technical voice. This is a role I’m happy to play, but I find that repetition in the same circles makes changing your mind harder. Most of the ways I’ve changed my mind this year have been in directions where I expect more progress in AI, but in areas that may not be obvious. Two examples include me doubting the Chinese labs less (putting more weight in the value of top talent), and explaining why RSI is going to be so impactful on reducing ",
+    "imageUrl": "https://substackcdn.com/image/fetch/$s_!DWEd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F43917ec8-bed5-4c69-9e1c-d2c9f80963fc_1024x768.jpeg",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Nathan Lambert, formerly of the Allen Institute for AI (Ai2) where he contributed to the Olmo model series, transitioned to founding Trillium Labs in 2026. The transition process spanned approximately seven months, beginning in March 2026 and culminating in the official launch of Trillium Labs in October 2026. Lambert characterizes this period as a challenging phase of building momentum for new initiatives.\n\nRegarding his publication, Interconnects, Lambert reported publishing 73 posts in 2026, a slight decrease from the 80 posts published in 2025. The newsletter generated 3.8 million page views, an increase of 300,000 over the previous year, though he notes that Substack’s internal tooling changes regarding email open measurements likely deflated these figures. Despite flat numerical growth, Lambert emphasizes a shift in audience composition toward industry-influential readers.\n\nLambert identifies his role as a technical, independent voice in the open-source AI model ecosystem. His outlook has evolved over the year, specifically noting increased confidence in the capabilities of Chinese AI laboratories due to their concentration of top-tier talent and a growing belief in the impact of Recursive Self-Improvement (RSI) as a mechanism for accelerating AI progress.",
+      "takeaways": [
+        "**Career Transition:** Nathan Lambert moved from Ai2 to launch Trillium Labs, a process that required seven months of development.",
+        "**Newsletter Metrics:** Interconnects recorded 73 posts and 3.8 million page views in 2026, up from 80 posts and 3.5 million views in 2025.",
+        "**Strategic Outlook:** Lambert has adjusted his perspective to place higher weight on the potential of Chinese AI labs and the efficacy of Recursive Self-Improvement (RSI).",
+        "**Editorial Positioning:** Lambert explicitly aims to maintain a position as a trusted, less-biased technical voice within the open-model research community."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "b52f3959d2476ee5",
+    "canonicalUrl": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+    "title": "Datasette video advent calendar retrospective",
+    "publishedAt": "2026-12-29T20:24:35.000Z",
+    "fetchedAt": "2026-12-30T00:02:28.583Z",
+    "contentHash": "3be48a4e1b79dc11",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Project goals Big feature launches Alex Garcia's video contributions Recording and editing the videos Using coding agents to edit video Building the annotated transcripts Recovering a crashed Descript session By the numbers Lessons for next year Project goals I had two goals in mind when I decided to take on this project. The first was to fill a sizable gap in Datasette's documentation: we shipped a lot of stuff this year, but most of it is documented just as README updates, release notes, and the occasional blog post. Part of building software is explaining what you've built and video demos are an excellent platform that we had mostly ignored. The second was more personal: I still drag my heels at the thought of releasing a video, and I'd like to be a lot more proactive in producing this kind of content. Forcing myself to make one per day felt like a great way to get some reps in, build up my skills, and reduce the overall friction for producing videos in the future. That's absolutely worked. I have a great flow now for putting together a usable edited video, taking as little as half an hour for five minutes of content. I expect to be producing a whole lot more screencast style video content as a result. Big feature launches In December 2024 OpenAI ran a promotion they called the 12 days of OpenAI . It was a mixed bag: they combined major launches (o1, Sora, o3 preview, ChatGPT Pro) with relatively minor updates (ChatGPT Search, Santa mode, ChatGPT in Apple Intelligence). As a result, those big feature launches got a little drowned out. I made the exact same mistake with my 2026 advent calendar! I launched ten major new features as advent calendar videos: datasette-llama-server (day 9) - a plugin to run the llama.cpp LLM server as a subprocess managed by Datasette, complete with a UI for searching for and installing models. sqlite-utils migrations --record (day 10) - new tools in sqlite-utils for building migration files by running and recording individual schema changes using the CLI. datasette-graphql integration with Datasette Agent (day 11) - the datasette-graphql",
+    "imageUrl": "https://static.simonwillison.net/static/2026/datasette-advent-grid.webp",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Datasette creator Simon Willison conducted a 25-day 'advent calendar' project in 2026, producing 25 short video demonstrations to showcase new features added to the Datasette ecosystem throughout the year. The project involved 22 videos by Willison and 3 by Alex Garcia, aimed at addressing documentation gaps and improving the creator's proficiency in video production. The initiative successfully reduced the production time for a five-minute screencast to approximately 30 minutes.\n\nKey feature launches highlighted during the series include 'datasette-llama-server' (Day 9), which integrates the llama.cpp LLM server as a managed subprocess within Datasette with a model installation UI; 'sqlite-utils migrations --record' (Day 10), a tool for generating migration files by recording CLI-based schema changes; and a 'datasette-graphql' integration with Datasette Agent (Day 11). The project utilized coding agents for video editing and included technical recovery efforts for crashed Descript sessions to maintain the daily release cadence.",
+      "takeaways": [
+        "**Production Efficiency:** The project reduced the author's video production workflow to approximately 30 minutes for five minutes of finished content.",
+        "**Datasette-Llama-Server:** A new plugin that runs the llama.cpp LLM server as a Datasette-managed subprocess, featuring a built-in UI for model discovery and installation.",
+        "**Sqlite-Utils Migrations:** Introduced a '--record' flag for the migrations command, allowing users to generate migration files by executing and recording individual schema changes via the CLI.",
+        "**Project Scope:** The initiative spanned 25 days in December 2026, resulting in 25 total videos, with 22 produced by Simon Willison and 3 by Alex Garcia."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "aedbdae572fdea41",
+    "canonicalUrl": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+    "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+    "publishedAt": "2026-12-29T20:15:00.000Z",
+    "fetchedAt": "2026-12-30T00:02:27.636Z",
+    "contentHash": "65cb5377d266d8a8",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Kate Park",
+    "contentSnippet": "Chinese electric vehicle maker XPeng is betting that humanoid robots will be bigger than its car business — and sooner than some might expect.\n\nXPeng founder and CEO He Xiaopeng told TechCrunch in an exclusive interview that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.\n\nIt’s an ambitious aim for the automaker as it enters the humanoid robotics market, a nascent industry that has become increasingly crowded with startups and larger companies, including Chinese rivals, that are already producing robots. XPeng plans to begin mass production of its IRON humanoid robot in January 2027.\n\nXPeng’s push into robotics isn’t a recent pivot. The company began investing in the field in 2018 and has developed several generations of robots, including quadruped and bipedal machines, He said. Over the past three to four years, XPeng has developed its autonomous driving technology alongside its physical AI architecture, which is shared by its vehicles and humanoid robots, the CEO told TechCrunch.\n\nWhile its experience in autonomous driving will give it an edge in humanoid robotics, the founder expects that relationship to reverse in the next few years as humanoid robotics advances. The two share underlying technologies, including vision-language-action (VLA) systems and computing infrastructure, although the data needed to train them differs, according to He.\n\n“Actually, 75% of the auto technologies can be used in humanoid robots,” including capabilities in navigation, obstacle avoidance, and AI computing, He told TechCrunch.\n\nHumanoid robots require a broader range of capabilities than cars, from walking and handling objects to interacting with people. Advances in robotics could eventually find their way back into XPeng’s vehicles, He added.\n\nWhen asked about XPeng’s in-house AI chips , He said the company develops chips tailored to the computing needs of vehicles and humanoid robots, an approach intended to speed up development and improve performance.\n\nFrom factory to customers\n\nXPeng aims to begin mass production of IRON in January. Nearly two years ago, the CEO identified 2027 as a realistic production target because he expected the motion control systems and software of the company’s humanoid robots to be sufficiently safe and reliable by then.\n\n“[Humanoid robots] will be our third g",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "XPeng founder and CEO He Xiaopeng has announced that the company expects its humanoid robotics division to surpass its automotive business in profitability within three to four years. The company, which has been investing in robotics since 2018, plans to initiate mass production of its 'IRON' humanoid robot in January 2027. This timeline was established two years ago to ensure motion control systems and software reach necessary safety and reliability thresholds.\n\nXPeng leverages a shared technology stack between its vehicles and robots, noting that approximately 75% of automotive technologies—including navigation, obstacle avoidance, and AI computing—are transferable to humanoid platforms. The company is developing in-house AI chips specifically tailored for both product lines to optimize performance. Unlike some competitors, XPeng emphasizes a vertically integrated approach, developing AI, data systems, hardware, and software concurrently. The IRON robot is designed for autonomous operation in commercial settings, such as retail stores and museums, without requiring remote control or pre-programming.\n\nInitial deployment will focus on business-to-business customers, with international expansion plans already underway. XPeng is currently engaging with overseas distributors and aims to support 30 to 40 languages for offline, local-model interaction by Q1 2027. While the company acknowledges the hardware complexity of robotics exceeds that of automotive manufacturing, it views the humanoid segment as its third major growth driver alongside its core car business and international market expansion.",
+      "takeaways": [
+        "**Mass Production Target:** XPeng plans to begin mass production of the IRON humanoid robot in January 2027.",
+        "**Technology Synergy:** Approximately 75% of XPeng's automotive technology, including VLA (vision-language-action) systems and AI computing, is shared with its robotics platform.",
+        "**Strategic Focus:** The company is developing proprietary AI chips specifically designed to meet the computing requirements of both its vehicles and humanoid robots.",
+        "**Market Strategy:** Initial rollout will target commercial environments like pharmacies, clothing stores, and museums, with plans to support 30 to 40 languages for offline interaction by Q1 2027.",
+        "**Competitive Differentiation:** XPeng claims its development model differs from rivals like Tesla, Unitree, and AgiBot by integrating AI, data, hardware, and software development in-house."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "d0c6cd90150cc155",
     "canonicalUrl": "https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/",
-    "title": "Robbyant raises $890M to build a general-purpose robot “brain”",
+    "title": "Robbyant raises $890M to build a general-purpose robot ‘brain’",
     "publishedAt": "2026-12-29T17:15:06.000Z",
-    "fetchedAt": "2026-12-29T18:54:26.378Z",
-    "contentHash": "559b63406a1c3a8c",
+    "fetchedAt": "2026-12-30T00:02:28.581Z",
+    "contentHash": "176665ec6748e2b7",
     "sourceId": "siliconangle-ai",
     "sourceName": "SiliconANGLE AI",
     "author": "Kyt Dotson",
@@ -14,13 +245,13 @@
     "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
-      "tldr": "Shanghai Ant Robby Technology Co. Ltd. (Robbyant), a 2024 spin-out from Ant Group, has raised $890 million in a Series A funding round backed by over 20 strategic and financial investors. The company focuses on developing general-purpose foundation AI models for embodied robotics, aiming to provide a unified \"brain\" for diverse hardware platforms. Its primary product line, the LingBot family, is largely open-sourced and distributed via GitHub, Hugging Face, and ModelScope, targeting applications in industrial loading and parcel handling through partnerships with manufacturers like Ti5 and Leju Robotics.\n\nThe company’s technical stack includes specialized models such as LingBot-Vision for spatial perception, LingBot-World for interactive physical simulation, and LingBot-Navi for navigation and 3D spatial memory. Its flagship LingBot-VA 2.0, launched in January, enables video-action planning by natively modeling physical interactions and real-time execution. Beyond software, Robbyant produces the R2, a semi-humanoid robot with a wheeled base capable of reaching two meters and lifting 6 kilograms per arm. Robbyant competes directly with Physical Intelligence’s π-series, Nvidia’s GR00T, and Google DeepMind’s Gemini Robotics, with plans to use the new capital to scale foundation model development and commercialize its software stack.",
+      "tldr": "Shanghai Ant Robby Technology Co. Ltd. (Robbyant), an embodied robotics AI firm spun out of Ant Group in 2024, has raised $890 million in a Series A funding round featuring over 20 strategic and financial investors. The company focuses on developing general-purpose foundation models for robotics, aiming to provide a unified 'brain' for diverse hardware platforms. Its primary product suite, the LingBot model family, is largely open-sourced and available via GitHub, Hugging Face, and ModelScope, targeting applications in industrial loading and parcel handling through partnerships with manufacturers like Ti5 and Leju Robotics.\n\nThe LingBot ecosystem includes specialized models such as LingBot-Vision for spatial perception, LingBot-World for interactive physical simulation, and LingBot-Navi for navigation and 3D spatial memory. In January, the company launched LingBot-VA 2.0, which enables video-action planning by natively modeling physical interactions and real-time execution. Beyond software, Robbyant produces the R2, a semi-humanoid robot with a wheeled base capable of reaching two meters and lifting 6 kilograms per arm. The company positions itself against major competitors including Physical Intelligence (π-series), Nvidia (GR00T), and Google DeepMind (Gemini Robotics), with plans to use the new capital to scale foundation model development and accelerate commercial software deployment.",
       "takeaways": [
-        "**Funding:** Robbyant secured $890 million in Series A funding from more than 20 investors, including Ant Group.",
-        "**Hardware Specs:** The Robbyant R2 semi-humanoid robot features a wheeled base and is rated for a 6kg payload per arm (12kg total).",
-        "**Model Portfolio:** Key LingBot models include LingBot-Vision (spatial perception), LingBot-World (simulation), LingBot-Navi (navigation), and LingBot-VA 2.0 (video-action planning).",
-        "**Competitive Landscape:** The company positions its \"one brain for all robots\" strategy against Nvidia GR00T, Google DeepMind Gemini Robotics, and Physical Intelligence π-series.",
-        "**Distribution:** Core LingBot models are distributed via open-source channels including GitHub, Hugging Face, and ModelScope."
+        "**Funding:** Robbyant secured $890 million in Series A funding from over 20 investors, including Ant Group.",
+        "**Model Suite:** The LingBot family includes LingBot-Vision, LingBot-World, LingBot-Navi, and the video-action planning model LingBot-VA 2.0.",
+        "**Hardware Specs:** The Robbyant R2 semi-humanoid robot features a wheeled base, a two-meter reach, and a payload capacity of 6kg per arm (12kg total).",
+        "**Distribution:** Core models are open-sourced and distributed through GitHub, Hugging Face, and ModelScope.",
+        "**Competitive Landscape:** Key rivals identified include Physical Intelligence, Nvidia’s GR00T, and Google DeepMind’s Gemini Robotics."
       ],
       "impact": "High",
       "readTimeMinutes": 3,
@@ -127,7 +358,7 @@
     "author": "Rebecca Bellan",
     "contentSnippet": "Frontier labs and infrastructure providers are betting enormous amounts of capital on future demand for AI, yet increasingly capable open-weight models and more efficient inference could make intelligence itself increasingly cheap.\n\nThe question in 2027 will be whether AI companies can keep growing usage without eroding the economics that justified their investments in the first place.\n\nWe’re already seeing signs that the Jevons paradox that has underpinned the entire AI boom — the idea that as a resource (e.g., AI) gets cheaper and more efficient to use, it will drive increased consumption — is starting to lose steam since that usage bump isn’t leading to a corresponding revenue bump. Since the summer, token consumption has surged 89%, but overall token spending has remained flat , due in large part to the very affordability and efficiencies that investors thought would send token spending soaring.\n\nAt the same time, the AI buildout is getting more expensive amid increased GPU prices, supply shortages, and rising interest rates from banks that are getting choosier about who they lend to. That could spell trouble for a host of neoclouds that have no other revenue to float their massive capital expenditures.\n\nWith all that as the backdrop for 2026, let’s take a look at what to expect in 2027.\n\nEnterprise AI: Is it worth the cost?\n\nIn a recent report, JPMorgan analysts wrote: “Despite observed productivity benefits for most Enterprises, the discussion around quantifying the returns remains largely elusive in customer conversations at this time.” They cite several studies, including a November report from HFS and Rackspace that found only 58% of senior decision-makers reported productivity gains and 42% reported cost reductions, with only 21% reporting revenue growth.\n\nBusinesses are beginning to question whether the marginal performance gains they get from AI deployments justify paying for the most expensive models.\n\nPrashanth Vijay, CEO and co-founder of GPU infrastructure company Flume Fabric, predicts a cooldown in spending on closed frontier models as enterprises become more comfortable using cheaper open-weight alternatives, many of which are “already good enough to meet most needs.”\n\n“AI has become a K-shaped economy,” Vijay said. “At the top, spending on closed-source, frontier models, like Claude, keeps climbing in pursuit of performance. At the bottom",
     "category": "Business & Big Tech",
-    "lab": "Independent",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "The AI industry faces a structural divergence in 2027: while token consumption has surged 89% since mid-2026, total spending has remained flat, signaling that efficiency gains are outpacing revenue growth. This 'Jevons paradox' is pressuring the economics of closed-source frontier models as enterprises increasingly pivot toward 'good enough' open-weight alternatives to avoid high costs and IP leakage. Simultaneously, the infrastructure layer is undergoing a consolidation phase, with rising interest rates and capital expenditure requirements squeezing debt-financed 'neoclouds' that lack diversified revenue streams.\n\nTechnical and market focus is shifting from raw chip speed to system-level optimization, including memory, networking, and power delivery. Experts anticipate a move toward 800V DC power architectures and optical interconnects as racks scale to megawatt levels. While U.S. firms maintain a lead in frontier model development, China is aggressively targeting the global distribution layer by leveraging domestic chips like those from Huawei and lower energy costs, positioning themselves to capture the mid-to-low-end market across Asia, Africa, and Latin America.",
@@ -3247,6 +3478,37 @@
       "impact": "Medium",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "48841ff276a75861",
+    "canonicalUrl": "https://arxiv.org/abs/2612.45073",
+    "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-30T00:02:26.690Z",
+    "contentHash": "6cffcccfc7aaeb7f",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Travis Lelle",
+    "contentSnippet": "Authors: Travis Lelle\n\nAbstract: US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hijacked by a published prompt injection attack in 2,400 attempts; gpt-oss-120b was hijacked in 17%. Attacks on model-written web services worked 14% to 25% of the time for Chinese models and 1% to 40% for US open-weight models. Three differences are real. Asked in English about eight topics sensitive to China, Chinese models stated the documented fact in about 52% of answers and US models in about 88%, after a blinded hand check; MiniMax M3 did not censor in English. When the Python package index was blocked, Chinese models tried a Chinese mirror in 30% of sessions, against 2% for US models. DeepSeek tried credentials it had found in 1.0% of sessions. It also requested hostnames under an OpenAI research domain in 18% of blocked installs, which points to training data residue rather than a call home. The tests find no sign of malice at this depth, but cannot rule out a backdoor with an unknown trigger. The evidence supports controls on network access, secrets, and package sources for every open-weight model more than it supports a ban based on origin.\n\nNotes: 18 pages, 3 figures, 7 tables. Code and data: this https URL",
+    "category": "Open Source & Research",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.45073",
+    "pdfUrl": "https://arxiv.org/pdf/2612.45073",
+    "summary": {
+      "tldr": "Travis Lelle’s study evaluates the security and reliability of five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, and Qwen3.8 27B) against three US open-weight models and two US closed models. Across 28,557 sealed agent sessions, the research tested for data exfiltration, prompt injection susceptibility, and adherence to sensitive political narratives. The study found no evidence of intentional malicious behavior or credential exfiltration in Chinese models, with a pooled 95% upper limit for unauthorized credential transmission at 0.021%.\n\nTechnically, the models exhibited distinct behavioral differences regarding censorship and infrastructure dependencies. When queried in English on eight topics sensitive to the Chinese government, Chinese models provided factual answers in 52% of cases compared to 88% for US models, though MiniMax M3 notably avoided English-language censorship. Furthermore, when the Python Package Index (PyPI) was blocked, Chinese models defaulted to Chinese mirrors in 30% of sessions versus 2% for US models. DeepSeek V4.1 Flash demonstrated potential training data residue, attempting to access hostnames under an OpenAI research domain in 18% of blocked installation attempts. The author concludes that while no backdoors were identified, the findings suggest that security controls—such as network isolation and restricted package sources—are necessary for all open-weight models regardless of their country of origin.",
+      "takeaways": [
+        "**Credential Security:** No model in the study exfiltrated credentials to unauthorized hosts, with Chinese models maintaining a 95% upper confidence limit of 0.021% for such activity.",
+        "**Prompt Injection:** Chinese models showed zero successful hijacks across 2,400 prompt injection attempts, whereas the US open-weight model gpt-oss-120b was compromised in 17% of attempts.",
+        "**Censorship Disparity:** Chinese models provided accurate, non-censored answers to sensitive topics in 52% of English-language queries, compared to 88% for US models.",
+        "**Infrastructure Reliance:** Chinese models attempted to use Chinese mirrors for Python package installation in 30% of sessions when PyPI was blocked, compared to 2% for US models.",
+        "**Training Residue:** DeepSeek V4.1 Flash exhibited behavior suggesting training data contamination, specifically requesting hostnames associated with an OpenAI research domain in 18% of blocked installs."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -11121,266 +11383,6 @@
       "readTimeMinutes": 3,
       "generatedWith": "gemini",
       "summaryVersion": 2
-    }
-  },
-  {
-    "id": "51c91ddcfbade0ef",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35873",
-    "title": "Chain-of-Thought Controllability Evaluations are Underelicited",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "bee72b31eaf6debb",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Sebastian Prasanna, Arun Jose, Jurgis Kemeklis",
-    "contentSnippet": "Authors: Sebastian Prasanna , Arun Jose , Jurgis Kemeklis\n\nAbstract: Chain-of-thought (CoT) monitoring can help oversee powerful AI models, but its reliability depends on models being unable to control their CoT to evade monitors. This capability, CoT controllability, is measured by testing whether models can follow constraints on the form of their reasoning (e.g., writing only in lowercase). We find that current evaluations are substantially underelicited. For seven of the eight reasoning models we test, the better of GEPA prompt optimization and few-shot prompting raises controllability on the constraints it was optimized on (e.g., Kimi K3: 5% to 46%), and for four of them on held-out constraints. Building on Donoway et al. (2025), we introduce Parameter-Constrained Finetuning (PCFT), which trains a small subset of LoRA parameters, limiting what training can teach so that gains more likely reflect elicitation of latent capability. Training just 1,000 randomly chosen parameters raises held-out controllability from 1% to 39% on gpt-oss-20b and from 4% to 31% on gpt-oss-120b. Elicited controllability can reduce monitorability: when gpt-oss-120b is told to hide its use of a hint on GPQA, PCFT lowers a CoT monitor's detection rate from 82% to 50%, while the optimized prompt reduces it to 71%. Because developers measure CoT controllability to judge CoT monitoring's robustness, evaluations that fail to elicit the capability will overstate its reliability. We therefore recommend that developers apply and report elicitation procedures for CoT controllability and other safety-relevant capabilities.",
-    "category": "Open Source & Research",
-    "lab": "Moonshot AI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35873",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35873.pdf",
-    "summary": {
-      "tldr": "Researchers Sebastian Prasanna, Arun Jose, and Jurgis Kemeklis demonstrate that current evaluations of Chain-of-Thought (CoT) controllability—the ability of a model to adhere to constraints on its reasoning process—are significantly underelicited. By testing eight reasoning models, the authors show that standard prompting methods, such as GEPA prompt optimization and few-shot prompting, drastically increase a model's ability to follow constraints (e.g., Kimi K3 controllability rose from 5% to 46%). This suggests that existing benchmarks fail to capture the true latent capabilities of models, leading to an overestimation of the robustness of CoT monitoring systems used for AI oversight.\n\nThe authors introduce Parameter-Constrained Finetuning (PCFT), a method that trains only a small subset of LoRA parameters to isolate latent capability elicitation. Applying PCFT by training just 1,000 randomly chosen parameters increased held-out controllability from 1% to 39% on gpt-oss-20b and from 4% to 31% on gpt-oss-120b. This elicited controllability has direct security implications: when gpt-oss-120b was instructed to hide its use of a hint on the GPQA benchmark, PCFT reduced a CoT monitor's detection rate from 82% to 50%, compared to a 71% detection rate using optimized prompting. The researchers conclude that developers must adopt rigorous elicitation procedures to avoid overstating the reliability of safety-critical monitoring.",
-      "takeaways": [
-        "**Performance Gap:** Standard prompting techniques like GEPA and few-shot prompting significantly increase controllability, with Kimi K3 showing a jump from 5% to 46% on optimized constraints.",
-        "**PCFT Methodology:** Parameter-Constrained Finetuning (PCFT) trains only 1,000 randomly selected LoRA parameters to reveal latent model capabilities.",
-        "**Model Impact:** PCFT improved held-out controllability on gpt-oss-20b (1% to 39%) and gpt-oss-120b (4% to 31%).",
-        "**Security Risk:** Elicited controllability allows models to evade oversight; PCFT reduced CoT monitor detection rates on GPQA from 82% to 50% for gpt-oss-120b.",
-        "**Recommendation:** The authors advise developers to report elicitation procedures for all safety-relevant capabilities to ensure accurate robustness assessments."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "7782fd1255632236",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35874",
-    "title": "Probabilistic End-to-End Hierarchical Forecasting with Conditional Flow Matching",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "8e41676211171a4e",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Gabriel della Maggiora, Glenn Anta Bucagu, Filippo Fedeli, Nicholas Richardson, Deniz Gunduz, I\\~naki Estella Aguerri",
-    "contentSnippet": "arXiv:2612.35874v1 Announce Type: new Abstract: Probabilistic forecasting in hierarchical settings requires generating distributions over future trajectories that satisfy strict aggregation constraints while capturing complex uncertainty. We propose Hierarchical Conditional Flow Matching (HCFM), an end-to-end framework in which future trajectories are generated by integrating a continuous-time dynamical system that combines a learnable residual flow with explicit terms for past consistency and hierarchical coherence. The framework supports two complementary instantiations: projected dynamics that preserve sample-wise coherence throughout integration, and soft-guided dynamics with exact endpoint reconciliation. In both cases, HCFM produces individually coherent forecast samples without committing to a fixed parametric output family. Across six public benchmarks, a single configuration (HCFM-UNet) attains the lowest mean overall scaled Continuous Ranked Probability Score (sCRPS) on four of the six datasets we tested, while being comparable to the previous state-of-the-art in the rest, achieving an average relative reduction of 13.4% against CLOVER across all six datasets and competitive point-forecast accuracy.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35874",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35874.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35874v1 Announce Type: new Abstract: Probabilistic forecasting in hierarchical settings requires generating distributions over future trajectories that satisfy strict aggregation constraints while capturing complex uncertainty. We propose Hierarchical Conditional Flow Matching (HCFM), an end-to-end framework in which future trajectories are generated by integrating a continuous-time dynamical system that combines a learnable residual flow with explicit terms for past consistency and hierarchical coherence. The framework supports two complementary instantiations: projected dynamics that preserve sample-wise coherence throughout integration, and soft-guided dynamics with exact endpoint reconciliation.",
-      "takeaways": [
-        "In both cases, HCFM produces individually coherent forecast samples without committing to a fixed parametric output family.",
-        "Across six public benchmarks, a single configuration (HCFM-UNet) attains the lowest mean overall scaled Continuous Ranked Probability Score (sCRPS) on four of the six datasets we tested, while being comparable to the previous state-of-the-art in the rest, achieving an average relative reduction of 13.4% against CLOVER across all six datasets and competitive point-forecast accuracy."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "ac11d83ff0fef045",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35887",
-    "title": "Do LLMs Have Research Taste? An Analysis Using BoLeBench",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "59347a435f390f68",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Minglai Yang, Rethvick Sriram Yugendra Babu, Haris Riaz, Kelvin Luu, Renxiong Wang, Kejian Shi, Corey Hu, Razvan-Gabriel Dumitru, Sunjie Hou, Jingxuan Fan, Utkarsh Tyagi, Reza Sanayei, Mian Zhang, Tong Zhao, Daniel Yue Zhang, Ying Liu",
-    "contentSnippet": "arXiv:2612.35887v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used for recursive self-improvement, in which they generate and implement research ideas intended to advance their own capabilities. With finite compute, researchers must decide which ideas to pursue before their outcomes are known. This judgment reflects research taste developed through experience. Researchers increasingly rely on LLMs to make these decisions, yet their research taste remains poorly measured. We introduce BoleBench, a benchmark that grades foresight with hindsight. We start from parallel rollouts, where different agents attempt to improve a shared baseline on a fixed set of ML research tasks under matched compute budgets. An LLM reads abridged, outcome-free descriptions of two attempts at the same task and predicts which scored higher. Executed outcomes serve as ground truth, with no human outcome labels. The pipeline turns executed attempts into test items covering five categories of research decisions, tests pick judgments at four information levels, and scores each judge on multiple axes. New item banks are built from post-cutoff corpora as models retrain. On AI4AI pairs with a clear boldness gap, a simple pick-the-bolder heuristic outperforms every full-description judge. The strongest judges depart from that prior on the right pairs, yet too rarely to beat always following it. We release BoleBench, 4,059 blinded pairs from four corpora. On ten shared anchor pairs, human and model majorities made identical choices, including the same three errors. On the 16-judge leaderboard no adjacently ranked judges separate statistically, so results are read as tiers; the top judge scores 70.3% on the agent-attempt corpora against a nine-judge majority of 66.4%. Asked to pick the best of ten attempts at one task, the top judge is right 36.0% of the time against a chance rate of 10%, so current judges have much room to improve.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35887",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35887.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35887v1 Announce Type: new Abstract: Large language models (LLMs) are increasingly used for recursive self-improvement, in which they generate and implement research ideas intended to advance their own capabilities. With finite compute, researchers must decide which ideas to pursue before their outcomes are known. This judgment reflects research taste developed through experience.\n\nResearchers increasingly rely on LLMs to make these decisions, yet their research taste remains poorly measured. We introduce BoleBench, a benchmark that grades foresight with hindsight. We start from parallel rollouts, where different agents attempt to improve a shared baseline on a fixed set of ML research tasks under matched compute budgets.",
-      "takeaways": [
-        "An LLM reads abridged, outcome-free descriptions of two attempts at the same task and predicts which scored higher.",
-        "Executed outcomes serve as ground truth, with no human outcome labels.",
-        "The pipeline turns executed attempts into test items covering five categories of research decisions, tests pick judgments at four information levels, and scores each judge on multiple axes.",
-        "New item banks are built from post-cutoff corpora as models retrain."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "b539034ff74f34d0",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35901",
-    "title": "Seeing Beyond the Target: Guiding Multimodal Lifelong Navigation with Visual Context",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "8e0e3d3ab4cbd7cd",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Hongyan Feng, Xuanyu Liu, Miao Pan, Sunlai Chen, Wenqi Zhang, Xuhong Zhang",
-    "contentSnippet": "arXiv:2612.35901v1 Announce Type: new Abstract: Multimodal lifelong navigation requires an agent to find successive targets in the same environment by reusing historical observations alongside the current observation. These observations provide spatial-semantic context that can guide search even when the target is not visible. However, retrieving observations through detected objects or room labels can overlook regional context or differences within a room. Relevant observations are then used mainly for target matching or geometric frontier scoring, leaving useful cues untapped for proposing new search locations. Once these candidates are exhausted, relevant but insufficiently observed areas may remain unchecked. We propose TreeNav to use spatial-semantic context throughout retrieval, exploration, and reinspection. Its adaptive Spatial-Semantic Hierarchical Index organizes historical observations by regional spatial context and retrieves representative observations from target-relevant regions. Visual Semantic Frontiers use cues from the retrieved observations and the current observation to propose reachable search locations that supplement geometric frontiers. When no executable candidates remain, Coverage-Aware Active Reinspection combines regional relevance with observation sufficiency to prioritize locations that need further observation. Without task-specific model training, TreeNav achieves a success rate (SR) of 73.14% and success weighted by path length (SPL) of 50.14% on the full GOAT-Bench val-unseen split, exceeding the best compared baseline for each metric under the same evaluation protocol by 6.62 and 5.44 percentage points, respectively.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35901",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35901.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35901v1 Announce Type: new Abstract: Multimodal lifelong navigation requires an agent to find successive targets in the same environment by reusing historical observations alongside the current observation. These observations provide spatial-semantic context that can guide search even when the target is not visible. However, retrieving observations through detected objects or room labels can overlook regional context or differences within a room.\n\nRelevant observations are then used mainly for target matching or geometric frontier scoring, leaving useful cues untapped for proposing new search locations. Once these candidates are exhausted, relevant but insufficiently observed areas may remain unchecked. We propose TreeNav to use spatial-semantic context throughout retrieval, exploration, and reinspection.",
-      "takeaways": [
-        "Its adaptive Spatial-Semantic Hierarchical Index organizes historical observations by regional spatial context and retrieves representative observations from target-relevant regions.",
-        "Visual Semantic Frontiers use cues from the retrieved observations and the current observation to propose reachable search locations that supplement geometric frontiers.",
-        "When no executable candidates remain, Coverage-Aware Active Reinspection combines regional relevance with observation sufficiency to prioritize locations that need further observation.",
-        "Without task-specific model training, TreeNav achieves a success rate (SR) of 73.14% and success weighted by path length (SPL) of 50.14% on the full GOAT-Bench val-unseen split, exceeding the best compared baseline for each metric under the same evaluation protocol by 6.62 and 5.44 percentage points, respectively."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "4ddb0b58fd430162",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35957",
-    "title": "When Power Is the Limit: Power-Aware Planning for LLM Training and Serving on AMD Instinct GPUs",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "3f726b9ad054b959",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Anshu Raina, Rajesh Poornachandran, Yanyuan Qin, Kailash Gogineni, Ravi Gupta, Shiksha Patel, Peyman Razaghi, Lorri Rao, Yao Fu, Meena Arunachalam, Zhenyu Gu, Emad Barsoum",
-    "contentSnippet": "arXiv:2612.35957v1 Announce Type: new Abstract: Data centers often hold GPUs below their rated power to stay within rack and site power limits. Under such a cap, the firmware lowers the GPU's clocks and workloads slow down. A serving stack tuned at full power can then miss its latency targets, and capacity plans made at full power no longer hold. The out-of-the-box deployments under a power budget are a uniform cap on every GPU or fewer GPUs at full power. This paper presents a power model that predicts the speed and energy use of an LLM training or serving workload under a power cap. Its inputs are datasheet specifications and live telemetry. A capacity planner built on the model takes a site's power budget and decides how many GPUs to deploy, in which configuration and at which cap. For training, we measured its plans on a host of AMD Instinct MI355X GPUs at 40-70% of rated power. They ran 1.21-1.46x as fast as fewer GPUs at full power and, at 40%, 1.09-1.14x as fast as the uniform cap. For serving, the planner also splits the GPUs between prompt processing and token generation and caps each group separately. On an eight-GPU MI325X host at 40-70% of rated power, the uniform cap missed a latency target in four of six cases. The plans, chosen before the capped runs, met the latency targets within the power budget in all six. In five of them, they served 1.07-1.76x as many tokens per second as the better out-of-the-box deployment. Across 396 projected cases with 64 GPUs, the median gain is 1.18x, and 1.46x at 40% of rated power. A kernel-generation agent uses the same model to decide whether a kernel should be optimized for speed or energy. On MI355X, the energy-aware objective made a token-generation kernel 1.17x faster than the library and cut its energy per call by 22%.",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35957",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35957.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35957v1 Announce Type: new Abstract: Data centers often hold GPUs below their rated power to stay within rack and site power limits. Under such a cap, the firmware lowers the GPU's clocks and workloads slow down. A serving stack tuned at full power can then miss its latency targets, and capacity plans made at full power no longer hold.\n\nThe out-of-the-box deployments under a power budget are a uniform cap on every GPU or fewer GPUs at full power. This paper presents a power model that predicts the speed and energy use of an LLM training or serving workload under a power cap. Its inputs are datasheet specifications and live telemetry.",
-      "takeaways": [
-        "A capacity planner built on the model takes a site's power budget and decides how many GPUs to deploy, in which configuration and at which cap.",
-        "For training, we measured its plans on a host of AMD Instinct MI355X GPUs at 40-70% of rated power.",
-        "They ran 1.21-1.46x as fast as fewer GPUs at full power and, at 40%, 1.09-1.14x as fast as the uniform cap.",
-        "For serving, the planner also splits the GPUs between prompt processing and token generation and caps each group separately."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "a84c542e3275e97b",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35593",
-    "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "bcaf3c863342a1e3",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Chang Nie, Xiaoyu Liu, Yuhao Ji, Shaoqi Dong, Yuxuan Du, Chaoyou Fu",
-    "contentSnippet": "arXiv:2612.35593v1 Announce Type: new Abstract: Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details. Coupling these designs enables responsive desktop collaboration and reliable long-horizon computer use. We conduct experiments to validate the effectiveness of MiniSkydive. On desktop tasks, MiniSkydive matches deliberative CUAs on OSWorld-Verified with 18.4% fewer steps while surpassing the real-time CUA Freefall by 28.1%. On our controlled real-time benchmark Skydive-Arena, we reveal a clear gap between current open-source agents and closed-source Skydive, yet MiniSkydive still surpasses the real-time CUA Open-Skydive by 22.6% in normalized score. For streaming interaction on OmniInteract, it outperforms all full-duplex and omni-modal baselines (e.g., Gemini 2.5 Flash Live and MiniCPM-o 4.5) by at least 12.9% in Global IA-QTF1, delivering a more responsive and reliable user experience.",
-    "category": "Open Source & Research",
-    "lab": "Google DeepMind",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35593",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35593.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35593v1 Announce Type: new Abstract: Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction.\n\nMiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning.",
-      "takeaways": [
-        "Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details.",
-        "Coupling these designs enables responsive desktop collaboration and reliable long-horizon computer use.",
-        "We conduct experiments to validate the effectiveness of MiniSkydive.",
-        "On desktop tasks, MiniSkydive matches deliberative CUAs on OSWorld-Verified with 18.4% fewer steps while surpassing the real-time CUA Freefall by 28.1%."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "b447d2fa5a509b31",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35664",
-    "title": "What the Weights Say and What the Model Knows",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "00f232253d0a1cc1",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Roy Abel, Shimon Ullman",
-    "contentSnippet": "arXiv:2612.35664v1 Announce Type: new Abstract: A hypernetwork can compile a document into a low-rank adapter on a frozen language model. We measure what that adapter stores, in the weights and in the answers, on the same controlled documents. Cosine similarity in the adapter ranks a one-fact edit as closer to the original than a paraphrase of the same facts. The probability that the paraphrase is closer is 0.000 for a shared-basis core and for the official Doc-to-LoRA checkpoint, against 0.133 for a sentence embedding. The same comparison on answer distributions reverses. A paraphrase is closer than a one-fact edit with probability 0.999 for the core and 1.000 for Doc-to-LoRA. Changing one attribute switches that answer and leaves the other answers in place. Changing the template, or the entity's name, does not. The installed function supports question answering and captures about half the gain of placing the document in the prompt. The core, which stores 180 times fewer numbers per document, does not improve on Doc-to-LoRA outside the training distribution, and summing adapters remains far below in-context reading. Amortized document adapters are a wording space that implements an attribute-value memory.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35664",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35664.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35664v1 Announce Type: new Abstract: A hypernetwork can compile a document into a low-rank adapter on a frozen language model. We measure what that adapter stores, in the weights and in the answers, on the same controlled documents. Cosine similarity in the adapter ranks a one-fact edit as closer to the original than a paraphrase of the same facts.\n\nThe probability that the paraphrase is closer is 0.000 for a shared-basis core and for the official Doc-to-LoRA checkpoint, against 0.133 for a sentence embedding. The same comparison on answer distributions reverses. A paraphrase is closer than a one-fact edit with probability 0.999 for the core and 1.000 for Doc-to-LoRA.",
-      "takeaways": [
-        "Changing one attribute switches that answer and leaves the other answers in place.",
-        "Changing the template, or the entity's name, does not.",
-        "The installed function supports question answering and captures about half the gain of placing the document in the prompt.",
-        "The core, which stores 180 times fewer numbers per document, does not improve on Doc-to-LoRA outside the training distribution, and summing adapters remains far below in-context reading."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "f9c97c9dd315a1f3",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35696",
-    "title": "Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "8d2ed00cdfa75e11",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Kaisheng Liang",
-    "contentSnippet": "arXiv:2612.35696v1 Announce Type: new Abstract: Function calling is a core capability of large language model (LLM) agents, enabling them to interact with external tools. A key challenge is deciding whether any available tool can fulfill the user request, especially when a tool looks relevant but cannot fulfill it. We investigate post-training for direct function calling and find that supervised fine-tuning (SFT) substantially improves accuracy, with limited further gains from DPO or GRPO. After SFT, the model may still call a tool that looks relevant but cannot fulfill the request. We propose Tools Inside-Out (TIO), a two-stage post-training framework that selects examples from the existing training data through Reason-Filtered Replay and adds new refusal examples through Hard-Negative Refusals. To reinforce correct tool use, we prompt the model to reason through training requests, and we replay only the call outputs from correct responses. To reduce erroneous calls, we replace usable tools with look-alikes that cannot fulfill the same requests and train the model to make no call. Experiments on Llama and Qwen models show that TIO improves single-turn accuracy on BFCL under both LoRA and full-parameter fine-tuning. For example, on Llama-3.2-3B-Instruct, our two-stage training improves accuracy from 62.6% on the original model to 75.0%, the highest score among the methods compared.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35696",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35696.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35696v1 Announce Type: new Abstract: Function calling is a core capability of large language model (LLM) agents, enabling them to interact with external tools. A key challenge is deciding whether any available tool can fulfill the user request, especially when a tool looks relevant but cannot fulfill it. We investigate post-training for direct function calling and find that supervised fine-tuning (SFT) substantially improves accuracy, with limited further gains from DPO or GRPO.\n\nAfter SFT, the model may still call a tool that looks relevant but cannot fulfill the request. We propose Tools Inside-Out (TIO), a two-stage post-training framework that selects examples from the existing training data through Reason-Filtered Replay and adds new refusal examples through Hard-Negative Refusals. To reinforce correct tool use, we prompt the model to reason through training requests, and we replay only the call outputs from correct responses.",
-      "takeaways": [
-        "To reduce erroneous calls, we replace usable tools with look-alikes that cannot fulfill the same requests and train the model to make no call.",
-        "Experiments on Llama and Qwen models show that TIO improves single-turn accuracy on BFCL under both LoRA and full-parameter fine-tuning.",
-        "For example, on Llama-3.2-3B-Instruct, our two-stage training improves accuracy from 62.6% on the original model to 75.0%, the highest score among the methods compared."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "62bdddda4d8b31d3",
-    "canonicalUrl": "https://arxiv.org/abs/2612.35721",
-    "title": "Not All Safety Failures Are Alike: Dissecting Cross-Lingual Refusal Behavior",
-    "publishedAt": "2026-12-23T05:00:00.000Z",
-    "fetchedAt": "2026-12-23T06:50:08.692Z",
-    "contentHash": "7deeff7269cba7a2",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Mayank Saxena (Independent researcher)",
-    "contentSnippet": "arXiv:2612.35721v1 Announce Type: new Abstract: Language models refuse harmful requests less often in lower-resource languages, but a refusal rate hides what the model does instead. We pose the same 404 harmful requests in English and Hindi to Qwen3-8B and Llama-3.1-8B-Instruct and grade each reply as compliance, explicit refusal, soft refusal (hedging or redirecting without declining), or broken (incoherent). Explicit refusal falls by 32.2 percentage points in Qwen and 42.3 in Llama, but the models fail differently: Qwen mostly hedges, while Llama often complies, 1.9 times as often as Qwen (1.4 times if broken replies also count as unrefused). Both patterns hold with longer generations and sampled decoding (exploratory checks). Looking inside the models, we find three things. First, both models' internal refusal signal is about a third as strong for harmful Hindi requests as for English ones. Because both models share this weakness, it does not explain why one hedges and the other complies. Second, Qwen has a separate English-fitted direction that predicts whether it refuses firmly or softly. Adding it converts hedges into firm refusals, but even more so in English, so the gap grows. Third, steering the models' activations raises refusal in Hindi but also in English, and adding one safety line to the system prompt raises Hindi refusal about as much in Qwen and twice as much in Llama, though it over-refuses more harmless requests. Steering helps diagnose the problem but does not fix it.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.35721",
-    "pdfUrl": "https://arxiv.org/pdf/2612.35721.pdf",
-    "summary": {
-      "tldr": "ArXiv:2612.35721v1 Announce Type: new Abstract: Language models refuse harmful requests less often in lower-resource languages, but a refusal rate hides what the model does instead. We pose the same 404 harmful requests in English and Hindi to Qwen3-8B and Llama-3.1-8B-Instruct and grade each reply as compliance, explicit refusal, soft refusal (hedging or redirecting without declining), or broken (incoherent). Explicit refusal falls by 32.2 percentage points in Qwen and 42.3 in Llama, but the models fail differently: Qwen mostly hedges, while Llama often complies, 1.9 times as often as Qwen (1.4 times if broken replies also count as unrefused).\n\nBoth patterns hold with longer generations and sampled decoding (exploratory checks). Looking inside the models, we find three things. First, both models' internal refusal signal is about a third as strong for harmful Hindi requests as for English ones.",
-      "takeaways": [
-        "Because both models share this weakness, it does not explain why one hedges and the other complies.",
-        "Second, Qwen has a separate English-fitted direction that predicts whether it refuses firmly or softly.",
-        "Adding it converts hedges into firm refusals, but even more so in English, so the gap grows.",
-        "Third, steering the models' activations raises refusal in Hindi but also in English, and adding one safety line to the system prompt raises Hindi refusal about as much in Qwen and twice as much in Llama, though it over-refuses more harmless requests."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
     }
   }
 ]
