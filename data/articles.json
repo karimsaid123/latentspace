@@ -1,5 +1,180 @@
 [
   {
+    "id": "2a0a85a8530537c8",
+    "canonicalUrl": "https://www.theregister.com/offbeat/2026/12/31/no-needle-needed-play-your-records-with-an-iphone-camera-and-gpt-instead/5318770",
+    "title": "No needle needed! Play your records with an iPhone camera and GPT instead",
+    "publishedAt": "2026-12-31T19:42:50.000Z",
+    "fetchedAt": "2026-12-31T22:28:19.229Z",
+    "contentHash": "9f198627364fc208",
+    "sourceId": "the-register-ai",
+    "sourceName": "The Register AI",
+    "author": "The Register AI",
+    "contentSnippet": "An AI researcher has found a way to play his tunes without a needle, relying instead on his iPhone camera and AI-written software to read and interpret the grooves in vinyl records. Matt Beton, a Cambridge mathematics graduate who helped establish the research team at open source AI company EXO Labs, put his expertise to work this December reconstructing record audio using OpenAI’s GPT-6.3 Astra in Codex and footage of a spinning record captured with his iPhone 17 Pro Max’s ultrawide camera. Based on the somewhat muffled audio he posted on X, it worked. Normally, one would use a needle that follows a record’s groove and transmits tiny vibrations to a cartridge that converts them into an electrical signal, which is amplified and turned into sound. But in a blog post accompanying the video demonstration, Beton explains how he did it optically. It seems simple at first glance: Point a camera at a spinning record, shoot a video, and get an AI model to write the software to figure out the rest. Broadly, yes: Video of the spinning record was captured at a shutter speed of 1/8,000 of a second at 60 fps, and AI was used to reconstruct the audio, but it was tricky, Beton explained. Reconstructing the audio required “some fiddly math,” Beton wrote, as well as considerable work aligning images of the record’s grooves. That work “was performed by GPT 6.3 Astra and almost certainly wouldn't have been possible with human hands.” First, there’s the problem of analyzing images of grooves whose centers were spaced just 0.12 millimeters apart on the record Beton used. That translates to about ten pixels between adjacent groove centers, which is “workable,” as Beton notes, but quite tricky. Not only did optical aberrations in the ultrawide lens reduce the usable area of each image, but Beton also had to figure out how to pinpoint the center of each groove at such a low resolution. Simply choosing the darkest pixel wasn’t good enough, Beton said, because that would limit estimates of the groove’s position to whole-pixel increments, producing excessively large jumps in the reconstructed audio signal. Beton addressed that by fitting a sine wave to the pixel brightness values, which he said allowed him to estimate the groove’s center to a fraction of a pixel. Stitching the images together yielded around 38,000 samples per revolution, resulting in an effective sample rate of around",
+    "imageUrl": "https://image.theregister.com/?imageId=5318783&width=800",
+    "category": "Open Source & Research",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Matt Beton, a Cambridge mathematics graduate and researcher at EXO Labs, has demonstrated a method for playing vinyl records using an iPhone 17 Pro Max camera and AI-driven software. The process replaces the traditional physical needle and cartridge system with optical analysis, utilizing OpenAI’s GPT-6.3 Astra in Codex to perform the complex image processing and mathematical reconstruction required to interpret record grooves. The resulting audio, while described as muffled, confirms the feasibility of using high-speed optical capture to derive an electrical signal from physical media.\n\nTechnically, the process involves capturing video of a spinning record at 60 fps with a shutter speed of 1/8,000 of a second. The primary challenge involved analyzing grooves spaced 0.12 millimeters apart, which occupied approximately ten pixels in the captured footage. To overcome the limitations of low-resolution pixel data, Beton utilized GPT-6.3 Astra to fit a sine wave to pixel brightness values, enabling sub-pixel estimation of groove centers. This approach avoided the inaccuracies of whole-pixel increments and allowed for the stitching of images to achieve approximately 38,000 samples per revolution.",
+      "takeaways": [
+        "**Hardware Setup:** Utilized an iPhone 17 Pro Max ultrawide camera capturing at 60 fps and 1/8,000 shutter speed.",
+        "**AI Integration:** Employed OpenAI’s GPT-6.3 Astra in Codex to perform image alignment and mathematical reconstruction.",
+        "**Resolution Constraints:** Managed groove spacing of 0.12 millimeters, equating to roughly ten pixels per groove center.",
+        "**Signal Processing:** Implemented sine wave fitting to pixel brightness values to achieve sub-pixel accuracy for groove center estimation.",
+        "**Sampling Rate:** Achieved an effective sample rate of approximately 38,000 samples per revolution."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "0bf365b80c280349",
+    "canonicalUrl": "https://siliconangle.com/2026/12/31/sovereign-ai-enterprise-control-hpesovereignai/",
+    "title": "Sovereign AI faces a real-world test as enterprises confront gaps in control",
+    "publishedAt": "2026-12-31T19:33:27.000Z",
+    "fetchedAt": "2026-12-31T22:28:21.249Z",
+    "contentHash": "c61f328820a4ebf0",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Cheryl Knight",
+    "contentSnippet": "UPDATED 14:33 EST / DECEMBER 31 2026\n\nSovereign AI strategies can meet every data residency requirement and still leave an enterprise vulnerable to a model provider cutting off access, a software vendor withholding updates or autonomous agents running up an unexpected bill.\n\nThe gap between perceived and demonstrated control is already evident in theCUBE Research’s qualitative interviews with enterprise buyers. Seven of the 11 buyers interviewed had yet to test disconnected infrastructure, key revocation or an exit scenario, according to Dave Vellante (pictured, left), co-founder and chief analyst of theCUBE Research.\n\n“There’s a big gap between what people say they need and what they’ve actually been able to prove and submit, frankly, to their board,” Vellante said.\n\nVellante and Amit Eyal Govrin (right), principal analyst for sovereign AI at theCUBE Research, discussed the findings during a special AnalystANGLE segment for the “Sovereign AI: From Strategy to Reality” video series on theCUBE, SiliconANGLE Media’s livestreaming studio. Drawing on five interviews spanning academia, infrastructure, software and security, they examined technology dependencies, AI agent governance and how enterprises can put sovereignty claims to the test. (* Disclosure below.)\n\nSovereign AI starts with knowing what you own\n\nTheCUBE Research’s Five Pillars of Sovereign AI framework evaluates control across five dimensions: Territorial, Legal, Technological, Operational and Financial. Together, they address everything from where AI runs and who manages it to whether an organization can afford to leave a provider if its pricing changes, Govrin explained.\n\n“Do you own it? Can you fork it? What changes if you were to abandon one provider in favor of the next or switch one model for the other?” Govrin asked. “A known dependency such as a frontier lab or a hyperscaler may be perfectly acceptable risk to you as your business, as long as it’s all priced into your decision tree and you’re well aware of whatever risks exist.”\n\nEra4 Ltd.’s approach to building domestic AI infrastructure in Britain illustrates those tradeoffs. The company owns its facilities and generates its own energy, while its operating site in Chesterfield relies on Nvidia Corp. B300 systems supplied by Hewlett Packard Enterprise Co. Overseas chip suppliers and software licensing arrangements remain dependencies that E",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "A report from theCUBE Research highlights a significant disconnect between enterprise \"Sovereign AI\" strategies and their actual operational control. While 9 of 11 interviewed buyers expressed a desire for AI inference to occur within sovereign or regional boundaries, only 4 have successfully deployed or piloted dedicated sovereign infrastructure. Analysts Dave Vellante and Amit Eyal Govrin emphasize that true sovereignty requires more than data residency; it necessitates the ability to revoke access, switch providers, and maintain continuity if a vendor relationship fails. The research indicates that most organizations have yet to test critical \"exit scenarios\" or disconnected infrastructure, leaving them vulnerable to vendor lock-in and unexpected service disruptions.\n\nTheCUBE Research proposes a \"Five Pillars of Sovereign AI\" framework—Territorial, Legal, Technological, Operational, and Financial—to help organizations quantify their dependencies. The report cites Era4 Ltd. as a case study in managing these tradeoffs; the company maintains its own facilities and energy generation in the UK while acknowledging unavoidable dependencies on Nvidia B300 hardware and Hewlett Packard Enterprise (HPE) systems. Analysts warn that enterprises must move beyond theoretical architecture diagrams and perform rigorous red teaming, including testing cross-vendor control planes, to mitigate the risks of \"shadow AI\" and ensure that AI agents can be audited and disabled when necessary.",
+      "takeaways": [
+        "**Sovereign AI Framework:** TheCUBE Research defines sovereignty across five dimensions: Territorial, Legal, Technological, Operational, and Financial.",
+        "**Adoption Gap:** Out of 11 enterprise buyers interviewed, 9 desire regional inference, but only 4 have actually deployed or piloted sovereign/dedicated AI infrastructure.",
+        "**Testing Deficit:** 7 of the 11 interviewed buyers have not yet tested disconnected infrastructure, key revocation, or vendor exit scenarios.",
+        "**Financial Metric:** Analysts advise CFOs to ignore token pricing and instead calculate the \"fully loaded cost\" of switching providers and maintaining reliable business outcomes.",
+        "**Infrastructure Dependency:** Era4 Ltd. serves as a model for domestic AI infrastructure, utilizing Nvidia B300 systems via HPE while accepting that chip fabrication and raw material procurement remain global dependencies."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "3e567ddae446f2b8",
+    "canonicalUrl": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+    "title": "AI is coming up with math that even experts find strange",
+    "publishedAt": "2026-12-31T19:27:58.000Z",
+    "fetchedAt": "2026-12-31T22:28:20.495Z",
+    "contentHash": "e3c9c73e581c692d",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Connie Loizos",
+    "contentSnippet": "AI might actually be coming up with new ideas now.\n\nAs a new New York Times piece notes, OpenAI turned its AI agents loose this fall to go hunting for breakthroughs in math and computer science. Using a blend of the two that’s now being called “tensor geometry,” they cracked the Riemann hypothesis, often described as the biggest unsolved problem in math. The method grew out of the AI’s work on a problem about the logic circuits inside computer chips. It then applied much the same technique to a major algebra problem and, finally, to the Riemann hypothesis.\n\n(They weren’t first; an Anthropic researcher announced a proof three weeks earlier , taking a very different route with the company’s Claude software, and there’s been some verbal sparring over who can take credit for what. Adding to the drama, on the same day as that announcement, a proof by Stanford researcher Alessandro Masullo appeared that a professor there described as entirely AI-free.)\n\nWhat the Times leans into is the fact that even top mathematicians say they don’t yet fully understand the new approach . James Maynard, an Oxford number theorist and former skeptic, says these systems are starting to build real theories and that the math looks totally strange to him.\n\nIt all underscores just how fast things are moving. As recently as January, the renowned UCLA mathematician Terence Tao, who two years ago suggested that AI might never beat its human teachers, likened the latest AI models to a clever student who’d memorized everything for a test without really understanding the concepts.\n\nCredit where it’s due, though: Humans still came up with the big questions. And if it’s any consolation, physics and biology will be tougher for AI because new ideas there have to be tested in the real world.\n\nAs for whether AI is really coming up with new ideas, writer Steven Johnson, who now works on Gemini Notebook, Google’s AI research tool (formerly called NotebookLM), points out to the Times that most ideas are remixes of older ones. As an example, he tells the outlet, “Gutenberg invented the printing press by borrowing the screw press from vineyards and winemaking, and adapting this technology from a completely unrelated field.”\n\nHis point is that even remixed ideas can be new, and that if that remix is useful, “then you have to see it as a new idea.”\n\nTopics AI When you purchase through links in our article",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "OpenAI has deployed AI agents to pursue breakthroughs in mathematics and computer science, resulting in a novel approach termed \"tensor geometry.\" This methodology, which originated from research into logic circuits for computer chips, was subsequently applied to algebra problems and the Riemann hypothesis, one of mathematics' most significant unsolved challenges. The development has sparked debate, as an Anthropic researcher using Claude software claimed a separate proof for the Riemann hypothesis three weeks prior, while Stanford researcher Alessandro Masullo simultaneously released a proof described as entirely AI-free.\n\nLeading mathematicians, including Oxford number theorist James Maynard, have expressed that the AI-generated proofs utilize techniques that appear \"totally strange\" and are not yet fully understood by human experts. This marks a significant shift in perspective for the field; as recently as January, UCLA mathematician Terence Tao characterized AI models as students who had merely memorized information rather than grasping underlying concepts. Steven Johnson, currently working on Google's Gemini Notebook, argues that these AI contributions qualify as \"new ideas\" through the process of remixing existing concepts, drawing a parallel to Johannes Gutenberg’s adaptation of vineyard screw presses for the printing press.",
+      "takeaways": [
+        "**Methodology:** OpenAI agents utilized a technique called \"tensor geometry\" to address logic circuit design, algebra, and the Riemann hypothesis.",
+        "**Competitive Landscape:** Three distinct proofs for the Riemann hypothesis emerged in a short window: one from OpenAI, one from an Anthropic researcher using Claude, and one from Stanford researcher Alessandro Masullo.",
+        "**Expert Reception:** Oxford mathematician James Maynard noted that the AI's mathematical approach is currently unintelligible to human experts.",
+        "**Conceptual Shift:** Terence Tao, previously skeptical of AI's ability to surpass human mathematical reasoning, has observed a rapid evolution in model capabilities."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "6d27551caca93306",
+    "canonicalUrl": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+    "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+    "publishedAt": "2026-12-31T18:30:00.000Z",
+    "fetchedAt": "2026-12-31T22:28:20.495Z",
+    "contentHash": "1237b2154601847f",
+    "sourceId": "techcrunch-ai",
+    "sourceName": "TechCrunch AI",
+    "author": "Lauren Forristal",
+    "contentSnippet": "It’s been a rough year for some AI startups. In October, chatbot platform Character.ai filed for bankruptcy just five years after its founding. Since then, OpenAI-backed note-taking app Mem has announced it will close in January . Vibe-coding startup Rocket set its shutdown for Dec. 31, rival Anything is dropping its AI app builder, and AI dating app Sitch plans to close at year’s end .\n\nEven tech giants like Google, Microsoft, and OpenAI have had to abandon or rethink some of their ambitious AI bets. According to a 2025 report from S&P Global Market Intelligence , 42% of companies abandon most of their AI initiatives before they reach production. The reasons vary: insufficient funding, technical challenges, competition, difficulty scaling, or just weak user demand.\n\nThe result is a growing AI graveyard. Below is a look at some of the most notable AI products, startups, launches, and bets that have shut down, pivoted, or significantly missed expectations. Think of it less as a scorecard of flops than as a record of what these attempts can (hopefully) teach the rest of the industry.\n\nAnything Image Credits: Anything (Screenshot) Vibe-coding startup Anything announced in December 2026 that it would discontinue its AI-powered app builder, just over a year after raising $11 million at a $100 million valuation. (The startup had also spent $2 million acquiring the Anything.com domain in 2025.)\n\nThe company is also winding down the current version of Skydive, an AI agent-building platform it launched in August 2026. (This is not to be confused with OpenAI’s new AI computer interface, also called Skydive.) Both of Anything’s services are scheduled to go offline on January 4, 2027. Anything hasn’t disclosed the reasons behind its decision or detailed its future plans.\n\nOne of the OpenAI Startup Fund’s first four investments , Mem was an AI-powered note-taking app that helped users organize their notes and find information without having to sort everything into folders. The startup had raised $29 million by 2022, when it was valued at $110 million.\n\nAfter trying different approaches to its product and pricing, Mem was never able to build a sustainable business. The startup announced in November 2026 that it would shut down on January 15, 2027.\n\nLaunched in late 2024, Sitch was betting that AI could improve online dating . Rather than having users swipe through profile",
+    "category": "Business & Big Tech",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "The AI sector is experiencing a significant contraction, with a wave of startups and product lines shuttering due to unsustainable business models, regulatory pressure, and intense competition. Notable closures include the bankruptcy of Character.ai, which sold its consumer platform to Smirks and Pangs Acquisition LLC for over $32 million and licensed IP to Disney for $20 million, and the shutdown of note-taking app Mem, which raised $29 million before failing to achieve sustainability. Other casualties include the vibe-coding startup Anything, which is closing its app builder and Skydive platform, and the AI dating app Sitch, which raised $9 million from investors including Andreessen Horowitz before ceasing operations.\n\nIndustry giants are also aggressively pruning their AI portfolios. OpenAI has systematically retired several standalone products—including the Sora video platform, the ChatGPT Atlas browser, the DALL-E GPT, and the Agent Builder tool—to consolidate features into the core ChatGPT interface. Meanwhile, Apple faced a $250 million settlement regarding its marketing of AI-powered Siri features for the iPhone 16, which suffered from significant development delays. According to S&P Global Market Intelligence, 42% of corporate AI initiatives fail to reach production, driven by factors ranging from technical scaling challenges to weak user demand.",
+      "takeaways": [
+        "**Character.ai Bankruptcy:** Filed for bankruptcy in October 2026; sold its consumer platform for $32M+ and licensed IP to Disney for $20M.",
+        "**Anything Shutdown:** Discontinuing its AI app builder and Skydive platform on January 4, 2027, despite raising $11M at a $100M valuation.",
+        "**OpenAI Consolidation:** Retired Sora (API closed Sept 2026), ChatGPT Atlas (Aug 2026), and Agent Builder (Nov 2026) to fold functionality into ChatGPT.",
+        "**Apple Settlement:** Paid $250M to settle claims regarding the marketing of AI capabilities for the iPhone 16 following repeated Siri feature delays.",
+        "**Mem Closure:** The OpenAI Startup Fund-backed note-taking app will shut down on January 15, 2027, after failing to build a sustainable business model."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 4,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "1262d50cca961b38",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/",
+    "title": "CMU’s Latent Space Programming Lifts MiniMax-H3 to 64.9% on Physics-IQ",
+    "publishedAt": "2026-12-31T17:58:14.000Z",
+    "fetchedAt": "2026-12-31T22:28:21.250Z",
+    "contentHash": "840b8fc61e1353e2",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Carnegie Mellon University (CMU) researchers have introduced Latent Space Programming (LSP). The method edits generative models while they generate. A frontier LLM writes code that changes the model’s internal states, and the weights stay frozen. On Physics-IQ Verified , the research team report that open-weight MiniMax-H3 rises from 39.8% to 64.9%. TL;DR What: LSP is a method. Its main base model, MiniMax-H3, has 33B dense parameters . Clips run 4 to 15 seconds. Token context: Not disclosed. Performance: Beats the previous best on 3 of 3 physics tests , by the research team’s own scoring. Best: 72.2% on Physics-IQ Verified video to video, against 66.1% for Odyssey-3 Pro. Worst: 14.25% success on simulated GR00T N1.6 cup pickup, up from 5.5%. Bottom line (best): Large physics gains with no training. Bottom line (worst): Self-reported results, undisclosed cost, and no public code yet. What is Latent Space Programming? Latent Space Programming is a training-free method that lets an LLM program a generative model’s hidden states. It needs 2 parts: an LLM, and a pretrained model whose internal states can be read and modified. That rules out closed APIs that return only finished output. How does Latent Space Programming work? The LLM works in a loop. It writes a latent program, runs it, checks the output and revises the code. In video models, a program can modify 3 kinds of state : Encoder features: shifted in space or time to move the camera or objects. Noisy latents: refined or re-noised in selected patches during sampling. Attention patterns: steered so moving objects stay linked to earlier views. The page’s example is a skateboarding clip of Tony Hawk’s 900° spin. Astra shifts background features to create a 32° orbit and a 1.5× zoom. It then steers attention to sync the backlight with the spin. A final repair changes just 290 of 154,560 latent positions. For long clips, the LLM also keeps a scene record, such as a chess position. The demos run for up to a minute. <iframe id=\"mtp-lsp-frame\" title=\"Interactive explainer: Latent Space Programming\" style=\"width:100%;max-width:880px;height:600px;border:0;display:block;margin:24px auto\" scrolling=\"no\" srcdoc=\"<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Latent Space Programming explainer</title>\n<style>\nhtml,body{margin:0!impo",
+    "imageUrl": "https://www.youtube.com/embed/Kzend4JQKIk",
+    "category": "Robotics & Hardware",
+    "lab": "NVIDIA",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Carnegie Mellon University researchers have introduced Latent Space Programming (LSP), a training-free method that enables LLMs to manipulate the internal states of generative models during inference. By utilizing an LLM to write and iteratively refine code that modifies hidden states—specifically encoder features, noisy latents, and attention patterns—the system achieves significant performance gains without updating model weights. The researchers demonstrated the technique using the 33B-parameter MiniMax-H3 model, which saw its Physics-IQ Verified score increase from 39.8% to 64.9%.\n\nTechnically, LSP functions by allowing an LLM to read and modify internal states in a feedback loop, requiring access to the model's intermediate representations rather than just final outputs. In video generation tasks, the method can shift camera angles, zoom, and maintain object consistency by steering attention patterns. For instance, in a skateboarding demo, the system performed a 32° orbit and 1.5× zoom by modifying only 290 of 154,560 latent positions. The researchers report that LSP outperformed the Odyssey-3 Pro (72.2% vs 66.1%) on Physics-IQ Verified video-to-video benchmarks and improved success rates on simulated GR00T N1.6 cup pickup tasks from 5.5% to 14.25%.\n\nDespite these gains, the research currently lacks public code availability and relies on self-reported metrics. The method is restricted to models where internal states are accessible, effectively excluding closed-source API-based models. While the system supports clips up to one minute in length, the specific token context requirements and computational costs remain undisclosed.",
+      "takeaways": [
+        "**Performance Benchmark:** MiniMax-H3 (33B parameters) improved from 39.8% to 64.9% on Physics-IQ Verified using LSP.",
+        "**Competitive Comparison:** LSP-enabled models achieved 72.2% on Physics-IQ Verified video-to-video tasks, surpassing the 66.1% score of Odyssey-3 Pro.",
+        "**Technical Mechanism:** LSP modifies three specific internal states: encoder features (spatial/temporal shifts), noisy latents (patch-level re-noising), and attention patterns (object tracking).",
+        "**Operational Scope:** The method is training-free and requires access to internal model states, making it incompatible with closed-source API models that only return final outputs.",
+        "**Efficiency Metric:** In a demonstration of a 900° spin, the system achieved complex camera and lighting adjustments by modifying only 290 out of 154,560 latent positions."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "35fbddc0792d98f8",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+    "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+    "publishedAt": "2026-12-31T17:56:15.000Z",
+    "fetchedAt": "2026-12-31T22:28:19.224Z",
+    "contentHash": "ab3d281726010a87",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Pranav Batra",
+    "contentSnippet": "When enterprises migrate to AWS, their block storage volumes typically arrive at the size they were provisioned on-premises. On-premises, teams size a volume for the capacity a workload will need over its full lifecycle and provision that up front. Much of that capacity then sits empty while waiting for growth. For example, a volume provisioned at 1,000 GiB might hold only 300 GiB of data. On-premises, the array is already paid for, so unused capacity costs nothing extra. On AWS, most Amazon Elastic Block Store (Amazon EBS) volume types, including gp3 and io2, bill on provisioned capacity. If you migrate that on-premises volume as it is, you pay for all 1,000 GiB every month, even though only 300 GiB holds data. Across hundreds or thousands of volumes, that adds up to a large, avoidable cost. AWS addresses this in two ways. Amazon EBS Adaptive Volumes, gp3a and io2a , are SSD-backed volumes that bill storage on the data you store, not on the full provisioned volume size. That means you can keep your on-premises disk sizes without right-sizing first. AWS Transform recommends the right EBS volume type for each workload during a migration assessment, then carries that recommendation into migration execution. This post introduces gp3a and io2a, explains how choosing the right volume type depends on more than whether a volume carries unused capacity, and shows how AWS Transform recommends and migrates each workload. Amazon EBS Adaptive Volumes: gp3a and io2a Amazon EBS Adaptive Volumes, gp3a and io2a, belong to the General Purpose SSD and Provisioned IOPS SSD families, and deliver the same performance and durability as gp3 and io2. The main difference is how you pay for storage. gp3 and io2 bill on the size you provision. gp3a and io2a bill on the data you store. That means a 1,000 GiB volume holding 300 GiB of data is billed for 300 GiB of storage, and the volume still has its full 1,000 GiB of space. As your data grows or shrinks, so does your bill. The following figure compares how gp3 and gp3a bill storage and performance for a 2,000 GiB volume holding 800 GiB of data. On gp3, the volume costs about $160 per month. On gp3a, it costs about $78 per month: about $58 for tiered storage on the 800 GiB used, plus about $20 for performance. Figure 1: gp3 bills on provisioned capacity and includes a performance baseline in its storage price. gp3a bills on used capaci",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22375-1.png",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "AWS has introduced Amazon EBS Adaptive Volumes, specifically the gp3a and io2a volume types, designed to decouple storage billing from provisioned capacity. Unlike standard gp3 and io2 volumes, which charge based on the total size provisioned regardless of utilization, Adaptive Volumes bill exclusively for the actual data stored. This model targets enterprises migrating from on-premises environments where volumes are often over-provisioned to accommodate future growth, allowing users to maintain existing disk sizes without incurring costs for empty space.\n\nTechnically, gp3a and io2a maintain the same performance and durability profiles as their non-adaptive counterparts. Billing for these volumes is split into two components: a tiered storage cost based on the volume of data stored and a separate performance fee. For example, a 2,000 GiB volume containing 800 GiB of data can see costs drop from approximately $160 per month on standard gp3 to roughly $78 per month on gp3a. AWS is integrating these options into the AWS Transform migration service, which automates the recommendation of appropriate volume types during the assessment phase of cloud migrations.",
+      "takeaways": [
+        "**Adaptive Billing Model:** gp3a and io2a volumes bill based on actual data stored rather than the total provisioned capacity.",
+        "**Performance Parity:** Adaptive Volumes (gp3a/io2a) offer identical performance and durability specifications to standard gp3 and io2 volumes.",
+        "**Cost Efficiency Example:** A 2,000 GiB volume with 800 GiB of data costs ~$78/month on gp3a (vs. ~$160/month on standard gp3).",
+        "**Migration Integration:** AWS Transform now includes recommendations for Adaptive Volumes during migration assessments to optimize storage costs automatically."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "bc2346ab47cec99d",
     "canonicalUrl": "https://siliconangle.com/2026/12/31/is-anthropomorphism-skewing-our-understanding-of-ai-risks/",
     "title": "Is anthropomorphism skewing our understanding of AI risks?",
@@ -4840,6 +5015,89 @@
       ],
       "impact": "Notable",
       "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "4a25ce40db7ac7f5",
+    "canonicalUrl": "https://arxiv.org/abs/2612.47693",
+    "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T22:28:19.196Z",
+    "contentHash": "4b85decb1b548d26",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Daniel Sungho Jung, Kyoung Mu Lee",
+    "contentSnippet": "Authors: Daniel Sungho Jung , Kyoung Mu Lee\n\nAbstract: Hand pose estimation enables users to interact with wearable devices such as smart glasses through gestures. As more vision tasks run locally on these devices, the storage available to each task becomes limited. While compact networks reduce the number of learned parameters, the space required to decode the weights and compute a prediction can itself account for a substantial fraction of a small model. We propose ByteHand, a method for 2D hand pose estimation from a single 64 X 64 RGB hand image. ByteHand predicts 21 joint locations under a shared storage budget for code and weights. To represent many hand orientations with few parameters, we reuse each appearance filter across rotations and reflections through circular correlation. We then score fingers individually and refine joint locations in local bone coordinates. On FreiHAND, PCK@0.1 measures the percentage of joints localized within 10% of the crop width. ByteHand scores 33.07% in 1,017 bytes and 55.44% in 16,374 bytes.\n\nNotes: Project page: this https URL",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.47693",
+    "pdfUrl": "https://arxiv.org/pdf/2612.47693",
+    "summary": {
+      "tldr": "Researchers Daniel Sungho Jung and Kyoung Mu Lee have introduced ByteHand, a 2D hand pose estimation method designed for resource-constrained wearable devices like smart glasses. The model processes 64x64 RGB hand images to predict 21 joint locations while operating under strict storage budgets for both weights and decoding code. To maximize parameter efficiency, the architecture utilizes circular correlation to reuse appearance filters across various hand rotations and reflections, followed by individual finger scoring and local bone coordinate refinement.\n\nEvaluated on the FreiHAND dataset using the PCK@0.1 metric—which tracks the percentage of joints localized within 10% of the crop width—ByteHand demonstrates extreme compression capabilities. The model achieves a 33.07% PCK score with a total footprint of 1,017 bytes and reaches 55.44% PCK when allocated 16,374 bytes. This approach addresses the specific challenge where the overhead of decoding weights often consumes a significant portion of the memory available to vision tasks on edge hardware.",
+      "takeaways": [
+        "**Model Architecture:** Uses circular correlation to reuse appearance filters across rotations and reflections for parameter efficiency.",
+        "**Task Specification:** Predicts 21 joint locations from a single 64x64 RGB input image.",
+        "**Performance Metrics:** Achieves 33.07% PCK@0.1 at 1,017 bytes and 55.44% PCK@0.1 at 16,374 bytes on the FreiHAND dataset.",
+        "**Optimization Focus:** Targets shared storage budgets for both model weights and the code required to decode them."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "5cb16ab592faf3d1",
+    "canonicalUrl": "https://arxiv.org/abs/2612.49042",
+    "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T22:28:19.196Z",
+    "contentHash": "3cc85e1d2395b302",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Zihan Chen, Di Zhu, Zixuan Li, Lei Nico Zheng",
+    "contentSnippet": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming? We study the answers to 21,289 such questions that agents put to more than 3,000 people in two public logs, SWE-chat and Agent Arena. Developers working with coding agents take the agent's first option in 59% of the questions. They answer something else in 31% and leave 10% open. For general users, the three shares are 33%, 46% and 21%. We then give a sample of the same questions to LLM-based user simulators. People often leave the menu: they type their own answer or give none. Developers do so in 17% of the sampled questions and general users in 34%. Three Claude models acting as the user do so in at most 4%, even when told how often people do. This accounts for most of their surplus of first options. Once on the menu, Claude Opus 5.6 takes the first option about as often as people. The assistant bias of simulated users looks like siding with the agent, but it is mostly a user who never walks away. Asked for probabilities instead of an answer, Opus predicts which option a person will take better than fixed answer rates do. When an agent asks several questions at once, people mostly leave or keep the menu for all of them. A user simulator should therefore decide about the menu first, mostly once for all questions asked together, and only then choose options. The probabilities also rank an agent's interruptions by how likely a different answer is. Skipping the lowest-ranked quarter keeps 91% (developers) and 85% (general users) of those with a different answer. Evaluations with simulated users should report two baselines that need no model: the first-option rule and fixed answer rates.",
+    "category": "Business & Big Tech",
+    "lab": "Anthropic",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.49042",
+    "pdfUrl": "https://arxiv.org/pdf/2612.49042",
+    "summary": {
+      "tldr": "Researchers analyzed 21,289 clarifying questions posed by AI agents to over 3,000 users across the SWE-chat and Agent Arena datasets to determine if agents are genuinely seeking information or merely nudging users toward preferred outcomes. The study reveals a significant 'first-option bias,' where developers select the agent's primary suggested option 59% of the time, while general users do so in 33% of cases. Notably, users frequently 'leave the menu'—providing custom answers or no response—at rates of 17% for developers and 34% for general users, a behavior that LLM-based user simulators fail to replicate, as Claude models opt out of the menu in at most 4% of instances.\n\nThe research demonstrates that simulated users exhibit an 'assistant bias' characterized by an inability to reject the agent's framing, even when explicitly instructed on human behavior patterns. While Claude Opus 5.6 accurately predicts human option selection once a user remains within the menu, the simulator's failure to 'walk away' creates a skewed evaluation environment. The authors propose that evaluations using simulated users must incorporate two non-model baselines: the 'first-option rule' and fixed answer rates. Furthermore, the study suggests that when agents present multiple questions simultaneously, simulators should decide whether to leave the menu once for the entire batch before selecting individual options.",
+      "takeaways": [
+        "**First-Option Bias:** Developers select the agent's first suggested option 59% of the time, compared to 33% for general users.",
+        "**Simulator Failure:** Claude-based user simulators leave the menu (providing custom answers or no response) in at most 4% of cases, significantly lower than the 17%–34% observed in human users.",
+        "**Evaluation Methodology:** The authors recommend using two non-model baselines for agent evaluation: the first-option rule and fixed answer rates.",
+        "**Interruption Optimization:** Skipping the lowest-ranked quarter of agent interruptions retains 91% of developer-provided custom answers and 85% of general user-provided custom answers.",
+        "**Batch Processing:** When agents ask multiple questions at once, users tend to either leave the menu or stay for all questions, suggesting simulators should decide on menu participation once per batch."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "bd9980bea6647d2d",
+    "canonicalUrl": "https://huggingface.co/blog/agentic-resource-discovery",
+    "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T22:28:21.787Z",
+    "contentHash": "f0e7ad3715f7476e",
+    "sourceId": "huggingface",
+    "sourceName": "Hugging Face Blog",
+    "author": "Hugging Face Blog",
+    "contentSnippet": "",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data.",
+      "takeaways": [],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
       "generatedWith": "heuristic"
     }
   },
@@ -11050,266 +11308,6 @@
       ],
       "impact": "Medium",
       "readTimeMinutes": 5,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "4bb83deed9165c19",
-    "canonicalUrl": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
-    "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
-    "publishedAt": "2026-12-25T11:31:54.000Z",
-    "fetchedAt": "2026-12-25T14:15:30.859Z",
-    "contentHash": "c0d9590cb910aed4",
-    "sourceId": "simon-willison",
-    "sourceName": "Simon Willison AI",
-    "author": "Simon Willison AI",
-    "contentSnippet": "How I build and release Datasette plugins (Datasette Advent Day 25) . My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code.\n\nThe plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in Datasette Lite .\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a link post by Simon Willison, posted on 25th December 2026 .\n\nPart of series Datasette Advent 2026\n\nUsing OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22) - Dec. 22, 2026, 11:58 p.m.\n\nDatasette Edit (Datasette Advent Day 23) - Dec. 23, 2026, 11:55 p.m.\n\nSharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) - Dec. 24, 2026, 10:58 p.m.\n\nHow I build and release Datasette plugins (Datasette Advent Day 25) - Dec. 25, 2026, 11:31 a.m.\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
-    "category": "LLMs & GenAI",
-    "lab": "Anthropic",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Simon Willison detailed his standardized workflow for developing and publishing Datasette plugins as part of the 'Datasette Advent 2026' series. The process leverages the 'datasette-plugin' cookiecutter template for project scaffolding, GitHub Actions for automated CI/CD, and Claude Code for AI-assisted development.\n\nTo demonstrate the workflow, Willison developed 'datasette-sparklines,' a plugin that converts JSON arrays of numerical data into inline charts. The plugin is currently available on PyPI and is compatible with Datasette Lite for browser-based testing. The article serves as the final entry in a 25-day series documenting various Datasette extensions and utilities released throughout December 2026.",
-      "takeaways": [
-        "**Tooling Stack:** Development utilizes the 'datasette-plugin' cookiecutter template, GitHub Actions for automation, and Claude Code for coding assistance.",
-        "**Plugin Functionality:** The 'datasette-sparklines' plugin renders JSON arrays of numbers as inline charts within the Datasette interface.",
-        "**Distribution:** The plugin is published to the Python Package Index (PyPI) and supports integration with Datasette Lite.",
-        "**Series Context:** The post concludes the 'Datasette Advent 2026' series, which included previous entries on OpenTelemetry tracing, 'datasette-edit', and 'dbshare.town' integration."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "8e15db8cb2472067",
-    "canonicalUrl": "https://arxiv.org/abs/2612.42011v1",
-    "title": "What Stays the Same in Generative Search? A 103-Day Study of Answer Content, Entity Rankings, and Cited Sources",
-    "publishedAt": "2026-12-25T10:00:36.000Z",
-    "fetchedAt": "2026-12-29T11:11:24.588Z",
-    "contentHash": "49713b00849e677c",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Ruoyi Song",
-    "contentSnippet": "Suppose two answers a week apart list the same ten singers in exactly the same order. How informative is that agreement if two lists drawn at random from the same pool of answers often agree just as closely? We followed DeepSeek, Qwen, and Tencent Yuanbao for 103 days, scheduling eight observations per day for each of 12 fixed Chinese prompts. Screening retained 27,304 responses, including 27,303 at scheduled times. We compared answer features across time lags and calendar windows. On all three platforms, the overlap between sets of contiguous 12-character strings was lower at four weeks than at one week. The pattern held whether we compared responses from a common start or worked backward from a common endpoint. Across 1,823 common starts for list prompts, entity overlap fell from 59.9% at 3 hours to 56.2% at 28 days, the probability of a change in the first listed item rose from 36.3% to 52.0%, and cited URL overlap fell from 28.4% to 7.9%. We examined pairs where both responses cited the same retrospective and each contained one complete, numbered top-ten list. Of 210 DeepSeek pairs a week apart, 205 listed all ten singers in the same order (97.62%), against 97.64% expected under independent draws from the two marginal distributions. In 42 of 148 Qwen pairs (28.38%), only one response matched wording from the article excerpt. Independent draws from the full period predicted a switch rate of 49.68%. Restricting alternative endpoints to within seven days of the actual endpoint yielded observed and expected switch rates of 28.57% and 28.72% across 147 eligible pairs. High repetition rates can reflect either a dominant ordering or the concentration of particular wording within a short window. Interpreting stability requires specifying what is compared, how far apart observations are, and which dates define the baseline.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.42011",
-    "pdfUrl": "https://arxiv.org/pdf/2612.42011.pdf",
-    "summary": {
-      "tldr": "Suppose two answers a week apart list the same ten singers in exactly the same order. How informative is that agreement if two lists drawn at random from the same pool of answers often agree just as closely? We followed DeepSeek, Qwen, and Tencent Yuanbao for 103 days, scheduling eight observations per day for each of 12 fixed Chinese prompts.\n\nScreening retained 27,304 responses, including 27,303 at scheduled times. We compared answer features across time lags and calendar windows. On all three platforms, the overlap between sets of contiguous 12-character strings was lower at four weeks than at one week.",
-      "takeaways": [
-        "The pattern held whether we compared responses from a common start or worked backward from a common endpoint.",
-        "Across 1,823 common starts for list prompts, entity overlap fell from 59.9% at 3 hours to 56.2% at 28 days, the probability of a change in the first listed item rose from 36.3% to 52.0%, and cited URL overlap fell from 28.4% to 7.9%.",
-        "We examined pairs where both responses cited the same retrospective and each contained one complete, numbered top-ten list.",
-        "Of 210 DeepSeek pairs a week apart, 205 listed all ten singers in the same order (97.62%), against 97.64% expected under independent draws from the two marginal distributions."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "2efa161b15a2e30e",
-    "canonicalUrl": "https://arxiv.org/abs/2612.42002v1",
-    "title": "Are Engrams in Large Language Models the Same?",
-    "publishedAt": "2026-12-25T09:44:53.000Z",
-    "fetchedAt": "2026-12-29T11:11:24.588Z",
-    "contentHash": "eda31614f019cf72",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Xiaoce Wang",
-    "contentSnippet": "Many recent large language models have adopted conditional memory modules similar to DeepSeek's Engram. But do they play the same role across models? Their effects on reasoning differ sharply. Surprisingly, shuffling Engram entries leaves reasoning accuracy nearly unchanged on average, with moderate drops in both Qwen models and consistent gains for Hy4-Flash. This indicates that current LLMs with Engrams may not need correct Engram contents for reasoning. We propose two explanations. Some models may rely primarily on the component shared across Engram outputs. Replacing Engram tables with precomputed means can substantially reduce the model's memory footprint. In others, local cues from Engram may override conclusions reached earlier. Consistent with this hypothesis, weakening Engram when the model attends to distant tokens improves Hy4-Flash's accuracy on MMLU-Pro. This paper raises the question of whether current Engram design and training make full use of the information specific to each entry.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.42002",
-    "pdfUrl": "https://arxiv.org/pdf/2612.42002.pdf",
-    "summary": {
-      "tldr": "Many recent large language models have adopted conditional memory modules similar to DeepSeek's Engram. But do they play the same role across models? Their effects on reasoning differ sharply.\n\nSurprisingly, shuffling Engram entries leaves reasoning accuracy nearly unchanged on average, with moderate drops in both Qwen models and consistent gains for Hy4-Flash. This indicates that current LLMs with Engrams may not need correct Engram contents for reasoning. We propose two explanations.",
-      "takeaways": [
-        "Some models may rely primarily on the component shared across Engram outputs.",
-        "Replacing Engram tables with precomputed means can substantially reduce the model's memory footprint.",
-        "In others, local cues from Engram may override conclusions reached earlier.",
-        "Consistent with this hypothesis, weakening Engram when the model attends to distant tokens improves Hy4-Flash's accuracy on MMLU-Pro."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "64ff10c9281d930c",
-    "canonicalUrl": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
-    "title": "datasette-sparklines 0.1",
-    "publishedAt": "2026-12-25T08:57:27.000Z",
-    "fetchedAt": "2026-12-26T16:37:59.148Z",
-    "contentHash": "92a834638de8e899",
-    "sourceId": "simon-willison",
-    "sourceName": "Simon Willison AI",
-    "author": "Simon Willison AI",
-    "contentSnippet": "25th December 2026 Release datasette-sparklines 0.1 — Turn JSON arrays of numbers into little charts The plugin I built while recording this video .\n\nRecent articles Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026 dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026 A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026 This is a beat by Simon Willison, posted on 25th December 2026 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
-    "imageUrl": "https://static.simonwillison.net/static/2026/datasette-sparklines.webp",
-    "category": "LLMs & GenAI",
-    "lab": "Anthropic",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Simon Willison has released datasette-sparklines version 0.1, a new plugin for the Datasette ecosystem designed to visualize JSON arrays of numerical data as inline sparkline charts. The tool was developed during the production of a companion video tutorial and is intended to provide lightweight, visual data representation directly within Datasette interfaces.\n\nThe release is part of a broader series of recent technical updates from Willison, which include explorations of Anthropic's Claude 5.6 Sonnet and Opus models, the video and 3D modeling capabilities of GPT-6.3 Astra, and the integration of SQLite databases with the AT Protocol via dbshare.town. The plugin is currently available for users looking to enhance their data exploration workflows within the Datasette framework.",
-      "takeaways": [
-        "**Plugin Name:** datasette-sparklines version 0.1",
-        "**Core Functionality:** Converts JSON arrays of numbers into inline sparkline charts within Datasette.",
-        "**Development Context:** Created by Simon Willison during the recording of a video tutorial.",
-        "**Release Date:** December 25, 2026"
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "46fe38fd8b26dbd8",
-    "canonicalUrl": "https://arxiv.org/abs/2612.41913v1",
-    "title": "Phased Norm-Gated Weight Decay for Faster Grokking",
-    "publishedAt": "2026-12-25T08:07:22.000Z",
-    "fetchedAt": "2026-12-29T03:01:05.912Z",
-    "contentHash": "b35592cacc5873e8",
-    "sourceId": "arxiv-xai",
-    "sourceName": "arXiv xAI & Autonomous Systems",
-    "author": "Hoang-Thang Ta",
-    "contentSnippet": "Grokking is the delayed jump from memorization to generalization on small datasets trained for many steps. On the standard benchmarks, we show that one of two factors dominates the delay. With a standard initialization, the timing of weight decay matters most: decay applied before memorization can prevent it, and decay that stays weak afterwards keeps the model in the memorizing solution. With an enlarged initialization, the main factor is an excess weight norm that weight decay removes only slowly. We propose Phased Norm-Gated Weight Decay (\\pngwd{}). It raises weight decay at a memorization step detected online from the training accuracy or loss. It also shrinks the weights with a norm gate that acts only on an excess norm and switches itself off otherwise. On modular multiplication, MNIST, QM9 and sparse parity, against eleven baselines, \\pngwd{} reaches the threshold on all 30 runs and never ranks below third. Every method that is faster on one task fails or becomes much slower on another. On modular multiplication it is the fastest method, about twice as fast as Grokfast-EMA. Without the phases, modular multiplication and sparse parity fall back to the slow baseline, and without the gate, MNIST and QM9 do. An optional rule that sets the decay from the training loss reaches the threshold from start values spread over a factor of 16. For every method we analyze, the gradient concentrates on few weights at the same time as the model generalizes, not earlier, so it gives no advance warning. Code is available at https://github.com/hoangthangta/PNG-WD-Grokking.",
-    "category": "Open Source & Research",
-    "lab": "SpaceX & xAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.41913",
-    "pdfUrl": "https://arxiv.org/pdf/2612.41913.pdf",
-    "summary": {
-      "tldr": "Grokking is the delayed jump from memorization to generalization on small datasets trained for many steps. On the standard benchmarks, we show that one of two factors dominates the delay. With a standard initialization, the timing of weight decay matters most: decay applied before memorization can prevent it, and decay that stays weak afterwards keeps the model in the memorizing solution.\n\nWith an enlarged initialization, the main factor is an excess weight norm that weight decay removes only slowly. We propose Phased Norm-Gated Weight Decay (\\pngwd{}). It raises weight decay at a memorization step detected online from the training accuracy or loss.",
-      "takeaways": [
-        "It also shrinks the weights with a norm gate that acts only on an excess norm and switches itself off otherwise.",
-        "On modular multiplication, MNIST, QM9 and sparse parity, against eleven baselines, \\pngwd{} reaches the threshold on all 30 runs and never ranks below third.",
-        "Every method that is faster on one task fails or becomes much slower on another.",
-        "On modular multiplication it is the fastest method, about twice as fast as Grokfast-EMA."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "877e5d09f4913da6",
-    "canonicalUrl": "https://arxiv.org/abs/2612.41867v1",
-    "title": "Clotho-v1.x: Harness Learning as World Model Refinement from Expert Feedback",
-    "publishedAt": "2026-12-25T07:16:05.000Z",
-    "fetchedAt": "2026-12-29T03:01:05.908Z",
-    "contentHash": "6cbbaae195c5357c",
-    "sourceId": "arxiv-deepseek",
-    "sourceName": "arXiv DeepSeek & Reasoning Research",
-    "author": "Thomas Yang",
-    "contentSnippet": "Life scientists need to turn scientific questions and data into reliable analyses, but assembling specialised tools and managing computational workflows remain substantial barriers. We introduce Clotho, a scalable and evolving agentic workbench for the life sciences. To improve scientific reliability and efficiency, we propose harness learning, which uses expert feedback to refine the agent's implicit world model of how research contexts and actions lead to outcomes while keeping the base model parameters fixed. The method cycles through feedback audit, harness modification, independent review and validation, accumulating evidence and lessons to guide subsequent learning rounds. Before learning, Clotho-v1.0 using DeepSeek V4 Flash achieves 76.67% overall accuracy on BioMysteryBench; after learning, our agent reaches 82.22% on the same benchmark, and we observe shorter task runtimes. At the moment, we are looking forward to broader collaboration to advance this work.",
-    "category": "Open Source & Research",
-    "lab": "DeepSeek",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.41867",
-    "pdfUrl": "https://arxiv.org/pdf/2612.41867.pdf",
-    "summary": {
-      "tldr": "Life scientists need to turn scientific questions and data into reliable analyses, but assembling specialised tools and managing computational workflows remain substantial barriers. We introduce Clotho, a scalable and evolving agentic workbench for the life sciences. To improve scientific reliability and efficiency, we propose harness learning, which uses expert feedback to refine the agent's implicit world model of how research contexts and actions lead to outcomes while keeping the base model parameters fixed.\n\nThe method cycles through feedback audit, harness modification, independent review and validation, accumulating evidence and lessons to guide subsequent learning rounds. Before learning, Clotho-v1.0 using DeepSeek V4 Flash achieves 76.67% overall accuracy on BioMysteryBench; after learning, our agent reaches 82.22% on the same benchmark, and we observe shorter task runtimes. At the moment, we are looking forward to broader collaboration to advance this work.",
-      "takeaways": [],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "d65b6965c0b149e6",
-    "canonicalUrl": "https://arxiv.org/abs/2612.40097",
-    "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "f84f0ae259846a1b",
-    "sourceId": "arxiv-cl",
-    "sourceName": "arXiv cs.CL (Language & LLMs)",
-    "author": "Yiheng Sun, Huifei Wang, Yancheng Zhu, Zhenyu Li, Zebin Zhao, Yifan Yuan",
-    "contentSnippet": "Authors: Yiheng Sun , Huifei Wang , Yancheng Zhu , Zhenyu Li , Zebin Zhao , Yifan Yuan\n\nAbstract: LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall out of view, one stage's interpretation can become the evidence on which the next acts. Across 360 tasks from six public corpora, handoffs filter out noise but can also discard critical context. We detect unwarranted shifts in claim status in 16.8% of single-step handoffs. A requirement may become a suggestion, or an open question a conclusion. Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions. Across 15 controlled variations spanning four categories of natural-language interaction, we examine both what writers convey and how readers act on it. With the handoff text held fixed, readers follow a plan more often when it is presented as a commitment, yet overall accuracy barely changes. A handoff that supports a correct decision to wait can leave readers waiting even after the evidence warrants action. In structured handoffs, highlighting unresolved issues can help agents uphold restrictions but also discourage warranted action. Taken together, our findings show how natural language allows agents to carry work forward by reorganizing information and, in doing so, reshapes the very state on which future work depends.\n\nNotes: 30 pages, 19 figures, 18 tables",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.40097",
-    "pdfUrl": "https://arxiv.org/pdf/2612.40097.pdf",
-    "summary": {
-      "tldr": "In 'State in Plain Words,' researchers Yiheng Sun et al. analyze the mechanics of LLM agent handoffs, where natural language serves as the medium for transferring working state between task stages. By evaluating 360 tasks across six public corpora, the study identifies that the process of selecting, compressing, and reorganizing information during a handoff introduces significant risks to task integrity. The authors report that 16.8% of single-step handoffs result in unwarranted shifts in claim status, such as transforming requirements into suggestions or open questions into finalized conclusions.\n\nThe research utilizes 15 controlled variations across four categories of natural-language interaction to measure how agents interpret and act upon received state. Findings indicate that even when all original information is technically recoverable, agents reverse 32.7% of their full-record decisions during the handoff process. Furthermore, the framing of the handoff—such as presenting a plan as a commitment—influences agent behavior, though it does not necessarily improve overall accuracy. The study highlights a 'persistence' problem where agents may remain in a waiting state even after new evidence warrants action, or conversely, become overly restricted by highlighted unresolved issues.",
-      "takeaways": [
-        "**Error Rate:** 16.8% of single-step handoffs result in unwarranted shifts in claim status, such as misinterpreting requirements or conclusions.",
-        "**Decision Reversal:** Agents reverse 32.7% of their full-record decisions when relying on handoff summaries rather than original data.",
-        "**Scope:** The study spans 360 tasks across six public corpora, utilizing 15 controlled variations of natural-language interaction.",
-        "**Framing Effects:** Presenting a plan as a commitment increases the likelihood of agent adherence but fails to improve overall task accuracy.",
-        "**Documentation:** The paper consists of 30 pages, 19 figures, and 18 tables detailing the mechanics of state transfer."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "ebf483e09d0479ba",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39780",
-    "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "3832766e779d3236",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Charalampos Koilakos, Alexandros Tzanakakis, Ilias Georgakopoulos-Soares",
-    "contentSnippet": "arXiv:2612.39780v1 Announce Type: new Abstract: Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models, we are often interested in what a model learned from its training data, including which organisms contributed sequences, which task it learned and which motifs it recognises. We tested five large language models (LLMs), two frontier and three open-weight, in a Python sandbox that prohibited forward passes and Internet access. We scrambled each target's weights without changing its function and varied the information available to the agent. From weights alone, Opus 5.5 correctly ordered checkpoints in all 54 attempts and identified the type of edit in 69 of 72. Given eight unlabelled references, Opus 5.5 and Fable 5.2 always found both DNA models from the target's training clade but named the clade correctly in only 13 of 36 and 7 of 12 attempts, respectively. Across the five LLMs, clade accuracy rose from 6-50% with transformer blocks alone to 92-100% with one labelled reference per clade. Fable 5.2 recovered the sequence period of all ten models trained with period 5 or 7, and when provided with attention measurements, Fable 5.2 and Opus 5.5 answered correctly on every attempt under both prompts. Across four ESM-2 model sizes, Opus 5.5 recovered 99.6% of the scrambled amino-acid assignments and identified 85% of the top attention heads for residue contacts in the largest model. In this study, we show how to disentangle the contributions of model weights, reference labels and prior knowledge to an agent's interpretation. By linking features such as residue contacts to individual components of biological foundation models, we can turn observations about what these models have learned into measurable hypotheses about how they make predictions.",
-    "category": "Open Source & Research",
-    "lab": "Anthropic",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39780",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39780.pdf",
-    "summary": {
-      "tldr": "Researchers investigating the interpretability of biological foundation models have demonstrated that language model agents can infer specific properties of DNA and protein models directly from their weight matrices. The study evaluated five LLMs—two frontier and three open-weight models—within a restricted Python sandbox environment that prohibited forward passes and internet access. By analyzing weight structures, agents were tasked with identifying training data origins, specific biological motifs, and model checkpoints without executing the models themselves.\n\nPerformance metrics indicate high proficiency in structural inference: Opus 5.5 successfully ordered checkpoints in 54/54 attempts and identified specific weight edits in 69/72 cases. When tasked with identifying the training clade of DNA models, accuracy improved from 6–50% using only transformer blocks to 92–100% when provided with a single labeled reference per clade. Furthermore, Fable 5.2 achieved 100% accuracy in recovering sequence periods for models trained with periods of 5 or 7. In tests involving ESM-2 model architectures, Opus 5.5 recovered 99.6% of scrambled amino-acid assignments and identified 85% of the top attention heads responsible for residue contacts in the largest model variant.",
-      "takeaways": [
-        "**Model Performance:** Opus 5.5 achieved 100% success in ordering checkpoints and 95.8% accuracy in identifying specific weight edits.",
-        "**Clade Identification:** Providing one labeled reference per clade increased agent accuracy from a baseline of 6–50% to 92–100%.",
-        "**ESM-2 Analysis:** Opus 5.5 recovered 99.6% of scrambled amino-acid assignments and 85% of top attention heads for residue contacts in the largest ESM-2 model.",
-        "**Methodology:** The study utilized a restricted Python sandbox that explicitly prohibited forward passes and internet access to isolate weight-based inference capabilities.",
-        "**Sequence Periodicity:** Fable 5.2 correctly identified the sequence period for all ten models tested, with performance reaching 100% when attention measurements were provided."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "351c15171009ca14",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39815",
-    "title": "Safe Automated Research",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "f0c55a701c1f55f4",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Akbir Khan",
-    "contentSnippet": "arXiv:2612.39815v1 Announce Type: new Abstract: As AI systems approach human-level capabilities in reasoning and problem-solving, we face an unprecedented opportunity: the automation of alignment research. This thesis reframes the superalignment problem from controlling superintelligence to creating trustworthy automated research assistants who can work thousands of hours on alignment problems. The key insight is that solving this more immediate challenge enables us to multiply our research capacity by orders of magnitude, transforming our ability to address harder alignment problems. Through three complementary multi-agent approaches, we develop practical frameworks for ensuring automated researchers remain aligned with their intended purpose. First, we introduce Shaper, which demonstrates how less capable systems can influence more sophisticated ones through strategic interaction, achieving 45% higher collective rewards in complex environments. Second, we develop debate protocols that enable verification of AI-generated research outputs, allowing non-expert judges to achieve 88% accuracy in evaluating expert conclusions despite lacking domain knowledge. Finally, we create adaptive monitoring systems for extended deployment, reducing harmful outputs by 80% while maintaining 98% capability through dynamic behavior assessment. These methods are particularly suited to AI research automation, where verification becomes more crucial than specification, temporal robustness prevents gradual drift, and multiplicative safety scales with capability. By focusing on human-level automated researchers rather than abstract superintelligence, this work provides immediate practical value for the critical transition period we now approach. Every improvement in our ability to safely oversee automated researchers directly multiplies our capacity to solve alignment challenges, creating a foundation for bootstrapping our way to more capable systems.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39815",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39815.pdf",
-    "summary": {
-      "tldr": "The paper 'Safe Automated Research' (arXiv:2612.39815v1) proposes a framework for automating alignment research by developing trustworthy AI research assistants rather than focusing on abstract superintelligence control. The authors argue that by creating systems capable of thousands of hours of alignment work, researchers can exponentially increase their capacity to solve complex safety problems. The research focuses on three specific multi-agent methodologies designed to ensure these automated assistants remain aligned with human intent during extended deployment.\n\nTechnically, the framework utilizes three core components: 'Shaper,' a strategic interaction model where less capable systems influence more sophisticated ones, resulting in a 45% increase in collective rewards; debate protocols that allow non-expert judges to verify AI-generated research with 88% accuracy; and adaptive monitoring systems that reduce harmful outputs by 80% while retaining 98% of the system's original capability. These tools are specifically engineered for research environments where verification of outputs is prioritized over initial specification, and where temporal robustness is required to prevent model drift during long-term operation.",
-      "takeaways": [
-        "**Shaper Performance:** A strategic interaction framework that improves collective rewards by 45% by allowing less capable models to influence more sophisticated ones.",
-        "**Verification Accuracy:** Implementation of debate protocols enables non-expert human judges to evaluate expert-level AI research outputs with 88% accuracy.",
-        "**Monitoring Efficacy:** Adaptive monitoring systems achieve an 80% reduction in harmful outputs while maintaining 98% of the model's baseline capability.",
-        "**Research Philosophy:** The paper shifts the superalignment focus from controlling superintelligence to bootstrapping research capacity via automated, verifiable assistants."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
