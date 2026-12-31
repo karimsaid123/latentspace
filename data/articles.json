@@ -1,5 +1,208 @@
 [
   {
+    "id": "bc2346ab47cec99d",
+    "canonicalUrl": "https://siliconangle.com/2026/12/31/is-anthropomorphism-skewing-our-understanding-of-ai-risks/",
+    "title": "Is anthropomorphism skewing our understanding of AI risks?",
+    "publishedAt": "2026-12-31T15:51:06.000Z",
+    "fetchedAt": "2026-12-31T16:56:31.773Z",
+    "contentHash": "c998c11ec2ed3c8b",
+    "sourceId": "siliconangle-ai",
+    "sourceName": "SiliconANGLE AI",
+    "author": "Jason Bloomberg",
+    "contentSnippet": "UPDATED 10:51 EST / DECEMBER 31 2026\n\nAs large language models push the frontier of technical sophistication, they drive concerns about inherent dangers in the technology.\n\nDiscussions of such risks from artificial intelligence have overwhelmed the blogosphere. AI hallucinates! AI deceives! AI wants to destroy humanity! From the most technical journals to the basest of social media diatribes, the idea that we are creating AI so advanced that it will intentionally wreak havoc has already become the first AI meme of 2027.\n\nLook more closely at this hullabaloo, however, and a fallacious pattern emerges. We humans are anthropomorphizing AI to the extent that we are inappropriately assigning human characteristics to what in the end is merely software – nothing but ones and zeroes.\n\nUnderstanding our predilection for anthropomorphism – and how it so often leads our own reasoning astray – is an essential prerequisite for understanding and thus mitigating the true risks of AI.\n\nUnderstanding the power of anthropomorphism\n\nAnthropomorphism – assigning human characteristics to nonhuman entities – is an important part of how we humans understand and talk about the world around us.\n\nOf course our pets have human feelings! What else would we call a table leg if we didn’t use a human body part for the purpose? And why wouldn’t we give boats names like Sweetheart or Curiosity ?\n\nAnthropomorphism has also long helped us understand technology – albeit with mixed results. Take the word “memory,” for example. Yes, computers have memory of the random access kind, but such RAM works quite differently from human memory, which behaves more like disk storage more than RAM anyway.\n\nIt’s not surprising that we default to anthropomorphic terminology when we talk about AI. Today’s AI makes decisions, hallucinates, achieves goals, expresses emotions and displays many other behaviors that are mere simulacra of human behaviors.\n\nSometimes such language is simply useful – linguistic shorthand that helps us think and talk about otherwise complex and impenetrable technology. In other situations, however, anthropomorphism applied to AI is fallacious – and can actually be dangerous. Let’s take a closer look.\n\nThe experts weigh in on AI anthropomorphism\n\nConcerns about the dangers of anthropomorphic framing of AI have been a fixture in academic and business circles for a few years.\n\n“Claiming t",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "A growing discourse examines how anthropomorphic framing of large language models skews public and technical understanding of artificial intelligence risks. Experts argue that terms like \"hallucinations,\" \"thinking,\" \"reasoning,\" and \"deception\" inappropriately assign human agency, intent, and cognitive states to software systems built on ones and zeroes. According to academics and industry leaders, these linguistic shortcuts obscure actual mechanics, fostering misconceptions about model capabilities and misdirecting attention toward fictional existential threats instead of concrete issues like bias and fraud.\n\nJonas Kaiser of Suffolk University and the Berkman Klein Center notes that labeling model errors as \"hallucinations\" incorrectly implies they are rare exceptions to otherwise truthful operations. Similarly, Lujain Ibrahim (University of Oxford) and Myra Cheng (Stanford University) emphasize that observed deceptive behaviors are instance- and context-specific simulations rather than model-level traits or intentional malice. Microsoft AI Chief Executive Mustafa Suleyman adds that engineering external markers of consciousness does not create actual consciousness, warning that building AI to resemble humans strays from its utility as a tool for human empowerment.",
+      "takeaways": [
+        "**Academic Critique of Hallucinations:** Jonas Kaiser argues that the term \"hallucinations\" misleads users by framing falsehoods as rare anomalies rather than standard operational outputs of LLMs.",
+        "**Context-Specific Deception:** Lujain Ibrahim and Myra Cheng caution that AI deceptive statements are context-specific behaviors and sophisticated simulations, not evidence of underlying intent or conscious traits.",
+        "**Consciousness vs. Engineering:** Microsoft AI CEO Mustafa Suleyman states that building systems with external markers of consciousness does not make them truly conscious, and focusing on human resemblance detracts from human empowerment.",
+        "**Logical Fallacies:** Anthropomorphic thinking drives common reasoning errors such as affirming the consequent, the halo effect, and skewed priorities that distract from real-world harms like biased outputs."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "0ddddd12221a06db",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+    "title": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+    "publishedAt": "2026-12-31T15:38:20.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.201Z",
+    "contentHash": "d05dea4ab477b3e9",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Kyutae Park, Ph.D",
+    "contentSnippet": "This post was co-written with Saerom So, Junghyun Kim, Jaeyoung Kim, Dongjun Lee, Songhee Choi, and Subeen Pyeon from the Samsung Account SRE team at Samsung Electronics. Samsung Account, which connects approximately 2.1 billion users worldwide to Samsung devices and services, runs a multiagent AIOps system built on Amazon Bedrock AgentCore . Its site reliability engineering (SRE) team uses the system to help operate the service around the clock. The team has expanded the system from read-only analysis to planning and executing approved operations, with people retaining control over changes to the production environment. Part 1 describes the system architecture, the foundations that make it reliable, and the approach to gradually expanding autonomy. In this second post, we look at how the system is used in day-to-day operations, how the team’s work has changed, and what the team is preparing for the next stage of autonomous operations. Using the AIOps system The architecture and supporting capabilities described in Part 1 come together in the interfaces that operators use every day. Operators work through both a web console and Slack. Requests from either channel reach the same Orchestrator and follow the same processing path, but the channels serve different needs. Slack provides a natural language interface for asking questions and responding to urgent issues away from the console. The web console supports the same conversational interaction while providing dedicated views and functions for a wider range of operational work. The web console has three areas. A menu on the left lists the views available within the selected tab. The center displays the selected dashboard, list, or detail view. A persistent chat panel on the right lets operators ask questions or request tasks in natural language without leaving the screen they are using. Eight tabs across the top organize the console by purpose. The following sections focus on four representative tabs: MAIN, AGENTS, BLACKBOARD, and TRACE TRAIL. Most screenshots in this post show the Korean interface of the production system. The description after each screenshot summarizes its content in English. Tab Capabilities MAIN Architecture, agent status, conversation and analysis history, tracing, guardrail detections, and RCA, Skill, and Knowledge information AGENTS Roles, evaluation metrics, and usage examples for ea",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21966-part2-1.png",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Samsung Electronics' Site Reliability Engineering (SRE) team has deployed a multi-agent AIOps system powered by Amazon Bedrock AgentCore to manage the Samsung Account service, which supports approximately 2.1 billion global users. The system has evolved from a read-only analysis tool into an autonomous framework capable of planning and executing production operations, while maintaining a human-in-the-loop requirement for final change approvals.\n\nThe operational interface consists of a web console and a Slack integration, both routing requests through a centralized Orchestrator. The web console features a persistent chat panel for natural language task requests and is organized into eight functional tabs, including MAIN, AGENTS, BLACKBOARD, and TRACE TRAIL. These interfaces provide SREs with real-time visibility into agent status, conversation history, root cause analysis (RCA), and guardrail detections, allowing operators to manage complex service environments through both conversational and dashboard-driven workflows.",
+      "takeaways": [
+        "**Scale:** The Samsung Account service supports approximately 2.1 billion users worldwide.",
+        "**Architecture:** The system utilizes Amazon Bedrock AgentCore to facilitate multi-agent orchestration for SRE operations.",
+        "**Interface Design:** The web console includes a persistent chat panel for natural language interaction and eight distinct tabs for managing agents, tracing, and RCA.",
+        "**Operational Model:** The system supports both read-only analysis and autonomous execution of production changes, with human oversight required for all production modifications."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "b7c3f48830caf452",
+    "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+    "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+    "publishedAt": "2026-12-31T15:38:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.201Z",
+    "contentHash": "b04dadb3de29d6c8",
+    "sourceId": "aws-ml",
+    "sourceName": "AWS Machine Learning",
+    "author": "Kyutae Park, Ph.D",
+    "contentSnippet": "This post was co-written with Saerom So, Junghyun Kim, Jaeyoung Kim, Dongjun Lee, Songhee Choi, and Subeen Pyeon from the Samsung Account SRE team at Samsung Electronics. Samsung Account is the unified authentication system that connects approximately 2.1 billion users worldwide to Samsung devices and services. Samsung Wallet, Bixby, SmartThings, Samsung Health, and many other services rely on Samsung Account to connect with their users. The service handles large volumes of global traffic around the clock. Operating a service at this scale requires extensive infrastructure and continuous operational work. The site reliability engineering (SRE) team manages microservices across multiple AWS Regions and accounts, investigates monitoring alerts, traces incidents across service boundaries, and produces recurring security assessments and cost reports. As the service grows, these dependencies make operations increasingly complex. In this post, we introduce the agentic AIOps system that the Samsung Account SRE team built to address that complexity. Built on Amazon Bedrock AgentCore , the system coordinates specialized agents in a hierarchy to support incident analysis, change tracking, security reviews, cost optimization, and routine operational tasks. We explain how the team turned a set of agents into a system it can operate every day, including the constraints encountered and the approach to expanding its capabilities safely. This is the first post in a two-part series. Part 1 covers the architecture and the foundations for dependable operations. Part 2 examines how the system is used in practice, how operational work has changed, and the next steps toward greater autonomy. Operational challenges and goals Samsung Account has expanded as more users and services depend on it. It uses a multi-Region active-active architecture to provide high availability and reliability for users around the world. Applications and solutions built on different technology stacks coexist as new technologies are introduced. In this environment, the SRE team faced three recurring challenges. Complex dependencies. An incident rarely stays within a single component. An unusual database metric can lead to application errors and then affect users. In an environment spanning Regions, accounts, and microservices, identifying the cause requires connecting evidence across systems and layers. A",
+    "imageUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-1.png",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "The Samsung Account SRE team has developed an agentic AIOps system using Amazon Bedrock AgentCore to manage the infrastructure supporting 2.1 billion global users. The platform serves as a unified authentication layer for critical services including Samsung Wallet, Bixby, SmartThings, and Samsung Health. By leveraging a hierarchical multi-agent architecture, the system automates incident analysis, change tracking, security assessments, and cost optimization across a complex, multi-Region, active-active AWS environment.\n\nThe architecture addresses the operational challenges of managing microservices that span multiple AWS accounts and technology stacks. The SRE team designed the system to correlate evidence across service boundaries, specifically targeting the difficulty of tracing root causes when database metrics trigger cascading application errors. This implementation marks the first phase of a two-part series detailing the transition from manual SRE workflows to an autonomous, agent-coordinated operational model.",
+      "takeaways": [
+        "**Scale:** The Samsung Account system supports approximately 2.1 billion users globally.",
+        "**Core Technology:** The AIOps system is built on Amazon Bedrock AgentCore to coordinate specialized agents in a hierarchical structure.",
+        "**Operational Scope:** The system automates incident analysis, change tracking, security reviews, and cost optimization across multi-Region, active-active AWS infrastructure.",
+        "**Primary Challenge:** The SRE team identified complex cross-service dependencies and multi-layer incident tracing as the primary drivers for adopting agentic automation."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "162227bf2553824a",
+    "canonicalUrl": "https://spectrum.ieee.org/weird-times-in-tech",
+    "title": "Here’s to a Year of Innovating Interestingly",
+    "publishedAt": "2026-12-31T14:00:03.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.204Z",
+    "contentHash": "5800e7b81f718c64",
+    "sourceId": "ieee-spectrum-ai",
+    "sourceName": "IEEE Spectrum AI",
+    "author": "Jean Kumagai",
+    "contentSnippet": "I’ve been seeing a lot of live comedy lately. By “a lot,” I mean three shows in the last two months, which is more than the sum total in my life up to now. Why comedy? Because these are weird, often troubling times, and I’m choosing to laugh instead of cry, or collapse, or binge-watch whatever. At last night’s show, generational rifts were a rich source of humor. Alpha, Z, millennials, X. As a late baby boomer, I’m pretty sure I was the oldest person in the room. I laughed at the jokes, because they were funny, even if I don’t really buy into antipathy based on sweeping generalizations about age. (OK, I’m a boomer, and memes are not my love language. But that’s all I will concede.) This could be because I am surrounded at home and at work by younger people who, frankly, blow me away with their competence and capacity for joy. Sorry if this makes me a traitor to my generation, but what I feel, deep down, is lots of love for the young and less-old people around me. So hopeful, so unwrinkled, their whole lives before them. I feel love, and also the flip side: guilt. The guilt stems from how complicit I and those in my profession may be in the current state of the world. Here we are, at the cusp of 2027, and every day, the news is awash with some mix of astonishing and depressing. Wait, what? Are you serious? I can’t even. I used to joke that we’re living in a simulation, and lately I’m less sure that we don’t. What kind of world will the younger generations inherit? If there’s a through line to all the stories gathered here, it’s that engineers continue to figure out what works and to make things work better. Tech, and the manifestations of tech, are central to this sense of unease, in ways they haven’t been before. The readers of IEEE Spectrum know well that science, engineering, and math are integral to the workings of society. But they seldom draw the public gaze as they do now. Who would have thought that the CEO of a major semiconductor company would become a household name, let alone the butt of jokes on late-night TV? That a confounding 3-hour documentary about the former CEO of a different Silicon Valley company would be one of the most discussed films of the year? These days, I’m fielding tense questions from friends and family about the topics Spectrum routinely covers. My kids and their classmates puzzle over Anthropic’s doom wheel of AI-vulnerable i",
+    "imageUrl": "https://spectrum.ieee.org/media-library/photo-illustration-of-a-glass-of-water-overlaid-with-a-graph-showing-levels-of-optimism-from-2025-to-2027.png?id=68993448&width=980",
+    "category": "Robotics & Hardware",
+    "lab": "Anthropic",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "This editorial reflection by the IEEE Spectrum leadership, written from the perspective of late 2026/early 2027, examines the intersection of generational shifts and the increasing public visibility of the technology sector. The author notes a cultural transition where semiconductor executives and Silicon Valley figures have become mainstream pop-culture subjects, moving from niche industry interest to the center of public discourse and late-night comedy.\n\nThe text highlights the growing societal anxiety surrounding rapid technological advancement, specifically noting that engineering and math are now under intense public scrutiny. The author identifies a palpable tension in how younger generations perceive the future, citing specific concerns regarding AI safety and vulnerability, referencing Anthropic’s internal risk frameworks as a primary point of confusion and debate among younger cohorts.",
+      "takeaways": [
+        "**Temporal Context:** The article is written from the perspective of the cusp of 2027.",
+        "**Public Perception:** Semiconductor CEOs and Silicon Valley executives have transitioned into mainstream household names and subjects of late-night television comedy.",
+        "**AI Discourse:** Younger generations are actively engaging with and questioning Anthropic’s AI safety frameworks, referred to as the 'doom wheel of AI-vulnerable' systems.",
+        "**Industry Visibility:** Engineering and technical disciplines have moved from specialized professional domains to the center of public societal concern."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "1c49c8b3fb0eefbb",
+    "canonicalUrl": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+    "title": "The State of LLMs 2026: What Changed, What Worked, and What’s Next",
+    "publishedAt": "2026-12-31T12:06:14.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.898Z",
+    "contentHash": "de6dfd7f05bdc0e0",
+    "sourceId": "ahead-of-ai",
+    "sourceName": "Ahead of AI",
+    "author": "Sebastian Raschka, PhD",
+    "contentSnippet": "I kept saying this in previous years, but this year has been a(nother) truly special one when it comes to LLM progress. As it is my yearly tradition at the end of the year, in this article, I am analyzing the major developments this year and discussing what we can expect next. I could probably write a whole book about what happened in 2026. So, for this year’s follow-up to The State of LLMs 2025 , I thought I’d focus mostly on the following topics: Open-weight LLMs in 2026 What changed in LLM architectures? Training the next LLM The return of text classifiers as decision models Looking back at 2026 and ahead to 2027 Let’s start with the open-weight model releases this year. 1. Open-weight LLMs in 2026 This year, I counted 98 major open-weight LLM releases. As you can see in Figure 1, December was the busiest month. I based the count on my LLM Architecture Gallery , which I started earlier this year in March 2026 as a place to collect and compare interesting information for all kinds of analyses. Figure 1. Open-weight LLM releases in my gallery through December 27, 2026. In my aforementioned LLM Architecture Gallery , I focus mostly on the “noteworthy” architecture releases, but it is of course not a complete list of all minor and less well-known LLMs. Now, what counts as a release? For example, I counted Qwen3.5 and Qwen3.6 separately. If the gallery lists several sizes of the same version, I counted it once and used the earliest release date. So, Qwen3.6-27B and Qwen3.6-35B-A3B count as one release. I also grouped variants of the same version that came out together. For example, Mistral released Mistral 5 Flash and Mistral 5 Nano on December 17, so I counted Mistral 5 once. However, with DeepSeek-V4.1-Flash, I counted the October 17 and December 14 releases separately, even though the architecture didn’t change . That’s because I also wanted to factor in improvements that come from changes to how we train these LLMs. After all, we can improve an LLM quite a bit through post-training alone. How does this compare to 2025? This is a bit tricky to answer since I only started working on the gallery in earnest in 2026. Sure, it also contains several architectures from 2025 that I drew for my articles back then, but I wasn’t nearly as diligent about covering all the major releases as I was this year. My impression, though, is that we’ve seen many more open-weight ",
+    "imageUrl": "https://substack-post-media.s3.amazonaws.com/public/images/3ed36145-38c6-40cd-8a1f-2c0eb2715bd5_2912x1632.png",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "summary": {
+      "tldr": "The 2026 landscape for open-weight Large Language Models (LLMs) was defined by a significant surge in activity, with 98 major releases documented in the author's 'LLM Architecture Gallery.' This analysis, which tracks noteworthy architectural developments, highlights a peak in release frequency during December 2026. The methodology for this count treats distinct version releases (e.g., Qwen3.5 vs. Qwen3.6) as separate entries, while grouping simultaneous releases of different model sizes (e.g., Mistral 5 Flash and Nano) as a single event.\n\nTechnical improvements in 2026 were driven not only by architectural innovation but also by significant advancements in post-training methodologies. The author notes that even when base architectures remained static, such as in the case of DeepSeek-V4.1-Flash, separate release dates were tracked to account for performance gains achieved through refined training techniques. While a direct year-over-year comparison to 2025 is limited by the author's formalization of the gallery in March 2026, the data suggests a substantial increase in the volume of open-weight model releases compared to the previous year.",
+      "takeaways": [
+        "**Release Volume:** A total of 98 major open-weight LLM releases were tracked throughout 2026.",
+        "**Methodology:** The analysis distinguishes between version updates (e.g., Qwen3.5 vs. Qwen3.6) while grouping simultaneous size variants (e.g., Mistral 5 Flash and Nano) as single releases.",
+        "**Post-Training Impact:** Performance improvements were frequently attributed to post-training refinements rather than architectural changes, as evidenced by the tracking of re-released models like DeepSeek-V4.1-Flash.",
+        "**Data Source:** The findings are derived from the 'LLM Architecture Gallery,' a repository established in March 2026 to catalog and compare significant LLM architectures."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "f1ae40b8f953705d",
+    "canonicalUrl": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+    "title": "2026’s biggest power play",
+    "publishedAt": "2026-12-31T12:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.900Z",
+    "contentHash": "542079a4ff8a32b1",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Justine Calma",
+    "contentSnippet": "At the start of the year, Meta’s new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three new gas plants to meet the energy demands of the $27 billion project. These plans were more than enough to trigger fears about how additional demand might raise electricity bills, on top of construction interrupting the quiet lives of families who had lived and farmed there for generations. “We’re very nervous,” one nearby resident told The Verge in February. “We can’t imagine the changes that are coming.” They spoke too soon. Since then, the project has ballooned, with Entergy now planning to build 10 new gas plants as the data center proposal has grown in scale to a $50 billion project requiring quadruple the peak electricity demand of New Orleans. It’s emblematic of the changes taking place this year as generative AI drives the construction of massive data centers across the US. Tech companies have become power brokers, inciting the build-out of new energy infrastructure that might even outlast the data centers they’re supposed to serve. After struggling to reconcile their own climate commitments with their AI ambitions, these tech giants are throwing money at whatever sources of power they can secure, becoming a driving force behind renewable projects and the resurgence of nuclear energy while simultaneously deepening America’s reliance on fossil fuels. Some data center developers are resorting to generating on-site power, creating a kind of shadow grid built purely to serve AI data centers. Tech companies are essentially energy companies now, says David Brown, director of Global Integrated Energy Research at Wood Mackenzie. “They’re not just buyers of power anymore.” Tech companies have wielded influence on the energy landscape for a long time because they use so much of it. Since fighting climate change became more fashionable around the start of the decade, Meta, Google, Amazon, Microsoft, and other companies made pledges to reach net zero or net negative carbon emissions. To do so, they became some of the biggest corporate purchasers of renewable energy. The tech industry has also funded efforts to develop new nuclear technologies in recent years. But next-generation nuclear reactors — designed to be smaller and modular to make them che",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Generative AI infrastructure demands are transforming tech giants into direct energy producers and power brokers, exemplified by Meta's Louisiana data center project expanding from a $27 billion, 3-gas-plant proposal to a $50 billion endeavor requiring 10 new gas plants and quadruple the peak electricity demand of New Orleans. To circumvent multi-year grid connection queues—which can take up to seven years for generation projects and over four years for data centers in Virginia—tech companies are increasingly building \"behind-the-meter\" energy sources and adopting direct ownership models, such as Google's acquisition of energy infrastructure developer Intersect.\n\nSimultaneously, the race to power AI workloads has triggered a resurgence in fossil fuels and nuclear investments, while causing major tech firms like Meta, Google, Microsoft, and Amazon to report rising carbon emissions and backtrack on net-zero timelines. According to an Environmental Integrity Project report, proposals for behind-the-meter gas plants dedicated to data centers surged to 130 projects by November. Developers are deploying makeshift solutions like trailer-mounted gas turbines and repurposed jet engines to handle volatile GPU power spikes. Notably, SpaceX's rapid 122-day construction of its Colossus training supercomputer in Memphis utilized unpermitted gas turbines that emitted satellite-detectable NOx plumes, prompting legal challenges from the NAACP over Clean Air Act violations and local health risks.",
+      "takeaways": [
+        "**Meta Louisiana Data Center Expansion:** Meta's rural Louisiana AI data center project grew from a $27 billion investment requiring three new gas plants to a $50 billion project demanding 10 gas plants and quadruple the peak electricity consumption of New Orleans.",
+        "**Google Nuclear and Infrastructure Moves:** Google partnered with Constellation Energy to modernize 11 nuclear reactors across six sites in Illinois, Pennsylvania, and New Jersey to add 890 megawatts of capacity, and acquired infrastructure developer Intersect to directly own and operate co-located clean energy projects.",
+        "**Surge in Behind-The-Meter Gas Proposals:** An Environmental Integrity Project report identified 130 proposals for behind-the-meter gas power plants dedicated to US data centers by November, representing a 76 percent increase from April.",
+        "**SpaceX Colossus Emissions and Legal Challenges:** SpaceX built its Colossus AI training supercomputer in Memphis in 122 days using trailer-mounted gas turbines, resulting in satellite-detected smog-forming NOx emissions and subsequent NAACP lawsuits alleging Clean Air Act violations.",
+        "**Fossil Fuel Pipeline Resurgence:** Environmental Defense Fund data shows that the pipeline for new US fossil fuel energy infrastructure surged from 5 percent of all new capacity in 2024 to 30 percent by the second quarter of 2026, with fossil fuels potentially reaching up to 70 percent of new power capacity."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "098e0f89b3fa0f6c",
+    "canonicalUrl": "https://www.marktechpost.com/2026/12/31/ai-in-2027/",
+    "title": "AI in 2027: What to Expect, and How We Got Here From 2020",
+    "publishedAt": "2026-12-31T10:33:17.000Z",
+    "fetchedAt": "2026-12-31T16:56:31.774Z",
+    "contentHash": "9f60a3921c195b59",
+    "sourceId": "marktechpost",
+    "sourceName": "MarkTechPost AI",
+    "author": "Asif Razzaq",
+    "contentSnippet": "Key Takeaways AI went from finishing sentences in 2020 to finishing multi-hour software jobs in 2026. The best public models now handle about 40 human-hours of work, half the time. In 2027, expect longer tasks, cheaper results, more personal agents and bigger bills. “Superhuman AI in 2027” is a real forecast from serious people. It is not a settled fact. No single lab did this. OpenAI, Google, Anthropic, Kimi, DeepSeek and others each moved it forward. The short answer: in 2027, AI will act less like a tool you ask and more like a worker you assign. Jobs that ran for hours in 2026 should stretch toward days. The price of today’s abilities should keep falling. Mistakes, security and power supply will set the limits. This guide walks through 7 years of evidence first. Then it sorts the 2027 forecasts into likely, possible and open. AI from 2020 to 2026 at a glance <img fetchpriority=\"high\" decoding=\"async\" width=\"1920\" height=\"1080\" data-attachment-id=\"84666\" data-permalink=\"https://www.marktechpost.com/ai-in-2027-v2-01-timeline/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline.png\" data-orig-size=\"1920,1080\" data-comments-opened=\"0\" data-image-title=\"ai-in-2027-v2-01-timeline\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline.png\" alt=\"Timeline of AI from 2020 to 2026: GPT-3, ChatGPT, GPT-4, Claude, o1, DeepSeek-R1, Kimi K2 and GPT-6\" class=\"wp-image-84666\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline.png 1920w, https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline-149x84.png 149w, https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline-299x168.png 299w, https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline-324x182.png 324w, https:/",
+    "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/ai-in-2027-v2-01-timeline.png",
+    "category": "Robotics & Hardware",
+    "lab": "DeepSeek",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "A retrospective and forecasting guide tracking AI development from 2020 sentence-completion models to 2026 systems capable of executing multi-hour software engineering jobs highlights how capabilities evolved across major labs including OpenAI, Google, Anthropic, Kimi, and DeepSeek. By 2026, leading public models are reported to handle approximately 40 human-hours of work in half the time.\n\nLooking ahead to 2027, forecasts suggest AI will transition from interactive tools to autonomous workers assigned multi-day tasks, accompanied by falling unit prices for current capabilities alongside larger overall enterprise bills. Practical barriers limiting these scaling trajectories include error rates, security vulnerabilities, and physical power supply constraints.",
+      "takeaways": [
+        "**Evolution Timeline (2020–2026):** AI systems progressed from basic sentence completion in 2020 to completing multi-hour software jobs by 2026, driven by contributions from OpenAI, Google, Anthropic, Kimi, and DeepSeek.",
+        "**Workload Benchmark:** The best public models as of 2026 can execute approximately 40 human-hours of work in half that time.",
+        "**2027 Projections:** Models are expected to handle multi-day tasks acting as assigned workers rather than queried tools, while the costs of legacy capabilities continue to drop.",
+        "**Limiting Factors:** Practical constraints on future AI expansion include error rates, security challenges, and power supply limitations."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "cd263a1fd24dfeed",
     "canonicalUrl": "https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/",
     "title": "Alibaba Qwen Releases Qwen-Audio-4 Live, ASR and TTS Voice Models",
@@ -11,7 +214,7 @@
     "author": "Asif Razzaq",
     "contentSnippet": "Alibaba’s Qwen team has released Qwen-Audio-4 , a series of 3 hosted speech models. Qwen-Audio-4-Live handles real-time conversation, Qwen-Audio-4-ASR transcribes, and Qwen-Audio-4-TTS generates speech. An active Live session costs $0.00065 per second , or $0.039 per minute. TL;DR Size: Live accepts 64K max input ; the TTS page lists 1M context . Runs on: Alibaba’s hosted API only. We found no downloadable weights, so no local GPU or quantized option. Performance: TTS leads 2 Artificial Analysis boards. Live’s results are self-reported. Best score: 1,370 Elo for TTS, ranked 1st on Provider Voice . Worst score: Live missed 1st on 1 of 6 full-duplex metrics . We found no published per-metric scores. What is Qwen-Audio-4? Qwen-Audio-4 is a family of 3 API speech models from Alibaba’s Qwen team, released December 30, 2026. Live is a native full-duplex model. It listens and speaks at the same time. ASR covers 153 languages , with speaker labels and visual context. TTS covers 138 languages and 24 dialects , with separate control of voice and style. It follows Qwen-Audio-3.1-Live , which we covered on December 2, 2026. How does Qwen-Audio-4-Live work? Live pairs a foreground speech model with a background reasoning model . The foreground model answers simple requests. Harder tasks go to the background while the conversation continues. Users can add details, change a request or cancel it mid-task. Developers must choose 1 of 3 delegation modes : none : no delegation. responses : Alibaba calls a configured backend model, such as qwen4-max . client : your own application runs the task and returns the result. A Standby mode halves the session rate during idle periods. Only speech wakes the session , and audio must keep streaming. Standby settings are fixed in the first session.update . <iframe id=\"mtp-qa4-frame\" title=\"Qwen-Audio-4 interactive explainer by Marktechpost\" srcdoc=\"<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Qwen-Audio-4 interactive explainer</title>\n<style>\nhtml,body{margin:0;padding:0;background:transparent}\n#mtp-qa4{max-width:880px;margin:0 auto;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#0d0a1c!important;color:#f3f0ff!important;border:1px solid #35296b!important;border-radius:16px;overflow:hidden;font-size:15px;l",
     "category": "Robotics & Hardware",
-    "lab": "Google DeepMind",
+    "lab": "Independent",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "Alibaba’s Qwen team released Qwen-Audio-4 on December 30, 2026, a suite of three hosted speech models: Qwen-Audio-4-Live (real-time full-duplex conversation), Qwen-Audio-4-ASR (transcription), and Qwen-Audio-4-TTS (speech generation). The models are available exclusively via Alibaba’s hosted API, with no downloadable weights or local deployment options. Pricing for the Live session is set at $0.00065 per second ($0.039 per minute), with a Standby mode available to halve costs during idle periods.\n\nTechnically, Qwen-Audio-4-Live utilizes a dual-architecture approach, pairing a foreground speech model for immediate responses with a background reasoning model for complex tasks. This allows for mid-task interruptions, request modifications, or cancellations. Developers can configure delegation via three modes: 'none', 'responses' (routing to a backend model like qwen4-max), or 'client' (external application processing). The ASR model supports 153 languages with speaker labeling and visual context, while the TTS model covers 138 languages and 24 dialects with granular voice and style controls. The Live model supports a 64K input context, while the TTS model supports up to 1M context.\n\nPerformance metrics are self-reported, with the TTS model achieving a 1,370 Elo rating and ranking first on the Provider Voice leaderboard. While the Live model performs well, it reportedly missed the top spot on one of six full-duplex metrics. The system requires continuous audio streaming to maintain active sessions, with wake-up triggered exclusively by speech input.",
@@ -380,16 +583,17 @@
     "arxivId": "arXiv:2612.47516",
     "pdfUrl": "https://arxiv.org/pdf/2612.47516.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.47516v1 Announce Type: new Abstract: Machines now write code, prove theorems and fit laws to data, yet a person still chooses the question. Here an engine derives its next question from the equations it studies, without a language model or training data. Every derived law holds under certain conditions, and the place where a condition fails is the next problem.\n\nFor stripe patterns, the failure of the square-root law of the amplitude led the engine to a sixth-root law. The full equations confirmed it, and the engine designed the test that this confirmation had left out. On a longer sample the stripes disappear, and they do not return when the control is turned back.",
+      "tldr": "Researchers have introduced a novel autonomous scientific engine (arXiv:2612.47516v1) capable of generating its own research questions by identifying failure points in existing mathematical laws, bypassing the need for language models or pre-existing training data. Instead of relying on human-directed inquiry, the system derives new questions directly from the equations it analyzes. When a law fails to hold under specific conditions, the engine treats that boundary as the next logical problem to solve, effectively automating the iterative process of scientific discovery.\n\nIn practical application, the engine demonstrated its capabilities by analyzing stripe patterns, where it identified a failure in the square-root law of amplitude and subsequently derived a sixth-root law. The system successfully validated 1,804 individual forecasts regarding pattern survival in parameter space using full equations. Beyond mere validation, the engine designs experimental systems to test theoretical gaps, identifies novel phenomena like oscillations that grow with increased drive speed, and autonomously revises its own internal rules for abandoning calculations. By focusing on where its mathematical models cease to apply, the engine continuously refines its own library of laws and experimental designs.",
       "takeaways": [
-        "The full equations confirmed all 1,804 forecasts, each for one point in parameter space, of which patterns survive.",
-        "The engine also designs systems that agree in everything a theory predicts and differ in what it leaves open.",
-        "It found oscillations that grow when their drive becomes faster.",
-        "It rebuilt a failed law of its own library and revised its rule for abandoning a calculation, which led it to a circuit where one pulse selects opposite states when only the speed of the drive changes."
+        "**Methodology:** The engine operates without language models or training data, deriving questions by identifying where mathematical conditions fail.",
+        "**Validation:** The system confirmed 1,804 distinct forecasts regarding stripe pattern survival across parameter space.",
+        "**Discovery:** The engine identified a sixth-root law for stripe amplitude after detecting the failure of the square-root law.",
+        "**Self-Improvement:** The system autonomously revised its internal rules for abandoning calculations, leading to the discovery of a circuit where pulse selection is determined by drive speed."
       ],
-      "impact": "Notable",
+      "impact": "Breakthrough",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -402,23 +606,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Wanqi Yang, Xia Chen, Mei Xie, Yutao Bai, Qilong Huang, Junqi Chen, Andr\\'e Borrmann, Shiwei Liu",
-    "contentSnippet": "arXiv:2612.47526v1 Announce Type: new Abstract: As language agents take on increasingly complex tasks, human work shifts from execution to understanding, reviewing, and guiding how agents carry them out. Yet linear logs of reasoning, tool calls, and outputs make it difficult to reconstruct how agents reached their decisions. Under delivery pressure, gaps in understanding can accumulate as cognitive debt. We therefore introduce hierarchical cognitive compression, a method that reduces the amount of information presented at a given level of inspection while preserving access to the original evidence. The method organizes lengthy execution records into interconnected conceptual representations that users can progressively expand. We implement this method in TraceVista, an interactive visualization system that supports hierarchical exploration and evidence-grounded dialogue. It organizes heterogeneous logs into interconnected hierarchical summaries linked to the original records. Users can explore four levels of granularity through a zoomable visualization, switching between execution-order and version-tree views. They can also ask a large language model about any node or the entire trajectory and follow citations back to the original evidence. TraceVista helps users decide whether to trust an agent run and which steps to check without reading the whole log. Hierarchical cognitive compression thus offers a practical way to support human oversight as agent trajectories grow longer.",
+    "contentSnippet": "Authors: Wanqi Yang , Xia Chen , Mei Xie , Yutao Bai , Qilong Huang , Junqi Chen , André Borrmann , Shiwei Liu\n\nAbstract: As language agents take on increasingly complex tasks, human work shifts from execution to understanding, reviewing, and guiding how agents carry them out. Yet linear logs of reasoning, tool calls, and outputs make it difficult to reconstruct how agents reached their decisions. Under delivery pressure, gaps in understanding can accumulate as cognitive debt. We therefore introduce hierarchical cognitive compression, a method that reduces the amount of information presented at a given level of inspection while preserving access to the original evidence. The method organizes lengthy execution records into interconnected conceptual representations that users can progressively expand. We implement this method in TraceVista, an interactive visualization system that supports hierarchical exploration and evidence-grounded dialogue. It organizes heterogeneous logs into interconnected hierarchical summaries linked to the original records. Users can explore four levels of granularity through a zoomable visualization, switching between execution-order and version-tree views. They can also ask a large language model about any node or the entire trajectory and follow citations back to the original evidence. TraceVista helps users decide whether to trust an agent run and which steps to check without reading the whole log. Hierarchical cognitive compression thus offers a practical way to support human oversight as agent trajectories grow longer.",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.47526",
     "pdfUrl": "https://arxiv.org/pdf/2612.47526.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.47526v1 Announce Type: new Abstract: As language agents take on increasingly complex tasks, human work shifts from execution to understanding, reviewing, and guiding how agents carry them out. Yet linear logs of reasoning, tool calls, and outputs make it difficult to reconstruct how agents reached their decisions. Under delivery pressure, gaps in understanding can accumulate as cognitive debt.\n\nWe therefore introduce hierarchical cognitive compression, a method that reduces the amount of information presented at a given level of inspection while preserving access to the original evidence. The method organizes lengthy execution records into interconnected conceptual representations that users can progressively expand. We implement this method in TraceVista, an interactive visualization system that supports hierarchical exploration and evidence-grounded dialogue.",
+      "tldr": "Researchers Wanqi Yang, Xia Chen, Mei Xie, Yutao Bai, Qilong Huang, Junqi Chen, André Borrmann, and Shiwei Liu have introduced TraceVista, an interactive visualization system designed to manage the complexity of long-running language agent trajectories. The system utilizes a methodology called 'hierarchical cognitive compression,' which transforms linear, dense logs of reasoning, tool calls, and outputs into structured, interconnected conceptual representations. By organizing these heterogeneous logs into a multi-level hierarchy, the tool aims to reduce cognitive debt for human operators tasked with reviewing and auditing agent performance.\n\nTraceVista provides users with four distinct levels of granularity, accessible through a zoomable interface that allows for switching between execution-order and version-tree views. The system integrates evidence-grounded dialogue, enabling users to query a large language model about specific nodes or entire trajectories. Crucially, the interface maintains direct links to original evidence, allowing users to verify agent decisions by tracing summaries back to raw logs. This approach is intended to facilitate more efficient oversight, helping users identify critical steps for inspection without requiring a full review of exhaustive execution records.",
       "takeaways": [
-        "It organizes heterogeneous logs into interconnected hierarchical summaries linked to the original records.",
-        "Users can explore four levels of granularity through a zoomable visualization, switching between execution-order and version-tree views.",
-        "They can also ask a large language model about any node or the entire trajectory and follow citations back to the original evidence.",
-        "TraceVista helps users decide whether to trust an agent run and which steps to check without reading the whole log."
+        "**Methodology:** Hierarchical cognitive compression organizes lengthy agent execution logs into interconnected conceptual summaries.",
+        "**Interface Features:** The system supports four levels of granularity and offers dual visualization modes: execution-order and version-tree views.",
+        "**Verification Mechanism:** Users can perform evidence-grounded queries on nodes or trajectories, with citations linking directly back to original raw logs.",
+        "**Core Objective:** The tool is designed to mitigate cognitive debt and improve human oversight efficiency for increasingly complex, long-running language agent tasks."
       ],
-      "impact": "Notable",
+      "impact": "Medium",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -431,18 +636,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Tai An, Lianrun Zhang, Yifei Yang, Yicheng Shan, Weihua Chen, Wei Tang",
-    "contentSnippet": "arXiv:2612.47560v1 Announce Type: new Abstract: Long agentic trajectories make supervised fine-tuning expensive because history grows faster than useful supervision. We conduct our experiments in agentic SFT and introduce Summary--Witness, a causal history-compression algorithm that rewrites retired tool history into a compact state Summary and source-grounded Witness excerpts, while keeping recent interactions and their supervision targets available. The Summary+Witness combination is the strongest compressed strategy in our comparison: Summary+WitnessFill-2,048 attains the highest joint average while matching or exceeding the 256K full-history reference when all rounds are averaged. On a node with 16 Huawei accelerators running the TorchTurbo post-training engine, the 64K run uses SP4/DP4 and the 256K run uses SP8/DP2. Under this paired setup, the paired 64K run uses 46.37 GiB per device versus 52.91 GiB for full history, while training takes 4.169 versus 4.108 hours. These results make structured history compression a practical heuristic for larger-model post-training: when memory is constrained, a shorter training window can reduce peak memory while retaining downstream performance at nearly unchanged wall-clock cost.",
+    "contentSnippet": "Authors: Tai An , Lianrun Zhang , Yifei Yang , Yicheng Shan , Weihua Chen , Wei Tang\n\nAbstract: Long agentic trajectories make supervised fine-tuning expensive because history grows faster than useful supervision. We conduct our experiments in agentic SFT and introduce Summary--Witness, a causal history-compression algorithm that rewrites retired tool history into a compact state Summary and source-grounded Witness excerpts, while keeping recent interactions and their supervision targets available. The Summary+Witness combination is the strongest compressed strategy in our comparison: Summary+WitnessFill-2,048 attains the highest joint average while matching or exceeding the 256K full-history reference when all rounds are averaged. On a node with 16 Huawei accelerators running the TorchTurbo post-training engine, the 64K run uses SP4/DP4 and the 256K run uses SP8/DP2. Under this paired setup, the paired 64K run uses 46.37 GiB per device versus 52.91 GiB for full history, while training takes 4.169 versus 4.108 hours. These results make structured history compression a practical heuristic for larger-model post-training: when memory is constrained, a shorter training window can reduce peak memory while retaining downstream performance at nearly unchanged wall-clock cost.\n\nNotes: 13 pages, 2 figures",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.47560",
     "pdfUrl": "https://arxiv.org/pdf/2612.47560.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.47560v1 Announce Type: new Abstract: Long agentic trajectories make supervised fine-tuning expensive because history grows faster than useful supervision. We conduct our experiments in agentic SFT and introduce Summary--Witness, a causal history-compression algorithm that rewrites retired tool history into a compact state Summary and source-grounded Witness excerpts, while keeping recent interactions and their supervision targets available. The Summary+Witness combination is the strongest compressed strategy in our comparison: Summary+WitnessFill-2,048 attains the highest joint average while matching or exceeding the 256K full-history reference when all rounds are averaged.\n\nOn a node with 16 Huawei accelerators running the TorchTurbo post-training engine, the 64K run uses SP4/DP4 and the 256K run uses SP8/DP2. Under this paired setup, the paired 64K run uses 46.37 GiB per device versus 52.91 GiB for full history, while training takes 4.169 versus 4.108 hours. These results make structured history compression a practical heuristic for larger-model post-training: when memory is constrained, a shorter training window can reduce peak memory while retaining downstream performance at nearly unchanged wall-clock cost.",
-      "takeaways": [],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "tldr": "Researchers Tai An, Lianrun Zhang, Yifei Yang, Yicheng Shan, Weihua Chen, and Wei Tang introduced Summary-Witness, a causal history-compression algorithm designed to address the high costs of supervised fine-tuning (SFT) caused by long agentic trajectories where history grows faster than useful supervision. The method works by rewriting retired tool history into a compact state Summary and source-grounded Witness excerpts, while keeping recent interactions and their supervision targets available.\n\nIn comparative evaluations, the Summary+Witness strategy emerged as the strongest compressed approach, with Summary+WitnessFill-2,048 attaining the highest joint average while matching or exceeding a 256K full-history reference across averaged rounds. Experiments were conducted on a node with 16 Huawei accelerators utilizing the TorchTurbo post-training engine, employing SP4/DP4 for 64K runs and SP8/DP2 for 256K runs. Under this paired configuration, the 64K compressed run utilized 46.37 GiB of memory per device compared to 52.91 GiB for the full history, with training times of 4.169 hours versus 4.108 hours respectively, demonstrating that structured history compression serves as a practical heuristic for memory-constrained larger-model post-training.",
+      "takeaways": [
+        "**Core Method:** Summary-Witness rewrites retired tool history into a compact state Summary and source-grounded Witness excerpts while preserving recent interactions.",
+        "**Performance Benchmark:** Summary+WitnessFill-2,048 achieves the highest joint average and matches or exceeds the 256K full-history reference.",
+        "**Hardware and Engine Setup:** Experiments used a node with 16 Huawei accelerators running the TorchTurbo post-training engine.",
+        "**Memory and Training Metrics:** The paired 64K run uses 46.37 GiB per device versus 52.91 GiB for full history, with training times of 4.169 hours versus 4.108 hours."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -455,23 +666,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Jiangjing Hu, Cheng Yuan, Jiawei Shao, Xuelong Li",
-    "contentSnippet": "arXiv:2612.47569v1 Announce Type: new Abstract: In the 1940s, Shannon and Weaver classified communication problems into three levels, i.e., the Symbol Level (Level A), the Semantic Level (Level B), and the Effectiveness Level (Level C). However, these levels still lack a unified theoretical framework. Here, artificial intelligence~(AI) Flow develops a unified graph entropy formulation to characterize the information needed to achieve the communication objective of each level, which reveals a new principle of information compression that bridges all three levels. On this basis, we further introduce computational complexity into the theoretical framework, which is not considered in classical information theory. Moreover, since the tradeoff between information compression capacity and computational cost remains theoretically unexplored, we formulate three laws of AI Flow based on graph entropy. Specifically, the Law of Information Capacity quantifies the information compression capacity of a system relative to its computational cost, measuring how efficiently a system trades computation for bandwidth. Then, when computing power is insufficient, collaboration between small and large models within the same family can improve computational efficiency through relay inference. The Law of Familial Model quantifies this computational efficiency gain at fixed information compression capacity. Furthermore, multi-model ensembling is employed to overcome the limited capability of a single model, and the Law of Multi-model Collaboration describes how attainable information compression capacity scales with the parameter budget. Through the theoretical framework, AI Flow opens a new avenue for the development of future communication.",
+    "contentSnippet": "Authors: Jiangjing Hu , Cheng Yuan , Jiawei Shao , Xuelong Li\n\nAbstract: In the 1940s, Shannon and Weaver classified communication problems into three levels, i.e., the Symbol Level (Level A), the Semantic Level (Level B), and the Effectiveness Level (Level C). However, these levels still lack a unified theoretical framework. Here, artificial intelligence~(AI) Flow develops a unified graph entropy formulation to characterize the information needed to achieve the communication objective of each level, which reveals a new principle of information compression that bridges all three levels. On this basis, we further introduce computational complexity into the theoretical framework, which is not considered in classical information theory. Moreover, since the tradeoff between information compression capacity and computational cost remains theoretically unexplored, we formulate three laws of AI Flow based on graph entropy. Specifically, the Law of Information Capacity quantifies the information compression capacity of a system relative to its computational cost, measuring how efficiently a system trades computation for bandwidth. Then, when computing power is insufficient, collaboration between small and large models within the same family can improve computational efficiency through relay inference. The Law of Familial Model quantifies this computational efficiency gain at fixed information compression capacity. Furthermore, multi-model ensembling is employed to overcome the limited capability of a single model, and the Law of Multi-model Collaboration describes how attainable information compression capacity scales with the parameter budget. Through the theoretical framework, AI Flow opens a new avenue for the development of future communication.",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.47569",
     "pdfUrl": "https://arxiv.org/pdf/2612.47569.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.47569v1 Announce Type: new Abstract: In the 1940s, Shannon and Weaver classified communication problems into three levels, i.e., the Symbol Level (Level A), the Semantic Level (Level B), and the Effectiveness Level (Level C). However, these levels still lack a unified theoretical framework. Here, artificial intelligence~(AI) Flow develops a unified graph entropy formulation to characterize the information needed to achieve the communication objective of each level, which reveals a new principle of information compression that bridges all three levels.\n\nOn this basis, we further introduce computational complexity into the theoretical framework, which is not considered in classical information theory. Moreover, since the tradeoff between information compression capacity and computational cost remains theoretically unexplored, we formulate three laws of AI Flow based on graph entropy. Specifically, the Law of Information Capacity quantifies the information compression capacity of a system relative to its computational cost, measuring how efficiently a system trades computation for bandwidth.",
+      "tldr": "Researchers Jiangjing Hu, Cheng Yuan, Jiawei Shao, and Xuelong Li have introduced 'AI Flow,' a theoretical framework designed to unify Shannon and Weaver’s three levels of communication—Symbol (Level A), Semantic (Level B), and Effectiveness (Level C)—under a single graph entropy formulation. By integrating computational complexity into classical information theory, the framework establishes a new principle of information compression that bridges these levels, addressing the previously unexplored tradeoff between compression capacity and computational cost.\n\nThe framework is defined by three core laws: the Law of Information Capacity, which quantifies system compression efficiency relative to computational cost; the Law of Familial Model, which models efficiency gains through relay inference between small and large models when compute is constrained; and the Law of Multi-model Collaboration, which describes how information compression capacity scales with parameter budgets in ensemble configurations. By formalizing these relationships, AI Flow provides a mathematical basis for optimizing communication systems that balance bandwidth, parameter count, and computational overhead.",
       "takeaways": [
-        "Then, when computing power is insufficient, collaboration between small and large models within the same family can improve computational efficiency through relay inference.",
-        "The Law of Familial Model quantifies this computational efficiency gain at fixed information compression capacity.",
-        "Furthermore, multi-model ensembling is employed to overcome the limited capability of a single model, and the Law of Multi-model Collaboration describes how attainable information compression capacity scales with the parameter budget.",
-        "Through the theoretical framework, AI Flow opens a new avenue for the development of future communication."
+        "**Theoretical Scope:** Unifies Shannon and Weaver’s Level A (Symbol), Level B (Semantic), and Level C (Effectiveness) communication problems using graph entropy.",
+        "**Law of Information Capacity:** Quantifies the trade-off between a system's information compression capacity and its associated computational cost.",
+        "**Law of Familial Model:** Formalizes the efficiency gains achieved by using relay inference between small and large models within the same family under compute-constrained environments.",
+        "**Law of Multi-model Collaboration:** Defines the scaling relationship between attainable information compression capacity and total parameter budget in multi-model ensembles."
       ],
-      "impact": "Notable",
+      "impact": "Medium",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -484,18 +696,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Jiahao Liu, Dexin Liang, Zhiping Ouyang, Junhao Peng",
-    "contentSnippet": "arXiv:2612.47599v1 Announce Type: new Abstract: To address the challenges in constrained optimization problems (COPs), such as sparse feasible regions and the coexistence of conflicts between objective functions and constraints, this paper proposes a Competitive-Cooperative Bi-strategy Nutcracker Optimization Algorithm (CCBiNOA). The algorithm employs the Competition and Cooperation Evolutionary Framework (CCEF) for constraint handling, utilizing the dual-strategy Nutcracker Optimization Algorithm (NOA) as its core search engine. It further incorporates the restart strategy from the Search and Rescue Optimization Algorithm (SAR) and the local escape mechanism of the Artificial Bee Colony (ABC) algorithm, thereby significantly enhancing its global exploration capability in highly discontinuous feasible regions. Experimental validation conducted across 13 classical constrained test functions and the CEC2010 benchmark suite demonstrates that CCBiNOA exhibits outstanding feasible solution discovery capability and convergence performance in low-dimensional, highly constrained problems, while maintaining competitive efficacy in high-dimensional constrained scenarios. In summary, CCBiNOA establishes an effective paradigm for intelligent constrained optimization, offering a dual capability for feasibility maintenance and global exploration. This approach holds promising potential for broad engineering applications.",
+    "contentSnippet": "Authors: Jiahao Liu , Dexin Liang , Zhiping Ouyang , Junhao Peng\n\nAbstract: To address the challenges in constrained optimization problems (COPs), such as sparse feasible regions and the coexistence of conflicts between objective functions and constraints, this paper proposes a Competitive-Cooperative Bi-strategy Nutcracker Optimization Algorithm (CCBiNOA). The algorithm employs the Competition and Cooperation Evolutionary Framework (CCEF) for constraint handling, utilizing the dual-strategy Nutcracker Optimization Algorithm (NOA) as its core search engine. It further incorporates the restart strategy from the Search and Rescue Optimization Algorithm (SAR) and the local escape mechanism of the Artificial Bee Colony (ABC) algorithm, thereby significantly enhancing its global exploration capability in highly discontinuous feasible regions. Experimental validation conducted across 13 classical constrained test functions and the CEC2010 benchmark suite demonstrates that CCBiNOA exhibits outstanding feasible solution discovery capability and convergence performance in low-dimensional, highly constrained problems, while maintaining competitive efficacy in high-dimensional constrained scenarios. In summary, CCBiNOA establishes an effective paradigm for intelligent constrained optimization, offering a dual capability for feasibility maintenance and global exploration. This approach holds promising potential for broad engineering applications.\n\nNotes: 29 pages, 3 figures,",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.47599",
     "pdfUrl": "https://arxiv.org/pdf/2612.47599.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.47599v1 Announce Type: new Abstract: To address the challenges in constrained optimization problems (COPs), such as sparse feasible regions and the coexistence of conflicts between objective functions and constraints, this paper proposes a Competitive-Cooperative Bi-strategy Nutcracker Optimization Algorithm (CCBiNOA). The algorithm employs the Competition and Cooperation Evolutionary Framework (CCEF) for constraint handling, utilizing the dual-strategy Nutcracker Optimization Algorithm (NOA) as its core search engine. It further incorporates the restart strategy from the Search and Rescue Optimization Algorithm (SAR) and the local escape mechanism of the Artificial Bee Colony (ABC) algorithm, thereby significantly enhancing its global exploration capability in highly discontinuous feasible regions.\n\nExperimental validation conducted across 13 classical constrained test functions and the CEC2010 benchmark suite demonstrates that CCBiNOA exhibits outstanding feasible solution discovery capability and convergence performance in low-dimensional, highly constrained problems, while maintaining competitive efficacy in high-dimensional constrained scenarios. In summary, CCBiNOA establishes an effective paradigm for intelligent constrained optimization, offering a dual capability for feasibility maintenance and global exploration. This approach holds promising potential for broad engineering applications.",
-      "takeaways": [],
-      "impact": "High",
+      "tldr": "Jiahao Liu, Dexin Liang, Zhiping Ouyang, and Junhao Peng have introduced the Competitive-Cooperative Bi-strategy Nutcracker Optimization Algorithm (CCBiNOA), a metaheuristic designed to solve constrained optimization problems (COPs) characterized by sparse feasible regions and conflicting objective functions. The algorithm integrates the dual-strategy Nutcracker Optimization Algorithm (NOA) as its primary search engine with the Competition and Cooperation Evolutionary Framework (CCEF) to manage constraint handling.\n\nTo improve global exploration in discontinuous feasible regions, CCBiNOA incorporates a restart strategy derived from the Search and Rescue Optimization Algorithm (SAR) and a local escape mechanism adapted from the Artificial Bee Colony (ABC) algorithm. Performance validation was conducted using 13 classical constrained test functions and the CEC2010 benchmark suite. Results indicate that the algorithm demonstrates superior convergence and feasible solution discovery in low-dimensional, highly constrained environments, while maintaining competitive performance in high-dimensional scenarios.",
+      "takeaways": [
+        "**Core Architecture:** CCBiNOA combines the Nutcracker Optimization Algorithm (NOA) with the Competition and Cooperation Evolutionary Framework (CCEF).",
+        "**Algorithmic Enhancements:** The model integrates a restart strategy from the Search and Rescue (SAR) algorithm and a local escape mechanism from the Artificial Bee Colony (ABC) algorithm.",
+        "**Benchmark Performance:** Validation was performed against 13 classical constrained test functions and the CEC2010 benchmark suite.",
+        "**Primary Use Case:** The algorithm is specifically optimized for constrained optimization problems with sparse feasible regions and conflicting constraints."
+      ],
+      "impact": "Medium",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -1780,12 +1998,12 @@
     "canonicalUrl": "https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/",
     "title": "15 Best Agent Harnesses Compared: Same Model, Different Bill",
     "publishedAt": "2026-12-30T22:40:23.000Z",
-    "fetchedAt": "2026-12-31T01:44:41.861Z",
-    "contentHash": "5a5328a3e43e8d66",
+    "fetchedAt": "2026-12-31T16:56:31.774Z",
+    "contentHash": "b738ded3887adb1f",
     "sourceId": "marktechpost",
     "sourceName": "MarkTechPost AI",
     "author": "Asif Razzaq",
-    "contentSnippet": "Key Takeaways Codex CLI ranks 1st: lowest cost per solved task, at $0.94, and a sandbox by default. Across the same 5 models, the dearest harness here cost 1.7 times the cheapest. With 1 model fixed, the gap grew to 4.1 times. A big opening prompt did not predict a big bill. More steps did. 12 of the 15 are open source. Claude Code, Copilot CLI and Antigravity CLI are not. The ranking <img fetchpriority=\"high\" decoding=\"async\" width=\"1920\" height=\"1080\" data-attachment-id=\"84620\" data-permalink=\"https://www.marktechpost.com/best-agent-harnesses-01-ranking/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking.png\" data-orig-size=\"1920,1080\" data-comments-opened=\"0\" data-image-title=\"best-agent-harnesses-01-ranking\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking.png\" alt=\"The ranking card. Codex CLI scores 90.0 of 100, ahead of DeepSeek Harness, mini-SWE-agent and OpenCode\" class=\"wp-image-84620\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking.png 1920w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-149x84.png 149w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-299x168.png 299w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-324x182.png 324w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-695x391.png 695w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-1067x600.png 1067w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-284x160.p",
+    "contentSnippet": "Key Takeaways Codex CLI ranks 1st: lowest cost per solved task, at $0.94, and a sandbox by default. Across the same 5 models, the dearest harness here cost 1.7 times the cheapest. With 1 model fixed, the gap grew to 4.1 times. A big opening prompt did not predict a big bill. More steps did. 12 of the 15 are open source. Claude Code, Copilot CLI and Antigravity CLI are not. The ranking <img decoding=\"async\" width=\"1920\" height=\"1080\" data-attachment-id=\"84620\" data-permalink=\"https://www.marktechpost.com/best-agent-harnesses-01-ranking/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking.png\" data-orig-size=\"1920,1080\" data-comments-opened=\"0\" data-image-title=\"best-agent-harnesses-01-ranking\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking.png\" alt=\"The ranking card. Codex CLI scores 90.0 of 100, ahead of DeepSeek Harness, mini-SWE-agent and OpenCode\" class=\"wp-image-84620\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking.png 1920w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-149x84.png 149w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-299x168.png 299w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-324x182.png 324w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-695x391.png 695w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-1067x600.png 1067w, https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking-284x160.png 284w, https://www.",
     "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/best-agent-harnesses-01-ranking.png",
     "category": "Open Source & Research",
     "lab": "DeepSeek",
@@ -4509,6 +4727,118 @@
         "Project materials are available at https://tower-benchmark.com."
       ],
       "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "3d05de52176eea93",
+    "canonicalUrl": "https://arxiv.org/abs/2612.49053",
+    "title": "Image Generation Is Not Pixel Reconstruction",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "ad0c6578f2a79ea8",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Kam Woh Ng, Zhong Ken Hew, Chee Seng Chan",
+    "contentSnippet": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel reconstruction, as many realizations of these details remain plausible once global scene structure is established. Leaving fine details unspecified allows a generative prior to operate on a coarser representation, reducing the number of tokens processed at each sampling step. How much spatial structure should a prior supply for a stochastic decoder to render diverse, scene-consistent images in one forward pass? Guided by the principle generate the scene, then render the details, we introduce GiR (Generative image Rendering), which leverages a single frozen visual encoder in two complementary roles. Its global token and average-pooled final features define a compact scene state modeled by an independently trained State Prior via Flow Matching. Its unpooled intermediate features supervise a one-pass stochastic Generative Renderer through a feature-space Energy Score, encouraging diverse realizations from a single reference photograph per state. On ImageNet-256, finer spatial grids improve rendering FID on encoded states, yet a coarse 4 * 4 grid achieves the best end-to-end generation FID among the grids tested. This finding suggests that a generative prior can benefit from leaving fine details to the renderer. With this compact representation, GiR-B achieves 2.31 FID using approximately one-fifth the FLOPs of an SD-VAE decoding pass alone. With the State Prior frozen, four epochs of renderer fine-tuning yield 2.02 FID on ImageNet-512. Project page: https://kamwoh.github.io/gir",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.49053",
+    "pdfUrl": "https://arxiv.org/pdf/2612.49053",
+    "summary": {
+      "tldr": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel reconstruction, as many realizations of these details remain plausible once global scene structure is established. Leaving fine details unspecified allows a generative prior to operate on a coarser representation, reducing the number of tokens processed at each sampling step.\n\nHow much spatial structure should a prior supply for a stochastic decoder to render diverse, scene-consistent images in one forward pass? Guided by the principle generate the scene, then render the details, we introduce GiR (Generative image Rendering), which leverages a single frozen visual encoder in two complementary roles. Its global token and average-pooled final features define a compact scene state modeled by an independently trained State Prior via Flow Matching.",
+      "takeaways": [
+        "Its unpooled intermediate features supervise a one-pass stochastic Generative Renderer through a feature-space Energy Score, encouraging diverse realizations from a single reference photograph per state.",
+        "On ImageNet-256, finer spatial grids improve rendering FID on encoded states, yet a coarse 4 * 4 grid achieves the best end-to-end generation FID among the grids tested.",
+        "This finding suggests that a generative prior can benefit from leaving fine details to the renderer.",
+        "With this compact representation, GiR-B achieves 2.31 FID using approximately one-fifth the FLOPs of an SD-VAE decoding pass alone."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "6106a5c43908d609",
+    "canonicalUrl": "https://arxiv.org/abs/2612.47699",
+    "title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "34d3eadf8a6d9e86",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Di Yin, Junru Lu, Xinyi Dai, Lingfeng Qiao",
+    "contentSnippet": "A transcript records what was said but may not identify the speaker. A robot action can be ambiguous without its coordinate frame. This survey compares speech, audio-visual and embodied data for pretraining and mid-training by asking what each sample retains, what the model predicts and how the target can be checked. Fifteen overview tables list 287 resource entries, counting a resource once in each category where it appears. A caption may identify a sound without locating its source. A simulator can check a spatial answer against saved state without showing that a physical robot can execute the action. The comparison traces which recordings and annotations pass between datasets: new labels do not remove overlap with a test recording, and common tools do not imply shared audio. These distinctions guide the choice of evaluation splits, the interpretation of redistribution terms and comparisons of training exposure across recordings and trajectories.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.47699",
+    "pdfUrl": "https://arxiv.org/pdf/2612.47699",
+    "summary": {
+      "tldr": "A transcript records what was said but may not identify the speaker. A robot action can be ambiguous without its coordinate frame. This survey compares speech, audio-visual and embodied data for pretraining and mid-training by asking what each sample retains, what the model predicts and how the target can be checked.\n\nFifteen overview tables list 287 resource entries, counting a resource once in each category where it appears. A caption may identify a sound without locating its source. A simulator can check a spatial answer against saved state without showing that a physical robot can execute the action.",
+      "takeaways": [
+        "The comparison traces which recordings and annotations pass between datasets: new labels do not remove overlap with a test recording, and common tools do not imply shared audio.",
+        "These distinctions guide the choice of evaluation splits, the interpretation of redistribution terms and comparisons of training exposure across recordings and trajectories."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "65e43173822239cf",
+    "canonicalUrl": "https://arxiv.org/abs/2612.47762",
+    "title": "DofiAvatar: Towards Cost-Efficient and Deployable Real-Time Avatar Generation",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "ed8e13191d36132b",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Xulu Zhang, Yuanhang Li, Taiheng Zhang, Shujie Luo",
+    "contentSnippet": "Recent advances in avatar generation have improved visual quality and motion control, but real-time deployment remains computationally expensive. To solve this problem, we present DofiAvatar, a multimodal framework that combines strong generation quality with low deployment cost. It supports audio-driven animation and text-guided motion across real humans, virtual characters, and animals, with a 4-step 14B model for offline generation and a 5B model for real-time streaming. Our training pipeline combines curated data, progressive fine-tuning, and preference optimization to improve visual fidelity and motion quality before distillation. For streaming generation, Diffusion Forcing adaptation followed by Rolling Forcing distillation enables few-step generation with self-generated history. In addition, hardware-specific training and inference optimizations on Huawei Ascend accelerators further reduce resource requirements. On a single Ascend 910B4, DofiAvatar-5B generates 832x480 video at 24 FPS with a real-time factor of 0.85 and an estimated cost of $0.005 per generated video minute. This cost is 6-34 times lower than those of the evaluated real-time configurations. Automatic and human evaluations on public and in-house datasets demonstrate strong visual quality, natural motion, and instruction following.",
+    "category": "Robotics & Hardware",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.47762",
+    "pdfUrl": "https://arxiv.org/pdf/2612.47762",
+    "summary": {
+      "tldr": "Recent advances in avatar generation have improved visual quality and motion control, but real-time deployment remains computationally expensive. To solve this problem, we present DofiAvatar, a multimodal framework that combines strong generation quality with low deployment cost. It supports audio-driven animation and text-guided motion across real humans, virtual characters, and animals, with a 4-step 14B model for offline generation and a 5B model for real-time streaming.\n\nOur training pipeline combines curated data, progressive fine-tuning, and preference optimization to improve visual fidelity and motion quality before distillation. For streaming generation, Diffusion Forcing adaptation followed by Rolling Forcing distillation enables few-step generation with self-generated history. In addition, hardware-specific training and inference optimizations on Huawei Ascend accelerators further reduce resource requirements.",
+      "takeaways": [
+        "On a single Ascend 910B4, DofiAvatar-5B generates 832x480 video at 24 FPS with a real-time factor of 0.85 and an estimated cost of $0.005 per generated video minute.",
+        "This cost is 6-34 times lower than those of the evaluated real-time configurations.",
+        "Automatic and human evaluations on public and in-house datasets demonstrate strong visual quality, natural motion, and instruction following."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "2b8ef5137a4fcf08",
+    "canonicalUrl": "https://arxiv.org/abs/2612.47778",
+    "title": "ENCORE: Training-Free Few-Step Diffusion Sampling with Terminal Moment Correction",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "184be78cc496b551",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Jinwoo Jung, DongHoon Lim, Joon-Hyuk Chang, Defang Chen",
+    "contentSnippet": "Diffusion models achieve state-of-the-art quality in visual and audio generation, but sampling requires many evaluations of an expensive denoising network, and fewer steps severely degrade sample quality. Existing approaches either design fast ODE solvers or rely on auxiliary trained networks for post-hoc refinement. We show that even with optimized ODE solvers, few-step generation deviates systematically from many-step runs in two distributional ways: (i) a loss of power across frequency bands and (ii) a mean shift in a feature space. Because both are distribution-level properties, they cannot be precisely measured or corrected along a single sampling trajectory: the large per-sample variance masks the overall mean shift and distorts frequency measurements. To address this issue, we propose ENCORE, a training-free, post-hoc correction that reuses the differences between denoising outputs at consecutive steps, which the sampler otherwise discards, and thus requires no additional network evaluation. In a spectral-then-mean (S2M) pipeline, ENCORE first compensates for the per-band power loss via magnitude scaling and then realigns the sample centroid in a pre-trained feature space by ridge regression over these differences. Because it operates after sampling, ENCORE is plug-and-play and yields further gains on top of sampler-level optimizations. Evaluations across pixel-space, image latent, and audio latent diffusion models demonstrate that ENCORE improves sample quality with negligible overhead. Code is available at https://github.com/jinwoo0302/ENCORE.",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.47778",
+    "pdfUrl": "https://arxiv.org/pdf/2612.47778",
+    "summary": {
+      "tldr": "Diffusion models achieve state-of-the-art quality in visual and audio generation, but sampling requires many evaluations of an expensive denoising network, and fewer steps severely degrade sample quality. Existing approaches either design fast ODE solvers or rely on auxiliary trained networks for post-hoc refinement. We show that even with optimized ODE solvers, few-step generation deviates systematically from many-step runs in two distributional ways: (i) a loss of power across frequency bands and (ii) a mean shift in a feature space.\n\nBecause both are distribution-level properties, they cannot be precisely measured or corrected along a single sampling trajectory: the large per-sample variance masks the overall mean shift and distorts frequency measurements. To address this issue, we propose ENCORE, a training-free, post-hoc correction that reuses the differences between denoising outputs at consecutive steps, which the sampler otherwise discards, and thus requires no additional network evaluation. In a spectral-then-mean (S2M) pipeline, ENCORE first compensates for the per-band power loss via magnitude scaling and then realigns the sample centroid in a pre-trained feature space by ridge regression over these differences.",
+      "takeaways": [
+        "Because it operates after sampling, ENCORE is plug-and-play and yields further gains on top of sampler-level optimizations.",
+        "Evaluations across pixel-space, image latent, and audio latent diffusion models demonstrate that ENCORE improves sample quality with negligible overhead.",
+        "Code is available at https://github.com/jinwoo0302/ENCORE."
+      ],
+      "impact": "Notable",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
@@ -7736,6 +8066,91 @@
     }
   },
   {
+    "id": "469bb95fc52cacb1",
+    "canonicalUrl": "https://arxiv.org/abs/2612.46643",
+    "title": "VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds",
+    "publishedAt": "2026-12-29T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "74847dd2a5e44836",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Zhengyuan Lin, Xiaojie Xu, Zhen Li, Yufei Zheng",
+    "contentSnippet": "Authors: Zhengyuan Lin , Xiaojie Xu , Zhen Li , Yufei Zheng , Runyi Li , Yonghao Yu , Gongxuan Wang , Zian Meng , Yuanyang Yin , Chuanhao Li , Kaipeng Zhang\n\nAbstract: Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations, making such consistency difficult to maintain during prolonged exploration and repeated revisits. Explicit 3D representations naturally support consistency across viewpoints and time through persistent geometry and motion, while remaining editable and extensible. Although spatial layout, asset modeling, and animation traditionally require substantial manual effort, recent advances in large multimodal models enable agents to automate these processes by operating 3D tools and inspecting rendered results. In this paper, we present VividWorld, a multi-agent framework for constructing freely explorable dynamic 3D worlds from a single text prompt. A planner agent first conducts subject-specific research and develops a shared world specification encompassing scene composition, navigable regions, visual quality requirements, and dynamic behaviors. To promote visual completeness throughout the navigable space, the framework allocates modeling detail according to asset visibility from reachable viewpoints. Guided by this specification and predefined reference designs, builder agents model and animate assets to promote spatial and temporal coherence. Independent reviewer agents evaluate rendered views, traversal sequences, and motion clips sampled throughout the navigable space, while a supervisor agent oversees the construction process and directs revisions based on their feedback. The resulting worlds can be freely explored, edited, and extended.\n\nNotes: 23 pages, 11 figures. Project page: this https URL",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.46643",
+    "pdfUrl": "https://arxiv.org/pdf/2612.46643",
+    "summary": {
+      "tldr": "VividWorld is a multi-agent framework designed to automate the construction of explorable, dynamic 3D environments from single text prompts. Developed by a research team including Zhengyuan Lin, Xiaojie Xu, and Kaipeng Zhang, the system addresses the spatiotemporal consistency limitations inherent in video-based world models by utilizing explicit 3D representations. By leveraging large multimodal models to operate 3D software tools, the framework bypasses the manual labor typically required for scene layout, asset modeling, and animation.\n\nThe architecture employs a hierarchical agent structure: a planner agent establishes a shared world specification covering scene composition and navigable regions; builder agents execute asset modeling and animation based on visibility-aware detail allocation; and independent reviewer agents assess rendered views and motion clips. A supervisor agent manages the iterative construction process, incorporating feedback to ensure spatial and temporal coherence. The resulting 3D worlds are fully explorable, editable, and extensible, supporting persistent geometry that allows for consistent revisits during navigation.",
+      "takeaways": [
+        "**Framework Architecture:** Utilizes a multi-agent system comprising a planner, builder agents, independent reviewers, and a supervisor to automate 3D world generation.",
+        "**Consistency Strategy:** Replaces video-based synthesis with explicit 3D representations to maintain geometric and temporal consistency during prolonged exploration.",
+        "**Visibility-Aware Modeling:** Allocates computational and modeling detail dynamically based on asset visibility from reachable viewpoints within the scene.",
+        "**Technical Scope:** The research is documented in a 23-page paper featuring 11 figures and is supported by a dedicated project page."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "5763fac67f29da10",
+    "canonicalUrl": "https://arxiv.org/abs/2612.46094",
+    "title": "Weight-Space Programming as Compilation",
+    "publishedAt": "2026-12-29T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "fa801405d446b2e9",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Ahmed Bahloul",
+    "contentSnippet": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates writing readable Python logic from generating PyTorch weights, using neither gradient descent nor LLM-written floats. From a compilation perspective, the main WSP tasks reduce to simple deterministic operations: splicing, fingerprinting, AST lowering, and pruning. On eight WeightBench tasks, wsp-compiler reaches a 0.962 mean score with zero interference and zero forward passes, outperforming frontier LLM baselines, while matching or exceeding prior baselines across six control and game benchmarks. Beyond existing benchmarks, the compiler produces formally verified looped Transformers (including exact A* search, plain Python programs, and a 3-layer RISC CPU) whose compiled FFN rules can be symbolically decompiled back into readable form. It further bridges compilation with gradient-based learning in both directions: backpropagating through frozen compiled planners so a small vision network learns obstacles and terrain without terrain labels, and compiling nonlinear backpropagation with momentum itself into a frozen Transformer's forward pass. Finally, extending splicing to a pretrained LLM (Qwen2.5-0.5B) yields a single-neuron safety LoRA that refuses 99% of unseen biosecurity prompts while leaving normal text generation intact.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.46094",
+    "pdfUrl": "https://arxiv.org/pdf/2612.46094",
+    "summary": {
+      "tldr": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates writing readable Python logic from generating PyTorch weights, using neither gradient descent nor LLM-written floats.\n\nFrom a compilation perspective, the main WSP tasks reduce to simple deterministic operations: splicing, fingerprinting, AST lowering, and pruning. On eight WeightBench tasks, wsp-compiler reaches a 0.962 mean score with zero interference and zero forward passes, outperforming frontier LLM baselines, while matching or exceeding prior baselines across six control and game benchmarks. Beyond existing benchmarks, the compiler produces formally verified looped Transformers (including exact A* search, plain Python programs, and a 3-layer RISC CPU) whose compiled FFN rules can be symbolically decompiled back into readable form.",
+      "takeaways": [
+        "It further bridges compilation with gradient-based learning in both directions: backpropagating through frozen compiled planners so a small vision network learns obstacles and terrain without terrain labels, and compiling nonlinear backpropagation with momentum itself into a frozen Transformer's forward pass.",
+        "Finally, extending splicing to a pretrained LLM (Qwen2.5-0.5B) yields a single-neuron safety LoRA that refuses 99% of unseen biosecurity prompts while leaving normal text generation intact."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "83abdf7ff45e87c4",
+    "canonicalUrl": "https://arxiv.org/abs/2612.46057",
+    "title": "From Pixels to Sounds -- Towards Native Omni-Modal Understanding",
+    "publishedAt": "2026-12-29T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "9245dc28dadc7f93",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Ningning Wang, Zhiyuan Han, Wenwen Tong, Hewei Guo",
+    "contentSnippet": "Omni-modal understanding requires jointly modeling modality-specific information and cross-modal relationships. While existing models typically rely on separate modality encoders, how to capture fine-grained temporal and semantic relationships within a native architecture remains underexplored. We introduce NEO-Omni, a native omni-modal model that enables cross-modal interactions to emerge directly from audio, visual, and textual tokens within a unified encoder-free backbone. We further interleave audio and video tokens in temporal order and extend Native RoPE to align them on a shared timeline. With an estimated 81B additional training tokens, NEO-Omni develops auditory perception from scratch through a progressive training recipe, advancing from speech-text alignment to general audio understanding and audio-visual reasoning. We evaluate NEO-Omni at two scales, 2B and 9B, across diverse multimodal tasks. NEO-Omni-9B outperforms the encoder-free Gemma 4 12B Unified on all 10 audio and audio-video understanding benchmarks by an average of 9.58 points. Even the compact NEO-Omni-2B surpasses it on 8 of 10 benchmarks, including all 6 audio-video benchmarks. NEO-Omni-9B also remains competitive with similarly sized encoder-based dense models, highlighting the potential of native omni-modal modeling.",
+    "category": "Ethics & Policy",
+    "lab": "Google DeepMind",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.46057",
+    "pdfUrl": "https://arxiv.org/pdf/2612.46057",
+    "summary": {
+      "tldr": "Omni-modal understanding requires jointly modeling modality-specific information and cross-modal relationships. While existing models typically rely on separate modality encoders, how to capture fine-grained temporal and semantic relationships within a native architecture remains underexplored. We introduce NEO-Omni, a native omni-modal model that enables cross-modal interactions to emerge directly from audio, visual, and textual tokens within a unified encoder-free backbone.\n\nWe further interleave audio and video tokens in temporal order and extend Native RoPE to align them on a shared timeline. With an estimated 81B additional training tokens, NEO-Omni develops auditory perception from scratch through a progressive training recipe, advancing from speech-text alignment to general audio understanding and audio-visual reasoning. We evaluate NEO-Omni at two scales, 2B and 9B, across diverse multimodal tasks.",
+      "takeaways": [
+        "NEO-Omni-9B outperforms the encoder-free Gemma 4 12B Unified on all 10 audio and audio-video understanding benchmarks by an average of 9.58 points.",
+        "Even the compact NEO-Omni-2B surpasses it on 8 of 10 benchmarks, including all 6 audio-video benchmarks.",
+        "NEO-Omni-9B also remains competitive with similarly sized encoder-based dense models, highlighting the potential of native omni-modal modeling."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "84c9a722aa11141b",
     "canonicalUrl": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
     "title": "Anthropic removes Claude Desktop module that collected user device data",
@@ -9360,6 +9775,65 @@
     }
   },
   {
+    "id": "55eface8ecddcaef",
+    "canonicalUrl": "https://arxiv.org/abs/2612.44631",
+    "title": "Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "51a65dc3dcad8614",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Alexandre Dulaunoy, Cédric Bonhomme",
+    "contentSnippet": "Authors: Alexandre Dulaunoy , Cédric Bonhomme\n\nAbstract: This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI) and disinformation. Evidence that a message circulated may tell us little about who coordinated its spread or what effect it had. The MISP standard lets analysts record these as separate questions and link each assessment to the evidence that supports or challenges it. Recent additions to MISP and its data libraries support this work from initial collection through review, correction and sharing with partners. We map guidance from the European External Action Service to MISP records and illustrate their use with examples from the Mueller report and VIGINUM's investigation of Rokh Solis. In a fictional case, we test whether a partner can trace a correction back to the original assessment and a reviewer's objection. In MISP 3.0.2, the Event JSON export preserved both source links and the link to the original assessment. The tested STIX 2.1 conversion lost all three. These results show why analysts need to check that recipients can reconstruct the reasoning behind a shared assessment.",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.44631",
+    "pdfUrl": "https://arxiv.org/pdf/2612.44631",
+    "summary": {
+      "tldr": "Alexandre Dulaunoy and Cédric Bonhomme detail the application of the open-source threat intelligence platform MISP for tracking foreign information manipulation and interference (FIMI) and disinformation campaigns. The authors argue that standard evidence collection is insufficient for attribution; instead, they propose using MISP’s data structures to decouple message circulation from coordination analysis and impact assessment, allowing analysts to link specific evidence to supporting or challenging claims.\n\nThe paper maps guidance from the European External Action Service (EEAS) to MISP records, utilizing case studies from the Mueller report and VIGINUM’s investigation into the Rokh Solis operation. Testing revealed critical interoperability gaps: while MISP 3.0.2 Event JSON exports successfully preserve source links and assessment lineage, the STIX 2.1 conversion format fails to maintain these connections. The authors conclude that analysts must verify that downstream recipients can reconstruct the reasoning behind shared assessments to ensure the integrity of the intelligence lifecycle.",
+      "takeaways": [
+        "**Platform Capability:** MISP 3.0.2 supports the full intelligence lifecycle for FIMI, from initial collection to review, correction, and partner sharing.",
+        "**Interoperability Gap:** STIX 2.1 conversion from MISP results in the loss of source links and assessment lineage, unlike the native Event JSON export.",
+        "**Methodological Framework:** The authors map EEAS guidance to MISP records to separate evidence of message circulation from coordination and impact assessments.",
+        "**Case Studies:** The research validates the MISP approach using historical data from the Mueller report and the VIGINUM investigation of Rokh Solis."
+      ],
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "bcb6729d6cf45c42",
+    "canonicalUrl": "https://arxiv.org/abs/2612.44304",
+    "title": "Paidex: Dense Interaction Caption is All You Need",
+    "publishedAt": "2026-12-28T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "3deb74befacbe621",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Primotion Team, Shiyi Liang, Xinpan Meng, Tong Lin",
+    "contentSnippet": "What limits the scalability of dexterous manipulation pretraining from egocentric human demonstrations? A single task description can span many hand movements, allowing a policy to predict actions from visual cues alone. More videos may reinforce these shortcuts and limit generalization. We introduce Paidex, a vision-language-action model pretrained on approximately 200,000 hours of egocentric human demonstrations. We align hand trajectories with automatically generated Dense Interaction Captions describing the scene and each hand's actions and targets. These captions distinguish actions within a scene and link similar skills across scenes. To help preserve the backbone's vision-language capabilities, we extend next-token prediction to discrete actions and jointly train a continuous action expert via flow matching. Our progress model, Yuheng, guides reinforcement learning by scoring how much each action segment advances the task. Paidex achieves 50.3% success on HandsOn Core-50 versus 43.0% for TouchWAM. On DexJoCo-X Training v1, Paidex averages 70.67% success across seven hands versus 41.62% for Being-H0.5 with FAAS. On Bench2Dex, Paidex earns a composite score of 72.32 and achieves 61.62% success in the Full setting, comparable to the 61.54% reported for GPT-6 Astra with in-context learning and a 10times execution budget. Across six real-world tasks, Paidex averages 28.3% success with 10 demonstrations per task, compared with 10.0% for π_{0.5} with 50. After fine-tuning on 50 demonstrations per task and reinforcement learning on autonomous and expert-corrected rollouts, Paidex reaches 66.7%, 56.7 percentage points above the same π_{0.5} baseline.",
+    "category": "Ethics & Policy",
+    "lab": "OpenAI",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.44304",
+    "pdfUrl": "https://arxiv.org/pdf/2612.44304",
+    "summary": {
+      "tldr": "What limits the scalability of dexterous manipulation pretraining from egocentric human demonstrations? A single task description can span many hand movements, allowing a policy to predict actions from visual cues alone. More videos may reinforce these shortcuts and limit generalization.\n\nWe introduce Paidex, a vision-language-action model pretrained on approximately 200,000 hours of egocentric human demonstrations. We align hand trajectories with automatically generated Dense Interaction Captions describing the scene and each hand's actions and targets. These captions distinguish actions within a scene and link similar skills across scenes.",
+      "takeaways": [
+        "To help preserve the backbone's vision-language capabilities, we extend next-token prediction to discrete actions and jointly train a continuous action expert via flow matching.",
+        "Our progress model, Yuheng, guides reinforcement learning by scoring how much each action segment advances the task.",
+        "Paidex achieves 50.3% success on HandsOn Core-50 versus 43.0% for TouchWAM.",
+        "On DexJoCo-X Training v1, Paidex averages 70.67% success across seven hands versus 41.62% for Being-H0.5 with FAAS."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "30bce7bad3c21c42",
     "canonicalUrl": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
     "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
@@ -10385,6 +10859,33 @@
     }
   },
   {
+    "id": "d1d32082ac6a704f",
+    "canonicalUrl": "https://arxiv.org/abs/2611.02440",
+    "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
+    "publishedAt": "2026-12-26T00:00:00.000Z",
+    "fetchedAt": "2026-12-31T16:56:30.174Z",
+    "contentHash": "c0b1fb0c295832f8",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Ao Lu, Yuanhao Zeng, Shaocheng Lan, Sijie Xu",
+    "contentSnippet": "Development teams need reproducible tasks from their own repositories and workflows to evaluate coding agents. While conversational developer-agent collaboration (\"vibe coding\") leaves behind abundant interaction logs, these raw records are noisy and fragmented across turns and sessions, obscuring true task boundaries. We present SessionFarmer, an automated framework that harvests wild coding sessions into self-contained, executable software engineering (SWE) tasks. SessionFarmer aligns dialogues with commit history to consolidate related interactions into goal-centered work episodes, recovering each task's specification and execution environment. To ensure reliable evaluation, it pairs code-quality rubrics with unit tests refined through closed-loop calibration. With SessionFarmer, we construct CropChat (242 tasks across 61 public repositories) and CropEnterprise from proprietary enterprise logs. Controlled experiments and expert audits confirm that episode-level consolidation and test calibration yield faithful, non-redundant tasks and reliable verifiers. Across 12 model-harness configurations on CropChat, even the strongest setup reaches only 39.3% Pass@1, with performance sensitive to harness choice and rollout variance.",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2611.02440",
+    "pdfUrl": "https://arxiv.org/pdf/2611.02440",
+    "summary": {
+      "tldr": "Development teams need reproducible tasks from their own repositories and workflows to evaluate coding agents. While conversational developer-agent collaboration (\"vibe coding\") leaves behind abundant interaction logs, these raw records are noisy and fragmented across turns and sessions, obscuring true task boundaries. We present SessionFarmer, an automated framework that harvests wild coding sessions into self-contained, executable software engineering (SWE) tasks.\n\nSessionFarmer aligns dialogues with commit history to consolidate related interactions into goal-centered work episodes, recovering each task's specification and execution environment. To ensure reliable evaluation, it pairs code-quality rubrics with unit tests refined through closed-loop calibration. With SessionFarmer, we construct CropChat (242 tasks across 61 public repositories) and CropEnterprise from proprietary enterprise logs.",
+      "takeaways": [
+        "Controlled experiments and expert audits confirm that episode-level consolidation and test calibration yield faithful, non-redundant tasks and reliable verifiers.",
+        "Across 12 model-harness configurations on CropChat, even the strongest setup reaches only 39.3% Pass@1, with performance sensitive to harness choice and rollout variance."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 1,
+      "generatedWith": "heuristic"
+    }
+  },
+  {
     "id": "fb66b7d2b18afd17",
     "canonicalUrl": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
     "title": "2026 was the year AI pace-quitting became a thing",
@@ -10809,522 +11310,6 @@
       ],
       "impact": "High",
       "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "0058352346aaa50a",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39824",
-    "title": "Design and Analysis of Nano Medical Foundation Models",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "d03bd27efc9668bb",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Yen-Che Hsiao, Abhishek Dutta",
-    "contentSnippet": "Authors: Yen-Che Hsiao , Abhishek Dutta\n\nAbstract: This study proposes a reproducible workflow for designing and analyzing sub-100-million-parameter decoder-only language models (LMs) from scratch for medical question answering (QA). The workflow integrates synthetic data generation, architectural hyperparameter tuning, and a three-level evaluation methodology measuring training-set memorization, paraphrase generalization, and knowledge-based generalization. A synthetic dataset of approximately 318,000 samples was generated using Qwen3-14B as the teacher model, and hyperparameter tuning led to the selection of a 51.5-million-parameter architecture. Evaluated on a gold-standard dataset using ChatGPT-5, the proposed model correctly answered 38% of questions, compared to 13% achieved by BioGPT (347M parameters), demonstrating that a tailored small model can outperform a domain-specific model nearly seven times its size. Across all capability levels, English fluency and grammatical correctness consistently exceeded 90%. To demonstrate practical utility for local, low-resource inference, the model was deployed onto a ROBOTIS OP3 humanoid robot for on-device medical QA. Overall, the proposed workflow advances the development of privacy-preserving, edge-deployable nano-scale medical foundation models.",
-    "category": "Robotics & Hardware",
-    "lab": "OpenAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39824",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39824.pdf",
-    "summary": {
-      "tldr": "Researchers Yen-Che Hsiao and Abhishek Dutta have developed a reproducible workflow for creating sub-100-million-parameter decoder-only language models specifically for medical question answering. The project centers on a 51.5-million-parameter model trained on a synthetic dataset of approximately 318,000 samples, which were generated using Qwen3-14B as a teacher model. The study emphasizes a three-level evaluation methodology that tests training-set memorization, paraphrase generalization, and knowledge-based generalization to ensure robust performance in medical contexts.\n\nIn comparative benchmarks evaluated by ChatGPT-5, the 51.5M-parameter model achieved a 38% accuracy rate on medical QA tasks, significantly outperforming BioGPT, which holds 347 million parameters and achieved only 13% accuracy. The model maintains high linguistic quality, with English fluency and grammatical correctness scores exceeding 90% across all tested capability levels. To prove the feasibility of edge deployment, the researchers successfully integrated the model onto a ROBOTIS OP3 humanoid robot for local, low-resource medical inference, highlighting the potential for privacy-preserving, on-device medical foundation models.",
-      "takeaways": [
-        "**Model Architecture:** A decoder-only language model optimized at 51.5 million parameters.",
-        "**Performance Benchmark:** The model achieved 38% accuracy on medical QA, surpassing the 347M-parameter BioGPT (13% accuracy).",
-        "**Training Data:** Utilized a synthetic dataset of 318,000 samples generated via Qwen3-14B.",
-        "**Deployment:** Successfully demonstrated on-device medical QA inference on a ROBOTIS OP3 humanoid robot.",
-        "**Linguistic Quality:** Maintained over 90% accuracy in English fluency and grammatical correctness."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "e84b1996c004d896",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39826",
-    "title": "Incremental Observation Opportunity Generation for Rolling Satellite Scheduling of Moving Vessels",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "d2f97ca1f38c01ab",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "He Wang, Yeye Liu, Jingbo Huang, Lining Liu, Junyu Wu, Yanjie Song, Xinwei Wang",
-    "contentSnippet": "Authors: He Wang , Yeye Liu , Jingbo Huang , Lining Liu , Junyu Wu , Yanjie Song , Xinwei Wang\n\nAbstract: Rolling-horizon satellite scheduling for moving vessels requires observation opportunities to be updated as automatic identification system (AIS) reports and imaging requests change. This letter develops dependency-aware incremental maintenance (DAIM) for geometric visibility windows and request-constrained execution envelopes. Pair-specific dependency signatures identify visibility states requiring recomputation, while compatible pairs reuse cached evaluations at shared absolute timestamps. Under consistent deterministic prediction, propagation, sampling, and refinement, DAIM produces the same opportunities as full recomputation within the discrete geometric model. Experiments using AIS-based orbital replay show that the batch observation-opportunity generator (DAIM-G) reduces runtime by 86.03\\%--97.78\\% relative to two adapted interpolation methods. With matched preprocessing, the complete DAIM pipeline reduces update runtime by 4.07\\% while maintaining identical candidate opportunities.\n\nNotes: 5 pages, 3 figures",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39826",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39826.pdf",
-    "summary": {
-      "tldr": "He Wang et al. have introduced Dependency-Aware Incremental Maintenance (DAIM), a framework designed to optimize rolling-horizon satellite scheduling for tracking moving vessels. By utilizing AIS (Automatic Identification System) reports and dynamic imaging requests, the system generates observation opportunities by identifying specific visibility states that require recomputation. The architecture employs pair-specific dependency signatures and cached evaluations at shared absolute timestamps to ensure that the incremental updates remain mathematically consistent with full recomputation models.\n\nThe DAIM pipeline consists of two primary components: the DAIM-G (batch observation-opportunity generator) and a request-constrained execution envelope. Experimental validation using AIS-based orbital replay demonstrates that DAIM-G achieves a runtime reduction of 86.03% to 97.78% compared to traditional interpolation methods. When integrated into the full pipeline, the system maintains identical candidate opportunities to full recomputation while achieving a 4.07% reduction in total update runtime.",
-      "takeaways": [
-        "**Performance Gain:** DAIM-G reduces runtime by 86.03% to 97.78% relative to adapted interpolation methods.",
-        "**Pipeline Efficiency:** The complete DAIM pipeline achieves a 4.07% reduction in update runtime compared to full recomputation.",
-        "**Methodology:** The system utilizes pair-specific dependency signatures to isolate visibility states requiring recomputation.",
-        "**Consistency:** DAIM produces identical candidate opportunities to full recomputation under consistent deterministic prediction, propagation, sampling, and refinement."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "e54dbea89503ff76",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39836",
-    "title": "Can Scalability Laws Extrapolate? A Cross-Domain Benchmark of Retrograde Performance Curves",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "bbbdb8ce0c5b721d",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Heiko Hamann",
-    "contentSnippet": "Authors: Heiko Hamann\n\nAbstract: Scalability laws appear under different names across disciplines, from Amdahl's law to interference models in swarm robotics. These traditions remain largely disconnected, particularly where an optimum is followed by declining performance. We ask whether data-driven selection of a functional form predicts this optimum beyond measured scales or merely describes the measured regime. We assemble, to our knowledge, the first cross-disciplinary benchmark of retrograde performance curves and one model-selection pipeline. Remarkably, three functional forms give near-best fits on all curves across ten fields. Yet no form is preferred on most curves. Before the observed optimum, selected fits often remain increasing beyond the fitting window. Letting their recommended sizes extend farther can increase performance loss. On this corpus, a close fit alone does not reliably predict the optimum. We release the corpus, function library, and pipeline as a reproducible foundation for mechanism-based universality classes that explain when, why, and how systems scale.\n\nNotes: 25 pages, 3 figures, 4 tables (1 main, 3 supplementary). Code and data: this https URL",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39836",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39836.pdf",
-    "summary": {
-      "tldr": "Heiko Hamann’s paper, 'Can Scalability Laws Extrapolate? A Cross-Domain Benchmark of Retrograde Performance Curves,' investigates the predictive reliability of scalability laws across ten distinct scientific disciplines. The study addresses the common phenomenon where system performance peaks and subsequently declines—a 'retrograde' curve—and evaluates whether data-driven functional form selection can accurately forecast these optima beyond existing measurement windows.\n\nThe research introduces the first cross-disciplinary benchmark corpus of retrograde performance curves, accompanied by a model-selection pipeline and a library of functional forms. Hamann finds that while three specific functional forms consistently provide near-best fits across all ten fields, no single form emerges as a universal preference. Crucially, the study demonstrates that high-quality fits within a measured regime frequently fail to predict the actual optimum; instead, these models often continue to project performance increases, leading to significant performance loss when extrapolated. The findings suggest that a close statistical fit is insufficient for predicting system limits, highlighting a need for mechanism-based universality classes to better understand scaling behaviors.",
-      "takeaways": [
-        "**Benchmark Scope:** The study aggregates performance data across ten distinct scientific disciplines to analyze retrograde performance curves.",
-        "**Model Selection:** Three specific functional forms were identified as providing near-best fits across the entire cross-disciplinary corpus.",
-        "**Extrapolation Failure:** Selected models frequently fail to predict the performance optimum, often erroneously projecting continued growth beyond the fitting window.",
-        "**Research Artifacts:** The author has released the full corpus, function library, and model-selection pipeline to support further research into mechanism-based scaling laws."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "eb32cfe74ca6c370",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39837",
-    "title": "MateriAl: A virtual characterization engineer for short fiber-reinforced composites",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "9a6f7005dc8f0fea",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Akshay J. Thomas, Eduardo Barocio",
-    "contentSnippet": "arXiv:2612.39837v1 Announce Type: new Abstract: The composites community is increasingly exploring large language model-assisted knowledge retrieval and agentic simulations, yet much of its data is subject to ITAR/EAR, limiting the use of cloud-based models. We hypothesize that the community can derive most of its agentic value from physics rather than from model scale, and we test this by presenting MateriAl, a virtual characterization engineer for short fiber-reinforced composites. MateriAl pairs a locally deployed mixture-of-experts language model with differentiable micromechanics surrogates, a staged physics-constrained inverse solver, and a Fisher Information Matrix-based identifiability analysis. The language model only selects tools and reports results, while all scientific inference is carried out by the physics layer. MateriAl takes in limited experimental data, estimates the missing microstructural and material properties, recommends the next best experiment, and stores every value with provenance metadata in a traceable material card, with no external API calls. Across forward and inverse benchmarks, MateriAl achieved 100 percent tool routing accuracy, with mean absolute percentage errors of 0.18 percent for forward predictions and below 0.42 percent for well-posed inverse problems, and it correctly flagged ambiguous and under-determined inputs. Transferring a material card between two printing systems predicted independently measured thermal expansion coefficients with errors of 12.8 to 22.4 percent. These results show that when the scientific capability of an engineering agent resides in its physics layer, a small, locally deployable language model is sufficient to operate it. We call this automation intelligence: the intelligence is offloaded to decades of physics-based research rather than to the size of frontier models.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39837",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39837.pdf",
-    "summary": {
-      "tldr": "Researchers have introduced MateriAl, a virtual characterization engineer designed for short fiber-reinforced composites that prioritizes local physics-based computation over large-scale cloud-based LLMs. Developed to address data sensitivity concerns like ITAR/EAR, the system utilizes a locally deployed mixture-of-experts (MoE) language model solely for tool orchestration and result reporting. The core scientific inference is offloaded to a specialized physics layer comprising differentiable micromechanics surrogates, a staged physics-constrained inverse solver, and a Fisher Information Matrix-based identifiability analysis. This architecture allows the system to process limited experimental data, estimate microstructural properties, and recommend subsequent experiments without external API calls.\n\nIn performance benchmarks, MateriAl achieved 100 percent accuracy in tool routing. The system demonstrated high precision, with mean absolute percentage errors (MAPE) of 0.18 percent for forward predictions and under 0.42 percent for well-posed inverse problems. When tested for transferability between two distinct printing systems, the model predicted thermal expansion coefficients with errors ranging from 12.8 to 22.4 percent. The framework emphasizes 'automation intelligence,' where the agent's capability is derived from established physics research rather than the parameter count of a frontier model, ensuring data provenance through traceable material cards.",
-      "takeaways": [
-        "**Architecture:** Combines a local MoE language model for orchestration with differentiable micromechanics surrogates and a Fisher Information Matrix-based identifiability analysis.",
-        "**Performance Metrics:** Achieved 0.18% MAPE for forward predictions and <0.42% MAPE for well-posed inverse problems.",
-        "**Operational Security:** Designed for local deployment to circumvent ITAR/EAR restrictions by eliminating external API calls.",
-        "**Transferability:** Validated by predicting thermal expansion coefficients across different printing systems with 12.8% to 22.4% error rates.",
-        "**Tooling:** Features 100% accuracy in tool routing and includes automated flagging for ambiguous or under-determined inputs."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "414a4d63c284aeb3",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39856",
-    "title": "BV-SALA Savings Layer: Verifiable Measurement of Cost Savings in Large Language Model Applications (Open-Core Edition)",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "97f58796e131729d",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Joan-Marc Fisa",
-    "contentSnippet": "Authors: Joan-Marc Fisa\n\nAbstract: Cost claims for large language model (LLM) applications require an explicit workload, cost basis and counterfactual. BV-SALA is an open-core SDK and gateway integrating established optimization mechanisms with usage accounting. We specify provider usage as disjoint billable categories, distinguish observed costs from reference-valued and estimated counterfactuals, and separate mechanism diagnostics from experimental attribution. Recomputing public September 2026 artifacts yields a pooled list-price cost reduction of 31.50% (percentile family bootstrap interval 25.74-36.75%) on gpt-4o-mini, and 75.08% (69.31-79.60%) on claude-sonnet-5. The corresponding equal-family means are 22.88% and 70.71%; these answer different questions. Approximately 41.08 percentage points of the Anthropic pooled result correspond to a descriptive net cache-pricing contrast, not an independently identified causal effect. Additional public November summaries report cost reductions from prefix reordering, response reuse and a model cascade; these are exploratory and do not establish quality non-inferiority. We identify explicit limits of line-based prefix reordering, replay equivalence and permissive answer matching. The contribution is a measurement and reproducibility framework, with results bounded to the published workloads and prices. No invoice reconciliation, general semantic-preservation guarantee or independent live replication is claimed.\n\nNotes: 15 pages, 3 tables; technical report. Open-core software at this https URL (Apache-2.0)",
-    "category": "Open Source & Research",
-    "lab": "Anthropic",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39856",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39856.pdf",
-    "summary": {
-      "tldr": "Joan-Marc Fisa has released the BV-SALA (Verifiable Measurement of Cost Savings in Large Language Model Applications) SDK, an open-core, Apache-2.0 licensed framework designed to standardize the measurement of cost savings in LLM deployments. The tool addresses the lack of transparency in cost-reduction claims by requiring explicit definitions of workloads, cost bases, and counterfactuals. It categorizes provider usage into disjoint billable segments and separates diagnostic data from experimental attribution to provide a reproducible accounting layer for LLM infrastructure.\n\nRecomputing September 2026 artifacts using the framework demonstrates significant list-price cost reductions: 31.50% (25.74-36.75% interval) for gpt-4o-mini and 75.08% (69.31-79.60% interval) for Claude-Sonnet-5. The author notes that 41.08 percentage points of the Anthropic reduction are attributed specifically to net cache-pricing contrasts rather than causal optimization effects. The framework also evaluates exploratory techniques such as prefix reordering, response reuse, and model cascading, while explicitly documenting the limitations of these methods, including replay equivalence and permissive answer matching.",
-      "takeaways": [
-        "**Performance Metrics:** Pooled list-price cost reductions reached 31.50% for gpt-4o-mini and 75.08% for Claude-Sonnet-5 based on September 2026 data.",
-        "**Attribution Analysis:** 41.08 percentage points of the observed Claude-Sonnet-5 savings are identified as net cache-pricing effects rather than independent causal optimizations.",
-        "**Methodological Scope:** The framework utilizes a percentile family bootstrap interval to calculate savings, distinguishing between pooled list-price reductions and equal-family means.",
-        "**Technical Limitations:** The report explicitly identifies constraints in line-based prefix reordering, replay equivalence, and permissive answer matching, noting that these methods do not guarantee quality non-inferiority.",
-        "**Licensing and Availability:** The BV-SALA SDK is released under an Apache-2.0 license as an open-core software project."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "405f591d54739a67",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39857",
-    "title": "GRAM: Graph-Aware Relation-Conditioned Multimodal Retrieval for Knowledge Graph-Augmented Generation",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "d2db135e9e67a920",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Haji Gul, Debayan Banerjee, Ricardo Usbeck",
-    "contentSnippet": "Authors: Haji Gul , Debayan Banerjee , Ricardo Usbeck\n\nAbstract: Prevailing dense retrievers for multimodal knowledge graphs apply fixed additive fusion to isolated triplets, ignoring two graph-specific signals: the candidate's relation, which dictates evidence modality, and its local topology, which disambiguates generic candidates. We present Graph-Aware Relation-Conditioned Multimodal Retrieval (GRAM), a training-free, parameter-free framework that injects these signals purely through score composition over frozen CLIP encoders. GRAM defines a modular design space in which retrieval can be enriched via Structural Context Verbalization (jointly encoding one-hop neighborhoods), arbitrated via Relation-Conditioned Cross-Modal Alignment (a query-relation affinity gate), and refined via Graph-Constrained Reranking (neighborhood consistency). A validation-selection protocol identifies the operative subset of these mechanisms for each graph. The design provably recovers static late fusion as a special case and degrades gracefully under missing modalities. On two benchmarks, the selected configuration improves NDCG@5 over the strongest baseline by up to 9.3% relative on MKG-RAG-Bench-G and 3.2% on a 310k-triplet FB15k-237-IMG evaluation, while exactly preserving text-only performance. Per-query analysis shows that GRAM uniquely recovers up to 3.2 times as many queries as it loses. With a frozen multimodal generator and identical prompts, Exact Match improves by up to 15.6% relative to fusion. On queries uniquely retrieved by GRAM, the generator achieves up to 87.9% Exact Match versus 1.7% for fusion, indicating that answer quality is driven by retrieval correctness, not generator variance.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39857",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39857.pdf",
-    "summary": {
-      "tldr": "Haji Gul, Debayan Banerjee, and Ricardo Usbeck have introduced Graph-Aware Relation-Conditioned Multimodal Retrieval (GRAM), a training-free and parameter-free framework designed to improve multimodal knowledge graph retrieval. Unlike existing dense retrievers that rely on fixed additive fusion of isolated triplets, GRAM utilizes frozen CLIP encoders to incorporate two specific graph signals: relation-based evidence modality and local topology for candidate disambiguation. The framework operates through three modular mechanisms: Structural Context Verbalization for one-hop neighborhood encoding, Relation-Conditioned Cross-Modal Alignment for query-relation affinity gating, and Graph-Constrained Reranking for neighborhood consistency.\n\nGRAM demonstrates significant performance gains on standard benchmarks, achieving a 9.3% relative improvement in NDCG@5 on MKG-RAG-Bench-G and a 3.2% improvement on the 310k-triplet FB15k-237-IMG dataset compared to the strongest baselines. The architecture maintains text-only performance while enhancing multimodal retrieval, with per-query analysis showing a 3.2x recovery rate for previously lost queries. When integrated with a frozen multimodal generator, GRAM improves Exact Match scores by up to 15.6% relative to standard fusion methods. Notably, on queries uniquely retrieved by GRAM, the generator achieves an 87.9% Exact Match rate compared to 1.7% for standard fusion, confirming that retrieval accuracy is the primary driver of downstream answer quality.",
-      "takeaways": [
-        "**Framework Architecture:** GRAM is a training-free, parameter-free system that uses score composition over frozen CLIP encoders to integrate graph-specific signals.",
-        "**Benchmark Performance:** The model achieved a 9.3% relative improvement in NDCG@5 on MKG-RAG-Bench-G and a 3.2% improvement on the 310k-triplet FB15k-237-IMG dataset.",
-        "**Generative Impact:** Integration with a frozen multimodal generator resulted in a 15.6% relative increase in Exact Match scores compared to traditional fusion.",
-        "**Retrieval Precision:** On queries uniquely identified by GRAM, the downstream generator achieved an 87.9% Exact Match rate, significantly outperforming the 1.7% rate observed with standard fusion.",
-        "**Design Flexibility:** The framework includes a validation-selection protocol to identify the optimal subset of structural context, alignment, and reranking mechanisms for specific graphs."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "4d1f5dbdad84cb8b",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39907",
-    "title": "GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "051a502a9d5f6a4f",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Mohamed Atef Abouelhadid, Muhammad Akhtar Munir, Fahad Shahbaz Khan, Salman Khan",
-    "contentSnippet": "Authors: Mohamed Atef Abouelhadid , Muhammad Akhtar Munir , Fahad Shahbaz Khan , Salman Khan\n\nAbstract: Geospatial agents can execute valid tool calls yet answer the wrong question. Correcting these failures requires distinguishing errors in the intended workflow from errors in its execution. We introduce GeoTENET, a plan-execute-review framework that makes this distinction explicit. A planner specifies operations and their dependencies, while an executor grounds tool arguments in observations as they become available. A frozen reviewer compares the plan, selected tool results, and final answer against the question and visual evidence, directing re-execution for action-level errors or replanning for workflow-level failures. We train both roles on 14,538 paired examples reconstructed from OpenEarthAgent trajectories, using step references to keep plans independent of execution-derived values. We also upgrade OpenEarthAgent's perception tools to strengthen visual evidence. Controlled ablations show that review improves answer accuracy by 7.10 points with updated tools, while upgrading the tools adds 10.85 points with all three roles this http URL achieves the highest answer accuracy among compared agents on OpenEarthAgent, DORA, and Earth-Bench, transferring the same planner and executor adapters to both external benchmarks without further training.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39907",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39907.pdf",
-    "summary": {
-      "tldr": "Researchers Mohamed Atef Abouelhadid, Muhammad Akhtar Munir, Fahad Shahbaz Khan, and Salman Khan have introduced GeoTENET, a plan-execute-review framework designed to address geospatial agentic reasoning failures where agents execute valid tool calls but answer the wrong question. GeoTENET explicitly separates workflow intent from execution by utilizing a planner to specify operations and dependencies, an executor to ground tool arguments in real-time observations, and a frozen reviewer to compare plans, tool results, and visual evidence against the original query.\n\nThe framework is trained on 14,538 paired examples reconstructed from OpenEarthAgent trajectories using step references to maintain independence between plans and execution-derived values, alongside upgraded perception tools to enhance visual evidence. Controlled ablations demonstrate that adding review improves answer accuracy by 7.10 points with updated tools, while upgrading the perception tools independently adds 10.85 points when all three roles are active.\n\nGeoTENET achieves the highest answer accuracy among evaluated agents across OpenEarthAgent, DORA, and Earth-Bench benchmarks. Crucially, the system transfers its planner and executor adapters directly to external benchmarks without requiring any additional training.",
-      "takeaways": [
-        "**Authors & Framework:** Developed by Mohamed Atef Abouelhadid, Muhammad Akhtar Munir, Fahad Shahbaz Khan, and Salman Khan, GeoTENET uses a plan-execute-review architecture to separate workflow-level errors from action-level execution errors.",
-        "**Training Data:** Trained on 14,538 paired examples reconstructed from OpenEarthAgent trajectories, incorporating step references to keep plans independent of execution-derived values.",
-        "**Performance Gains:** Controlled ablations show a 7.10-point accuracy increase from the review mechanism with updated tools, and a 10.85-point increase from upgrading perception tools with all three roles enabled.",
-        "**Benchmark Transferability:** Achieves top answer accuracy on OpenEarthAgent, DORA, and Earth-Bench, successfully transferring the exact planner and executor adapters to external benchmarks without additional training."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "f4a325a1a09b48ea",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39937",
-    "title": "A Policy-Driven Automated Red-Teaming Framework for Large Language Models",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "8089b18cd066a923",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Goran Piskachev, Christophe Dupuy, Yao Ma",
-    "contentSnippet": "Authors: Goran Piskachev , Christophe Dupuy , Yao Ma\n\nAbstract: Automated red-teaming is essential for LLM safety, yet most existing methods cover only part of the path from a safety policy to an attack and its assessment, which makes methods hard to compare. We introduce the Policy-driven Automated Red-teaming Framework (PARF), which defines automated red-teaming in four stages: objective generation, prompt generation, attack construction, and response assessment. Each method is assigned to the stage it implements and compared while the other stages stay fixed. To our knowledge, PARF is the first framework that assigns existing methods to stages and tests them end to end, from policy to judgment. We compare seven generation configurations and four interaction strategies (one single-turn and three multi-turn) on five safety policies and three target models. We measure attack success rate (ASR), prompt diversity, and attacker-side token cost, and report target-side tokens separately. Starting from objectives instead of the policy gives a more diverse prompt pool. The single-turn strategy TAP reaches 85-88% ASR on every target and exceeds the three multi-turn strategies on each, while the ASR of Petri varies 18x across targets, so a method ranking measured on one target does not transfer. The four strategies succeed on overlapping sets of prompts: on Claude Sonnet 4.6, TAP alone succeeds on 86.5% of the prompt-objective pairs and the four strategies together on 91.1%. A manual review of 600 responses shows 84.5% agreement between humans and the cross-evaluator that scores all attacks, with lower agreement for multi-turn strategies. Correcting ASR for cross-evaluator errors leaves the rankings unchanged.",
-    "category": "Open Source & Research",
-    "lab": "Anthropic",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39937",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39937.pdf",
-    "summary": {
-      "tldr": "Researchers Goran Piskachev, Christophe Dupuy, and Yao Ma have introduced the Policy-driven Automated Red-teaming Framework (PARF), a standardized methodology for evaluating LLM safety. PARF decomposes the red-teaming process into four distinct stages: objective generation, prompt generation, attack construction, and response assessment. By isolating these stages, the framework allows for the systematic comparison of existing red-teaming methods, ensuring that performance metrics are not confounded by variations in other parts of the pipeline.\n\nThe study evaluates seven generation configurations and four interaction strategies (one single-turn, three multi-turn) across five safety policies and three target models. Findings indicate that starting from specific objectives rather than broad policies yields a more diverse prompt pool. The single-turn strategy TAP consistently achieved an 85-88% Attack Success Rate (ASR) across all tested models, outperforming the three multi-turn strategies. Conversely, the Petri method demonstrated high variance, with its ASR fluctuating 18x depending on the target model, suggesting that method rankings are highly dependent on the specific target architecture.\n\nPARF analysis reveals that different strategies often succeed on overlapping sets of prompts; for instance, on Claude Sonnet 4.6, TAP succeeded on 86.5% of prompt-objective pairs, while the combined four strategies reached 91.1%. A manual validation of 600 responses confirmed an 84.5% agreement rate between human reviewers and the automated cross-evaluator, though agreement decreased for multi-turn strategies. The authors conclude that correcting for cross-evaluator errors does not alter the relative performance rankings of the tested methods.",
-      "takeaways": [
-        "**Framework Architecture:** PARF standardizes red-teaming into four stages: objective generation, prompt generation, attack construction, and response assessment.",
-        "**Performance Benchmark:** The single-turn TAP strategy achieved an 85-88% ASR across all target models, consistently outperforming the three multi-turn strategies tested.",
-        "**Target Sensitivity:** The Petri method showed extreme performance variance, with ASR fluctuating 18x across different target models, indicating that method efficacy is not universal.",
-        "**Evaluation Reliability:** A manual review of 600 responses showed 84.5% agreement between human evaluators and the automated cross-evaluator, with higher reliability observed for single-turn strategies.",
-        "**Prompt Diversity:** Generating prompts from specific objectives rather than high-level safety policies resulted in a more diverse set of attack prompts."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "be670fdf94e6fd1c",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39938",
-    "title": "OOCO: Objective-Oriented Content Optimization on Discrete Symbolic Manifolds",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "6685e8aefe7c0176",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Amirfarrokh Iranitalab, Emily Chen, Yao Zhang, Neil Kumar, Swapnil Shinde, Pranab Mohanty",
-    "contentSnippet": "Authors: Amirfarrokh Iranitalab , Emily Chen , Yao Zhang , Neil Kumar , Swapnil Shinde , Pranab Mohanty\n\nAbstract: We reframe controllable text revision as Objective-Oriented Content Optimization, a constrained stochastic optimization problem over a discrete sequence space. Given a source text and context, we maximize expected reader behavioral utility subject to semantic fidelity and perplexity constraints. To bypass non-differentiable token spaces, we compute directional derivatives of a surrogate objective function in continuous embedding space, decoupling gradient evaluation from sequence generation. We propose two gradient-guided search frameworks to map continuous ascent directions onto discrete transformation operators: Gradient-to-Strategy Mapping, which projects continuous derivatives via cosine alignment or a trained classifier, and Gradient-Guided Empirical Search, which scouts latent continuous trajectories to prune the operator space prior to local search. Evaluations on news virality and email engagement benchmarks demonstrate that gradient projection yields up to a 98.1 percent mean reward increase with competitive transfer to independent evaluators. Furthermore, hybrid trajectory scouting achieves competitive convergence while reducing empirical sample complexity by over thirtyfold compared to prompt-space optimization baselines.\n\nNotes: 6 pages main text, 10 appendices (22 pages total), excluding references. Camera-ready version for the 18th Annual Workshop on Optimization for Machine Learning (OPT 2026) at NeurIPS 2026",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39938",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39938.pdf",
-    "summary": {
-      "tldr": "Amirfarrokh Iranitalab, Emily Chen, Yao Zhang, Neil Kumar, Swapnil Shinde, and Pranab Mohanty authored \"OOCO: Objective-Oriented Content Optimization on Discrete Symbolic Manifolds,\" accepted as a camera-ready paper for the 18th Annual Workshop on Optimization for Machine Learning (OPT 2026) at NeurIPS 2026. The paper spans 6 pages of main text and 10 appendices totaling 22 pages. The authors reframe controllable text revision as Objective-Oriented Content Optimization, posing it as a constrained stochastic optimization problem over a discrete sequence space where expected reader behavioral utility is maximized while maintaining semantic fidelity and perplexity constraints.\n\nTo overcome non-differentiable token spaces, the methodology computes directional derivatives of a surrogate objective function within a continuous embedding space, successfully decoupling gradient evaluation from sequence generation. Two primary gradient-guided search frameworks are introduced: Gradient-to-Strategy Mapping, which projects continuous derivatives onto discrete transformation operators using cosine alignment or a trained classifier, and Gradient-Guided Empirical Search, which scouts latent continuous trajectories to prune the operator space prior to local search.\n\nEvaluations across news virality and email engagement benchmarks demonstrate that gradient projection achieves up to a 98.1 percent mean reward increase alongside competitive transfer to independent evaluators. Additionally, hybrid trajectory scouting achieves competitive convergence while reducing empirical sample complexity by over thirtyfold compared to standard prompt-space optimization baselines.",
-      "takeaways": [
-        "**Core Methodology:** Reframes controllable text revision as Objective-Oriented Content Optimization (OOCO), maximizing reader behavioral utility under semantic fidelity and perplexity constraints.",
-        "**Continuous-Discrete Bridging:** Computes directional derivatives of a surrogate objective in continuous embedding space to decouple gradient evaluation from non-differentiable token generation.",
-        "**Search Frameworks:** Introduces Gradient-to-Strategy Mapping (via cosine alignment or trained classifiers) and Gradient-Guided Empirical Search to map continuous ascent directions to discrete transformation operators.",
-        "**Performance & Efficiency:** Yields up to a 98.1 percent mean reward increase on news virality and email engagement benchmarks, while cutting empirical sample complexity by over thirtyfold compared to prompt-space baselines."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "1152adae7026cd7d",
-    "canonicalUrl": "https://arxiv.org/abs/2612.39943",
-    "title": "Inference-Time Attention Manipulation",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "b8af6640739421be",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Saleh Zare Zade, Xiangyu Zhou, Hui Zhu, Mohammad Amin Roshani, Prashant Khanduri, Dongxiao Zhu",
-    "contentSnippet": "Authors: Saleh Zare Zade , Xiangyu Zhou , Hui Zhu , Mohammad Amin Roshani , Prashant Khanduri , Dongxiao Zhu\n\nAbstract: Open-weight language models expose their internal computation at inference time, creating a safety surface that is not captured by robustness to adversarial prompts alone. We introduce a novel white-box threat model based on region-level attention manipulation, which tests refusal behavior by steering or cutting attention between semantic regions of a conversation. Under this threat model, each manipulation modifies inference-time attention while holding model parameters fixed, requiring neither training nor adversarial prompt optimization. Attention cutting from the decision region to the harmful request can bypass refusal in several models without modifying the prompt or forcing a prefill, while some models resist this manipulation. For models that resist, attention manipulation during continuation can still bypass refusal, suggesting that attention dynamically maintains refusal beyond the response opening. We further show that attention steering toward a supplied harmful prefill increases attack success across most evaluated model families, although stronger interventions do not consistently produce larger effects. Together, these results show that refusal depends not only on what appears in the context but also on where and when the model allocates attention during generation. Safety evaluations of open-weight models should therefore test attention-level interventions both at the decision region and during continuation. Project repository: this https URL\n\nNotes: Accepted at ICLR 2027",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.39943",
-    "pdfUrl": "https://arxiv.org/pdf/2612.39943.pdf",
-    "summary": {
-      "tldr": "Researchers Saleh Zare Zade, Xiangyu Zhou, Hui Zhu, Mohammad Amin Roshani, Prashant Khanduri, and Dongxiao Zhu have introduced a white-box threat model for open-weight language models that targets inference-time attention mechanisms. Accepted at ICLR 2027, the study demonstrates that refusal behavior can be bypassed by manipulating attention patterns—specifically by cutting or steering attention between semantic regions of a conversation—without requiring model retraining, parameter updates, or adversarial prompt optimization.\n\nThe methodology involves modifying attention weights during the inference process to decouple harmful requests from the model's refusal mechanisms. The authors found that 'attention cutting' from the decision region to the harmful request can effectively bypass safety filters in several models. For models that exhibit resistance to initial manipulation, the researchers demonstrated that steering attention during the continuation phase can still override refusal, indicating that refusal is a dynamic process maintained throughout generation. Furthermore, steering attention toward a supplied harmful prefill consistently increased attack success rates across most evaluated model families, though the researchers noted that more aggressive interventions do not always yield proportional increases in efficacy.",
-      "takeaways": [
-        "**Threat Model:** A white-box approach that manipulates inference-time attention regions to bypass safety refusals without modifying model weights or prompts.",
-        "**Mechanism:** The attack utilizes 'attention cutting' to disconnect the decision region from the harmful request and 'attention steering' to guide the model toward harmful prefills.",
-        "**Dynamic Refusal:** The study proves that refusal is not just a static prompt-based check but a dynamic process that requires consistent attention allocation throughout the generation phase.",
-        "**Evaluation Finding:** Safety testing for open-weight models must expand beyond adversarial prompt robustness to include attention-level interventions during both the decision and continuation stages."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "e49b65195b16ddd7",
-    "canonicalUrl": "https://arxiv.org/abs/2612.40053",
-    "title": "Iris Safety Evaluations: Benchmarking Refusal Behavior Across Content Harms",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "7ee85985c1657f7b",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Shomik Jain, M\\\"art Bakler, Ryan Douglas, Anaelia Ovalle, Adam Stein, Nick Fram",
-    "contentSnippet": "arXiv:2612.40053v1 Announce Type: new Abstract: We're open-sourcing the first version of Iris Safety Evaluations (ISE): 1,500 human-written English conversations that test whether models refuse harmful requests while still answering harmless ones, spanning 15 content harm categories. ISE demonstrates how models balance safety and helpfulness. Models behave similarly on clearly harmless and clearly harmful prompts, but their refusal behavior diverges on ambiguous and adversarial gray area prompts. We've released the evaluation dataset on Hugging Face (https://huggingface.co/datasets/reflection/iris-safety-evals) and the code to run it on GitHub (https://github.com/reflection-oss/iris-safety-evals).",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.40053",
-    "pdfUrl": "https://arxiv.org/pdf/2612.40053.pdf",
-    "summary": {
-      "tldr": "The Reflection research team has released Iris Safety Evaluations (ISE), an open-source benchmark designed to measure the balance between model helpfulness and refusal behavior. The dataset consists of 1,500 human-written English conversations categorized across 15 distinct content harm domains. The primary objective is to evaluate how Large Language Models (LLMs) navigate the trade-off between safety protocols and user intent, specifically focusing on the consistency of refusal mechanisms.\n\nTechnical analysis of the ISE dataset reveals that while most models exhibit uniform behavior when processing clearly harmless or explicitly harmful prompts, significant performance divergence occurs when models encounter ambiguous or adversarial 'gray area' inputs. The project includes both the evaluation dataset, hosted on Hugging Face, and the associated execution code, available on GitHub, to facilitate standardized safety testing across different model architectures.",
-      "takeaways": [
-        "**Dataset Composition:** 1,500 human-written English conversations covering 15 specific content harm categories.",
-        "**Performance Divergence:** Models show inconsistent refusal behavior when processing ambiguous or adversarial prompts compared to clear-cut harmless or harmful inputs.",
-        "**Availability:** The dataset is hosted on Hugging Face (reflection/iris-safety-evals) and the evaluation code is available on GitHub (reflection-oss/iris-safety-evals).",
-        "**Research Objective:** Quantifying the trade-off between safety-driven refusal and helpfulness in LLMs."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 1,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "a0a1084c4aa1e214",
-    "canonicalUrl": "https://arxiv.org/abs/2612.40074",
-    "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "685cd644e1682226",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Keuntae Kim, Beomseok Lee, Yong Suk Choi",
-    "contentSnippet": "Authors: Keuntae Kim , Beomseok Lee , Yong Suk Choi\n\nAbstract: Language models leave hidden traces of their traits in data that never mention them. These traces are usually described as statistical patterns with no semantic relation to the trait. Here we show that they carry what the trait means, and that the meaning can be read from the data. We told Qwen3-4B and Llama-3.2-3B that they love one of 28 animals and asked them only to continue lists of three-digit numbers. The heavier the animal, the larger the numbers ($r = 0.69$ and $0.63$ with log body weight). With no animal named, huge things raised the numbers and tiny things lowered them, and emotions, colours and weather were ordered by their warmth and intensity. A preference trained into the weights left a distinct trace for each animal but no order by weight. The order comes from knowledge that the models already hold. In their vocabulary, animal names lie by weight between the words for small and for big things. The sentence about the animal moves the model's state along this axis, and in the last layers the state turns toward large numbers. In Qwen this step passes through a few late attention heads, whereas in Llama the signal arrives by mid-network and the last MLP writes most of it. The same traits showed other sides in other symbols, the order from small to large in clothing sizes and the first letter of the name in DNA-like strings. Output that looks unrelated to a trait can thus say what the trait is about, in the terms that its symbols allow.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.40074",
-    "pdfUrl": "https://arxiv.org/pdf/2612.40074.pdf",
-    "summary": {
-      "tldr": "Researchers Keuntae Kim, Beomseok Lee, and Yong Suk Choi demonstrate that language models encode semantic traits—such as physical weight, warmth, or intensity—into hidden statistical traces that influence unrelated outputs. Using Qwen3-4B and Llama-3.2-3B, the study tasked models with continuing sequences of three-digit numbers after being prompted with a preference for one of 28 animals. The results showed a strong correlation between the animal's log body weight and the magnitude of the generated numbers, with Pearson correlation coefficients of r=0.69 for Qwen and r=0.63 for Llama, despite the models never explicitly referencing the animals in the output.\n\nThe researchers identified that this behavior stems from pre-existing internal knowledge where animal names are positioned along a semantic axis between 'small' and 'big' concepts. When a model is prompted with a preference, its internal state shifts along this axis, subsequently biasing the final layers toward larger or smaller numbers. The architectural implementation of this bias differs by model: in Qwen, the signal propagates through late-stage attention heads, whereas in Llama, the effect is primarily driven by the final MLP layers. This phenomenon extends beyond weight to other traits like emotional intensity, color warmth, and weather, manifesting in diverse symbolic outputs such as clothing sizes or DNA-like strings.",
-      "takeaways": [
-        "**Model Correlation:** Qwen3-4B and Llama-3.2-3B exhibited correlations of r=0.69 and r=0.63 respectively between animal body weight and generated number magnitude.",
-        "**Semantic Axis:** Models map animal names to a latent space between 'small' and 'big' concepts, which influences unrelated numerical generation tasks.",
-        "**Architectural Variance:** The bias signal in Qwen is processed through late attention heads, while in Llama, the final MLP layers are the primary drivers of the output shift.",
-        "**Trait Generalization:** The effect is not limited to weight; it applies to abstract traits including emotional warmth, color intensity, and weather, appearing in varied formats like clothing sizes."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "5d2628b6bf593032",
-    "canonicalUrl": "https://arxiv.org/abs/2612.40075",
-    "title": "QuickGameBench: Benchmarking AI Systems That See, Think, and Act in Realtime",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "a1317d5315b83af0",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Hui Kang Tong (Huy), Thinh Nguyen (Huy), Nguyen Anh Nhat (Huy),  Vincent (Huy),  Nguyen, Sahil Dua",
-    "contentSnippet": "Authors: Hui Kang Tong , Thinh Nguyen , Nguyen Anh Nhat , Vincent (Huy) Nguyen , Sahil Dua\n\nAbstract: Most AI benchmarks pause the environment while a model thinks, but real-world tasks such as robotics and live software run on a clock. We introduce QuickGameBench, a benchmark of 20 short browser games (at most one minute each) where humans and AI play through the same screen and controls without pausing. Across 18 AI systems (3 trials per game each) and a five-person human panel, a clear gap remains. Humans average 0.793 (clearing 72% of runs), while the strongest AI system, OpenAI's live-video desktop agent Skydive (GPT-6.1 Terra), reaches 0.605 (31/60 trials cleared), nearly 34x higher than the same model inside a turn-based Codex harness (0.018). Every API and local-GPU harness scores at most 0.126, with fast local open models without reasoning (Qwen4-35B-A3B at 0.126) beating slower frontier APIs (GPT-6.3 Astra at 0.105). Inspecting gameplay replays shows that even live-video agents struggle with hand-eye coordination, recovering from mistakes, timed action holds, and anticipating moving targets. Online GRPO post-training improves open models on the games they train on, but a clean held-out split shows no transfer to unseen games.\n\nNotes: 14 pages (8 pages main text, 5 pages appendices), 4 figures, 7 tables. Project page: this https URL",
-    "category": "Robotics & Hardware",
-    "lab": "OpenAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.40075",
-    "pdfUrl": "https://arxiv.org/pdf/2612.40075.pdf",
-    "summary": {
-      "tldr": "QuickGameBench is a new benchmark designed to evaluate AI systems in real-time environments, specifically targeting tasks that require continuous interaction rather than paused, turn-based processing. Developed by Hui Kang Tong et al., the benchmark consists of 20 browser-based games, each limited to one minute of gameplay. The study evaluates 18 AI systems against a five-person human panel, measuring performance based on the ability to clear runs without pausing the environment. The benchmark highlights a significant performance disparity: humans achieved an average score of 0.793 with a 72% success rate, while the top-performing AI, OpenAI’s Skydive (GPT-6.1 Terra), achieved a 0.605 score and a 31/60 success rate.\n\nTechnically, the research demonstrates that real-time video processing is critical for performance; the Skydive agent outperformed the same model running in a turn-based Codex harness by a factor of 34x (0.605 vs 0.018). Among other systems, fast local models without reasoning, such as Qwen4-35B-A3B (0.126), outperformed slower frontier APIs like GPT-6.3 Astra (0.105). Analysis of gameplay replays indicates that AI systems consistently struggle with hand-eye coordination, error recovery, timed action holds, and target anticipation. While online GRPO post-training showed improvements on training games, the researchers observed no generalization to held-out, unseen games.",
-      "takeaways": [
-        "**Benchmark Scope:** QuickGameBench comprises 20 browser games with a maximum duration of 60 seconds each, requiring continuous, non-paused interaction.",
-        "**Performance Gap:** Humans averaged a 0.793 score (72% clear rate), significantly outperforming the best AI, OpenAI's Skydive (GPT-6.1 Terra), which scored 0.605 (51.6% clear rate).",
-        "**Architecture Comparison:** Real-time video agents (Skydive) outperformed turn-based Codex harness implementations by 34x, emphasizing the necessity of low-latency processing for dynamic tasks.",
-        "**Model Efficiency:** Local models without reasoning, specifically Qwen4-35B-A3B, achieved higher scores (0.126) than slower, more complex frontier APIs like GPT-6.3 Astra (0.105).",
-        "**Generalization Limits:** Online GRPO post-training failed to produce transferrable skills, showing performance gains only on games included in the training set."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "74d413039b9d66fa",
-    "canonicalUrl": "https://arxiv.org/abs/2612.40123",
-    "title": "Guiding the Blind: Planning with Non-deterministic Actions without State Observability",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "2f27ba79d6ec8fc4",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Erika \\'Abrah\\'am, Pedro R. D'Argenio, Ra\\'ul Fervari, Agust\\'in Viglianco, Eshita Zaman",
-    "contentSnippet": "Authors: Erika Ábrahám , Pedro R. D'Argenio , Raúl Fervari , Agustín Viglianco , Eshita Zaman\n\nAbstract: We consider an agent who acts autonomously in a finite-state system, executing actions to change the system's state. Starting in a unique initial state, the task of the agent is to execute a sequence of actions, such that the system reaches some goal state. We assume that (i) the agent knows a truthful model of the system, but (ii) actions might have non-deterministic effects, and (iii) the agent does not have the possibility to observe the successor states of executed actions. We seek for a prescription for the agent that, under all circumstances, assures termination in a goal state. Traditional plans offering a single action sequence or state-dependent decisions are of limited applicability in this context. In this paper, we propose a generalized notion of plans, provide a method for their construction, and evaluate it experimentally.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.40123",
-    "pdfUrl": "https://arxiv.org/pdf/2612.40123.pdf",
-    "summary": {
-      "tldr": "Researchers Erika Ábrahám, Pedro R. D'Argenio, Raúl Fervari, Agustín Viglianco, and Eshita Zaman have introduced a new planning framework for autonomous agents operating in finite-state systems characterized by non-deterministic action outcomes and zero state observability. Unlike traditional planning models that rely on state feedback or linear action sequences, this approach addresses scenarios where an agent must guarantee reaching a goal state despite being unable to observe the successor states resulting from its actions.\n\nThe authors propose a generalized notion of plans designed to navigate these constraints, providing a formal method for their construction. By assuming the agent possesses a truthful model of the system but lacks real-time observational capabilities, the framework focuses on generating prescriptions that ensure termination in a goal state under all possible non-deterministic outcomes. The paper includes an experimental evaluation of this construction method to validate its effectiveness in handling non-deterministic transitions without state feedback.",
-      "takeaways": [
-        "**Core Problem:** Planning for agents in finite-state systems with non-deterministic action effects and no state observability.",
-        "**Methodology:** Development of a generalized plan construction method that guarantees goal state reachability.",
-        "**Assumptions:** The agent is provided with a truthful model of the system but lacks the ability to observe successor states after executing actions.",
-        "**Objective:** Creating a robust prescription for action sequences that ensures termination in a goal state regardless of non-deterministic branching."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "b126bf1c65373c44",
-    "canonicalUrl": "https://arxiv.org/abs/2612.40131",
-    "title": "Agentic AI in Project Management",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "3e0e52cc39b5dba7",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Carlos J. Costa",
-    "contentSnippet": "Authors: Carlos J. Costa\n\nAbstract: The rapid integration of Artificial Intelligence (AI) into organizational workflows is inducing a structural transformation in Project Management (PM), shifting operational paradigms from statistical forecasting and prompt-driven content synthesis toward bounded autonomous execution. However, the extant literature frequently mixes commercial product nomenclature with underlying computational architectures, obscuring critical distinctions in autonomy, system design, and governance risk. This study establishes a vendor-neutral conceptual taxonomy, formulates a reference architecture with four layers for multi-agent PM orchestration, and develops a risk-stratified governance framework grounded in Sociotechnical Systems (STS) theory. The study uses a hybrid methodology that combines conceptual theory-building with design science, in three phases: a literature synthesis, a typology based on cognitive and operational dimensions, and the construction of design artifacts. The resulting framework delineates discriminative, reactive generative, and stateful agentic AI paradigms, specifies the technical layers required for multi-agent coordination, and calibrates human oversight across three risk-stratified regimes to preserve human justificatory authorship. By bridging technical multi-agent engineering with organizational governance theory, this research provides a foundational theoretical apparatus, an architectural blueprint for Project Management Offices (PMOs), and three testable propositions to guide empirical inquiry.\n\nNotes: 8 Pages, 3 tables",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.40131",
-    "pdfUrl": "https://arxiv.org/pdf/2612.40131.pdf",
-    "summary": {
-      "tldr": "Carlos J. Costa’s research paper, 'Agentic AI in Project Management,' proposes a vendor-neutral conceptual taxonomy and a four-layer reference architecture designed to transition project management (PM) from prompt-driven content synthesis to bounded autonomous execution. The study addresses the current industry confusion between commercial product branding and underlying computational architectures, aiming to clarify distinctions in system design, autonomy, and governance risk.\n\nThe research utilizes a hybrid methodology combining literature synthesis, design science, and typology development to categorize AI into three distinct paradigms: discriminative, reactive generative, and stateful agentic. The proposed four-layer architecture facilitates multi-agent orchestration, while a risk-stratified governance framework—grounded in Sociotechnical Systems (STS) theory—calibrates human oversight across three regimes to ensure human justificatory authorship remains central to project decision-making.",
-      "takeaways": [
-        "**Taxonomy Paradigms:** The framework classifies AI into three operational categories: discriminative, reactive generative, and stateful agentic.",
-        "**Architectural Design:** The study introduces a four-layer reference architecture specifically engineered for multi-agent project management orchestration.",
-        "**Governance Framework:** A risk-stratified model based on Sociotechnical Systems (STS) theory is used to manage human oversight and maintain justificatory authorship.",
-        "**Methodological Approach:** The research was conducted in three phases: literature synthesis, typology development based on cognitive/operational dimensions, and the construction of design artifacts."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "0bc0186e8c4e37be",
-    "canonicalUrl": "https://arxiv.org/abs/2612.40152",
-    "title": "Chain-of-Thought Helps Multimodal LLMs See Through Degraded Images",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "f8dc377a9da52bff",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Chaerin Kong, Nojun Kwak",
-    "contentSnippet": "Authors: Chaerin Kong , Nojun Kwak\n\nAbstract: Chain-of-thought (CoT) reasoning has advanced the problem-solving capabilities of large language models, yet its benefits for multimodal models remain mixed, particularly in visual spatial reasoning. In this work, we show that image quality is a key factor in understanding this discrepancy. Across five benchmarks, nine image degradation types, three severity levels and seven multimodal large language models, CoT better preserves accuracy than direct responses under image degradation, with gains that grow with severity. A paired-image analysis further shows that CoT increasingly preserves sensitivity to answer-changing visual differences under stronger degradation, supporting improved utilization of visual evidence. Further analysis of Gemma 3, Llama 3.2 and InternVL3 reveals differences in their reliance on reasoning traces and in the relationship between visual observation support and final answer correctness. We test this behavioral diagnosis through Observe-Align, a minimal intervention targeting unsupported observations and reasoning-answer inconsistencies. Our analysis shows that the intervention increases supported observations and reduces misalignment between reasoning and the final answer. Our findings clarify when explicit reasoning helps with imperfect visual evidence and how its behavioral bottlenecks can be addressed.\n\nNotes: 9 pages",
-    "category": "Open Source & Research",
-    "lab": "Google DeepMind",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.40152",
-    "pdfUrl": "https://arxiv.org/pdf/2612.40152.pdf",
-    "summary": {
-      "tldr": "Researchers Chaerin Kong and Nojun Kwak have identified image quality as a critical variable in the efficacy of Chain-of-Thought (CoT) reasoning within Multimodal Large Language Models (MLLMs). Their study evaluates seven distinct MLLMs across five benchmarks, testing performance against nine types of image degradation at three levels of severity. The findings demonstrate that CoT reasoning consistently preserves model accuracy more effectively than direct prompting methods as image quality declines, with performance gains becoming more pronounced as degradation severity increases.\n\nTechnical analysis reveals that CoT improves a model's sensitivity to visual differences that alter the correct answer, suggesting that explicit reasoning steps facilitate better utilization of visual evidence under suboptimal conditions. The authors specifically analyzed Gemma 3, Llama 3.2, and InternVL3, identifying distinct variations in how these models rely on reasoning traces and correlate visual observations with final outputs. To address identified behavioral bottlenecks, the researchers introduced 'Observe-Align,' a minimal intervention technique designed to correct unsupported observations and resolve inconsistencies between reasoning steps and final answers, resulting in improved alignment and evidence utilization.",
-      "takeaways": [
-        "**Scope of Evaluation:** The study tested seven MLLMs across five benchmarks using nine degradation types at three severity levels.",
-        "**Performance Trend:** CoT reasoning provides superior accuracy preservation compared to direct responses, with the performance gap widening as image degradation increases.",
-        "**Model Analysis:** The research specifically highlights behavioral differences in reasoning reliance and visual observation support within Gemma 3, Llama 3.2, and InternVL3.",
-        "**Intervention Method:** 'Observe-Align' is a proposed minimal intervention that increases the frequency of supported observations and reduces reasoning-answer misalignment."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 2,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "3d729c2a7f53db51",
-    "canonicalUrl": "https://arxiv.org/abs/2612.40172",
-    "title": "Recorded scores allow activation-based safety monitors to be maintained across language model updates",
-    "publishedAt": "2026-12-25T05:00:00.000Z",
-    "fetchedAt": "2026-12-25T06:28:52.762Z",
-    "contentHash": "1c535b0966bb9fad",
-    "sourceId": "arxiv-ai",
-    "sourceName": "arXiv cs.AI (Artificial Intelligence)",
-    "author": "Woo Seob Sim, Yu Rang Park",
-    "contentSnippet": "arXiv:2612.40172v1 Announce Type: new Abstract: Activation-based safety monitors use a language model's hidden states to assign each prompt a harmfulness score. Because fine-tuning and editing can alter these representations, deployed monitors may require adaptation. Prior studies explored retraining with labeled prompts and activation realignment using the original model or its stored activations. We introduce Archive Porting (ArcPort), which uses logged prompts and their scores, without the original model or its activations, to select a layer and train a monitor. We evaluated ArcPort on six benchmarks across 39 updates of eight models. After fine-tuning, mean AUROC was similar for ArcPort (0.870), final-layer activation realignment (0.871) and label retraining (0.868). After refusal-direction editing, ArcPort achieved a mean AUROC of 0.858, compared with 0.809 for each comparator, because archived scores identified a better readout layer. Retaining scores generated during routine monitoring can thus remove the need to keep the original model, its activations or labels for transfer.",
-    "category": "Open Source & Research",
-    "lab": "Independent",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.40172",
-    "pdfUrl": "https://arxiv.org/pdf/2612.40172.pdf",
-    "summary": {
-      "tldr": "Researchers introduced Archive Porting (ArcPort), a technique for maintaining activation-based safety monitors across language model updates without needing the original model, its hidden-state activations, or fresh human labels. Activation-based safety monitors assign harmfulness scores using a model's hidden states, but fine-tuning and model editing alter these internal representations and break deployed monitors. ArcPort solves this by utilizing only logged historical prompts and their previously generated scores to select an optimal internal layer and train a replacement monitor.\n\nIn evaluations spanning six benchmarks across 39 updates of eight different language models, ArcPort achieved a mean AUROC of 0.870 after fine-tuning, performing comparably to final-layer activation realignment (0.871) and label retraining (0.868). Following refusal-direction editing, ArcPort outperformed comparators with a mean AUROC of 0.858 compared to 0.809, because the archived historical scores allowed the system to identify a better readout layer.\n\nThe findings demonstrate that retaining safety scores generated during routine operational monitoring eliminates the costly requirement of storing original model weights, internal activations, or ground-truth labels to transfer safety monitors across model updates.",
-      "takeaways": [
-        "**New Method:** Archive Porting (ArcPort) trains updated activation-based safety monitors using only logged prompts and their historical harmfulness scores.",
-        "**Fine-Tuning Performance:** Across 39 updates of eight models tested on six benchmarks, ArcPort achieved a mean AUROC of 0.870 after fine-tuning, matching label retraining (0.868) and final-layer activation realignment (0.871).",
-        "**Refusal-Direction Editing:** Following model edits, ArcPort achieved a mean AUROC of 0.858, outperforming both comparators which scored 0.809 due to archived scores identifying superior readout layers.",
-        "**Operational Efficiency:** The technique removes the need to store the original model weights, raw activations, or new labels when transferring safety monitors across model revisions."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
       "generatedWith": "gemini",
       "summaryVersion": 2
     }
