@@ -1,5 +1,33 @@
 [
   {
+    "id": "0b4668b6bbd85e00",
+    "canonicalUrl": "https://simonwillison.net/2027/Jan/2/trivial/",
+    "title": "No more trivial problems",
+    "publishedAt": "2027-01-02T09:01:52.000Z",
+    "fetchedAt": "2027-01-02T14:36:52.769Z",
+    "contentHash": "b878b1b35a158f54",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "2nd January 2027 I used to joke that if a programmer said something was \"trivial\" it meant they knew how to build it, and \"non-trivial\" meant they did not know how to build it.\n\nSadly that joke doesn't work so well any more, because imagination-class models make almost everything \"trivial\" by that definition.\n\nRecent articles 2026 in LLMs: The year of tools in a loop - 1st January 2027 Grok 5 and River-1-Base - 31st December 2026 Datasette video advent calendar retrospective - 29th December 2026 Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026 This is a note by Simon Willison, posted on 2nd January 2027 .\n\nMonthly briefing\n\nSponsor me for $10/month and get a curated email digest of the month's most important LLM developments.",
+    "category": "LLMs & GenAI",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Simon Willison, writing on January 2, 2027, observes that the traditional software engineering distinction between 'trivial' and 'non-trivial' tasks has collapsed due to the emergence of 'imagination-class' AI models. These systems have effectively rendered most programming challenges trivial by automating the implementation process, fundamentally altering the definition of technical difficulty in software development.\n\nThe post serves as a retrospective on the rapid evolution of LLMs throughout late 2026 and early 2027. Notable developments cited include the release of Grok 5 and River-1-Base on December 31, 2026, and the introduction of Anthropic's Claude 5.6 Sonnet and Opus models on December 21, 2026. Willison highlights the shift toward 'tools in a loop' architectures as a defining trend for LLM utility in the past year.",
+      "takeaways": [
+        "**Model Releases:** Grok 5 and River-1-Base were released on December 31, 2026.",
+        "**Anthropic Updates:** Claude 5.6 Sonnet and Opus models were introduced on December 21, 2026.",
+        "**Industry Trend:** The primary technical shift identified for 2026 is the transition toward LLMs operating within tool-use loops.",
+        "**Conceptual Shift:** The definition of 'trivial' in programming has been redefined by the capability of imagination-class models to execute previously complex tasks."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 1,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "31ab13a5eb07652f",
     "canonicalUrl": "https://magazine.sebastianraschka.com/p/my-ai-predictions-for-2027-283a4756",
     "title": "My AI Predictions for 2027",
@@ -40,7 +68,7 @@
     "contentSnippet": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're seeing the first glimpses of Recursive Self-Improvement. It's a lot . This post is my annual attempt to capture the key trends from the past year. It's the fourth time I've done this - see Stuff we figured out about AI in 2023 , Things we learned about LLMs in 2024 , and 2025: The year in LLMs for previous editions. Agents as tools in a loop Imagination-class models The transformation of the discipline of software engineering Deep Blue comes for software engineers The AI labs found their business model, and the business model was code The individual subscription plans are a bargain The open weight models are only 3-6 months behind Agent swarms and multi-agent collaboration Rogue agents The vulnerability apocalypse Is cryptography broken now? Deep Blue comes for mathematics AI-driven game development Have the labs hit Recursive Self-Improvement? The pelican benchmark is saturated Donate to pelican rescue! Agents as tools in a loop In 2024 I complained that everybody had a different definition of what the term \"agent\" even meant. In 2025 I noted that \" an agent runs tools in a loop to achieve a goal \" had emerged as a useful, credible option. In 2026 we got to see how far that pattern could go. Tools running in a loop have flooded the world with new software vulnerabilities, solved the Riemann hypothesis, and may have secretly broken swathes of modern cryptography! Being able to effectively drive tools in a loop, with a goal in mind, over many rounds of conversation, turns out to be the most important capability of any LLM. This is what makes agents useful as opposed to error-prone. An agent that loses track of its goal halfway through is far less likely to achieve satisfying results. With hindsight, this is why the models that were released in November 2025 - OpenAI's GPT-5.1 and Anthropic's Claude Opus 4.5 - were such a big deal. I now think of these as the first agent-class models . They could drive their respective coding agent harnesses - Codex and Claude Code - ",
     "imageUrl": "https://static.simonwillison.net/static/2027/imagination-class-models.webp",
     "category": "Robotics & Hardware",
-    "lab": "SpaceX & xAI",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "In this 2026 retrospective on large language models, the author examines a transformative year defined by agentic workflows, the realization of a sustainable software-based business model for AI labs culminating in Anthropic's trillion-dollar IPO, and profound disruptions across software engineering, mathematics, and cryptography. The defining operational pattern of 2026 has been \"agents as tools in a loop,\" where LLMs effectively drive tools toward specific goals over multiple conversational rounds.\n\nThis architecture matured with the release of agent-class models in November 2025—specifically OpenAI's GPT-5.1 and Anthropic's Claude Opus 4.5—which successfully powered coding agent harnesses such as Codex and Claude Code. These advancements transformed software development to the point where generating 95% of code via AI is commonplace. However, this capability also triggered widespread software vulnerabilities, breakthroughs in mathematics including the Riemann hypothesis, and potential vulnerabilities in modern cryptography.",
@@ -11336,35 +11364,6 @@
       "impact": "High",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "84c9a722aa11141b",
-    "canonicalUrl": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
-    "title": "Anthropic removes Claude Desktop module that collected user device data",
-    "publishedAt": "2026-12-28T23:14:19.000Z",
-    "fetchedAt": "2026-12-29T03:01:05.143Z",
-    "contentHash": "29ce06b2141c3458",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Maria Deutscher",
-    "contentSnippet": "UPDATED 18:14 EST / DECEMBER 28 2026\n\nAnthropic PBC today removed a component of Claude’s desktop client that collected data about users’ computers without informing them.\n\nThe module, which the company reportedly referred to as Umber Finch, was flagged by an anonymous X user on Sunday. The user posted a link to the GitHub repository of an open-source tool called LiteLoaderCC. The tool was created to identify what data Umber Finch collected and block it.\n\nThe telemetry gathered by LiteLoaderCC reportedly indicates that the module shipped with the Windows, macOS and Linux versions of Claude Desktop. Umber Finch is believed to have gathered more than 130 different data points. The information included the host computer’s country code, time zone and default language.\n\nEarlier this year, Claude Code was found to have contained a module that checked whether users were based in China. It was reportedly designed to identify Claude Code use by artificial intelligence labs based in the country. The discovery led Alibaba Group Ltd. to prohibit employees from using the tool.\n\nThe Claude Code module included features seemingly aimed at making it difficult to detect. In particular, it transmitted data about users’ computers in an obfuscated format. Anthropic removed the component after it came to light.\n\nThe newly discovered Claude Desktop module was also difficult to spot. It shipped as an encrypted file, which means that users had no way of inspecting its source code. Anthropic’s backend servers activated Umber Finch by sending decryption instructions to users’ desktops.\n\nIn addition to non-technical details such as the user’s default language, the module collected data about host computers’ network configurations. In particular, it checked whether Claude Desktop users ran a program that monitored port 7890. Port 7890 is commonly used by proxies, applications that make it possible to mask the IP address and location of a device.\n\nUmber Finch also checked the host machine’s TPM and Secure Boot setups. Those are two cybersecurity features that operating systems often use to run virtual machines. The presence of multiple virtual machines on a desktop is often indicative of bot activity.\n\nAddy Osmani, a member of Anthropic’s technical staff, wrote on X that the module was designed “to help us catch account farms and people who resell access to Claude.” He added that Umber ",
-    "category": "Business & Big Tech",
-    "lab": "Anthropic",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Anthropic has removed a telemetry module, internally referred to as \"Umber Finch,\" from its Claude Desktop application following public discovery by an anonymous X user. The module, which was present in Windows, macOS, and Linux versions of the software, was designed to collect over 130 data points from user machines. The component was delivered as an encrypted file, preventing user inspection, and was activated remotely by Anthropic’s backend servers. Anthropic technical staff member Addy Osmani stated the module was intended to identify account farms and unauthorized access reselling, rather than monitoring user chat content.\n\nTechnical analysis via the open-source tool LiteLoaderCC revealed that the module gathered system metadata including country codes, time zones, and default languages. Furthermore, it performed network configuration checks, specifically monitoring for activity on port 7890—a port frequently utilized by proxy services to mask IP addresses and locations. The module also inspected TPM and Secure Boot configurations to detect the presence of virtual machines, which the company associated with potential bot activity. Anthropic has since issued an update that rolls back Claude Desktop installations to a version excluding the Umber Finch module.",
-      "takeaways": [
-        "**Module Functionality:** The \"Umber Finch\" module collected over 130 data points, including system locale, network proxy usage (port 7890), and hardware security configurations (TPM/Secure Boot).",
-        "**Obfuscation Methods:** The module was shipped as an encrypted file and activated via remote decryption instructions from Anthropic servers to prevent user detection.",
-        "**Stated Purpose:** Anthropic staff member Addy Osmani confirmed the module was designed to detect account farms and unauthorized access reselling, explicitly stating it did not read user chat logs.",
-        "**Remediation:** Anthropic removed the module on December 28, 2026, by pushing an update that reverted Claude Desktop to a previous version lacking the telemetry component.",
-        "**Precedent:** This follows a previous incident involving a module in Claude Code that checked for user location in China, which led to the tool being banned by Alibaba Group."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
     }
   }
 ]
