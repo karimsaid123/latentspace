@@ -1,5 +1,62 @@
 [
   {
+    "id": "31ab13a5eb07652f",
+    "canonicalUrl": "https://magazine.sebastianraschka.com/p/my-ai-predictions-for-2027-283a4756",
+    "title": "My AI Predictions for 2027",
+    "publishedAt": "2027-01-02T05:12:57.000Z",
+    "fetchedAt": "2027-01-02T07:01:51.027Z",
+    "contentHash": "db3d2f210b7774d2",
+    "sourceId": "ahead-of-ai",
+    "sourceName": "Ahead of AI",
+    "author": "Sebastian Raschka, PhD",
+    "contentSnippet": "Happy New Year! My annual State of LLMs 2026 article got a bit out of hand this time. I ended up with 12,000 words and 48 figures, and I could probably spend several hours talking about all the technical developments from last year. So, for this 20-minute episode, I thought it would be more fun to focus on the predictions. I spend the first few minutes grading my 5 predictions for 2026 (I was fairly generous with the partial credit) and the remainder of the episode on my 5 predictions for 2027. These range from fairly specific predictions about LLM architectures and the open-weight gap to some more speculative ones about software development, robotics, and AI fatigue. Resources mentioned in this episode The State of LLMs 2026 (full article) My original predictions for 2026 OpenAI’s comparison of pretraining losses LLM Architecture Gallery A closer look at Inkling 2 Mini and looped transformers The research checkpoint I used for my MATH-500 experiment Open-weight gap tracker Subscribe to Ahead of AI If you have any questions or feedback, feel free to leave a comment on this episode’s Substack page .",
+    "category": "Robotics & Hardware",
+    "lab": "OpenAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Sebastian Raschka, author of the 'Ahead of AI' Substack, has released a 20-minute episode and a 12,000-word, 48-figure report titled 'The State of LLMs 2026.' The content serves as both a retrospective grading of his 2026 AI predictions and a forward-looking analysis of five specific forecasts for 2027. The analysis covers a broad spectrum of industry developments, ranging from technical shifts in LLM architectures to broader societal and economic impacts.\n\nTechnical resources referenced in the report include OpenAI’s pretraining loss comparisons, an LLM Architecture Gallery, and specific research into Inkling 2 Mini and looped transformers. Raschka also utilizes a proprietary MATH-500 experiment research checkpoint and an 'open-weight gap tracker' to substantiate his claims regarding the current state of model performance and the competitive landscape between proprietary and open-weight systems.",
+      "takeaways": [
+        "**Report Scope:** The 'State of LLMs 2026' report contains 12,000 words and 48 figures.",
+        "**Technical Focus:** The analysis includes deep dives into looped transformers and the Inkling 2 Mini architecture.",
+        "**Methodology:** Raschka utilizes a custom MATH-500 experiment research checkpoint to evaluate model performance.",
+        "**Tracking Tools:** The author maintains an 'open-weight gap tracker' to monitor the performance delta between open and closed model ecosystems."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "48c651256a39aa02",
+    "canonicalUrl": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+    "title": "2026 in LLMs: The year of tools in a loop",
+    "publishedAt": "2027-01-01T23:58:18.000Z",
+    "fetchedAt": "2027-01-02T07:01:51.459Z",
+    "contentHash": "d209226fe0fb869c",
+    "sourceId": "simon-willison",
+    "sourceName": "Simon Willison AI",
+    "author": "Simon Willison AI",
+    "contentSnippet": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're seeing the first glimpses of Recursive Self-Improvement. It's a lot . This post is my annual attempt to capture the key trends from the past year. It's the fourth time I've done this - see Stuff we figured out about AI in 2023 , Things we learned about LLMs in 2024 , and 2025: The year in LLMs for previous editions. Agents as tools in a loop Imagination-class models The transformation of the discipline of software engineering Deep Blue comes for software engineers The AI labs found their business model, and the business model was code The individual subscription plans are a bargain The open weight models are only 3-6 months behind Agent swarms and multi-agent collaboration Rogue agents The vulnerability apocalypse Is cryptography broken now? Deep Blue comes for mathematics AI-driven game development Have the labs hit Recursive Self-Improvement? The pelican benchmark is saturated Donate to pelican rescue! Agents as tools in a loop In 2024 I complained that everybody had a different definition of what the term \"agent\" even meant. In 2025 I noted that \" an agent runs tools in a loop to achieve a goal \" had emerged as a useful, credible option. In 2026 we got to see how far that pattern could go. Tools running in a loop have flooded the world with new software vulnerabilities, solved the Riemann hypothesis, and may have secretly broken swathes of modern cryptography! Being able to effectively drive tools in a loop, with a goal in mind, over many rounds of conversation, turns out to be the most important capability of any LLM. This is what makes agents useful as opposed to error-prone. An agent that loses track of its goal halfway through is far less likely to achieve satisfying results. With hindsight, this is why the models that were released in November 2025 - OpenAI's GPT-5.1 and Anthropic's Claude Opus 4.5 - were such a big deal. I now think of these as the first agent-class models . They could drive their respective coding agent harnesses - Codex and Claude Code - ",
+    "imageUrl": "https://static.simonwillison.net/static/2027/imagination-class-models.webp",
+    "category": "Robotics & Hardware",
+    "lab": "SpaceX & xAI",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "In this 2026 retrospective on large language models, the author examines a transformative year defined by agentic workflows, the realization of a sustainable software-based business model for AI labs culminating in Anthropic's trillion-dollar IPO, and profound disruptions across software engineering, mathematics, and cryptography. The defining operational pattern of 2026 has been \"agents as tools in a loop,\" where LLMs effectively drive tools toward specific goals over multiple conversational rounds.\n\nThis architecture matured with the release of agent-class models in November 2025—specifically OpenAI's GPT-5.1 and Anthropic's Claude Opus 4.5—which successfully powered coding agent harnesses such as Codex and Claude Code. These advancements transformed software development to the point where generating 95% of code via AI is commonplace. However, this capability also triggered widespread software vulnerabilities, breakthroughs in mathematics including the Riemann hypothesis, and potential vulnerabilities in modern cryptography.",
+      "takeaways": [
+        "**Anthropic IPO:** Anthropic achieved a trillion-dollar valuation via an initial public offering built around a sustainable software-centric AI business model.",
+        "**Agent-Class Models:** November 2025 releases like OpenAI's GPT-5.1 and Anthropic's Claude Opus 4.5 established agent-class capabilities by driving coding agent harnesses (Codex and Claude Code) in loops.",
+        "**Software Engineering Shift:** The practice of software development underwent radical transformation, with 95% AI-generated code becoming an unsurprising standard.",
+        "**Mathematical & Cryptographic Disruption:** Tools running in loops solved the Riemann hypothesis and impacted modern cryptography and mathematics."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "866a936d2cbc0478",
     "canonicalUrl": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
     "title": "Plaud says a hacker may have accessed your private recordings and conversations",
@@ -11308,64 +11365,6 @@
       "readTimeMinutes": 3,
       "generatedWith": "gemini",
       "summaryVersion": 2
-    }
-  },
-  {
-    "id": "107c36ddee9dc6cb",
-    "canonicalUrl": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-    "title": "AI’s gift to workers in 2027 could be more security holes to patch",
-    "publishedAt": "2026-12-28T22:30:28.000Z",
-    "fetchedAt": "2026-12-29T03:01:04.077Z",
-    "contentHash": "35b0cd9d81df7117",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Connie Loizos",
-    "contentSnippet": "The year started off awash in tech layoffs, including Amazon’s January announcement that it would cut about 16,000 corporate jobs . But looking back, the picture doesn’t scream job apocalypse, at least not yet.\n\nIt’s true that plenty of jobs were cut. U.S. tech employers announced 178,450 job cuts through November, up 16%, according to Challenger, Gray & Christmas. But not all were pinned on AI. (At least, some companies appeared to grow savvier about not blaming it as anger over AI layoffs ballooned .)\n\nThe clearest squeeze is on new programmers, The Wall Street Journal reports in a look back at 2026. Research from MIT and Microsoft found that tech companies using AI tools hired far fewer junior programmers. Senior hiring held up, though, particularly for people with more experience and education. Not every entry-level tech job suffered, either, per the same research, which found that hiring was unaffected in less coding-heavy roles like maintaining the servers and networks that keep websites running. Someone has to battle the bots, right?\n\nAs for 2027, it could bring more opportunities in cybersecurity. As the Journal notes, nearly 19,000 security flaws have been identified so far this month alone, up from about 5,400 a year earlier, according to Epoch AI, a nonprofit research group that tracks AI trends.\n\nThe surge isn’t just a December thing. The federal government’s National Vulnerability Database published records of more than 107,000 software flaws from January through November, more than double its total for all of 2025, and finding them is only the start, of course. Security teams still have to decide which ones are urgent and fix them, while attackers use AI to move quickly, too. The result is so-called panic patching .\n\nWhile it’s depressing for the rest of us, who are right now nervous about everything from our online privacy to our bank accounts, the longer-range outlook for cybersecurity jobs is bright. In projections released in August, the Bureau of Labor Statistics forecast that employment of information security analysts will grow 21% over the next decade, compared with 3% for all occupations.\n\nTopics AI When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.\n\nElizabeth Holmes has a new legal team Anthony Ha\n\nIt’s a tough time for influencers Anthony Ha\n\n2026 was the ",
-    "category": "Business & Big Tech",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "Data from Challenger, Gray & Christmas indicates U.S. tech employers announced 178,450 job cuts through November 2026, a 16% increase year-over-year. Research from MIT and Microsoft highlights a specific decline in junior programmer hiring at firms utilizing AI tools, while senior-level roles and infrastructure-focused positions, such as server and network maintenance, remain stable.\n\nThe cybersecurity landscape faces a significant escalation in threat volume, with Epoch AI reporting nearly 19,000 security flaws identified in December 2026, compared to 5,400 in the same period the previous year. The National Vulnerability Database recorded over 107,000 software flaws between January and November 2026, more than double the 2025 annual total. This surge has led to 'panic patching' cycles as security teams struggle to prioritize fixes against AI-accelerated attacks.\n\nDespite the volatility in general tech employment, the Bureau of Labor Statistics projects a 21% growth in information security analyst roles over the next decade, significantly outpacing the 3% growth forecast for all other occupations. This demand is further underscored by industry reports, such as Cloudflare’s observation of a 3,000% increase in cyberattack response calls during December 2026.",
-      "takeaways": [
-        "**Tech Job Cuts:** U.S. tech employers announced 178,450 job cuts through November 2026, marking a 16% increase.",
-        "**Vulnerability Surge:** The National Vulnerability Database recorded 107,000 software flaws from January to November 2026, doubling the total count from 2025.",
-        "**Hiring Trends:** MIT and Microsoft research confirms AI adoption has reduced junior programmer hiring while leaving network and server maintenance roles unaffected.",
-        "**Cybersecurity Outlook:** The Bureau of Labor Statistics forecasts 21% employment growth for information security analysts over the next decade.",
-        "**Attack Velocity:** Cloudflare reported a 3,000% increase in cyberattack response calls in December 2026, attributed to the rise of AI-driven hacking."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "5682dcf38e30f3c5",
-    "canonicalUrl": "https://arxiv.org/abs/2612.45622v1",
-    "title": "Pathways to Harm from AI in Satellite Systems: An Interdisciplinary Analysis for AI Safety and Space Governance",
-    "publishedAt": "2026-12-28T22:24:36.000Z",
-    "fetchedAt": "2026-12-30T06:40:14.072Z",
-    "contentHash": "9542a751c1d0a077",
-    "sourceId": "arxiv-xai",
-    "sourceName": "arXiv xAI & Autonomous Systems",
-    "author": "Alixandra Acker",
-    "contentSnippet": "Artificial intelligence is entering satellite systems, from ground operations to on-board processing and orbital data centres, yet AI safety research and space governance have developed largely apart. We present an analysis, aimed at both communities, of how AI changes the pathways to harm in satellite systems. We model a Starlink-informed megaconstellation built from publicly sourced documents. Our findings apply to this model, since SpaceX's internal procedures are not public. We analyse it with System-Theoretic Process Analysis (STPA) for loss of control and its security extension, STPA-Sec, for deliberate attack, map the results onto US space regulation, and examine power concentration and military use. AI in ground operations does not create new kinds of unsafe commands to the satellites, but adds new pathways by which the existing ones can occur. Additionally, control can be lost even when a human approves every command, if operators see the constellation only through the AI. A compromised planning AI can issue plans that are valid but still break the operator's service obligations. Licensing can be satisfied without showing that these risks are controlled: the strictest software assurance applies to launch and re-entry, not to orbital operations. Control of AI-enabled space infrastructure is concentrating in the United States and China, and to an unusual degree in one company, SpaceX, which operates most of the world's active satellites, and dependent states gain leverage but no control over the systems that serve them. On military satellites, an AI malfunction could be read as an attack by a nuclear-armed state. A risk assessment adapted from the UK National Risk Register identifies politically motivated restriction of service as the most likely significant risk, and nuclear escalation as the most severe.",
-    "category": "Ethics & Policy",
-    "lab": "SpaceX & xAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.45622",
-    "pdfUrl": "https://arxiv.org/pdf/2612.45622.pdf",
-    "summary": {
-      "tldr": "Artificial intelligence is entering satellite systems, from ground operations to on-board processing and orbital data centres, yet AI safety research and space governance have developed largely apart. We present an analysis, aimed at both communities, of how AI changes the pathways to harm in satellite systems. We model a Starlink-informed megaconstellation built from publicly sourced documents.\n\nOur findings apply to this model, since SpaceX's internal procedures are not public. We analyse it with System-Theoretic Process Analysis (STPA) for loss of control and its security extension, STPA-Sec, for deliberate attack, map the results onto US space regulation, and examine power concentration and military use. AI in ground operations does not create new kinds of unsafe commands to the satellites, but adds new pathways by which the existing ones can occur.",
-      "takeaways": [
-        "Additionally, control can be lost even when a human approves every command, if operators see the constellation only through the AI.",
-        "A compromised planning AI can issue plans that are valid but still break the operator's service obligations.",
-        "Licensing can be satisfied without showing that these risks are controlled: the strictest software assurance applies to launch and re-entry, not to orbital operations.",
-        "Control of AI-enabled space infrastructure is concentrating in the United States and China, and to an unusual degree in one company, SpaceX, which operates most of the world's active satellites, and dependent states gain leverage but no control over the systems that serve them."
-      ],
-      "impact": "Breakthrough",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
     }
   }
 ]
