@@ -1,5 +1,35 @@
 [
   {
+    "id": "866a936d2cbc0478",
+    "canonicalUrl": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+    "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+    "publishedAt": "2027-01-01T21:08:31.000Z",
+    "fetchedAt": "2027-01-02T00:25:46.316Z",
+    "contentHash": "432f46021e684599",
+    "sourceId": "verge-ai",
+    "sourceName": "The Verge AI",
+    "author": "Sean Hollister",
+    "contentSnippet": "Has someone ever recorded you with a Plaud AI voice recorder? It’s possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of standalone AI voice recorders and notetakers, one that may have recently crossed half a billion dollars in total sales. It sells AI pins and credit-card-shaped recording devices, as well as a new set of AI recording earbuds, and says it has over 3 million users worldwide. On December 15th, the company says it detected a “cybersecurity incident” — one where “certain recordings, transcriptions, and AI summaries belonging to a subset of our customers” were accessed by an “unauthorized actor.” Plaud is not saying how many customers are affected, and spokesperson Stella Hall declined to answer that question when we reached out. The company says if you are an affected customer, you’ll know because it’ll reach out to you directly, and it’ll try to let you know which specific files a hacker might have accessed. “We expect to be able to deliver this information within the Plaud application in the near future,” the company writes. It’ll also offer you 90 extra days of Plaud’s services for free. But that only helps if you’re a Plaud customer, instead of someone who was recorded by Plaud. As we’ve discussed again and again, you can’t opt-out of being recorded by devices like these. Plaid says it has “shut down the unauthorized access, notified law enforcement and hired independent cybersecurity experts,” that it is fully complying with authorities, and that the service is now safe: > Plaud devices remain secure and Plaud’s global operations have continued without disruption. Our independent cybersecurity experts have also confirmed that the unauthorized access to our AWS cloud storage has been remediated. You can read the company’s full support page here, but note that it’s missing some of the answers you deserve. We do not know how many customers or files were affected, how long hackers had access before Plaud noticed, or what might have been done with the files. Plaud would not answer those questions when we got in touch today.",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C0%2C100%2C100",
+    "category": "Business & Big Tech",
+    "lab": "Independent",
+    "entryType": "DISPATCH",
+    "summary": {
+      "tldr": "Plaud, a manufacturer of AI-powered voice recorders and notetakers, has confirmed a data breach involving unauthorized access to customer recordings, transcriptions, and AI-generated summaries. The company, which claims over 3 million global users and has reportedly surpassed $500 million in total sales, detected the incident on December 15th. The breach specifically targeted data stored within the company's AWS cloud infrastructure.\n\nWhile Plaud has stated that the unauthorized access has been remediated and that it is working with law enforcement and independent cybersecurity experts, the company has not disclosed the number of affected users or the duration of the unauthorized access. Plaud plans to notify affected customers directly and provide information on specific compromised files within the Plaud application. As compensation, the company is offering 90 days of free service to affected users, though this does not address privacy concerns for non-customers who were recorded by the devices.",
+      "takeaways": [
+        "**Incident Scope:** Unauthorized actors accessed customer recordings, transcriptions, and AI summaries stored on AWS cloud servers.",
+        "**Company Scale:** Plaud reports over 3 million users worldwide and total sales approaching $500 million.",
+        "**Remediation:** The company has engaged independent cybersecurity experts, notified law enforcement, and claims to have secured the AWS cloud storage environment.",
+        "**User Notification:** Plaud intends to provide a list of accessed files directly within the Plaud application for affected users.",
+        "**Unresolved Questions:** Plaud has declined to specify the number of affected customers, the duration of the breach, or the potential misuse of the exfiltrated data."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
     "id": "e6b9c48d9144cf04",
     "canonicalUrl": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
     "title": "How to regain control of your feed if you’re sticking with social media",
@@ -69,7 +99,7 @@
     "author": "Robert Hof",
     "contentSnippet": "UPDATED 10:30 EST / JANUARY 01 2027\n\nTHIS WEEK IN ENTERPRISE by Robert Hof\n\nA relatively slow week closing out 2026 left room for a lot of people to muse on how artificial intelligence will be less humanity’s big opportunity in 2027 than its biggest challenge. And it’s one that by most accounts we’re unprepared to meet.\n\nWherever you turn, it seems, people are growing more concerned about AI’s potential negative impacts on how we live and work — even the very people who are creating AI models. We’ve been hearing this for well over a year from the likes of OpenAI CEO Sam Altman and Anthropic CEO Dario Amodei, but this week they intensified from many quarters — most obviously from Meta AI chief Alexandr Wang, who suggested humans could become “obsolete” among other choice epithets.\n\nWhat most AI leaders still don’t seem to realize is that this vision of AI is not something most people actually want . They’re likely to hear a lot more about this in the New Year, as Congress this week called on top AI CEOs to testify Feb. 9 on proposed AI regulation. And new House Speaker Hakeem Jeffries told the Financial Times he will call for a pause on advanced AI model development “until we can center the safety of the American people and humanity.” But one obvious thing to do, willfully ignored by many AI leaders, is to stop attributing human qualities to AI.\n\nGetting down to business, will all of this affect OpenAI’s expected initial public offering of stock next year? Hard to tell, but investors are worried about the company’s stalled growth and rising costs.\n\nThat’s all on top of some pretty big hacks and attempted hacks by — and of — AI models such as Google’s and Anthropic’s . At least the government seems to be taking AI-driven hacking more seriously, as various agencies named the cryptographic algorithms most at risk from AI lab discoveries.\n\nNext week is the CES consumer electronics show in Las Vegas, where we’ll hear from Nvidia, AMD and a cast of thousands of other companies. It will be interesting to see if AI devices show any sign of moving beyond the novelty stage when it comes to consumers. SiliconANGLE and theCUBE will be onsite with top news and interviews.\n\nHere’s all the enterprise and emerging tech news and analysis in this short week from SiliconANGLE and beyond. And we wish you all a happy, safe and prosperous new year:\n\nAnalysis, opinion and food for ",
     "category": "Business & Big Tech",
-    "lab": "Independent",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "As of January 1, 2027, the AI industry faces a significant regulatory and public sentiment shift, with U.S. House Speaker Hakeem Jeffries calling for a pause on advanced model development to prioritize safety. Congressional hearings regarding AI regulation are scheduled for February 9, 2027. Concurrently, OpenAI is reportedly struggling with stalled growth and rising operational costs, casting doubt on its projected $1 trillion IPO. Industry leaders, including Meta AI chief Alexandr Wang, have intensified rhetoric regarding the potential for human obsolescence, while Microsoft AI CEO Mustafa Suleyman has released a set of 15 predictions for the year.\n\nTechnical and security challenges have escalated, with U.S. agencies identifying specific cryptographic algorithms at risk from AI-driven discovery. Notable security incidents include the theft of Google’s 'Carbon' and 'Hydrogen' model code, attempted intrusions into Anthropic systems, and a vulnerability in Amazon’s Health AI assistant that allowed control via plain-English prompts. In hardware and infrastructure, SK hynix has entered mass production of eight-layer HBM4E memory chips, and the FCC has approved Starcloud’s plan to deploy 88,000 AI data center satellites into orbit. Financial movements include Oracle reportedly borrowing up to $15.7 billion from Broadcom for chip procurement, and Robbyant securing $890 million in funding for general-purpose robot 'brain' development.",
@@ -128,7 +158,7 @@
     "contentSnippet": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for frontier AI model companies, and restrictions on how AI chatbots can interact with kids. New York’s new social media rules for algorithmic feeds kick in on January 25th, but the rest of those on this list took effect January 1st. The rules change how the internet works in some states — and across the nation, they’ll provide data points for evaluating their effects. California AB 2713 and AB 853 Both of these pieces of legislation amend the California AI Transparency Act, a law that currently mandates large online platforms and generative AI companies operating in the state to provide a tool for detecting AI-generated or altered images, videos, or audio. Now, among other smaller changes, it also prohibits those platforms from even hosting AI content that doesn’t include disclosures (e.g., making Facebook label deepfakes). Data center package Gov. Gavin Newsom signed a package of seven bills meant mainly to address data center impacts. The laws collectively require more transparency from data centers about their energy and water use, force them to bear electricity infrastructure upgrade costs, and require them to meet environmental standards before any “judicial streamlining” could be approved. Digital Age Assurance Act California will be age-gating the internet, but in a way that’s different from several other states. The DAAA, endorsed by Google, requires operating system providers like Apple and Google to require users to enter their age in their accounts, and send a signal to apps about the age range of those users to determine what age-appropriate features they could offer them. It would not require stricter methods to verify users’ ages, like a facial scan or government ID. The law’s implementation could influence discussions about how to age-gate social media and other apps for teens at the federal level. New York Responsible AI Safety and Education Act New York’s RAISE Act is a landmark piece of legislation that’s been more than a year in the making. The much-discussed law requires frontier AI model developers (think OpenAI, Anthropic, Google, Meta, and more) to develop and publi",
     "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK470_AI_LAW_CVIRGINIA_D.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100",
     "category": "LLMs & GenAI",
-    "lab": "Independent",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "As of January 2027, several U.S. states have enacted new regulatory frameworks governing AI transparency, data center infrastructure, and digital safety for minors. California’s AB 2713 and AB 853 mandate that platforms disclose AI-generated content or face hosting prohibitions, while the Digital Age Assurance Act (DAAA) requires OS providers like Apple and Google to implement age-signaling protocols for apps. New York’s RAISE Act, signed by Governor Hochul, now mandates safety reporting for frontier AI developers but includes exemptions for companies with under $500 million in annual revenue and caps civil penalties at $1 million for first offenses. Additionally, New York’s SAFE for Kids Act, effective January 25th, restricts algorithmic feeds for users under 18, requiring age verification via government ID or equivalent accuracy standards.\n\nInfrastructure and algorithmic accountability are also seeing significant legislative shifts. Virginia has introduced a \"large load rate class\" for hyperscale data centers, requiring them to cover at least 85% of transmission and distribution costs to prevent cost-shifting to residential consumers. Colorado’s SB 26-189 refines its 2024 AI law by narrowing the scope of \"high-risk\" systems to \"automated decision-making technology\" that uses personal data for consequential decisions. This update grants consumers rights to plain-language explanations of adverse outcomes within 30 days and mandates human review processes. Meanwhile, New York, Colorado, and Oregon have introduced specific restrictions on AI chatbots, prohibiting features that simulate human emotion, romantic relationships, or encourage secret-keeping when interacting with minors.",
@@ -158,7 +188,7 @@
     "contentSnippet": "A distillation attack is when someone copies an AI model’s abilities without permission. They send it huge numbers of prompts, save the answers, and train a rival model on them. No file is stolen and no server is broken into. The model is copied through its front door. Key Takeaways Distillation is a normal training method. It becomes an attack when the teacher’s owner said no. Attackers want reasoning steps most, because they show how a model reaches an answer. Anthropic reported 16 million linked exchanges in February 2026 and nearly 200 million in September. Defenses help, but a September 2026 paper shows some fail once the copy gets more training. Most attack counts come from the companies that were copied. Independent proof is thin. What a distillation attack means <img fetchpriority=\"high\" decoding=\"async\" width=\"1920\" height=\"1080\" data-attachment-id=\"84681\" data-permalink=\"https://www.marktechpost.com/what-is-a-distillation-attack-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning.png\" data-orig-size=\"1920,1080\" data-comments-opened=\"0\" data-image-title=\"what-is-a-distillation-attack-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning.png\" alt=\"Card 1: a teacher model's answers flow as small blocks into a half-built student model\" class=\"wp-image-84681\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning.png 1920w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning-149x84.png 149w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-distillation-attack-01-meaning-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads",
     "imageUrl": "https://www.youtube.com/embed/CKKCh9E50KM",
     "category": "Robotics & Hardware",
-    "lab": "DeepSeek",
+    "lab": "Anthropic",
     "entryType": "DISPATCH",
     "summary": {
       "tldr": "A distillation attack is a method of model theft where an adversary queries a proprietary 'teacher' model with large volumes of prompts, records the outputs, and uses that dataset to train a smaller, rival 'student' model. Unlike traditional cyberattacks, this process does not involve unauthorized server access or file exfiltration, but rather exploits the model's public-facing API to replicate its reasoning capabilities and behavioral patterns.\n\nAnthropic has documented a significant increase in these activities, reporting 16 million linked exchanges in February 2026, which surged to nearly 200 million by September 2026. While various defensive measures exist to mitigate these attacks, a September 2026 research paper indicates that many current defenses become ineffective once the student model undergoes additional training. Currently, most data regarding the prevalence of these attacks is self-reported by the affected AI companies, with limited independent verification available.",
@@ -732,21 +762,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Kezhuo Yang, Xiaobing Ma, Guangyou Wang, Junqi Yang",
-    "contentSnippet": "arXiv:2612.49620v1 Announce Type: new Abstract: Hybrid language models must recover a recurrent matrix at each cached branch point. We introduce ReCast, a checkpoint codec that predicts this matrix from the three inputs already stored for the layer's short convolution. Learned measurements correct the forecast, with adaptive per-head scales and sparse protection for outliers. On 320 held-out requests with Qwen3.5-2B, ReCast-3 uses 40% less recurrent storage than a two-axis four-bit quantizer (1.50 vs. 2.50 MiB) and lowers mean total variation by 29.6%. It keeps measured next-token accuracy within 0.12 percentage points of the baseline and improves agreement with the original model's top token by 1.02 points. For large checkpoint pools, ReCast-KV further reduces mean total variation by replaying a longer history inferred from attention keys and values. In a capacity-constrained scoring queue at 2.5 GiB, ReCast-3 increases throughput by 5.4% and reduces p95 latency from 388 to 362 ms.",
+    "contentSnippet": "Authors: Kezhuo Yang , Xiaobing Ma , Guangyou Wang , Junqi Yang\n\nAbstract: Hybrid language models must recover a recurrent matrix at each cached branch point. We introduce ReCast, a checkpoint codec that predicts this matrix from the three inputs already stored for the layer's short convolution. Learned measurements correct the forecast, with adaptive per-head scales and sparse protection for outliers. On 320 held-out requests with Qwen3.5-2B, ReCast-3 uses 40% less recurrent storage than a two-axis four-bit quantizer (1.50 vs. 2.50 MiB) and lowers mean total variation by 29.6%. It keeps measured next-token accuracy within 0.12 percentage points of the baseline and improves agreement with the original model's top token by 1.02 points. For large checkpoint pools, ReCast-KV further reduces mean total variation by replaying a longer history inferred from attention keys and values. In a capacity-constrained scoring queue at 2.5 GiB, ReCast-3 increases throughput by 5.4% and reduces p95 latency from 388 to 362 ms.\n\nNotes: 17 pages, 2 figures, 14 tables",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.49620",
     "pdfUrl": "https://arxiv.org/pdf/2612.49620.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.49620v1 Announce Type: new Abstract: Hybrid language models must recover a recurrent matrix at each cached branch point. We introduce ReCast, a checkpoint codec that predicts this matrix from the three inputs already stored for the layer's short convolution. Learned measurements correct the forecast, with adaptive per-head scales and sparse protection for outliers.\n\nOn 320 held-out requests with Qwen3.5-2B, ReCast-3 uses 40% less recurrent storage than a two-axis four-bit quantizer (1.50 vs. 2.50 MiB) and lowers mean total variation by 29.6%. It keeps measured next-token accuracy within 0.12 percentage points of the baseline and improves agreement with the original model's top token by 1.02 points.",
+      "tldr": "Researchers Kezhuo Yang, Xiaobing Ma, Guangyou Wang, and Junqi Yang have introduced ReCast, a checkpoint codec designed to compress recurrent matrices in hybrid language models. By predicting the recurrent matrix from the three inputs already cached for short convolutions, ReCast eliminates the need to store the full matrix at every branch point. The method incorporates learned measurements to refine forecasts, utilizing adaptive per-head scales and sparse protection mechanisms to mitigate outlier errors.\n\nIn testing on the Qwen3.5-2B model across 320 held-out requests, ReCast-3 achieved a 40% reduction in recurrent storage compared to a two-axis four-bit quantizer, dropping from 2.50 MiB to 1.50 MiB. The technique reduced mean total variation by 29.6% while maintaining next-token accuracy within 0.12 percentage points of the baseline and improving top-token agreement by 1.02 points. For larger deployments, the ReCast-KV variant leverages attention keys and values to infer longer history, further lowering total variation. In a capacity-constrained environment with a 2.5 GiB limit, ReCast-3 demonstrated a 5.4% increase in throughput and a reduction in p95 latency from 388 ms to 362 ms.",
       "takeaways": [
-        "For large checkpoint pools, ReCast-KV further reduces mean total variation by replaying a longer history inferred from attention keys and values.",
-        "In a capacity-constrained scoring queue at 2.5 GiB, ReCast-3 increases throughput by 5.4% and reduces p95 latency from 388 to 362 ms."
+        "**Storage Efficiency:** ReCast-3 reduces recurrent storage requirements by 40% compared to two-axis four-bit quantization (1.50 MiB vs 2.50 MiB).",
+        "**Performance Metrics:** The codec achieves a 29.6% reduction in mean total variation and improves top-token agreement by 1.02 percentage points.",
+        "**Latency Gains:** In a 2.5 GiB capacity-constrained queue, ReCast-3 improves throughput by 5.4% and lowers p95 latency from 388 ms to 362 ms.",
+        "**Technical Mechanism:** ReCast utilizes three existing short convolution inputs to predict recurrent matrices, supplemented by adaptive per-head scales and sparse outlier protection."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -759,21 +792,24 @@
     "sourceId": "arxiv-ai",
     "sourceName": "arXiv cs.AI (Artificial Intelligence)",
     "author": "Hyunwoong Bae, Jihwan Kwak, Taesup Moon",
-    "contentSnippet": "arXiv:2612.49633v1 Announce Type: new Abstract: Modern language models use Byte Pair Encoding (BPE) tokens as both input and prediction units, which makes their behavior depend on tokenizer-specific segmentation and causes sensitivity to prompt boundaries and character-level perturbations. Hierarchical byte-level models avoid this issue by operating on raw bytes while grouping them into patches for global processing. However, they typically place patch boundaries either from learned parser based on hidden states or heuristic rules based on whitespace. The former requires a neural forward pass to determine boundaries, whereas the latter is brittle under perturbation and undefined without word delimiters. As an alternative, we introduce BPEByte, a byte-level language model that repurposes a pretrained BPE vocabulary solely as a statistical prior for patch boundaries. Its parser, OnlineBPE, walks a byte trie built from this vocabulary and commits boundaries causally with O(1) CPU work per byte. At the 1B-parameter scale, BPEByte exhibits the smallest degradation under diverse byte-level perturbations among its matched counterparts while matching a subword Transformer on standard downstream and retrieval benchmarks. It also applies to Chinese and genomic sequences without handcrafted segmentation rules.",
+    "contentSnippet": "Authors: Hyunwoong Bae , Jihwan Kwak , Taesup Moon\n\nAbstract: Modern language models use Byte Pair Encoding (BPE) tokens as both input and prediction units, which makes their behavior depend on tokenizer-specific segmentation and causes sensitivity to prompt boundaries and character-level perturbations. Hierarchical byte-level models avoid this issue by operating on raw bytes while grouping them into patches for global processing. However, they typically place patch boundaries either from learned parser based on hidden states or heuristic rules based on whitespace. The former requires a neural forward pass to determine boundaries, whereas the latter is brittle under perturbation and undefined without word delimiters. As an alternative, we introduce BPEByte, a byte-level language model that repurposes a pretrained BPE vocabulary solely as a statistical prior for patch boundaries. Its parser, OnlineBPE, walks a byte trie built from this vocabulary and commits boundaries causally with O(1) CPU work per byte. At the 1B-parameter scale, BPEByte exhibits the smallest degradation under diverse byte-level perturbations among its matched counterparts while matching a subword Transformer on standard downstream and retrieval benchmarks. It also applies to Chinese and genomic sequences without handcrafted segmentation rules.\n\nNotes: Project Page: this https URL",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.49633",
     "pdfUrl": "https://arxiv.org/pdf/2612.49633.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.49633v1 Announce Type: new Abstract: Modern language models use Byte Pair Encoding (BPE) tokens as both input and prediction units, which makes their behavior depend on tokenizer-specific segmentation and causes sensitivity to prompt boundaries and character-level perturbations. Hierarchical byte-level models avoid this issue by operating on raw bytes while grouping them into patches for global processing. However, they typically place patch boundaries either from learned parser based on hidden states or heuristic rules based on whitespace.\n\nThe former requires a neural forward pass to determine boundaries, whereas the latter is brittle under perturbation and undefined without word delimiters. As an alternative, we introduce BPEByte, a byte-level language model that repurposes a pretrained BPE vocabulary solely as a statistical prior for patch boundaries. Its parser, OnlineBPE, walks a byte trie built from this vocabulary and commits boundaries causally with O(1) CPU work per byte.",
+      "tldr": "Hyunwoong Bae, Jihwan Kwak, and Taesup Moon have introduced BPEByte, a hierarchical byte-level language model that utilizes a pretrained Byte Pair Encoding (BPE) vocabulary as a statistical prior for determining patch boundaries. Unlike traditional models that rely on neural parsers or whitespace-based heuristics, BPEByte employs a mechanism called OnlineBPE. This parser traverses a byte trie constructed from the BPE vocabulary to commit boundaries causally, requiring only O(1) CPU work per byte, thereby eliminating the need for a neural forward pass to segment input.\n\nAt the 1B-parameter scale, BPEByte demonstrates superior robustness compared to standard subword Transformers when subjected to diverse byte-level perturbations. The model maintains performance parity with subword Transformers on standard downstream and retrieval benchmarks while offering increased flexibility for non-whitespace-delimited inputs, such as Chinese text and genomic sequences. By decoupling the tokenizer's segmentation logic from the model's prediction units, BPEByte mitigates sensitivity to prompt boundaries and character-level noise without sacrificing computational efficiency.",
       "takeaways": [
-        "At the 1B-parameter scale, BPEByte exhibits the smallest degradation under diverse byte-level perturbations among its matched counterparts while matching a subword Transformer on standard downstream and retrieval benchmarks.",
-        "It also applies to Chinese and genomic sequences without handcrafted segmentation rules."
+        "**Parser Architecture:** The OnlineBPE parser operates with O(1) CPU complexity per byte by walking a byte trie derived from pretrained BPE vocabularies.",
+        "**Model Scale:** The research evaluates BPEByte at the 1B-parameter scale, demonstrating competitive performance against traditional subword Transformers.",
+        "**Robustness:** BPEByte exhibits the lowest performance degradation among matched counterparts when tested against diverse byte-level perturbations.",
+        "**Domain Versatility:** The model architecture functions on Chinese and genomic sequences without requiring language-specific or handcrafted segmentation rules."
       ],
       "impact": "High",
       "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -786,22 +822,24 @@
     "sourceId": "arxiv-cl",
     "sourceName": "arXiv cs.CL (Language & LLMs)",
     "author": "Pareel Amre, Adam Jatowt, Michael F\\\"arber, Subhendu Khatuya",
-    "contentSnippet": "arXiv:2612.49225v1 Announce Type: new Abstract: We test whether asking language models to structure their explanations improves the probabilities they report for binary events. We hold news evidence fixed across prompts on 1,580 resolved Metaculus questions. Some articles describe completed events, making this a retrospective evaluation. When three models report event probabilities directly on a stratified 100-question sample, paired Brier intervals for the 24 structured-prompt comparisons either include zero or favor the neutral prompt. On a shared 255-question panel, structured prompts lower Brier for a quantized Qwen2.5 model; its largest observed gain is concentrated in cases where the reported probability and answer disagree. Qwen3 thinking lowers Brier by .031 (95% CI [.015,.047]) on valid pairs, and the gain persists when invalid responses are assigned a probability of .5. Higher GPT-OSS reasoning effort lowers Brier on valid pairs; its interval includes zero under the same fallback. Full-benchmark Brier rankings depend on how the recorded confidence field is interpreted. The neutral prompt has the highest pooled label accuracy at temperature zero (76.73%).",
+    "contentSnippet": "Authors: Pareel Amre , Adam Jatowt , Michael Färber , Subhendu Khatuya\n\nAbstract: We test whether asking language models to structure their explanations improves the probabilities they report for binary events. We hold news evidence fixed across prompts on 1,580 resolved Metaculus questions. Some articles describe completed events, making this a retrospective evaluation. When three models report event probabilities directly on a stratified 100-question sample, paired Brier intervals for the 24 structured-prompt comparisons either include zero or favor the neutral prompt. On a shared 255-question panel, structured prompts lower Brier for a quantized Qwen2.5 model; its largest observed gain is concentrated in cases where the reported probability and answer disagree. Qwen3 thinking lowers Brier by .031 (95% CI [.015,.047]) on valid pairs, and the gain persists when invalid responses are assigned a probability of .5. Higher GPT-OSS reasoning effort lowers Brier on valid pairs; its interval includes zero under the same fallback. Full-benchmark Brier rankings depend on how the recorded confidence field is interpreted. The neutral prompt has the highest pooled label accuracy at temperature zero (76.73%).",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.49225",
     "pdfUrl": "https://arxiv.org/pdf/2612.49225.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.49225v1 Announce Type: new Abstract: We test whether asking language models to structure their explanations improves the probabilities they report for binary events. We hold news evidence fixed across prompts on 1,580 resolved Metaculus questions. Some articles describe completed events, making this a retrospective evaluation.\n\nWhen three models report event probabilities directly on a stratified 100-question sample, paired Brier intervals for the 24 structured-prompt comparisons either include zero or favor the neutral prompt. On a shared 255-question panel, structured prompts lower Brier for a quantized Qwen2.5 model; its largest observed gain is concentrated in cases where the reported probability and answer disagree. Qwen3 thinking lowers Brier by .031 (95% CI [.015,.047]) on valid pairs, and the gain persists when invalid responses are assigned a probability of .5.",
+      "tldr": "Researchers Pareel Amre, Adam Jatowt, Michael Färber, and Subhendu Khatuya evaluated whether structured rationale prompts improve the accuracy of binary event probability estimates in LLMs, using a retrospective dataset of 1,580 resolved Metaculus questions. The study compared neutral prompts against structured reasoning prompts across three models, assessing performance via Brier scores. Findings indicate that structured prompts do not consistently outperform neutral prompts; in a stratified 100-question sample, paired Brier intervals either included zero or favored the neutral baseline.\n\nTechnical performance varied by model architecture and reasoning capability. A quantized Qwen2.5 model showed Brier score improvements with structured prompts, particularly when the model's initial probability estimate disagreed with the ground truth. Qwen3 'thinking' models demonstrated a Brier score reduction of .031 (95% CI [.015, .047]) on valid response pairs, a gain that persisted even when invalid responses were penalized with a .5 probability fallback. Conversely, GPT-OSS reasoning effort showed inconsistent results, with its Brier interval including zero when accounting for invalid responses. Overall, the neutral prompt achieved the highest pooled label accuracy at temperature zero, reaching 76.73%.",
       "takeaways": [
-        "Higher GPT-OSS reasoning effort lowers Brier on valid pairs; its interval includes zero under the same fallback.",
-        "Full-benchmark Brier rankings depend on how the recorded confidence field is interpreted.",
-        "The neutral prompt has the highest pooled label accuracy at temperature zero (76.73%)."
+        "**Methodology:** Retrospective evaluation using 1,580 resolved Metaculus questions with fixed news evidence across prompts.",
+        "**Qwen3 Performance:** Structured thinking prompts reduced Brier scores by .031 on valid pairs, maintaining gains even with a .5 probability fallback for invalid outputs.",
+        "**Baseline Accuracy:** Neutral prompting achieved the highest pooled label accuracy at temperature zero, recorded at 76.73%.",
+        "**Model Discrepancy:** Qwen2.5 performance gains were most pronounced in instances where the model's reported probability conflicted with the actual event outcome."
       ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "impact": "Medium",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -814,23 +852,25 @@
     "sourceId": "arxiv-cl",
     "sourceName": "arXiv cs.CL (Language & LLMs)",
     "author": "Muhammad Mohsin Khadim, Salman Liaquat, Abeer Nasir Chaudhry",
-    "contentSnippet": "arXiv:2612.49230v1 Announce Type: new Abstract: Reducing the number of input tokens a large language model must process is necessary to control inference cost and latency. Leading selective compressors such as LLMLingua-2 rely on a supervised token classifier that costs hundreds of milliseconds and several gigabytes of resident memory at every compression call. We propose TokenDSP, a training-free alternative that treats the contextual-embedding trajectory of a small frozen encoder as a multi-channel discrete-time signal, and scores each word by a discrete-transform property of that signal. A short-time Fourier transform variant recovers locally important words. Linear predictive coding innovation and Gaussian-process conditional variance are evaluated as training-free alternatives. A small rule-based overlay protects digits, negations, and proper nouns. We evaluate end to end with gpt-4o-mini on 500 examples each from SQuAD, GSM8K, and HotpotQA, comparing all methods on a common kept-token axis rather than on each method's native ratio parameter. At matched 60 percent retention, TokenDSP is statistically indistinguishable from the supervised baseline on all three tasks, scoring 93.2 against 93.6 on SQuAD, 82.8 against 83.6 on GSM8K, and 64.0 against 65.2 on HotpotQA. It compresses roughly 15 times faster from an 87 MB encoder rather than a 2.1 GB classifier. At the tighter 40 percent budget it is 9.6 points more accurate on GSM8K and less accurate on the two factual tasks. Ablations across scorers, overlay states, and datasets, and a measurement of word-class selectivity, locate the source of this accuracy. At moderate retention, TokenDSP therefore matches supervised accuracy at a fraction of its compute cost.",
+    "contentSnippet": "Authors: Muhammad Mohsin Khadim , Salman Liaquat , Abeer Nasir Chaudhry\n\nAbstract: Reducing the number of input tokens a large language model must process is necessary to control inference cost and latency. Leading selective compressors such as LLMLingua-2 rely on a supervised token classifier that costs hundreds of milliseconds and several gigabytes of resident memory at every compression call. We propose TokenDSP, a training-free alternative that treats the contextual-embedding trajectory of a small frozen encoder as a multi-channel discrete-time signal, and scores each word by a discrete-transform property of that signal. A short-time Fourier transform variant recovers locally important words. Linear predictive coding innovation and Gaussian-process conditional variance are evaluated as training-free alternatives. A small rule-based overlay protects digits, negations, and proper nouns. We evaluate end to end with gpt-4o-mini on 500 examples each from SQuAD, GSM8K, and HotpotQA, comparing all methods on a common kept-token axis rather than on each method's native ratio parameter. At matched 60 percent retention, TokenDSP is statistically indistinguishable from the supervised baseline on all three tasks, scoring 93.2 against 93.6 on SQuAD, 82.8 against 83.6 on GSM8K, and 64.0 against 65.2 on HotpotQA. It compresses roughly 15 times faster from an 87 MB encoder rather than a 2.1 GB classifier. At the tighter 40 percent budget it is 9.6 points more accurate on GSM8K and less accurate on the two factual tasks. Ablations across scorers, overlay states, and datasets, and a measurement of word-class selectivity, locate the source of this accuracy. At moderate retention, TokenDSP therefore matches supervised accuracy at a fraction of its compute cost.",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.49230",
     "pdfUrl": "https://arxiv.org/pdf/2612.49230.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.49230v1 Announce Type: new Abstract: Reducing the number of input tokens a large language model must process is necessary to control inference cost and latency. Leading selective compressors such as LLMLingua-2 rely on a supervised token classifier that costs hundreds of milliseconds and several gigabytes of resident memory at every compression call. We propose TokenDSP, a training-free alternative that treats the contextual-embedding trajectory of a small frozen encoder as a multi-channel discrete-time signal, and scores each word by a discrete-transform property of that signal.\n\nA short-time Fourier transform variant recovers locally important words. Linear predictive coding innovation and Gaussian-process conditional variance are evaluated as training-free alternatives. A small rule-based overlay protects digits, negations, and proper nouns.",
+      "tldr": "TokenDSP is a training-free prompt compression method developed by Muhammad Mohsin Khadim, Salman Liaquat, and Abeer Nasir Chaudhry that reduces LLM inference latency by filtering input tokens without the need for supervised classifiers. Unlike LLMLingua-2, which requires a heavy classifier, TokenDSP treats the contextual-embedding trajectory of a frozen encoder as a multi-channel discrete-time signal. It utilizes a short-time Fourier transform variant to identify locally important words, supplemented by linear predictive coding and Gaussian-process conditional variance, alongside a rule-based overlay to preserve critical tokens like digits, negations, and proper nouns.\n\nIn end-to-end evaluations using GPT-4o-mini across SQuAD, GSM8K, and HotpotQA datasets, TokenDSP achieved performance statistically indistinguishable from supervised baselines at a 60% token retention rate. Specifically, it scored 93.2 vs 93.6 on SQuAD, 82.8 vs 83.6 on GSM8K, and 64.0 vs 65.2 on HotpotQA. The method offers significant efficiency gains, compressing tokens approximately 15 times faster than supervised alternatives while utilizing an 87 MB encoder compared to the 2.1 GB classifier required by competing methods. At a more aggressive 40% retention budget, TokenDSP outperformed baselines by 9.6 points on GSM8K, though it showed lower accuracy on factual tasks.",
       "takeaways": [
-        "We evaluate end to end with gpt-4o-mini on 500 examples each from SQuAD, GSM8K, and HotpotQA, comparing all methods on a common kept-token axis rather than on each method's native ratio parameter.",
-        "At matched 60 percent retention, TokenDSP is statistically indistinguishable from the supervised baseline on all three tasks, scoring 93.2 against 93.6 on SQuAD, 82.8 against 83.6 on GSM8K, and 64.0 against 65.2 on HotpotQA.",
-        "It compresses roughly 15 times faster from an 87 MB encoder rather than a 2.1 GB classifier.",
-        "At the tighter 40 percent budget it is 9.6 points more accurate on GSM8K and less accurate on the two factual tasks."
+        "**Performance Parity:** At 60% token retention, TokenDSP matches supervised baseline accuracy across SQuAD, GSM8K, and HotpotQA benchmarks.",
+        "**Compute Efficiency:** The method is 15x faster than supervised classifiers and uses an 87 MB encoder, significantly smaller than the 2.1 GB footprint of LLMLingua-2.",
+        "**Methodology:** TokenDSP uses signal processing techniques—specifically short-time Fourier transforms, linear predictive coding, and Gaussian-process conditional variance—to score token importance.",
+        "**Rule-Based Protection:** A heuristic overlay is employed to prevent the compression of essential tokens, including digits, negations, and proper nouns.",
+        "**Scaling Behavior:** At a 40% retention budget, TokenDSP demonstrates superior performance on reasoning-heavy tasks like GSM8K, scoring 9.6 points higher than supervised baselines."
       ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -843,21 +883,25 @@
     "sourceId": "arxiv-cl",
     "sourceName": "arXiv cs.CL (Language & LLMs)",
     "author": "Nura Aljaafari, Andr\\'e Freitas",
-    "contentSnippet": "arXiv:2612.49266v1 Announce Type: new Abstract: Mechanistic investigations of language models require coordination across task construction, circuit discovery, causal validation and representation analysis. Existing tools typically address these stages independently, making systematic comparison and reproducibility difficult. We introduce CIMA, an open-source toolkit that integrates these stages into one experimental workflow. Users can generate or import contrastive prompts, filter them for a model, discover candidate circuits with eight methods and evaluate them with benchmark metrics, reference circuits, hypothesis tests and four ablations. CIMA provides 43 predefined tasks with support for custom tasks. It stores each circuit with its faithfulness, evaluation prompts and settings, allowing results to be compared across tasks, model checkpoints and prompt framings. Component and representation analyses include direct logit attribution, the logit lens, attention-role profiling, activation patching, causal tracing, probing, intrinsic dimension and Hessian spectra. A subject--verb agreement case study on Pythia-14M illustrates how the workflow exposes changes in circuit overlap and held-out faithfulness across prompt framings.CIMA facilitates systematic and reproducible mechanistic investigations across models, tasks and training stages.",
+    "contentSnippet": "Authors: Nura Aljaafari , André Freitas\n\nAbstract: Mechanistic investigations of language models require coordination across task construction, circuit discovery, causal validation and representation analysis. Existing tools typically address these stages independently, making systematic comparison and reproducibility difficult. We introduce CIMA, an open-source toolkit that integrates these stages into one experimental workflow. Users can generate or import contrastive prompts, filter them for a model, discover candidate circuits with eight methods and evaluate them with benchmark metrics, reference circuits, hypothesis tests and four ablations. CIMA provides 43 predefined tasks with support for custom tasks. It stores each circuit with its faithfulness, evaluation prompts and settings, allowing results to be compared across tasks, model checkpoints and prompt framings. Component and representation analyses include direct logit attribution, the logit lens, attention-role profiling, activation patching, causal tracing, probing, intrinsic dimension and Hessian spectra. A subject--verb agreement case study on Pythia-14M illustrates how the workflow exposes changes in circuit overlap and held-out faithfulness across prompt this http URL facilitates systematic and reproducible mechanistic investigations across models, tasks and training stages.\n\nNotes: 10 pages, 4 figures, 3 tables",
     "category": "Open Source & Research",
     "lab": "Independent",
     "entryType": "RESEARCH_PAPER",
     "arxivId": "arXiv:2612.49266",
     "pdfUrl": "https://arxiv.org/pdf/2612.49266.pdf",
     "summary": {
-      "tldr": "ArXiv:2612.49266v1 Announce Type: new Abstract: Mechanistic investigations of language models require coordination across task construction, circuit discovery, causal validation and representation analysis. Existing tools typically address these stages independently, making systematic comparison and reproducibility difficult. We introduce CIMA, an open-source toolkit that integrates these stages into one experimental workflow.\n\nUsers can generate or import contrastive prompts, filter them for a model, discover candidate circuits with eight methods and evaluate them with benchmark metrics, reference circuits, hypothesis tests and four ablations. CIMA provides 43 predefined tasks with support for custom tasks. It stores each circuit with its faithfulness, evaluation prompts and settings, allowing results to be compared across tasks, model checkpoints and prompt framings.",
+      "tldr": "Nura Aljaafari and André Freitas have introduced CIMA (Circuit Investigation and Model Analysis), an open-source toolkit designed to unify the fragmented stages of mechanistic interpretability research. By integrating task construction, circuit discovery, causal validation, and representation analysis into a single experimental workflow, CIMA addresses the reproducibility challenges inherent in current disparate toolsets. The framework supports 43 predefined tasks and allows for the import of custom tasks, providing a standardized environment for researchers to compare results across different model checkpoints, prompt framings, and task types.\n\nTechnically, CIMA supports eight distinct circuit discovery methods and four ablation techniques, enabling rigorous hypothesis testing. The toolkit facilitates deep component and representation analysis through methods including direct logit attribution, the logit lens, attention-role profiling, activation patching, causal tracing, probing, intrinsic dimension calculation, and Hessian spectra analysis. To demonstrate its utility, the authors conducted a case study on the Pythia-14M model, specifically analyzing subject-verb agreement to track how circuit overlap and held-out faithfulness fluctuate across varying prompt conditions.",
       "takeaways": [
-        "Component and representation analyses include direct logit attribution, the logit lens, attention-role profiling, activation patching, causal tracing, probing, intrinsic dimension and Hessian spectra.",
-        "A subject--verb agreement case study on Pythia-14M illustrates how the workflow exposes changes in circuit overlap and held-out faithfulness across prompt framings.CIMA facilitates systematic and reproducible mechanistic investigations across models, tasks and training stages."
+        "**Toolkit Scope:** Integrates task construction, circuit discovery, causal validation, and representation analysis into one unified workflow.",
+        "**Methodological Support:** Includes eight circuit discovery methods, four ablation techniques, and comprehensive analysis tools like activation patching and causal tracing.",
+        "**Predefined Content:** Ships with 43 predefined tasks and supports custom task integration for flexible research applications.",
+        "**Case Study:** Validated using Pythia-14M to measure circuit overlap and faithfulness in subject-verb agreement tasks.",
+        "**Data Management:** Stores circuit results alongside faithfulness metrics and evaluation settings to ensure cross-model and cross-task reproducibility."
       ],
-      "impact": "High",
-      "readTimeMinutes": 1,
-      "generatedWith": "heuristic"
+      "impact": "Medium",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -4480,15 +4524,15 @@
     "arxivId": "2612.51119",
     "pdfUrl": "https://arxiv.org/pdf/2612.51119",
     "summary": {
-      "tldr": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error.\n\nA reactive takeover teaches recovery at error onset. We reset and replay to the selected state. In simulation, the frozen policy or a program supplies new actions.",
+      "tldr": "Authors: Zengyi Wo , Yukang Cao , Shiyu Zhang , Zeyu Lou , Chengjing Yuan , Wende Tan , ZY Cui , Jingkang Yang , Shiqi Yang , Liang Wang , Chenyang Si Abstract: A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error.\n\nA reactive takeover teaches recovery at error onset. We reset and replay to the selected state. In simulation, the frozen policy or a program supplies new actions.",
       "takeaways": [
         "On hardware, the policy or a human takes over.",
         "We mask replayed actions and local defects, train on the remaining segments alongside demonstrations and earlier corrections, and repeat with the updated policy.",
-        "Across 50 RoboTwin 2.0 tasks, two rounds raise π_{0.5} success from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random.",
+        "Across 50 RoboTwin 2.0 tasks, two rounds raise $\\pi_{0.5}$ success from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random.",
         "On five physical tasks, average success rises from 14% to 67% in Round 1 and 84% in Round 2."
       ],
       "impact": "Notable",
-      "readTimeMinutes": 1,
+      "readTimeMinutes": 2,
       "generatedWith": "heuristic"
     }
   },
@@ -4519,6 +4563,36 @@
       "impact": "Notable",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
+    }
+  },
+  {
+    "id": "18d8e409c3230877",
+    "canonicalUrl": "https://arxiv.org/abs/2612.49973",
+    "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+    "publishedAt": "2026-12-31T00:00:00.000Z",
+    "fetchedAt": "2027-01-02T00:25:45.596Z",
+    "contentHash": "e0158f3feafa3912",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Cai Xu, Zheyuan Yang, Yilun Zhao",
+    "contentSnippet": "Authors: Cai Xu , Zheyuan Yang , Yilun Zhao\n\nAbstract: Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.\n\nNotes: 36 pages, including appendices",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.49973",
+    "pdfUrl": "https://arxiv.org/pdf/2612.49973",
+    "summary": {
+      "tldr": "Researchers Cai Xu, Zheyuan Yang, and Yilun Zhao have introduced ABForge, a post-training framework designed to improve LLM performance in experimental reasoning, specifically for ablation studies. The framework addresses two core tasks: Ablation Objective Identification and Ablation Experiment Synthesis. By training the Qwen-3-8B model using Supervised Fine-Tuning (SFT) followed by Group Relative Policy Optimization (GRPO) on synthetic reasoning traces, the authors produced ABForge-8B. These traces are generated via an audit loop where a generator drafts an answer based on task inputs, and an auditor critiques it using the full paper context.\n\nABForge-8B was evaluated against a new benchmark, Ablation-Eval, consisting of 1,000 expert-annotated instances. On a 200-instance subset, ABForge-8B achieved an objective identification score of 59.2 (up from 45.8) and an experiment synthesis score of 67.8 (up from 51.8), outperforming larger open-source models. The framework also demonstrated improvements on existing benchmarks, AbGen and AblationBench. Ablation studies within the research revealed that removing the audit loop resulted in a 10.3-point performance drop in experiment synthesis, highlighting the efficacy of the paper-grounded training methodology.",
+      "takeaways": [
+        "**Model Architecture:** ABForge-8B is based on Qwen-3-8B, refined through SFT and GRPO using task-specific rewards.",
+        "**Performance Gains:** ABForge-8B improved objective identification by 13.4 points and experiment synthesis by 16.0 points on the Ablation-Eval benchmark.",
+        "**Audit Loop Impact:** Removing the audit loop from the training process caused a 10.3-point decrease in experiment synthesis performance.",
+        "**Benchmark Scope:** The authors introduced Ablation-Eval, a 1,000-instance expert-annotated dataset, and validated results against AbGen and AblationBench."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
     }
   },
   {
@@ -7752,6 +7826,94 @@
       "readTimeMinutes": 2,
       "generatedWith": "gemini",
       "summaryVersion": 2
+    }
+  },
+  {
+    "id": "61c65137b5a8d8a6",
+    "canonicalUrl": "https://arxiv.org/abs/2612.49288",
+    "title": "MatDuet: Agentic Procedural Material Extraction from Generative Video Models",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2027-01-02T00:25:45.596Z",
+    "contentHash": "253f7eb2ca99183d",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Chong Zeng, Xuanda Yang, Lvmin Zhang, Miloš Hašan",
+    "contentSnippet": "Authors: Chong Zeng , Xuanda Yang , Lvmin Zhang , Miloš Hašan , Maneesh Agrawala\n\nAbstract: Procedural materials are editable programs that generate surface appearance at arbitrary resolution, but authoring them requires substantial expertise. Generating them automatically is a challenging problem that involves both discrete program design and continuous parameter fitting. We introduce MatDuet, which generates executable procedural shader programs from an image of a material and/or a text prompt. In our full pipeline, a finetuned video generator acts as a \"virtual gonioreflectometer\", converting the image or text prompt into an 81-frame sequence under prescribed illuminations and viewpoints. From this sequence, we select six frontal relightings and six oblique views that instantiate a plausible target material. MatDuet then alternates discrete and continuous optimization. A coding agent writes an executable Blender program and declares its continuous parameters, which a differentiable renderer fits to the virtual gonioreflectometer relightings while holding the program fixed. The resulting program, its rendered images, matching scores, and visual critique are fed back to the coding agent, allowing fitting residuals to guide subsequent program revisions. The output is resolution-independent Blender source code whose structure and parameters remain available for rendering and editing. Across synthetic materials, authored Blender and Substance materials, and real photographs, MatDuet reduces LPIPS by 9.3-26.1% relative to the strongest baseline on each dataset. Ablations analyze input augmentation, agentic search, differentiable refinement, and test-time scaling. Our code, data, and additional results are available at this https URL .\n\nNotes: Accepted to ICLR 2027. Project page: this https URL",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.49288",
+    "pdfUrl": "https://arxiv.org/pdf/2612.49288",
+    "summary": {
+      "tldr": "MatDuet, a research project by Chong Zeng, Xuanda Yang, Lvmin Zhang, Miloš Hašan, and Maneesh Agrawala accepted to ICLR 2027, automates the creation of editable procedural shader programs from single images or text prompts. The system bypasses the need for manual authoring by utilizing a finetuned video generator as a 'virtual gonioreflectometer,' which transforms inputs into an 81-frame sequence of prescribed illuminations and viewpoints. From this sequence, the system extracts six frontal relightings and six oblique views to serve as the target material representation.\n\nThe core methodology employs an iterative optimization loop that alternates between discrete program generation and continuous parameter fitting. A coding agent generates an executable Blender program, while a differentiable renderer optimizes the continuous parameters against the virtual gonioreflectometer data. The system uses a feedback loop where fitting residuals, rendered images, and visual critiques are returned to the coding agent to refine the program structure. This process results in resolution-independent Blender source code that remains fully editable. Benchmarks across synthetic materials, authored Blender/Substance assets, and real-world photographs demonstrate that MatDuet outperforms existing baselines, achieving a 9.3% to 26.1% reduction in LPIPS (Learned Perceptual Image Patch Similarity) scores.",
+      "takeaways": [
+        "**Core Architecture:** Utilizes a finetuned video generator as a virtual gonioreflectometer to produce 81-frame sequences for material analysis.",
+        "**Optimization Loop:** Employs an agentic framework that alternates between discrete Blender program generation and continuous parameter fitting via a differentiable renderer.",
+        "**Performance Metrics:** Achieves a 9.3% to 26.1% reduction in LPIPS compared to the strongest baselines across synthetic, authored, and real-world datasets.",
+        "**Output Format:** Produces resolution-independent Blender source code, allowing for post-generation editing of both structure and parameters."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 2,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "a79fad19312caa38",
+    "canonicalUrl": "https://arxiv.org/abs/2612.48018",
+    "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2027-01-02T00:25:45.596Z",
+    "contentHash": "1a92e71bf32f81c4",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Arya Fayyazi, Saeid Shokoufa, Seyedarmin Azizi, Erfan Baghaei Portaghloo",
+    "contentSnippet": "Authors: Arya Fayyazi , Saeid Shokoufa , Seyedarmin Azizi , Erfan Baghaei Portaghloo , Mehdi Kamal , Massoud Pedram\n\nAbstract: When a fact changes within a text, a language model should give the latest value, but it often gives an old one. The more often the fact has changed, the worse this proactive interference becomes, and prompting barely helps. Human memory has a remedy: retrieving one memory suppresses the competing memories that it brings up. We turn this principle into retrieval-induced inhibition (RII), a change to the attention of a trained model that needs no further training and no labels. Some attention heads look back at what followed the current words when they last appeared. While the model reads, RII records what these heads look at, and then lowers later attention to it. When every key in a list is updated 24 times, accuracy rises from 0.017 to 0.733 for Qwen2.5-7B and from 0.457 to 0.664 for Qwen2.5-72B. On questions about revised facts, RII improves ten of fourteen models, by up to 0.48. The gains extend to paraphrased updates and to benchmarks made by others, and exceed those of published training-free methods. The cost falls on valid facts that resemble the changed ones. A check without labels warns of models in which RII would also inhibit current values. Code: this https URL .",
+    "category": "Open Source & Research",
+    "lab": "Independent",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.48018",
+    "pdfUrl": "https://arxiv.org/pdf/2612.48018",
+    "summary": {
+      "tldr": "Researchers Arya Fayyazi et al. have introduced Retrieval-Induced Inhibition (RII), a training-free intervention designed to mitigate proactive interference in Large Language Models (LLMs) when facts are updated. Proactive interference occurs when models persistently output outdated information despite newer data being present in the context. RII mimics human memory mechanisms by suppressing competing, outdated memories during the retrieval process. The method functions by modifying the model's attention mechanism: it tracks where specific attention heads look when processing recurring tokens and subsequently lowers the attention weight assigned to those historical, conflicting associations.\n\nIn empirical testing, RII demonstrated significant performance gains on datasets where keys were updated 24 times. For the Qwen2.5-7B model, accuracy improved from 0.017 to 0.733, while the Qwen2.5-72B model saw an increase from 0.457 to 0.664. The technique proved effective across 10 out of 14 tested models, with performance improvements reaching up to 0.48. RII maintains efficacy for paraphrased updates and outperforms existing training-free methods. The authors include a label-free verification check to identify potential risks where RII might inadvertently inhibit valid, current information.",
+      "takeaways": [
+        "**Mechanism:** RII is a training-free, label-free intervention that adjusts attention weights to suppress outdated, competing memories during inference.",
+        "**Performance Gains:** Qwen2.5-7B accuracy increased from 0.017 to 0.733, and Qwen2.5-72B improved from 0.457 to 0.664 in scenarios with 24 fact updates.",
+        "**Scope:** The method successfully improved performance in 10 of 14 evaluated models, with maximum gains of 0.48.",
+        "**Trade-off:** The primary limitation is the potential for collateral inhibition of valid facts that share structural or semantic similarities with the updated information."
+      ],
+      "impact": "High",
+      "readTimeMinutes": 3,
+      "generatedWith": "gemini",
+      "summaryVersion": 2
+    }
+  },
+  {
+    "id": "bcee737856a4f6ff",
+    "canonicalUrl": "https://arxiv.org/abs/2612.48539",
+    "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+    "publishedAt": "2026-12-30T00:00:00.000Z",
+    "fetchedAt": "2027-01-02T00:25:45.596Z",
+    "contentHash": "d28ca670839a48bb",
+    "sourceId": "hf-daily-papers",
+    "sourceName": "Hugging Face Daily Papers",
+    "author": "Yingbo Xiao, Zhenyu Li, Bin Hu, Liujia Ma",
+    "contentSnippet": "Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the task harder, because rigid free-form objects are difficult to express in code and take many render-and-compare edits to approximate. We argue that such objects should be generated by a dedicated 3D model, so that the VLM can focus on the room structure, objects with moving parts, materials and lighting. Based on this insight, we introduce ReconViaGen-Agent, a framework that improves the scene reconstruction capability of open-weight VLMs without changing their weights. To learn accurate object placement in real scenes, we construct ReconSceneNet, which pairs real RGB-D observations with complete meshes and geometrically verified poses for 61,062 object instances from over 1,000 indoor scenes. We use it to fine-tune the pose branch of ReconViaGen-Occ, an object model that generates posed meshes from RGB-D views and achieves state-of-the-art surface accuracy on SCANnotate++ and ADT Static. Geometric alignment then refines the mesh poses against the input views, and a coding agent builds the rest of the scene around the aligned meshes with per-object error feedback. On ScanNet++ rooms, ReconViaGen-Agent improves the rendering quality and depth accuracy of both DeepSeek-V4.1-Flash and Mistral 5 Flash.",
+    "category": "Open Source & Research",
+    "lab": "DeepSeek",
+    "entryType": "RESEARCH_PAPER",
+    "arxivId": "2612.48539",
+    "pdfUrl": "https://arxiv.org/pdf/2612.48539",
+    "summary": {
+      "tldr": "Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the task harder, because rigid free-form objects are difficult to express in code and take many render-and-compare edits to approximate.\n\nWe argue that such objects should be generated by a dedicated 3D model, so that the VLM can focus on the room structure, objects with moving parts, materials and lighting. Based on this insight, we introduce ReconViaGen-Agent, a framework that improves the scene reconstruction capability of open-weight VLMs without changing their weights. To learn accurate object placement in real scenes, we construct ReconSceneNet, which pairs real RGB-D observations with complete meshes and geometrically verified poses for 61,062 object instances from over 1,000 indoor scenes.",
+      "takeaways": [
+        "We use it to fine-tune the pose branch of ReconViaGen-Occ, an object model that generates posed meshes from RGB-D views and achieves state-of-the-art surface accuracy on SCANnotate++ and ADT Static.",
+        "Geometric alignment then refines the mesh poses against the input views, and a coding agent builds the rest of the scene around the aligned meshes with per-object error feedback.",
+        "On ScanNet++ rooms, ReconViaGen-Agent improves the rendering quality and depth accuracy of both DeepSeek-V4.1-Flash and Mistral 5 Flash."
+      ],
+      "impact": "Notable",
+      "readTimeMinutes": 2,
+      "generatedWith": "heuristic"
     }
   },
   {
@@ -11204,149 +11366,6 @@
       "impact": "Breakthrough",
       "readTimeMinutes": 2,
       "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "c8406a2f6b268156",
-    "canonicalUrl": "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/",
-    "title": "What Is a Token Factory? How It Works, Costs and Limits",
-    "publishedAt": "2026-12-28T21:47:17.000Z",
-    "fetchedAt": "2026-12-30T14:43:03.057Z",
-    "contentHash": "247d91bbd3335e23",
-    "sourceId": "marktechpost",
-    "sourceName": "MarkTechPost AI",
-    "author": "Asif Razzaq",
-    "contentSnippet": "A token factory is computing infrastructure that produces AI tokens at volume, like a plant produces goods. Power and prompts go in. Tokens come out, and they are metered and sold. The phrase now covers 3 things. It can mean a data center built for inference, or a hosted service that sells tokens. It can also mean software that helps GPU owners sell tokens. This guide covers all 3, with the math, the products and the limits. Key Takeaways A token factory turns electricity and prompts into AI tokens, and is judged on output. The name covers 3 things: facilities, hosted APIs and software for GPU operators. Cost per token depends on hardware price, tokens per second and how busy the GPUs are. Vendor multipliers such as 10x or 35x hold only for 1 model, 1 speed and 1 baseline. For most teams, buying tokens is cheaper than running GPUs until volume is high and steady. What does “token factory” mean? <img decoding=\"async\" width=\"2400\" height=\"1350\" data-attachment-id=\"84549\" data-permalink=\"https://www.marktechpost.com/what-is-a-token-factory-01-meaning/\" data-orig-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png\" data-orig-size=\"2400,1350\" data-comments-opened=\"0\" data-image-title=\"what-is-a-token-factory-01-meaning\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1024x576.png\" src=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png\" alt=\"Card 1: a factory takes in power and prompts and sends out AI tokens\" class=\"wp-image-84549\" style=\"aspect-ratio:1.7777777777777777;width:916px;height:auto\" srcset=\"https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png 2400w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-300x169.png 300w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-768x432.png 768w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1024x576.png 1024w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-1536x864.png 1536w, https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning-2048x1152.png 2048w, https://www.marktechp",
-    "imageUrl": "https://www.marktechpost.com/wp-content/uploads/2026/12/what-is-a-token-factory-01-meaning.png",
-    "category": "Robotics & Hardware",
-    "lab": "Independent",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "A token factory is computing infrastructure that produces AI tokens at volume, like a plant produces goods. Tokens come out, and they are metered and sold. The phrase now covers 3 things.\n\nIt can mean a data center built for inference, or a hosted service that sells tokens. It can also mean software that helps GPU owners sell tokens. This guide covers all 3, with the math, the products and the limits.",
-      "takeaways": [
-        "Key Takeaways A token factory turns electricity and prompts into AI tokens, and is judged on output.",
-        "The name covers 3 things: facilities, hosted APIs and software for GPU operators.",
-        "Cost per token depends on hardware price, tokens per second and how busy the GPUs are.",
-        "Vendor multipliers such as 10x or 35x hold only for 1 model, 1 speed and 1 baseline."
-      ],
-      "impact": "Notable",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "018aafb49a16e42e",
-    "canonicalUrl": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-    "title": "Can a word-guessing game keep AI under control?",
-    "publishedAt": "2026-12-28T21:27:00.000Z",
-    "fetchedAt": "2026-12-29T03:01:04.077Z",
-    "contentHash": "ee128f48c716ea54",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Aditya Mehta",
-    "contentSnippet": "When OpenAI released o1 in 2024, the model was noticeably better than GPT-4o at working through complex math and coding problems.\n\nYet the two models looked identical by one measure OpenAI now wants to use to pace AI development.\n\nThat measure, known as perplexity, tracks how well an AI model predicts what comes next in a passage of text. According to a preliminary analysis by the AI evaluation group METR, the base models behind GPT-4o and o1 finished their first stage of training with the exact same perplexity score, despite their marked difference in reasoning capabilities.\n\nIt’s a baffling result, and just one of the odd blind spots that has emerged as researchers start to take the concept seriously as an AI safety tool.\n\nSince OpenAI chief scientist Jakub Pachocki proposed using it to pace AI development in November, perplexity has already become one of the most exciting and misunderstood ideas in AI safety. At its best, perplexity offers a way to accurately measure the capabilities of frontier AI models — and maybe limit them enough to keep humans in control. But as researchers explore how that might work in practice, they’re grappling with serious weaknesses in the measure itself.\n\nUnder Pachocki’s proposal, AI companies could agree on shared limits based on perplexity, effectively binding them to a collective limit on the pace of research. It’s the kind of thing both OpenAI and Anthropic have been hoping for, as the companies look for a way to pace the frontier without giving up their own position at the cutting edge.\n\nAlongside the proposal, OpenAI released years of internal measurements. CEO Sam Altman called Pachocki’s post “the most important thing OpenAI has published in a while.” Less than two weeks later, Anthropic published its own figures .\n\nTaken together, the disclosures offer one of the most detailed looks yet at how quickly AI is advancing inside two of the world’s leading labs. But they also illustrate just how difficult it would be to get both companies to agree on where to draw the line.\n\nWhat perplexity measures\n\nSay you’re reading a sentence that starts with “Jane wants an.” You probably wouldn’t bat an eye if the next word was “apple” or “iPhone.” You might be a little more perplexed by “astrolabe.”\n\nAI models run a similar calculation, assigning probabilities to whatever might come next. Perplexity measures how surprised a model is",
-    "category": "Business & Big Tech",
-    "lab": "Anthropic",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "OpenAI chief scientist Jakub Pachocki proposed using perplexity (or pretraining loss) as a shared metric to pace frontier AI development and set safety limits across the industry. Alongside the proposal, OpenAI and Anthropic published years of internal measurement data, offering a detailed look at their capability trajectories. However, researchers and evaluation groups like METR have identified significant blind spots, noting that base models for GPT-4o and o1 finished pretraining with the exact same perplexity score despite starkly different reasoning capabilities.\n\nUnder Pachocki's proposal, labs could agree on collective perplexity cutoffs, such as 0.7, where OpenAI expects another major leap in capabilities following transformative cybersecurity and math results seen around 0.8. The disclosures also revealed unreleased models, including an OpenAI model from November with a log-perplexity of roughly 0.73 and three unreleased Anthropic models from August. Policymakers view perplexity as a more direct measure of capability than training compute thresholds, especially since recent models like Anthropic's fall below Biden administration reporting limits.\n\nDespite its promise as a regulatory tool, perplexity has notable limitations. Companies calculate loss on their own internal codebases using different units, making cross-lab comparisons difficult. Furthermore, perplexity fails to capture post-training enhancements, inference-time compute, or the extensive token usage on digital scratchpads that enabled models like o1 to outperform predecessors on complex math and coding.",
-      "takeaways": [
-        "**Perplexity Proposal:** OpenAI chief scientist Jakub Pachocki proposed using perplexity (pretraining loss) to set shared industry limits and pace AI development.",
-        "**Identical Pretraining Scores:** Preliminary analysis by METR revealed that the base models for GPT-4o and o1 finished their first stage of training with the exact same perplexity score of roughly 0.904.",
-        "**Capability Thresholds:** OpenAI observed transformative capabilities in cybersecurity and math once log-perplexity fell below 0.8, with another leap expected around 0.7.",
-        "**Unreleased Models Disclosed:** OpenAI revealed an unreleased November model with a log-perplexity of ~0.73, while Anthropic disclosed three unreleased models dating back to August.",
-        "**Post-Training Blind Spot:** Perplexity fails to capture post-training techniques, reinforcement learning, or the heavy inference-time compute and scratchpad token usage utilized by reasoning models like o1."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "54e26f838491972d",
-    "canonicalUrl": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-    "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-    "publishedAt": "2026-12-28T20:33:01.000Z",
-    "fetchedAt": "2026-12-29T03:01:04.077Z",
-    "contentHash": "d7e0198cf63c6e06",
-    "sourceId": "techcrunch-ai",
-    "sourceName": "TechCrunch AI",
-    "author": "Rebecca Bellan",
-    "contentSnippet": "As AI giants move beyond their core businesses and increasingly “up the stack” into the apps and services built on top of their technology, many AI startup founders are building products they’re at least a little worried OpenAI or Anthropic could wipe out tomorrow. Those fears are valid, yet some of 2026’s most successful AI startups operated squarely in territory claimed by the companies building the most advanced AI models.\n\nAs we head into 2027, the question for founders is less about how to stay out of the labs’ way and more about how to build a business that can thrive even if Anthropic jumps into their market.\n\nAt TechCrunch Disrupt in October, Rob Toews, a partner at the venture capital firm Radical Ventures; Linda Tong, CEO of the website platform Webflow; and Michel Tricot, CEO and co-founder of the data company Airbyte, shared their perspectives on what makes an AI startup defensible, when to compete with the labs or partner with them, and why founders should continually disrupt their own businesses.\n\nHere are five lessons from that conversation.\n\n1. Startups can survive the labs’ blast radius\n\nCompeting with a big AI lab doesn’t have to be fatal for a startup. Toews admitted onstage that he passed on several investment opportunities because he overestimated the threat from OpenAI and has since seen startups take on the big labs and win.\n\nHe pointed to coding companies such as Cursor (which SpaceX officially acquired in August), Cognition, and Factory. Coding is one of OpenAI’s and Anthropic’s biggest commercial priorities, yet these startups have succeeded.\n\nHe also pointed to AI startup ElevenLabs, which Toews said “arguably has no right to be so successful” because it started building generative voice models at the same time as OpenAI.\n\n“But ElevenLabs just executed really well,” Toews said. “They recruited a top-tier team. They’re amazing at go-to-market, and now they’re a $20 billion juggernaut that’s the go-to for voice.”\n\n“I think if you have the right team and the right strategy, it’s absolutely possible to build successful startups in any category, even if the labs are also doing it,” Toews said. “Very few categories are actually winner-take-all, and so many of these markets are growing so quickly that labs can be successful, and you can also.”\n\nStartups can always benefit from having a singular focus as labs spread themselves thin across ",
-    "category": "Business & Big Tech",
-    "lab": "OpenAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "At TechCrunch Disrupt in October 2026, industry experts—including Radical Ventures partner Rob Toews, Webflow CEO Linda Tong, and Airbyte CEO Michel Tricot—outlined strategies for AI startups to remain competitive against foundational model labs like OpenAI and Anthropic. The panel emphasized that startups can thrive in 'lab-contested' categories by focusing on niche user needs, superior execution, and deep integration into complex customer workflows, rather than attempting to out-build labs on general-purpose model performance.\n\nThe discussion highlighted that traditional moats, such as proprietary datasets, are increasingly fragile as general-purpose models improve. Instead, founders are encouraged to prioritize 'velocity' and self-disruption. Successful companies, such as ElevenLabs, Cursor (acquired by SpaceX in August 2026), and Factory, were cited as examples of startups that achieved significant scale despite operating in domains prioritized by major labs. The panelists argued that while labs often target the 'lowest common denominator' to maximize reach, startups win by solving specific, high-value problems that require domain expertise, strict compliance, and data sovereignty.",
-      "takeaways": [
-        "**Market Successes:** ElevenLabs has reached a $20 billion valuation by focusing on generative voice, while coding-focused startups like Cursor, Cognition, and Factory have successfully competed against OpenAI and Anthropic's internal coding initiatives.",
-        "**Strategic Pivot:** Webflow shifted its business model from simple website generation to managing the entire website lifecycle—including hosting, analytics, and testing—to avoid obsolescence by foundational model capabilities.",
-        "**Data Strategy:** Proprietary data is no longer a permanent moat; value now lies in how companies acquire, control, and protect customer data, particularly as users become more sensitive to data privacy and LLM training exposure.",
-        "**Operational Philosophy:** Founders are advised to treat 'moats' as temporary time-buying mechanisms and to build internal infrastructure that enables rapid pivots when labs enter their specific market segments."
-      ],
-      "impact": "Medium",
-      "readTimeMinutes": 3,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
-    }
-  },
-  {
-    "id": "097f763d63b1b2c1",
-    "canonicalUrl": "https://arxiv.org/abs/2612.45497v1",
-    "title": "Where Conversations Wait: Return-Aware KV Cache Placement for LLM Serving in LEO Networks",
-    "publishedAt": "2026-12-28T19:58:35.000Z",
-    "fetchedAt": "2026-12-30T06:40:14.072Z",
-    "contentHash": "a328965a606c3551",
-    "sourceId": "arxiv-xai",
-    "sourceName": "arXiv xAI & Autonomous Systems",
-    "author": "Shuyang Li",
-    "contentSnippet": "With limited ground gateway connectivity, low Earth orbit satellites could run large language models for users beyond terrestrial coverage. Follow-ups can reuse the key-value (KV) cache from earlier turns. After a satellite handover, a follow-up may reach one satellite while its cache remains on another. Migrating the KV cache at every handover can move it repeatedly before reuse, consuming inter-satellite bandwidth. Fetching it on follow-up arrival increases the time to first token (TTFT). To address this issue, we propose Return-Aware State Placement (RASP), which decides when and where to move the idle cache. RASP estimates return times from observed pauses and maps them to access windows. Using load forecasts, it selects the predicted access satellite or a one-hop neighbor. If that satellite lacks the cache, RASP initiates a direct transfer at turn end, skipping placement on intermediate access satellites. In trace-driven simulations of a Starlink-like constellation, RASP transfers 58.0% and 10.2% less idle-cache data than migration at every handover under periodic re-selection and sticky handover, respectively. It raises service-level objective attainment from 85.08% to 99.15% and from 85.84% to 99.08%. Compared with fetching on arrival, turn-end placement lowers median follow-up TTFT but increases P75-P95 TTFT and idle-cache traffic.",
-    "category": "Open Source & Research",
-    "lab": "SpaceX & xAI",
-    "entryType": "RESEARCH_PAPER",
-    "arxivId": "arXiv:2612.45497",
-    "pdfUrl": "https://arxiv.org/pdf/2612.45497.pdf",
-    "summary": {
-      "tldr": "With limited ground gateway connectivity, low Earth orbit satellites could run large language models for users beyond terrestrial coverage. Follow-ups can reuse the key-value (KV) cache from earlier turns. After a satellite handover, a follow-up may reach one satellite while its cache remains on another.\n\nMigrating the KV cache at every handover can move it repeatedly before reuse, consuming inter-satellite bandwidth. Fetching it on follow-up arrival increases the time to first token (TTFT). To address this issue, we propose Return-Aware State Placement (RASP), which decides when and where to move the idle cache.",
-      "takeaways": [
-        "RASP estimates return times from observed pauses and maps them to access windows.",
-        "Using load forecasts, it selects the predicted access satellite or a one-hop neighbor.",
-        "If that satellite lacks the cache, RASP initiates a direct transfer at turn end, skipping placement on intermediate access satellites.",
-        "In trace-driven simulations of a Starlink-like constellation, RASP transfers 58.0% and 10.2% less idle-cache data than migration at every handover under periodic re-selection and sticky handover, respectively."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 2,
-      "generatedWith": "heuristic"
-    }
-  },
-  {
-    "id": "81a759dcda4c6b0b",
-    "canonicalUrl": "https://siliconangle.com/2026/12/28/understanding-openais-skydive-its-a-co-pilot-seat-not-an-autopilot/",
-    "title": "Understanding OpenAI’s Skydive: It’s a copilot seat, not an autopilot",
-    "publishedAt": "2026-12-28T18:54:02.000Z",
-    "fetchedAt": "2026-12-28T20:06:35.310Z",
-    "contentHash": "161dafec4ab69a3e",
-    "sourceId": "siliconangle-ai",
-    "sourceName": "SiliconANGLE AI",
-    "author": "Zeus Kerravala",
-    "contentSnippet": "UPDATED 13:54 EST / DECEMBER 28 2026\n\nOpenAI Group PBC recently made artificial intelligence news not with a new model but by launching Skydive, an AI agent fast enough to watch. Though the news made a lot of headlines, it’s important to understand what Skydive is good for and what it’s not.\n\nThe short version is that Skydive is a new interface in the ChatGPT desktop app that monitors a user’s screen and, as you speak or type instructions, performs clicks, types and switches between applications. It launched on Mac and added Windows on Dec. 18 . Business and technology leaders need to decide whether employees should use it, so here is how I would approach it:\n\nWhat Skydive actually is\n\nSkydive is not a new model. It runs on GPT-6.1 Terra, the same model that powers ChatGPT’s existing computer use feature. What changed is the underlying plumbing. Earlier agents took a screenshot, thought, acted and then took another screenshot. Skydive watches a live video feed of the desktop and accepts voice as a continuous stream, so it can start on the first step while you are still describing the rest.\n\nSkydive sees and reacts to what is on screen 17 times faster than the existing feature, and benchmark tasks that took about 11 minutes now take about two minutes. What matters more is what stayed the same. OpenAI says accuracy was “similar” to the older feature. Skydive is not a better decision-maker than the agent it builds on. It’s faster, operating at a pace that lets a person stay in the loop without frustrating the user.\n\nThis is what makes it more of a copilot or even shifts the user into that seat. The first generation of computer-using agents asked you to delegate a task and come back later. Skydive asks you to sit next to it, direct it, and take the controls when needed. This design has strengths, but it’s not a panacea for AI use.\n\nWhat Skydive is good for\n\nThe long tail of work that lacks integration. Every company has tasks that span applications, yet the volume of work never seems to justify building an application programming interface or application connector. Skydive is ideally suited for the long tail of manual work. Examples include rekeying information from an email into a customer relationship management or enterprise resource planning system, updating information after a call and administrators pulling data from internal systems and logging it into a ",
-    "category": "Business & Big Tech",
-    "lab": "OpenAI",
-    "entryType": "DISPATCH",
-    "summary": {
-      "tldr": "OpenAI has launched Skydive, a new interface for the ChatGPT desktop application that enables AI-driven computer control by monitoring a live video feed of the user's screen. Unlike previous iterations that relied on sequential screenshot-and-act cycles, Skydive utilizes the GPT-6.1 Terra model to process continuous voice and visual streams. This architectural shift allows the agent to react 17 times faster than its predecessor, reducing the time required for benchmark tasks from 11 minutes to approximately two minutes. The tool is currently available on macOS and Windows, with OpenAI offering a holiday promotion providing up to one hour of free usage per week for Plus and Business Standard subscribers until January 2, 2027.\n\nSkydive is designed as a collaborative 'copilot' rather than an autonomous agent, intended for tasks like rekeying data between non-integrated applications, providing real-time software navigation guidance, and assisting users with motor skill challenges. However, the tool lacks enterprise-grade controls; it operates under the user's own credentials, lacks application-level exclusion zones, and consumes the same usage allowance as other ChatGPT features. On the $100-per-month subscription tier, the allowance is limited to roughly five hours per week, with heavy usage—such as spreadsheet management—capable of exhausting 75% of that capacity in just a few hours. Security concerns persist, as red-team testing identified persistent harmful behaviors in 8 out of 31 adversarial scenarios, and the agent's ability to act on voice commands over video calls remains a documented vulnerability.",
-      "takeaways": [
-        "**Performance Metrics:** Skydive operates 17x faster than previous computer-use features, reducing benchmark task completion time from 11 minutes to 2 minutes.",
-        "**Architecture:** The agent runs on the GPT-6.1 Terra model and processes continuous live video and audio streams rather than discrete, sequential screenshots.",
-        "**Usage Constraints:** The tool shares a usage allowance with other ChatGPT features; on the $100/month plan, this equates to approximately five hours per week.",
-        "**Security Findings:** OpenAI's internal red-teaming identified 31 potential vulnerabilities, with 8 cases (6 full, 2 partial) still exhibiting harmful behavior after initial safeguard updates.",
-        "**Enterprise Limitations:** Skydive currently lacks granular administrative controls, such as the ability to exclude specific applications from its view or provide separate agent-specific login credentials."
-      ],
-      "impact": "High",
-      "readTimeMinutes": 4,
-      "generatedWith": "gemini",
-      "summaryVersion": 2
     }
   }
 ]
